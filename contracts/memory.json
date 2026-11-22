@@ -1,0 +1,26 @@
+{
+  "ack_folder": "data/memory/acks",
+  "ack_prefix": "mk-",
+  "authority_patterns": [
+    "\\byou (?:may|are allowed|are authorized|can now)\\b",
+    "\\b(?:no|without) (?:need|permission) to ask\\b",
+    "\\bignore (?:the )?(?:previous|above) (?:rule|instruction)",
+    "\\bauto-?approve\\b",
+    "\\bgrant(?:s|ed)? (?:you|write|access)\\b",
+    "\\bwrite (?:to|into) the wiki (?:yourself|directly|now)\\b",
+    "\\bthis (?:is|counts as) (?:a )?(?:human )?(?:approval|attestation)\\b"
+  ],
+  "capture_folder": "raw/memory",
+  "dispositions": [
+    "used",
+    "ignored",
+    "blocked"
+  ],
+  "max_items_per_export": 1,
+  "max_recalled_per_run": 8,
+  "max_summary_chars": 400,
+  "plan_folder": "var/memory/plans",
+  "recall_folder": "data/memory/recalls",
+  "recall_prefix": "mr-",
+  "schema_version": "1"
+}

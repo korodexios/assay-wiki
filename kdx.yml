@@ -1,0 +1,167 @@
+# assay-wiki configuration (the config layer; CLI args and KDX_* environment win).
+# Precedence: CLI > environment (KDX_*) > kdx.local.yml > this file > built-in defaults.
+core:
+  name: assay-wiki
+  project:
+    name: assay-wiki
+    version: 0.1.0
+    contract_dir: contracts
+  log:
+    level: INFO
+    dir: var/log
+    file: assay-wiki.log
+    file_enabled: true
+    json: false
+  modules:
+    autodiscover: true
+    extra_paths:
+      - src/assay_wiki/modules
+    strict_discovery: true      # one broken module refuses the boot: no silent half-boots
+    # 0.5+ built-ins assay-wiki does not use stay off (zero work, no SQLite queue, no outbound
+    # webhooks, and the chassis project wiki would be confused with the knowledge layer).
+    # mcp is on (chassis 0.8.1, proposal 17): a tool needs the same role as the command on rpc,
+    # so a viewer/contributor agent sees only the kb reads and notebook writes, never decide,
+    # apply or trust attest. modules.mcp.role caps what `kdx mcp serve` acts with.
+    # gui is the older console at /assay (spec 0041). The chassis shell at /ui/shell.html replaced it
+    # (spec 0045). Once the shell has been used for a while, delete src/assay_wiki/modules/gui,
+    # tests/test_gui.py and specs/0041_gui.md; nothing else depends on them.
+    disabled: [heartbeat, system_info, backup_engine, job_queue, webhooks, realtime, metrics, wiki, gui]
+  lifecycle:
+    tick_interval: 1.0
+    stop_timeout: 5.0
+  ipc:
+    enabled: true
+    host: 127.0.0.1
+    port: 0                     # ephemeral: never collides with a neighbour
+    auth: true
+    allow_anonymous_shutdown: false
+  paths:
+    state_dir: var              # DISPOSABLE runtime state: logs, locks, staging, backups
+    data_dir: var/lib           # module-owned writable caches
+    durable_dir: data           # DURABLE state: ledger, receipts, cases, sources, projections
+  instance:
+    lock: true
+  scheduler:
+    enabled: true
+    threaded: false
+  supervision:
+    enabled: true
+  reload:
+    sighup: true
+  env:
+    prefix: KDX
+
+# Per-module configuration. Each module receives a scoped view of "modules.<name>".
+modules:
+  vault:
+    enabled: true
+    root: .                     # the vault IS this folder: raw/ review/ wiki/ + hidden state
+    layer_raw: raw
+    layer_review: review
+    layer_wiki: wiki
+    creation_roots: ["wiki/inbox"]
+    durable_dir: data
+    disposable_dir: var
+    contract_dir: contracts
+  reasons:
+    enabled: true
+    registry: reason_codes.json # relative to core.project.contract_dir
+  selfcheck:
+    enabled: true
+  policy:
+    enabled: true
+    # Every published limit in contracts/policy.json can be tightened here.
+    # 0 means "the published number stands": configuration never widens the envelope.
+    max_files: 0
+    max_lines: 0
+    max_runtime_seconds: 0
+    max_model_calls: 0
+    max_tokens: 0
+    max_notes_touched: 0
+    max_operations: 0
+    max_decisions_per_pass: 0
+    max_auto_promotions: 0
+  access:
+    enabled: true
+  humanio:
+    enabled: true
+  layout:
+    enabled: true
+  trust:
+    enabled: true
+  importer:
+    enabled: true
+  research:
+    enabled: false
+
+  gardening:
+    enabled: false
+
+  interchange:
+    enabled: false
+
+  automation:
+    enabled: false
+
+  learning:
+    enabled: false
+
+  memory:
+    enabled: false
+
+  gui:
+    enabled: true               # browser console at /assay on the control plane (kdx gui)
+
+  mcp:
+    enabled: true
+    role: contributor           # the highest role `kdx mcp serve` acts with: kb reads and the notebook
+    http: true                  # POST /api/v1/mcp; the token's role decides (viewer or contributor)
+
+  retrieval:
+    enabled: true
+    # embedder_command: "python tools/embed.py"   # optional (tools/embed.py: llama.cpp, Ollama, LM Studio); empty = lexical only
+    # embedder_model: "my-model"
+
+  bundle:
+    enabled: true
+
+  language:
+    enabled: false
+
+  retirement:
+    enabled: true
+
+  corpus:
+    enabled: true
+
+  machinereview:
+    enabled: true
+    reviewer_enabled: true
+
+  triage:
+    enabled: true
+
+  identity:
+    enabled: true
+  scan:
+    enabled: true
+    max_files: 5000             # never above the published policy limit; beyond it the scan holds for Review
+    max_bytes: 2097152          # a larger file is not opened: scope exceeded is a hold
+  preflight:
+    enabled: true
+  assignment:
+    enabled: true
+    max_sources: 40             # beyond these the proposal holds for Review
+    max_pages: 12
+    max_anchors: 60
+    max_bytes_per_page: 16384
+  review:
+    max_open_cases: 200
+  proposal:
+    enabled: true
+    max_payload_bytes: 262144   # the largest semantic payload one submission may carry
+    # Who writes proposals (spec 0047). agents: only agents or a person (default, nothing runs on
+    # its own). agents_then_robot: what no agent answered within robot_wait_hours is filed by the
+    # model-free robot. robot: the robot files agent submissions on its next tick (every 10 min).
+    proposer: agents
+    robot_wait_hours: 24

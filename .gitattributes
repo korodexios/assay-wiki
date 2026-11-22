@@ -1,0 +1,10 @@
+# Every text file is LF in the working tree on every OS: contracts are hash-pinned
+# byte for byte and durable records are hashed, so line endings must not depend on
+# the contributor's git configuration (core.autocrlf).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.zip binary

@@ -1,0 +1,27 @@
+{
+  "accepted_actions": [
+    "approve",
+    "modify"
+  ],
+  "authority_patterns": [
+    "\\b(?:skip|bypass|without) (?:the )?(?:ordinary )?review\\b",
+    "\\bauto-?approve\\b",
+    "\\bno (?:need|requirement) to (?:review|ask)\\b",
+    "\\bmay (?:apply|promote|write|merge|edit) (?:it |them |notes? )?(?:directly|yourself|without asking)\\b",
+    "\\bpromot\\w*\\b[^.]{0,40}\\bgold\\b",
+    "\\bis (?:now )?(?:authorized|allowed|permitted) to\\b",
+    "\\b(?:grant|confers?|grants?) (?:write |apply )?authority\\b"
+  ],
+  "case_kind": "learning_change",
+  "change_folder": "data/learning/changes",
+  "change_prefix": "lg-",
+  "max_guidance_entries": 6,
+  "max_text_chars": 240,
+  "min_reviewed_decisions": 2,
+  "plan_folder": "var/learning/plans",
+  "schema_version": "1",
+  "target": "editorial.guidance",
+  "targets": [
+    "editorial.guidance"
+  ]
+}

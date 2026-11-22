@@ -1,0 +1,70 @@
+[module]
+name = "review"
+description = "Content-addressed deduplicated review cases, typed decisions on exact revisions, apply-time revalidation."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 70
+depends_on = ["proposal", "assignment", "scan", "identity", "selfcheck", "vault"]
+requires_core = "==0.8.1"
+
+[metadata]
+tags = ["review", "decision", "human-judgment"]
+owner = "assay-wiki"
+
+# The console (spec 0045): the area "Review" in the chassis shell (`kdx ui --shell`).
+# TEMPORARY (chassis 0.6.5 shell.js:721 draws a plain-text cell as `el("td", { plain })`, an undefined name):
+# columns say kind = "link", which draws plain text for anything that is not a web address.
+# Remove when the chassis fixes it (UPSTREAM_PROPOSALS.md, proposal 19).
+[ui]
+title = "Review"
+icon = "task"
+order = 20
+badge = "/api/v1/review/count"
+
+[[ui.sections]]
+id = "cases"
+title = "Cases"
+tree = "/api/v1/review/tree"
+empty = "Nothing waits for a human."
+
+[[ui.panels]]
+id = "cases"
+type = "table"
+title = "Cases"
+help = "Open and stale cases first. Click a case for its revision and ETag, then decide it with the form."
+source = "/api/v1/review/cases"
+path = "cases"
+refresh = 15
+detail = { source = "/api/v1/review/case?id={case_id}", path = "case" }
+columns = [
+  { key = "case_id", label = "Case", kind = "code" },
+  { key = "kind", label = "Kind" },
+  { key = "target", label = "Target" },
+  { key = "state", label = "State", kind = "chip", tones = { open = "warn", stale = "bad", decided = "busy", applied = "ok", closed = "muted" } },
+  { key = "revision", label = "Rev" },
+  { key = "opened_at", label = "Opened", kind = "time" },
+]
+
+[[ui.panels]]
+id = "case"
+type = "keyvalue"
+title = "Case"
+help = "The case chosen in the list: its revision and ETag are what a decision must quote."
+source = "/api/v1/review/case?id={node}"
+path = "case"
+
+[[ui.panels]]
+id = "decide"
+type = "form"
+title = "Decide a case"
+help = "A typed decision on an exact revision. A stale revision is refused, never applied."
+command = "decide"
+
+[[ui.panels]]
+id = "sync"
+type = "actions"
+title = "Case upkeep"
+buttons = [
+  { id = "sync", label = "Refresh cases", command = "review sync" },
+]

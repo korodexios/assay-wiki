@@ -1,0 +1,51 @@
+{
+  "batch_bound": 25,
+  "batch_folder": "data/triage/batches",
+  "batch_id_prefix": "bt-",
+  "cluster_keys": [
+    "kind",
+    "lane",
+    "folder"
+  ],
+  "deferral_limit": 2,
+  "evidence_limit": 6,
+  "exception_kinds": [
+    "collision",
+    "contradiction",
+    "drift",
+    "garden_link",
+    "injection",
+    "language_switch",
+    "learning_change",
+    "reorganization",
+    "retirement",
+    "trust_change",
+    "upgrade_merge"
+  ],
+  "folder_depth": 2,
+  "plan_folder": "var/triage/plans",
+  "queue_bound": 12,
+  "risk_weights": {
+    "attested_target": 20,
+    "kind": {
+      "collision": 40,
+      "contradiction": 35,
+      "drift": 15,
+      "injection": 20,
+      "learning_change": 20,
+      "overlap": 15,
+      "proposal_apply": 5,
+      "proposal_hold": 5,
+      "reorganization": 25,
+      "retirement": 25,
+      "scope_exceeded": 10,
+      "trust_change": 20,
+      "uncertainty": 12,
+      "upgrade_merge": 30
+    },
+    "per_deferral": 5,
+    "per_evidence": 2,
+    "protected_target": 25
+  },
+  "schema_version": "1"
+}

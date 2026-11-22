@@ -1,0 +1,139 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "adapter": {
+      "maxLength": 60,
+      "minLength": 1,
+      "type": "string"
+    },
+    "adapter_version": {
+      "maxLength": 16,
+      "minLength": 1,
+      "type": "string"
+    },
+    "captured": {
+      "items": {
+        "pattern": "^src-[0-9a-f]{16}$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "corpus_id": {
+      "pattern": "^cp-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "counts": {
+      "additionalProperties": false,
+      "properties": {
+        "content_changed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "formatting_only": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "new": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "removed": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unchanged": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unchanged",
+        "formatting_only",
+        "content_changed",
+        "new",
+        "removed"
+      ],
+      "type": "object"
+    },
+    "opened": {
+      "items": {
+        "pattern": "^rc-[0-9a-f]{16}$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "outcome": {
+      "enum": [
+        "",
+        "applied",
+        "replay",
+        "stale"
+      ]
+    },
+    "plan_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "refresh_id": {
+      "pattern": "^rf-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    },
+    "type": {
+      "maxLength": 60,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "refresh_id",
+    "plan_id",
+    "corpus_id",
+    "type",
+    "adapter",
+    "adapter_version",
+    "actor",
+    "counts",
+    "captured",
+    "outcome",
+    "stamps"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki corpus refresh record",
+  "type": "object"
+}

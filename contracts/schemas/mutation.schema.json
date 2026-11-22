@@ -1,0 +1,71 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "base_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "case_kind": {
+      "pattern": "^[a-z][a-z0-9_]{2,}$",
+      "type": "string"
+    },
+    "kind": {
+      "const": "mutation"
+    },
+    "operations": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "move_note"
+          },
+          "base_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "source": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "target": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "source",
+          "target",
+          "base_hash"
+        ],
+        "type": "object"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array"
+    },
+    "trigger": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "actor",
+    "trigger",
+    "case_kind",
+    "base_fingerprint",
+    "operations"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki human-initiated mutation",
+  "type": "object"
+}

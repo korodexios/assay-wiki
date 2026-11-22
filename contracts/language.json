@@ -1,0 +1,29 @@
+{
+  "allowed_languages": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "ja"
+  ],
+  "canonical_default": "en",
+  "case_kind": "language_switch",
+  "derived_marker": "derived",
+  "glossary_folder": "data/glossary",
+  "glossary_prefix": "gl-",
+  "max_notes_per_plan": 20,
+  "migration_folder": "data/language",
+  "migration_prefix": "ls-",
+  "model_name_pattern": "^[a-z0-9][a-z0-9._-]{0,39}$",
+  "model_required": true,
+  "plan_folder": "var/language/plans",
+  "projection_folder": "data/translations",
+  "record_folder": "data/translations/records",
+  "schema_version": "1",
+  "term_bounds": [
+    1,
+    80
+  ],
+  "translation_prefix": "tr-"
+}

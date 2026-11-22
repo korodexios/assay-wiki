@@ -1,0 +1,62 @@
+{
+  "attestation_folder": "data/trust/attestations",
+  "block": {
+    "delimiter": "---",
+    "fields": [
+      "tier",
+      "attestation",
+      "bound_hash",
+      "origin"
+    ],
+    "key": "assay",
+    "required": [
+      "tier",
+      "bound_hash"
+    ]
+  },
+  "case_type": "trust_change",
+  "grantors": {
+    "bronze": [
+      "automation",
+      "human",
+      "machine"
+    ],
+    "gold": [
+      "human"
+    ],
+    "silver": [
+      "automation",
+      "human",
+      "machine"
+    ]
+  },
+  "layer": "wiki",
+  "machine_ceiling": "silver",
+  "max_notes_per_attestation": 500,
+  "note_glob": "*.md",
+  "origins": [
+    "external",
+    "human",
+    "ai",
+    "mixed",
+    "unknown"
+  ],
+  "schema_version": "1",
+  "tiers": [
+    {
+      "meaning": "candidate material that has not passed review",
+      "name": "bronze",
+      "rank": 0
+    },
+    {
+      "meaning": "reviewed, but full certainty is not claimed",
+      "name": "silver",
+      "rank": 1
+    },
+    {
+      "meaning": "asserted as fully trusted truth",
+      "name": "gold",
+      "rank": 2
+    }
+  ]
+}

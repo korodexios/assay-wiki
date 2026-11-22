@@ -1,0 +1,159 @@
+{
+  "schema_version": "1",
+  "title": "assay-wiki receipt",
+  "type": "object",
+  "required": [
+    "receipt_id",
+    "subject",
+    "transaction_id",
+    "verdict",
+    "changed",
+    "operations",
+    "result_hashes",
+    "reason_codes",
+    "compensates",
+    "mode",
+    "stamps",
+    "written_at",
+    "transaction"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^rt-[0-9a-f]{16}$"
+    },
+    "subject": {
+      "type": "string",
+      "pattern": "^[a-z_]+:[A-Za-z0-9._-]+$"
+    },
+    "transaction_id": {
+      "type": "string",
+      "pattern": "^tx-[0-9a-f]{16}$"
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "continue",
+        "held",
+        "failed"
+      ]
+    },
+    "changed": {
+      "type": "boolean"
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "target",
+          "before_hash",
+          "after_hash"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "before_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "after_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "result_hashes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "target",
+          "hash"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]{2,}$"
+      }
+    },
+    "compensates": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "reviewed",
+        "automatic",
+        "compensation",
+        "recovery"
+      ]
+    },
+    "stamps": {
+      "type": "object",
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protocol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "written_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "transaction": {
+      "type": "object",
+      "required": [
+        "transaction_id",
+        "phase",
+        "operations"
+      ]
+    }
+  }
+}

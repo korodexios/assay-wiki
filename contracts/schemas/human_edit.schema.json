@@ -1,0 +1,109 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "after_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "before_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "case_etag": {
+      "pattern": "^[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "case_id": {
+      "pattern": "^rc-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "case_revision": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "changed_fields": {
+      "items": {
+        "enum": [
+          "title",
+          "body",
+          "target"
+        ],
+        "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "type": "array"
+    },
+    "decision_id": {
+      "pattern": "^dc-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "edit_id": {
+      "pattern": "^he-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "note_path": {
+      "maxLength": 400,
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    },
+    "surface": {
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "edit_id",
+    "case_id",
+    "case_revision",
+    "case_etag",
+    "surface",
+    "actor",
+    "changed_fields",
+    "before_hash",
+    "after_hash",
+    "note_path",
+    "decision_id",
+    "stamps"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki human edit capture",
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+[module]
+name = "importer"
+description = "Import an existing vault as captured material: identity reconciliation, drift supersession, plan-id consent."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 160
+depends_on = ["vault", "reasons", "selfcheck", "identity", "review"]
+requires_core = "==0.8.1"
+
+[metadata]
+tags = ["import", "identity", "capture", "plan-id"]
+owner = "assay-wiki"

@@ -1,0 +1,222 @@
+{
+  "language": "sk",
+  "corpus": "calibration/corpus",
+  "questions": [
+    {
+      "id": "sk-01",
+      "q": "Aký je rozsah DHCP pre sieť hostí?",
+      "path": "network/vlans.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-02",
+      "q": "Akou rýchlosťou môžu hostia sťahovať?",
+      "path": "network/vlans.md",
+      "kind": "deep"
+    },
+    {
+      "id": "sk-03",
+      "q": "Môže inteligentná kamera nahrávať video do cloudu?",
+      "path": "network/vlans.md",
+      "kind": "paraphrase"
+    },
+    {
+      "id": "sk-04",
+      "q": "Aké adresy majú hypervízory?",
+      "path": "network/vlans.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-05",
+      "q": "Koho sa resolver pýta na vonkajšie mená?",
+      "path": "network/dns.md",
+      "kind": "paraphrase"
+    },
+    {
+      "id": "sk-06",
+      "q": "Kedy sa obnovuje zoznam blokovaných reklamných domén?",
+      "path": "network/dns.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-07",
+      "q": "Ako otestujem, že preklad mien funguje?",
+      "path": "network/dns.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-08",
+      "q": "Koľko dní pred vypršaním sa obnovujú certifikáty?",
+      "path": "network/reverse-proxy.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-09",
+      "q": "Čo mám skontrolovať, keď prehliadač ukáže upozornenie na certifikát?",
+      "path": "network/reverse-proxy.md",
+      "kind": "deep"
+    },
+    {
+      "id": "sk-10",
+      "q": "Aké sú kroky na zverejnenie novej webovej služby?",
+      "path": "network/reverse-proxy.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-11",
+      "q": "Ako vymením pokazený disk v poole?",
+      "path": "storage/zfs-pools.md",
+      "kind": "deep"
+    },
+    {
+      "id": "sk-12",
+      "q": "Ako dlho trvá resilver 4 TB disku?",
+      "path": "storage/zfs-pools.md",
+      "kind": "deep"
+    },
+    {
+      "id": "sk-13",
+      "q": "Kedy beží mesačný scrub?",
+      "path": "storage/zfs-pools.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-14",
+      "q": "Dostanem tretím diskom v zrkadle viac miesta?",
+      "path": "storage/zfs-pools.md",
+      "kind": "paraphrase"
+    },
+    {
+      "id": "sk-15",
+      "q": "Ako dlho sa uchovávajú denné snímky?",
+      "path": "backup/policy.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-16",
+      "q": "V ktorom čase začína nahrávanie mimo domu?",
+      "path": "backup/policy.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-17",
+      "q": "Čo sa stane, ak sa stratí heslo k záložnému repozitáru?",
+      "path": "backup/policy.md",
+      "kind": "paraphrase"
+    },
+    {
+      "id": "sk-18",
+      "q": "Ako zistím, že záloha potichu zlyhala?",
+      "path": "backup/policy.md",
+      "kind": "deep"
+    },
+    {
+      "id": "sk-19",
+      "q": "Ako často sa robí test obnovy?",
+      "path": "backup/restore-test.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-20",
+      "q": "Ako dlho trvala úplná obnova archívu fotiek?",
+      "path": "backup/restore-test.md",
+      "kind": "deep"
+    },
+    {
+      "id": "sk-21",
+      "q": "Ako dlho vydrží UPS napájať rack?",
+      "path": "power/outage.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-22",
+      "q": "V akom poradí sa vypínajú stroje, keď je batéria slabá?",
+      "path": "power/outage.md",
+      "kind": "paraphrase"
+    },
+    {
+      "id": "sk-23",
+      "q": "Čo sa má spustiť ako prvé po obnovení prúdu?",
+      "path": "power/outage.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-24",
+      "q": "Prečo nemôže embedding model a reranker bežať naraz?",
+      "path": "inference/gpu-server.md",
+      "kind": "paraphrase"
+    },
+    {
+      "id": "sk-25",
+      "q": "Ako uvoľním pamäť GPU pred spustením hry?",
+      "path": "inference/gpu-server.md",
+      "kind": "deep"
+    },
+    {
+      "id": "sk-26",
+      "q": "Ako dlho trvá studený štart embedding modelu?",
+      "path": "inference/gpu-server.md",
+      "kind": "deep"
+    },
+    {
+      "id": "sk-27",
+      "q": "Pri akom zaplnení disku je upozornenie kritické?",
+      "path": "monitoring/alerts.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-28",
+      "q": "Ako sa pri tichých hodinách správajú upozornenia?",
+      "path": "monitoring/alerts.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-29",
+      "q": "Ako často sa menia heslá servisných účtov?",
+      "path": "security/accounts.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-30",
+      "q": "Aké typy SSH kľúčov sa akceptujú?",
+      "path": "security/accounts.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-31",
+      "q": "Koľko neúspešných prihlásení vedie k zákazu?",
+      "path": "security/firewall.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-32",
+      "q": "Kedy sa servery reštartujú po aktualizácii jadra?",
+      "path": "maintenance/updates.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-33",
+      "q": "Ako presuniem kontajner na iný hypervízor?",
+      "path": "vm/migration.md",
+      "kind": "keyword"
+    },
+    {
+      "id": "sk-34",
+      "q": "Prečo proxy v marci prestala prijímať spojenia?",
+      "path": "incidents/2026-03-disk-full.md",
+      "kind": "paraphrase"
+    },
+    {
+      "id": "sk-35",
+      "q": "Čo sa zmenilo v rotácii logov po incidente?",
+      "path": "incidents/2026-03-disk-full.md",
+      "kind": "deep"
+    },
+    {
+      "id": "sk-36",
+      "q": "Čo sa má skontrolovať ako prvé, keď služba náhle odmieta spojenia?",
+      "path": "incidents/2026-03-disk-full.md",
+      "kind": "deep"
+    }
+  ]
+}

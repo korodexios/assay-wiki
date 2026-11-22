@@ -1,0 +1,118 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "pattern": "^[a-z][a-z_]{1,29}$",
+      "type": "string"
+    },
+    "actor": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "batch_id": {
+      "pattern": "^bt-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "pattern": "^rc-[0-9a-f]{16}$",
+            "type": "string"
+          },
+          "code": {
+            "pattern": "^[A-Z][A-Z_]{2,59}$",
+            "type": "string"
+          },
+          "decision_id": {
+            "pattern": "^dc-[0-9a-f]{16}$",
+            "type": "string"
+          },
+          "etag": {
+            "pattern": "^[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "applied",
+              "replay",
+              "stale",
+              "refused"
+            ],
+            "type": "string"
+          },
+          "receipt_id": {
+            "pattern": "^rt-[0-9a-f]{16}$",
+            "type": "string"
+          },
+          "revision": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "case_id",
+          "outcome",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "type": "array"
+    },
+    "note": {
+      "maxLength": 500,
+      "type": "string"
+    },
+    "plan_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "batch_id",
+    "plan_id",
+    "action",
+    "actor",
+    "items",
+    "stamps"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki batch decision record",
+  "type": "object"
+}

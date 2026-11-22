@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "bands": [
+    { "code": 0,  "name": "DONE",              "meaning": "success; the operation completed, and a durable operation is receipted and states whether the knowledge base changed" },
+    { "code": 10, "name": "NO_WORK",           "meaning": "verdict no_work: nothing changed, zero model calls, zero memory calls, no state written" },
+    { "code": 11, "name": "WORK_REQUIRED",     "meaning": "verdict work_required: a bounded work contract was frozen and issued" },
+    { "code": 12, "name": "BLOCKED",           "meaning": "verdict blocked: interrupted transaction, contract drift, or stale human input; nothing new starts" },
+    { "code": 20, "name": "VALIDATION_FAILED", "meaning": "fatal validation failure; the knowledge base is unchanged" },
+    { "code": 21, "name": "CONTRACT_DRIFT",    "meaning": "a pinned contract file changed without re-pinning; re-pin before anything runs" },
+    { "code": 30, "name": "HELD",              "meaning": "valid but gated: routed to Review; this is the dominant outcome, not an error" },
+    { "code": 31, "name": "QUEUED",            "meaning": "a review case is queued awaiting a human decision; a terminal success for an agent turn" },
+    { "code": 40, "name": "STALE",             "meaning": "the decision did not name the current revision; the knowledge base is untouched" },
+    { "code": 41, "name": "CONFLICT",          "meaning": "recovery refused to overwrite post-crash human edits or changed history" },
+    { "code": 42, "name": "UNDO_REFUSED",      "meaning": "undo refused: result hashes no longer match; newer content is preserved" },
+    { "code": 50, "name": "ENVIRONMENT",       "meaning": "the environment or the ledger is invalid; no domain work was attempted" }
+  ],
+  "ranges": [
+    { "low": 0,  "high": 0,  "name": "success" },
+    { "low": 10, "high": 19, "name": "verdict" },
+    { "low": 20, "high": 29, "name": "validation" },
+    { "low": 30, "high": 39, "name": "hold/review" },
+    { "low": 40, "high": 49, "name": "concurrency/recovery" },
+    { "low": 50, "high": 59, "name": "environment" }
+  ],
+  "note": "Hosts automate against these bands. The chassis passes 4-125 through unchanged and owns 0-3, 130, 143. The vault never runs commands by itself."
+}

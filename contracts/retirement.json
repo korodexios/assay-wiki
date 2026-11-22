@@ -1,0 +1,17 @@
+{
+  "backlink_action": "report",
+  "case_kind": "retirement",
+  "max_notes_per_plan": 20,
+  "plan_folder": "var/retirement/plans",
+  "purge_requires_confirmation": true,
+  "reason_bounds": [
+    1,
+    500
+  ],
+  "record_folder": "data/retirement",
+  "record_prefix": "ret-",
+  "restore_requires_exact_path": true,
+  "retention_class": "retired_notes",
+  "schema_version": "1",
+  "tombstone_folder": "wiki/.retired"
+}

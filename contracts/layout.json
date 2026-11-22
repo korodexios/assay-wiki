@@ -1,0 +1,96 @@
+{
+  "candidate_scan_depth": 2,
+  "candidate_scan_max_entries": 400,
+  "kit_identity": "assay-wiki",
+  "knowledge": {
+    "layer": "wiki",
+    "max_depth": 6,
+    "max_operations_per_move": 1,
+    "max_path_chars": 200,
+    "move_requires_review": true,
+    "note_glob": "*.md",
+    "path_pattern": "^[A-Za-z0-9][A-Za-z0-9 ._/-]{0,199}$",
+    "reserved": [
+      "wiki/.projections"
+    ]
+  },
+  "manual": [
+    "knowledge_layer"
+  ],
+  "marker_file": ".assay-wiki.json",
+  "markers": {
+    "disposable": {
+      "kit_identity": "assay-wiki",
+      "role": "disposable"
+    },
+    "durable": {
+      "kit_identity": "assay-wiki",
+      "role": "durable"
+    }
+  },
+  "max_plan_actions": 12,
+  "migration": {
+    "classes": [
+      {
+        "class": "captured",
+        "glob": "raw/**",
+        "merge_policy": "keep"
+      },
+      {
+        "class": "review",
+        "glob": "review/**",
+        "merge_policy": "keep"
+      },
+      {
+        "class": "knowledge",
+        "glob": "wiki/**",
+        "merge_policy": "keep"
+      },
+      {
+        "class": "durable_record",
+        "glob": "data/**/*.json",
+        "merge_policy": "merge"
+      },
+      {
+        "class": "contract",
+        "glob": "contracts/**",
+        "merge_policy": "replace"
+      },
+      {
+        "class": "disposable",
+        "glob": "var/**",
+        "merge_policy": "replace"
+      }
+    ],
+    "edges": [
+      {
+        "actions": [
+          "write_state",
+          "add_role_markers"
+        ],
+        "from": "0",
+        "note": "stamp the schema version into durable records written before versioning",
+        "to": "1",
+        "touches": {
+          "data/**/*.json": [
+            "schema_version"
+          ]
+        }
+      }
+    ],
+    "kit_vault_version": "1",
+    "max_plan_actions": 24,
+    "snapshot_folder": "var/upgrades",
+    "state_file": "data/state.json",
+    "upgrade_folder": "data/upgrades"
+  },
+  "projections_folder": "data/projections",
+  "repair_folder": "data/layout/repairs",
+  "repairable": [
+    "create_folder",
+    "create_marker",
+    "adopt_candidate",
+    "rebuild_projections"
+  ],
+  "schema_version": "1"
+}

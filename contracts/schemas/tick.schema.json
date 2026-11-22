@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "assay-wiki automation run evidence",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tick_id",
+    "schedule_id",
+    "run_id",
+    "source",
+    "exit_code",
+    "verdict",
+    "changed",
+    "reason_codes",
+    "recorded_at",
+    "stamps"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "tick_id": {
+      "type": "string",
+      "pattern": "^tk-[0-9a-f]{16}$"
+    },
+    "schedule_id": {
+      "type": "string",
+      "pattern": "^sc-[0-9a-f]{16}$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "host",
+        "chassis"
+      ]
+    },
+    "exit_code": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "verdict": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "changed": {
+      "type": "boolean"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      }
+    },
+    "stamps": {
+      "type": "object",
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "properties": {
+        "kit": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "string"
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "policy": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "recorded_at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

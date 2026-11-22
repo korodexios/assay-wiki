@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ack_id": {
+      "pattern": "^mk-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "deleted",
+        "retained",
+        "redacted"
+      ]
+    },
+    "actor": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "episode_id": {
+      "pattern": "^ep-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "recall_id": {
+      "pattern": "^mr-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "ack_id",
+    "episode_id",
+    "recall_id",
+    "action",
+    "actor",
+    "stamps"
+  ],
+  "title": "memory retention acknowledgement",
+  "type": "object"
+}

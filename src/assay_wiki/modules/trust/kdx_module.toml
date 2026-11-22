@@ -1,0 +1,52 @@
+[module]
+name = "trust"
+description = "Trust tiers as hash-bound metadata: Bronze by default, Silver by review, Gold only by attestation."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 150
+depends_on = ["vault", "reasons", "selfcheck", "txn", "receipts", "review", "projections"]
+requires_core = "==0.8.1"
+
+[metadata]
+tags = ["trust", "tier", "attestation", "provenance"]
+owner = "assay-wiki"
+
+# The console (spec 0045): the area "Trust" in the chassis shell (`kdx ui --shell`).
+# TEMPORARY (chassis 0.6.5 shell.js:721 draws a plain-text cell as `el("td", { plain })`, an undefined name):
+# columns say kind = "link", which draws plain text for anything that is not a web address.
+# Remove when the chassis fixes it (UPSTREAM_PROPOSALS.md, proposal 19).
+[ui]
+title = "Trust"
+icon = "shield"
+order = 30
+
+[[ui.panels]]
+id = "summary"
+type = "keyvalue"
+title = "Tiers"
+help = "Only a human attestation reaches gold. Everything else stays bronze or silver."
+source = "/api/v1/trust/summary"
+path = "summary"
+refresh = 30
+
+[[ui.panels]]
+id = "notes"
+type = "table"
+title = "Notes by tier"
+source = "/api/v1/trust/notes"
+path = "notes"
+columns = [
+  { key = "path", label = "Note" },
+  { key = "tier", label = "Tier", kind = "chip", tones = { gold = "ok", silver = "muted", bronze = "warn" } },
+  { key = "state", label = "State" },
+  { key = "origin", label = "Origin" },
+  { key = "sources", label = "Sources" },
+]
+
+[[ui.panels]]
+id = "attest"
+type = "form"
+title = "Attest"
+help = "Preview first; a plan is bound to the exact text it saw."
+command = "trust attest"

@@ -1,0 +1,106 @@
+{
+  "schema_version": "1",
+  "title": "assay-wiki counts projection",
+  "type": "object",
+  "required": ["schema_version", "state_fingerprint", "counts"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1"]
+    },
+    "state_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "counts": {
+      "type": "object",
+      "required": ["sources", "notes", "cases", "transactions", "receipts"],
+      "additionalProperties": false,
+      "properties": {
+        "sources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cases": {
+          "type": "object",
+          "required": ["open", "decided", "applied", "closed", "stale"],
+          "additionalProperties": false,
+          "properties": {
+            "open": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "decided": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "applied": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "closed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "stale": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "transactions": {
+          "type": "object",
+          "required": ["finalized", "aborted", "recovered", "interrupted"],
+          "additionalProperties": false,
+          "properties": {
+            "finalized": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "aborted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "recovered": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "interrupted": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "receipts": {
+          "type": "object",
+          "required": ["pass", "continue", "held", "failed"],
+          "additionalProperties": false,
+          "properties": {
+            "pass": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "continue": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "held": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

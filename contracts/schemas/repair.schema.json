@@ -1,0 +1,100 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "enum": [
+          "create_folder",
+          "create_marker",
+          "adopt_candidate",
+          "rebuild_projections"
+        ],
+        "type": "string"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "type": "array"
+    },
+    "actor": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "after_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "before_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "layout_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "paths": {
+      "items": {
+        "maxLength": 400,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 24,
+      "minItems": 1,
+      "type": "array"
+    },
+    "plan_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "repair_id": {
+      "pattern": "^rp-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "repair_id",
+    "plan_id",
+    "layout_fingerprint",
+    "actions",
+    "paths",
+    "before_fingerprint",
+    "after_fingerprint",
+    "actor",
+    "stamps"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki layout repair",
+  "type": "object"
+}

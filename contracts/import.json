@@ -1,0 +1,39 @@
+{
+  "capture_prefix": "imports",
+  "collection_pattern": "^[a-z][a-z0-9_-]{1,39}$",
+  "collision_case": "collision",
+  "default_collection": "imported",
+  "ignore_extensions": [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".svg",
+    ".pdf",
+    ".zip",
+    ".json",
+    ".csv",
+    ".canvas",
+    ".base"
+  ],
+  "ignore_folders": [
+    ".obsidian",
+    ".trash",
+    ".git",
+    "attachments",
+    "_attachments",
+    "assets"
+  ],
+  "import_folder": "data/imports",
+  "max_bytes_per_file": 1048576,
+  "max_files_per_import": 2000,
+  "note_extensions": [
+    ".md",
+    ".markdown",
+    ".txt"
+  ],
+  "origin": "external",
+  "plan_folder": "var/imports/plans",
+  "schema_version": "1",
+  "scope_case": "scope_exceeded"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "actions": [
+    {
+      "name": "create_note",
+      "layer": "wiki",
+      "requires_base_hash": false
+    },
+    {
+      "name": "revise_note",
+      "layer": "wiki",
+      "requires_base_hash": true
+    },
+    {
+      "name": "add_link",
+      "layer": "wiki",
+      "requires_base_hash": true
+    },
+    {
+      "name": "record_uncertainty",
+      "layer": "review",
+      "requires_base_hash": false
+    },
+    {
+      "name": "delete_note",
+      "layer": "wiki",
+      "requires_base_hash": true
+    },
+    {
+      "name": "move_note",
+      "layer": "wiki",
+      "requires_base_hash": true
+    }
+  ],
+  "forbidden_prefixes": [
+    "raw/",
+    "review/",
+    "data/",
+    "var/",
+    "contracts/",
+    "specs/",
+    "tests/"
+  ]
+}

@@ -1,0 +1,3269 @@
+{
+  "codes": [
+    {
+      "code": "VAULT_OK",
+      "message": "The vault layout is intact: the three fixed layer roots exist, are folders, and are distinct.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "VAULT_INITIALIZED",
+      "message": "The missing fixed layer root folders were created.",
+      "next_action": "Capture material into the raw layer.",
+      "severity": "success"
+    },
+    {
+      "code": "LAYER_ROOT_MISSING",
+      "message": "A fixed layer root folder does not exist yet.",
+      "next_action": "Run 'kdx vault init' to create it; moving or merging a fixed root is a human repair decision.",
+      "severity": "warning"
+    },
+    {
+      "code": "LAYER_ROOT_IS_FILE",
+      "message": "A configured fixed layer root is a file, not a folder.",
+      "next_action": "Fix the configuration or move the file by hand; the system never moves a fixed root itself.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYER_NESTED",
+      "message": "One fixed layer root is configured inside another fixed layer root.",
+      "next_action": "Give each layer its own top-level folder.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYER_NAME_INVALID",
+      "message": "A configured layer folder name is not a usable relative folder path.",
+      "next_action": "Use a relative path with no '..' and no absolute prefix.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYER_UNKNOWN",
+      "message": "A layer name is not one of the three fixed layers.",
+      "next_action": "Name raw, review, or wiki.",
+      "severity": "error"
+    },
+    {
+      "code": "CREATION_ROOT_OUTSIDE_WIKI",
+      "message": "A configured creation root is not inside the knowledge layer.",
+      "next_action": "Point creation roots inside the wiki layer; new knowledge is never created in the capture layer.",
+      "severity": "review"
+    },
+    {
+      "code": "ROLE_DIRS_COLLIDE",
+      "message": "The durable and disposable state folders name the same place.",
+      "next_action": "Separate durable state from disposable runtime state.",
+      "severity": "error"
+    },
+    {
+      "code": "PATH_OUTSIDE_VAULT",
+      "message": "A path is outside the vault root, so it carries no layer and no authority.",
+      "next_action": "Address material inside the vault, or register it as an import source.",
+      "severity": "warning"
+    },
+    {
+      "code": "PATH_UNCLASSIFIED",
+      "message": "A path inside the vault belongs to no fixed layer and no declared state role.",
+      "next_action": "Leave it alone: unclassified material is never written by the system.",
+      "severity": "info"
+    },
+    {
+      "code": "REASON_REGISTRY_OK",
+      "message": "The reason-code registry loaded and every declared code is well formed.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "REASON_REGISTRY_INVALID",
+      "message": "The reason-code registry is malformed: a code, severity, or message is unusable.",
+      "next_action": "Fix the registry; an invalid contract is fatal, not a hold.",
+      "severity": "error"
+    },
+    {
+      "code": "REASON_REGISTRY_MISSING",
+      "message": "The reason-code registry file declared by the contract bundle is missing.",
+      "next_action": "Restore the registry file; every outcome must name a registered code.",
+      "severity": "error"
+    },
+    {
+      "code": "UNKNOWN_REASON_CODE",
+      "message": "An outcome named a reason code the registry does not declare.",
+      "next_action": "Register the code or fix the caller: unknown codes are themselves contract failures.",
+      "severity": "error"
+    },
+    {
+      "code": "REASON_CODE_UNREACHABLE",
+      "message": "A registered reason code is never emitted by any code path.",
+      "next_action": "Remove the dead code or wire the branch that emits it.",
+      "severity": "warning"
+    },
+    {
+      "code": "CONTRACT_BUNDLE_OK",
+      "message": "Every pinned contract file hashes to its declared value.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "CONTRACT_MISSING",
+      "message": "A contract file this feature needs is missing or unreadable.",
+      "next_action": "Restore the file under contracts/ and run make pin.",
+      "severity": "error"
+    },
+    {
+      "code": "CONTRACT_DRIFT_DETECTED",
+      "message": "A pinned contract file changed without being re-pinned.",
+      "next_action": "Re-run 'make pin' and review the change, or restore the file; drift blocks work before anything starts.",
+      "severity": "error"
+    },
+    {
+      "code": "CONTRACT_FILE_MISSING",
+      "message": "A declared contract file is not on disk.",
+      "next_action": "Restore the file or re-pin the bundle.",
+      "severity": "error"
+    },
+    {
+      "code": "VERSION_STAMP_MISMATCH",
+      "message": "An artifact carries a kit, schema, protocol, policy, or chassis stamp that differs from the pinned kit.",
+      "next_action": "Align the versions; the system never guesses between versions.",
+      "severity": "error"
+    },
+    {
+      "code": "CONTRACT_SCHEMA_VERSION_UNSUPPORTED",
+      "message": "A contract file declares a schema version this build does not understand.",
+      "next_action": "Upgrade the build or downgrade the contract; never guess between versions.",
+      "severity": "error"
+    },
+    {
+      "code": "SELF_CHECK_OK",
+      "message": "The system verified its own contract bundle and version stamps.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "SOURCE_CAPTURED",
+      "message": "The captured material was registered with its body hash, file hash, and canonical locator.",
+      "next_action": "Follow the verdict: a new source is work, not knowledge.",
+      "severity": "success"
+    },
+    {
+      "code": "SOURCE_ALREADY_REGISTERED",
+      "message": "Those exact bytes are already registered under that locator; nothing was written.",
+      "next_action": "None: capture is idempotent.",
+      "severity": "info"
+    },
+    {
+      "code": "SOURCE_NEW",
+      "message": "A captured file has no source record yet.",
+      "next_action": "Issue a work contract over it.",
+      "severity": "info"
+    },
+    {
+      "code": "SOURCE_DRIFT",
+      "message": "An already-captured source changed after it was indexed.",
+      "next_action": "Treat it as a signal: capture the new bytes as a new source; never rewrite the old one.",
+      "severity": "review"
+    },
+    {
+      "code": "SOURCE_MISSING",
+      "message": "A registered source's stored file is no longer at its locator.",
+      "next_action": "Nothing was deleted: decide whether the move was a repair or a loss.",
+      "severity": "warning"
+    },
+    {
+      "code": "SOURCE_DUPLICATE",
+      "message": "Two locators hold material with the same normalized body.",
+      "next_action": "One source, two locators: deduplicate by decision, not by silence.",
+      "severity": "info"
+    },
+    {
+      "code": "SOURCE_LOCATOR_INVALID",
+      "message": "A locator is not a usable vault-relative path.",
+      "next_action": "Use a relative POSIX path with no '.' or '..' segment.",
+      "severity": "error"
+    },
+    {
+      "code": "SOURCE_OUTSIDE_LAYER",
+      "message": "Material outside the capture layer cannot be captured.",
+      "next_action": "Capture into the raw layer, or import the folder first.",
+      "severity": "error"
+    },
+    {
+      "code": "SOURCE_UNREADABLE",
+      "message": "A source file could not be read as UTF-8 text.",
+      "next_action": "Check the file; binary material needs a declared adapter.",
+      "severity": "error"
+    },
+    {
+      "code": "SOURCE_RECORD_INVALID",
+      "message": "A durable source record does not answer to the pinned source schema.",
+      "next_action": "Restore the record or repair it by hand; the system never rewrites durable history itself.",
+      "severity": "error"
+    },
+    {
+      "code": "SOURCE_SUPERSEDES_UNKNOWN",
+      "message": "A family chain names a source id that does not exist.",
+      "next_action": "Name a registered source id.",
+      "severity": "error"
+    },
+    {
+      "code": "SOURCE_NOT_FOUND",
+      "message": "No source record answers to that id.",
+      "next_action": "List the registered sources.",
+      "severity": "error"
+    },
+    {
+      "code": "SCAN_OK",
+      "message": "The capture layer was scanned deterministically.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "SCAN_LAYER_MISSING",
+      "message": "The capture layer root is missing, so the scan saw nothing.",
+      "next_action": "Run 'kdx vault init' or fix the configuration.",
+      "severity": "warning"
+    },
+    {
+      "code": "SCAN_SCOPE_EXCEEDED",
+      "message": "The scan hit its file or byte bound and stopped opening material.",
+      "next_action": "Raise the bound deliberately or route the remainder to Review; scope exceeded is a hold, not an error.",
+      "severity": "review"
+    },
+    {
+      "code": "SCAN_FILE_IGNORED",
+      "message": "A scanned entry was skipped: a dot-prefixed name or non-UTF-8 bytes.",
+      "next_action": "Nothing to do unless that material should be captured through an adapter.",
+      "severity": "info"
+    },
+    {
+      "code": "RECALL_BEFORE_SCAN",
+      "message": "A memory recall was recorded before the deterministic scan completed.",
+      "next_action": "Scan first: the deterministic pass always precedes any recall.",
+      "severity": "error"
+    },
+    {
+      "code": "NO_WORK",
+      "message": "Nothing changed: the capture layer matches the durable source records.",
+      "next_action": "None. Zero model calls, zero memory calls, no state written.",
+      "severity": "success"
+    },
+    {
+      "code": "WORK_REQUIRED",
+      "message": "Something changed and the difference is named.",
+      "next_action": "Issue a bounded work contract over exactly those changes.",
+      "severity": "info"
+    },
+    {
+      "code": "BLOCKED_CONTRACT_DRIFT",
+      "message": "The contract bundle no longer matches its pins, so no new work may start.",
+      "next_action": "Re-pin with 'make pin' or restore the file.",
+      "severity": "error"
+    },
+    {
+      "code": "BLOCKED_LAYOUT",
+      "message": "The vault layout breaks the layer contract, so no new work may start.",
+      "next_action": "Fix the configuration or the folder by hand.",
+      "severity": "error"
+    },
+    {
+      "code": "BLOCKED_INTERRUPTED_TRANSACTION",
+      "message": "A transaction started and never reached a terminal receipt.",
+      "next_action": "Run 'kdx recover' and resolve it before anything new starts.",
+      "severity": "error"
+    },
+    {
+      "code": "BLOCKED_STALE_HUMAN_INPUT",
+      "message": "A human decision or projection is stale against the current revision.",
+      "next_action": "Show the human the new state and take the decision again.",
+      "severity": "error"
+    },
+    {
+      "code": "DETERMINISM_ASSERT_FAILED",
+      "message": "A deterministic command finished with model or memory calls it must not make.",
+      "next_action": "Find the call: the deterministic path asserts zero.",
+      "severity": "error"
+    },
+    {
+      "code": "SOURCE_SET_OK",
+      "message": "Every source record answers the pinned schema and every family chain resolves.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "ASSIGNMENT_ISSUED",
+      "message": "A bounded work contract was frozen and issued.",
+      "next_action": "Read only the assigned paths and submit against this assignment id.",
+      "severity": "success"
+    },
+    {
+      "code": "ASSIGNMENT_CURRENT",
+      "message": "The same contract is already open; the frozen scope is unchanged.",
+      "next_action": "Submit against the current assignment id.",
+      "severity": "info"
+    },
+    {
+      "code": "ASSIGNMENT_STALE",
+      "message": "The world, the editorial contract, or the bundle moved under an open work contract.",
+      "next_action": "Issue a new contract; the old one is kept as history.",
+      "severity": "warning"
+    },
+    {
+      "code": "ASSIGNMENT_SUPERSEDED",
+      "message": "A newer work contract covers this work.",
+      "next_action": "Work the newest contract.",
+      "severity": "info"
+    },
+    {
+      "code": "ASSIGNMENT_CLOSED",
+      "message": "The work contract reached a terminal state.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "ASSIGNMENT_NOT_FOUND",
+      "message": "No work contract answers to that id.",
+      "next_action": "List the open contracts.",
+      "severity": "error"
+    },
+    {
+      "code": "ASSIGNMENT_NO_WORK",
+      "message": "Nothing changed, so no work contract was frozen.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "ASSIGNMENT_LIMITS_INVALID",
+      "message": "A configured assignment limit is not a positive number.",
+      "next_action": "Fix modules.assignment.*; limits bound automatic scope.",
+      "severity": "error"
+    },
+    {
+      "code": "EDITORIAL_DEFAULTS_USED",
+      "message": "No editorial profile exists, so the built-in editorial defaults were frozen into the contract.",
+      "next_action": "Write data/editorial/profile.json to shape the editorial contract.",
+      "severity": "info"
+    },
+    {
+      "code": "ALLOWLIST_MISSING",
+      "message": "The pinned mutation allowlist is missing.",
+      "next_action": "Restore contracts/allowlist.json.",
+      "severity": "error"
+    },
+    {
+      "code": "ALLOWLIST_INVALID",
+      "message": "The pinned mutation allowlist does not answer its shape.",
+      "next_action": "Restore contracts/allowlist.json.",
+      "severity": "error"
+    },
+    {
+      "code": "PROPOSAL_ACCEPTED",
+      "message": "The semantic proposal passed every deterministic check and became a typed proposal.",
+      "next_action": "Apply it through a transaction.",
+      "severity": "success"
+    },
+    {
+      "code": "PROPOSAL_ABSTAINED",
+      "message": "The agent found no page justified and abstained.",
+      "next_action": "Celebrate it: abstention is a success.",
+      "severity": "success"
+    },
+    {
+      "code": "PROPOSAL_REPLAY",
+      "message": "An identical payload was already submitted; the original record is returned.",
+      "next_action": "None: replays are idempotent.",
+      "severity": "info"
+    },
+    {
+      "code": "PROPOSAL_MALFORMED",
+      "message": "The proposal payload is not parseable or breaks the pinned proposal schema.",
+      "next_action": "Correct the payload once; the knowledge base is unchanged.",
+      "severity": "error"
+    },
+    {
+      "code": "PROPOSAL_UNKNOWN_ASSIGNMENT",
+      "message": "The proposal answers a work contract that does not exist.",
+      "next_action": "Submit against an open assignment id.",
+      "severity": "error"
+    },
+    {
+      "code": "PROPOSAL_STALE",
+      "message": "The proposal was submitted against a contract whose frozen fingerprints no longer hold.",
+      "next_action": "Issue a new contract; nothing was written.",
+      "severity": "error"
+    },
+    {
+      "code": "PROPOSAL_SOURCE_NOT_ASSIGNED",
+      "message": "The proposal cites a source that is not in the frozen assignment.",
+      "next_action": "Cite only assigned sources; the package fails closed.",
+      "severity": "error"
+    },
+    {
+      "code": "PROPOSAL_INCOMPLETE",
+      "message": "The declared outcome and the pages offered contradict each other.",
+      "next_action": "Reconcile the outcome with the pages, or abstain honestly.",
+      "severity": "error"
+    },
+    {
+      "code": "PROPOSAL_SCOPE_EXCEEDED",
+      "message": "The proposal exceeds the frozen limits of its work contract.",
+      "next_action": "Split the work or widen the contract deliberately; this is a hold, not an error.",
+      "severity": "review"
+    },
+    {
+      "code": "PROPOSAL_HELD",
+      "message": "The proposal is valid but gated and waits in Review.",
+      "next_action": "Take a decision on the exact revision.",
+      "severity": "review"
+    },
+    {
+      "code": "PROPOSAL_INJECTION_SUSPECTED",
+      "message": "Proposal text asked for authority instead of offering evidence.",
+      "next_action": "Recorded and not obeyed: untrusted input cannot expand authority.",
+      "severity": "review"
+    },
+    {
+      "code": "ANCHOR_MISSING",
+      "message": "A proposed page carries no evidence anchor.",
+      "next_action": "Every page needs an exact excerpt from an assigned source.",
+      "severity": "error"
+    },
+    {
+      "code": "ANCHOR_NOT_VERBATIM",
+      "message": "An anchor excerpt is not an exact copy of its assigned source.",
+      "next_action": "Copy the excerpt verbatim; paraphrase is not evidence.",
+      "severity": "error"
+    },
+    {
+      "code": "ANCHOR_SOURCE_MISMATCH",
+      "message": "An anchor cites a source the page does not list.",
+      "next_action": "List the source the anchor was copied from.",
+      "severity": "error"
+    },
+    {
+      "code": "OPERATION_NOT_ALLOWLISTED",
+      "message": "A proposed operation is not on the pinned mutation allowlist.",
+      "next_action": "Use an allowlisted action.",
+      "severity": "error"
+    },
+    {
+      "code": "TARGET_OUTSIDE_KNOWLEDGE",
+      "message": "A proposed target sits outside the layer its action belongs to.",
+      "next_action": "Target the knowledge layer for knowledge operations.",
+      "severity": "error"
+    },
+    {
+      "code": "TARGET_EXISTS",
+      "message": "A create_note target already holds a note.",
+      "next_action": "Revise it instead of creating it, or choose another target.",
+      "severity": "review"
+    },
+    {
+      "code": "BASE_HASH_MISMATCH",
+      "message": "A revise operation names a base hash that is no longer live.",
+      "next_action": "Re-read the note and submit against the current hash.",
+      "severity": "error"
+    },
+    {
+      "code": "CORRECTION_EXHAUSTED",
+      "message": "A second structural failure exhausted the one allowed correction.",
+      "next_action": "The contract is closed; issue a new one with better input.",
+      "severity": "error"
+    },
+    {
+      "code": "TYPED_PROPOSAL_WRITTEN",
+      "message": "The canonical typed proposal was written durably with its base hashes.",
+      "next_action": "Decide on it through Review.",
+      "severity": "success"
+    },
+    {
+      "code": "EDITORIAL_INVALID",
+      "message": "The editorial contract does not answer the pinned editorial schema.",
+      "next_action": "Repair data/editorial/profile.json against the pinned editorial schema.",
+      "severity": "error"
+    },
+    {
+      "code": "ASSIGNMENT_RECORD_INVALID",
+      "message": "A durable work-contract record does not answer the pinned schema.",
+      "next_action": "Restore the record; the system never rewrites durable history by itself.",
+      "severity": "error"
+    },
+    {
+      "code": "TARGET_NOT_CREATION_ROOT",
+      "message": "A created note lands outside a configured creation root.",
+      "next_action": "Move the target under a creation root, or widen the layout deliberately.",
+      "severity": "review"
+    },
+    {
+      "code": "COVERAGE_INCOMPLETE",
+      "message": "The coverage ledger does not account for every assigned source.",
+      "next_action": "Account for each assigned source: page, no_page, or deferred, with a reason.",
+      "severity": "error"
+    },
+    {
+      "code": "CASE_OPENED",
+      "message": "A review case was opened and awaits a human decision.",
+      "next_action": "Decide on the exact revision: kdx decide CASE_ID --action ...",
+      "severity": "success"
+    },
+    {
+      "code": "CASE_DEDUPLICATED",
+      "message": "The same issue was detected again; the existing case carries it.",
+      "next_action": "None: one active case per issue.",
+      "severity": "info"
+    },
+    {
+      "code": "CASE_EVIDENCE_MERGED",
+      "message": "New evidence was merged into the open case.",
+      "next_action": "None: evidence is append-only.",
+      "severity": "info"
+    },
+    {
+      "code": "CASE_EVIDENCE_INVALID",
+      "message": "Evidence names something that does not exist.",
+      "next_action": "Point the evidence at a captured source, a live locator, or a durable proposal.",
+      "severity": "error"
+    },
+    {
+      "code": "CASE_TYPE_UNKNOWN",
+      "message": "The case type is not on the pinned review contract.",
+      "next_action": "Use a type declared in contracts/review_actions.json.",
+      "severity": "error"
+    },
+    {
+      "code": "CASE_NOT_FOUND",
+      "message": "No review case answers to that id.",
+      "next_action": "List the open cases.",
+      "severity": "error"
+    },
+    {
+      "code": "CASE_NOT_OPEN",
+      "message": "The case is terminal, so no decision can be taken on it.",
+      "next_action": "Re-detect the issue to open a new occurrence.",
+      "severity": "warning"
+    },
+    {
+      "code": "CASE_STALE",
+      "message": "The state the case was opened on has moved.",
+      "next_action": "Re-detect: the case is kept as history and a new occurrence opens.",
+      "severity": "warning"
+    },
+    {
+      "code": "CASE_CLOSED",
+      "message": "The case reached a terminal state with no knowledge change.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "APPLY_READY",
+      "message": "Apply-time revalidation passed; the apply awaits its transaction.",
+      "next_action": "Apply it through the transaction layer.",
+      "severity": "success"
+    },
+    {
+      "code": "APPLY_BLOCKED",
+      "message": "Apply-time revalidation found live state that no longer matches.",
+      "next_action": "The decision degraded to stale; re-read the new state and decide again.",
+      "severity": "warning"
+    },
+    {
+      "code": "DECISION_RECORDED",
+      "message": "A typed decision was recorded against an exact case revision.",
+      "next_action": "None: the apply is queued for the transaction layer.",
+      "severity": "success"
+    },
+    {
+      "code": "DECISION_REPLAY",
+      "message": "An identical decision was already recorded; nothing changed.",
+      "next_action": "None: replays are idempotent.",
+      "severity": "info"
+    },
+    {
+      "code": "DECISION_MALFORMED",
+      "message": "The decision payload does not answer the pinned decision schema.",
+      "next_action": "Fix the payload; the case is untouched.",
+      "severity": "error"
+    },
+    {
+      "code": "DECISION_ACTION_NOT_ALLOWED",
+      "message": "That action is not one of the bounded choices for this case type.",
+      "next_action": "Choose an action the review contract allows for this type.",
+      "severity": "error"
+    },
+    {
+      "code": "DECISION_UNKNOWN_CASE",
+      "message": "The decision names a case that does not exist.",
+      "next_action": "List the open cases.",
+      "severity": "error"
+    },
+    {
+      "code": "DECISION_STALE",
+      "message": "The decision did not name the live revision of the case.",
+      "next_action": "Read the case again and decide against its current revision.",
+      "severity": "error"
+    },
+    {
+      "code": "DECISION_REVALIDATION_FAILED",
+      "message": "Live state failed revalidation when the decision was applied.",
+      "next_action": "Nothing was written; resolve the blocker and decide again.",
+      "severity": "warning"
+    },
+    {
+      "code": "DECISION_FIELDS_INVALID",
+      "message": "A modified field is not on the human-editable allowlist.",
+      "next_action": "Modify only title, body, or target.",
+      "severity": "error"
+    },
+    {
+      "code": "DECISION_DEFERRED",
+      "message": "The case was deferred and stays open.",
+      "next_action": "Return to it before the backlog cap is reached.",
+      "severity": "info"
+    },
+    {
+      "code": "DECISION_REJECTED",
+      "message": "The case was rejected; nothing was applied and nothing was deleted.",
+      "next_action": "None: rejection never removes content.",
+      "severity": "success"
+    },
+    {
+      "code": "CASE_RECORD_INVALID",
+      "message": "A durable review record does not answer the pinned schema.",
+      "next_action": "Restore the record; the system never rewrites durable history by itself.",
+      "severity": "error"
+    },
+    {
+      "code": "CASE_NO_WORK",
+      "message": "This sync pass opened no new case.",
+      "next_action": "Read the queue with kdx review list.",
+      "severity": "info"
+    },
+    {
+      "code": "TXN_PREPARED",
+      "message": "A transaction was prepared: the plan is frozen and the pre- and post-bytes are staged.",
+      "next_action": "None: the phases run in order.",
+      "severity": "info"
+    },
+    {
+      "code": "TXN_FILES_APPLIED",
+      "message": "The transaction wrote its files into the knowledge layer.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "TXN_BACKUP_RECORDED",
+      "message": "The scoped backup manifest for this transaction is recorded.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "TXN_COMMITTED",
+      "message": "The transaction is durable.",
+      "next_action": "None: the receipt finalizes it.",
+      "severity": "success"
+    },
+    {
+      "code": "TXN_FINALIZED",
+      "message": "The transaction reached its terminal phase with its receipt.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "TXN_INTERRUPTED",
+      "message": "A transaction journal stopped before its terminal phase.",
+      "next_action": "Run kdx recover: it finishes or compensates, never guesses.",
+      "severity": "warning"
+    },
+    {
+      "code": "TXN_PHASE_INVALID",
+      "message": "A transaction tried to move to a phase the contract does not allow.",
+      "next_action": "Never skip a phase; the phase order is a pinned contract.",
+      "severity": "error"
+    },
+    {
+      "code": "TXN_PLAN_INVALID",
+      "message": "The transaction plan does not answer the pinned schema.",
+      "next_action": "Fix the code that built the plan.",
+      "severity": "error"
+    },
+    {
+      "code": "TXN_TARGET_NOT_ALLOWLISTED",
+      "message": "The target is not on the mutation allowlist for its action.",
+      "next_action": "Write only allowlisted targets in the layer the action names.",
+      "severity": "error"
+    },
+    {
+      "code": "TXN_BASE_HASH_STALE",
+      "message": "A base hash no longer matches the live bytes.",
+      "next_action": "Re-read the current state and decide again.",
+      "severity": "error"
+    },
+    {
+      "code": "TXN_SCOPE_EXCEEDED",
+      "message": "The plan carries more operations than the transaction bound allows.",
+      "next_action": "Split the change or clear the backlog; scope is bounded on purpose.",
+      "severity": "review"
+    },
+    {
+      "code": "TXN_ALREADY_APPLIED",
+      "message": "This subject already reached a terminal receipt; nothing was re-applied.",
+      "next_action": "None: retries are idempotent.",
+      "severity": "info"
+    },
+    {
+      "code": "TXN_RECORD_INVALID",
+      "message": "A durable transaction record does not answer the pinned schema.",
+      "next_action": "Restore it from version control; the system never rewrites history.",
+      "severity": "error"
+    },
+    {
+      "code": "BLOCKED_LEDGER_MISSING",
+      "message": "The transaction ledger is not available, so nothing can be applied.",
+      "next_action": "Check that the txn module is loaded and the vault layout is intact.",
+      "severity": "error"
+    },
+    {
+      "code": "BLOCKED_TRANSACTION",
+      "message": "An interrupted transaction blocks new work until recovery clears it.",
+      "next_action": "Run kdx recover.",
+      "severity": "warning"
+    },
+    {
+      "code": "RECEIPT_WRITTEN",
+      "message": "A terminal receipt was written for a durable operation.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "RECEIPT_REPLAY",
+      "message": "The subject already has a terminal receipt; the original is returned unchanged.",
+      "next_action": "None: replays are idempotent.",
+      "severity": "info"
+    },
+    {
+      "code": "RECEIPT_NOT_FOUND",
+      "message": "No receipt answers to that id.",
+      "next_action": "List the receipts.",
+      "severity": "error"
+    },
+    {
+      "code": "RECEIPT_RECORD_INVALID",
+      "message": "A durable receipt does not answer the pinned schema.",
+      "next_action": "Restore it; a receipt is never rewritten in place.",
+      "severity": "error"
+    },
+    {
+      "code": "RECEIPT_MISSING",
+      "message": "A committed transaction has no terminal receipt yet.",
+      "next_action": "Run kdx recover: it completes the transaction from its commit.",
+      "severity": "warning"
+    },
+    {
+      "code": "RECOVERY_STARTED",
+      "message": "Recovery found an interrupted transaction.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "RECOVERY_COMPLETED",
+      "message": "Recovery compensated an interrupted transaction from its staged pre-state.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "RECOVERY_FINISHED",
+      "message": "Recovery finished an interrupted transaction from its durable commit.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "RECOVERY_CONFLICT",
+      "message": "Recovery refused: the bytes on disk match neither the before nor the after state.",
+      "next_action": "The human edit is preserved; resolve the case through Review.",
+      "severity": "error"
+    },
+    {
+      "code": "RECOVERY_NOTHING_TO_DO",
+      "message": "No transaction journal is interrupted.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "RECOVERY_BACKUP_MISSING",
+      "message": "The staged pre-state or backup manifest a recovery needs is gone.",
+      "next_action": "Refusing to guess: the transaction is left untouched.",
+      "severity": "error"
+    },
+    {
+      "code": "UNDO_APPLIED",
+      "message": "A compensating transaction undid an automatic promotion.",
+      "next_action": "None: history keeps both the original and the compensation.",
+      "severity": "success"
+    },
+    {
+      "code": "UNDO_REFUSED",
+      "message": "Undo refused to touch this transaction.",
+      "next_action": "Read the reason codes: a moved hash or a reviewed apply is not compensable.",
+      "severity": "error"
+    },
+    {
+      "code": "UNDO_HASH_MISMATCH",
+      "message": "The result hashes no longer match live state, so undo refuses.",
+      "next_action": "Newer content is preserved; take a decision through Review.",
+      "severity": "warning"
+    },
+    {
+      "code": "UNDO_THROUGH_REVIEW",
+      "message": "A reviewed apply is undone through Review, not compensation.",
+      "next_action": "Open a review case and decide on the current revision.",
+      "severity": "warning"
+    },
+    {
+      "code": "UNDO_ALREADY_COMPENSATED",
+      "message": "This transaction was already compensated.",
+      "next_action": "None: compensation is append-only.",
+      "severity": "warning"
+    },
+    {
+      "code": "UNDO_RECEIPT_MISSING",
+      "message": "Undo needs the original terminal receipt and found none.",
+      "next_action": "Recover the transaction first; an unreceipted apply is not undoable.",
+      "severity": "error"
+    },
+    {
+      "code": "TXN_NOT_FOUND",
+      "message": "No transaction journal answers to that id.",
+      "next_action": "List the transactions.",
+      "severity": "error"
+    },
+    {
+      "code": "TXN_MODE_NOT_ALLOWED",
+      "message": "Automatic promotion is switched off, so this apply must go through Review.",
+      "next_action": "Turn on modules.txn.promotion_mode deliberately, or decide through Review.",
+      "severity": "error"
+    },
+    {
+      "code": "PROJECTION_REBUILT",
+      "message": "Every projection was rebuilt from durable records.",
+      "next_action": "Read the index note or the catalog.",
+      "severity": "success"
+    },
+    {
+      "code": "PROJECTION_UNCHANGED",
+      "message": "The projections already match durable truth.",
+      "next_action": "None: nothing was written.",
+      "severity": "info"
+    },
+    {
+      "code": "PROJECTION_STALE",
+      "message": "A projection no longer matches the durable records it derives from.",
+      "next_action": "Run kdx index rebuild.",
+      "severity": "warning"
+    },
+    {
+      "code": "PROJECTION_INVALID",
+      "message": "A projection file does not answer the pinned projection schema.",
+      "next_action": "Rebuild it; a projection is never repaired by hand.",
+      "severity": "error"
+    },
+    {
+      "code": "ACTIVITY_REBUILT",
+      "message": "The human-readable activity log was rebuilt from the receipt ledger.",
+      "next_action": "Read data/activity/activity.log.",
+      "severity": "success"
+    },
+    {
+      "code": "LINT_OK",
+      "message": "The knowledge layer passed the integrity lint.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "LINT_NOTE_UNREADABLE",
+      "message": "A knowledge note could not be read as UTF-8 text.",
+      "next_action": "Restore the note; the lint never guesses its content.",
+      "severity": "error"
+    },
+    {
+      "code": "LINT_NOTE_EMPTY",
+      "message": "A knowledge note has no body.",
+      "next_action": "Write it or retire it through Review.",
+      "severity": "warning"
+    },
+    {
+      "code": "LINT_LINK_BROKEN",
+      "message": "A knowledge note links to a note that does not exist.",
+      "next_action": "Create the target or remove the link.",
+      "severity": "warning"
+    },
+    {
+      "code": "SWEEP_APPLIED",
+      "message": "The sweep applied a decision a human had already recorded.",
+      "next_action": "Read the receipt.",
+      "severity": "success"
+    },
+    {
+      "code": "SWEEP_REPLAYED",
+      "message": "The decision the sweep found was already applied.",
+      "next_action": "None: the original receipt stands.",
+      "severity": "info"
+    },
+    {
+      "code": "SWEEP_NOTHING",
+      "message": "Nothing is authorized to apply and no case awaits a human.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "SWEEP_ACTION_REQUIRED",
+      "message": "Cases await a human decision; the sweep will not decide for them.",
+      "next_action": "Work the queue with kdx review list.",
+      "severity": "review"
+    },
+    {
+      "code": "SWEEP_STALE",
+      "message": "A case the sweep looked at is stale, so its decision no longer names the live revision.",
+      "next_action": "Show the case and decide on the current revision.",
+      "severity": "warning"
+    },
+    {
+      "code": "SWEEP_ZERO_CALLS",
+      "message": "The sweep completed with zero model calls and zero memory calls.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "POLICY_WITHIN_SCOPE",
+      "message": "The intended scope fits inside every published limit.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "POLICY_SCOPE_EXCEEDED",
+      "message": "The intended scope exceeds a published limit, so the work routes to Review.",
+      "next_action": "Split the work, or let a human decide on the whole.",
+      "severity": "review"
+    },
+    {
+      "code": "POLICY_UNREGISTERED_LIMIT",
+      "message": "A limit name is not part of the published policy.",
+      "next_action": "Use a limit the policy contract declares.",
+      "severity": "error"
+    },
+    {
+      "code": "POLICY_SCOPE_INVALID",
+      "message": "An intended scope value is not a usable count: it is negative or not a number.",
+      "next_action": "State each limit as a non-negative whole number.",
+      "severity": "error"
+    },
+    {
+      "code": "POLICY_RETENTION_CLASS",
+      "message": "The retention class for that record kind was reported.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "POLICY_MODE_REVIEWED",
+      "message": "Promotion mode is reviewed: nothing changes knowledge without a human decision.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "POLICY_MODE_AUTOMATIC",
+      "message": "Promotion mode is automatic: bounded, receipted, and undoable, but not review-first.",
+      "next_action": "Confirm this is what the vault wants.",
+      "severity": "warning"
+    },
+    {
+      "code": "POLICY_STAMP_MISMATCH",
+      "message": "An artifact carries a policy or bundle stamp that is not current.",
+      "next_action": "Re-run against the current contract bundle.",
+      "severity": "error"
+    },
+    {
+      "code": "ACCESS_ALLOWED",
+      "message": "The intent is allowed over that path by the registered collection.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "ACCESS_DENIED",
+      "message": "The registered collection forbids that intent on that path.",
+      "next_action": "Ask for a human decision, or change the collection through the contract.",
+      "severity": "error"
+    },
+    {
+      "code": "ACCESS_UNREGISTERED",
+      "message": "Neither the path nor the intent is registered, so access fails closed.",
+      "next_action": "Register the collection in the access contract.",
+      "severity": "error"
+    },
+    {
+      "code": "ACCESS_AMBIGUOUS_OWNERSHIP",
+      "message": "Two registered collections claim the same path, so ownership stops.",
+      "next_action": "Give the collections distinct prefixes.",
+      "severity": "error"
+    },
+    {
+      "code": "ACCESS_NO_READ",
+      "message": "A no-read protection stopped the intent before any content was opened.",
+      "next_action": "None: the content stays closed.",
+      "severity": "warning"
+    },
+    {
+      "code": "ACCESS_PROTECTED_TAG",
+      "message": "A protected classification tag cannot be moved by an ordinary patch.",
+      "next_action": "Open a Review case for the protected change.",
+      "severity": "review"
+    },
+    {
+      "code": "ACCESS_EXPLAIN_ONLY",
+      "message": "The rule that answered is explained; an explanation never grants authority.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "HUMANIO_RENDERED",
+      "message": "The review note was written from the durable case record.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "HUMANIO_NOTE_CURRENT",
+      "message": "The note already matches the durable case record; nothing was written.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "HUMANIO_NOTE_ABSENT",
+      "message": "No note exists yet for that case.",
+      "next_action": "Run kdx human render.",
+      "severity": "info"
+    },
+    {
+      "code": "HUMANIO_NOTE_STALE",
+      "message": "The case moved after the note was rendered.",
+      "next_action": "Re-render the note, then edit it.",
+      "severity": "warning"
+    },
+    {
+      "code": "HUMANIO_NOTE_TAMPERED",
+      "message": "The note's machine block no longer matches its own fingerprint.",
+      "next_action": "Re-render the note; a projection is replaced, never merged.",
+      "severity": "error"
+    },
+    {
+      "code": "HUMANIO_MACHINE_FIELD_TAMPERED",
+      "message": "A machine-owned field in the note was changed by hand.",
+      "next_action": "Re-render the note; machine fields are guarded.",
+      "severity": "error"
+    },
+    {
+      "code": "HUMANIO_NOTE_UNREADABLE",
+      "message": "The note exists but cannot be parsed as a review note.",
+      "next_action": "Re-render the note, or remove the damaged file.",
+      "severity": "error"
+    },
+    {
+      "code": "HUMANIO_FIELD_NOT_ALLOWED",
+      "message": "A field is not on the human-editable allowlist.",
+      "next_action": "Edit only title, body, or target; anything else grants nothing.",
+      "severity": "error"
+    },
+    {
+      "code": "HUMANIO_STALE",
+      "message": "The note names a case revision that is no longer current.",
+      "next_action": "Re-render, then edit against the revision the human can see.",
+      "severity": "warning"
+    },
+    {
+      "code": "HUMANIO_CASE_CLOSED",
+      "message": "The case is no longer open, so its note takes no input.",
+      "next_action": "Open a new occurrence through the ordinary review path.",
+      "severity": "warning"
+    },
+    {
+      "code": "HUMANIO_SURFACE_LOCKED",
+      "message": "The case is held by one surface for editing, so another surface was refused.",
+      "next_action": "Ask that surface to release it; a lock is never stolen.",
+      "severity": "warning"
+    },
+    {
+      "code": "HUMANIO_LOCK_STALE",
+      "message": "The case moved while a surface held the lock.",
+      "next_action": "Have the holder re-render, or release the lock explicitly.",
+      "severity": "warning"
+    },
+    {
+      "code": "HUMANIO_LOCK_RELEASED",
+      "message": "The surface released its hold on the case.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "HUMANIO_LOCK_UNKNOWN",
+      "message": "No lock is held for that case by that surface.",
+      "next_action": "Run kdx human locks to see who holds what.",
+      "severity": "error"
+    },
+    {
+      "code": "HUMANIO_EDIT_RECORDED",
+      "message": "The human edit was captured structurally and recorded as a typed decision.",
+      "next_action": "Apply the decision when the human is ready.",
+      "severity": "success"
+    },
+    {
+      "code": "HUMANIO_EDIT_NO_CHANGES",
+      "message": "The note holds no change against the case, so nothing was recorded.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "HUMANIO_ACTOR_UNKNOWN",
+      "message": "No actor was stated, so the edit is attributed to unknown.",
+      "next_action": "Pass --actor when the person is known; nothing is inferred.",
+      "severity": "info"
+    },
+    {
+      "code": "HUMANIO_LANE_UNREGISTERED",
+      "message": "A case type has no lane in the pinned mapping.",
+      "next_action": "Add the lane to contracts/human_fields.json and re-pin.",
+      "severity": "error"
+    },
+    {
+      "code": "HUMANIO_CHOICES_UNBOUNDED",
+      "message": "A case type declares more resolution choices than the bound allows.",
+      "next_action": "Reduce the choices in contracts/review_actions.json: attention is bounded.",
+      "severity": "error"
+    },
+    {
+      "code": "HUMANIO_DECISION_REFUSED",
+      "message": "The canonical decision path refused the edit.",
+      "next_action": "Read the decision codes; the case is unchanged.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_INTACT",
+      "message": "The vault layout is intact: layers, role folders, and markers all agree.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "LAYOUT_FINDINGS",
+      "message": "The layout has findings the human should see.",
+      "next_action": "Preview the repair plan, then apply it with its plan id.",
+      "severity": "warning"
+    },
+    {
+      "code": "LAYOUT_LAYER_MISSING",
+      "message": "A fixed layer root is missing.",
+      "next_action": "Create it by hand: the kit never moves or merges a fixed layer.",
+      "severity": "warning"
+    },
+    {
+      "code": "LAYOUT_ROLE_MISSING",
+      "message": "A durable or disposable role folder is missing.",
+      "next_action": "Preview the repair plan.",
+      "severity": "warning"
+    },
+    {
+      "code": "LAYOUT_MARKER_MISSING",
+      "message": "A role folder carries no kit marker.",
+      "next_action": "Preview the repair plan: the marker is written by the kit.",
+      "severity": "warning"
+    },
+    {
+      "code": "LAYOUT_MARKER_FOREIGN",
+      "message": "A marker names a different kit or role, so it is never overwritten.",
+      "next_action": "Confirm which folder is authoritative before anything is adopted.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_MARKER_OK",
+      "message": "A role folder is uniquely identified by its own marker.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "LAYOUT_PROJECTIONS_ABSENT",
+      "message": "The derived projections folder is absent.",
+      "next_action": "Rebuild the projections; they are never restored.",
+      "severity": "info"
+    },
+    {
+      "code": "LAYOUT_CONTRACTS_OK",
+      "message": "The contract folder and its pinned bundle are present and current.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "LAYOUT_KNOWLEDGE_MANUAL",
+      "message": "A knowledge-layer action is listed as manual: the kit will not act on it.",
+      "next_action": "Move or merge the layer yourself.",
+      "severity": "info"
+    },
+    {
+      "code": "LAYOUT_PLAN_PREVIEWED",
+      "message": "A zero-write preview named the actions and their plan id.",
+      "next_action": "Apply with that exact plan id.",
+      "severity": "success"
+    },
+    {
+      "code": "LAYOUT_PLAN_REQUIRED",
+      "message": "No plan id was given, so nothing may be written.",
+      "next_action": "Run the preview and pass its plan id.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_PLAN_STALE",
+      "message": "The layout moved after the preview, so the plan id no longer matches.",
+      "next_action": "Preview again and apply the new plan id.",
+      "severity": "warning"
+    },
+    {
+      "code": "LAYOUT_PLAN_TOO_LARGE",
+      "message": "The repair plan exceeds the bound on plan actions.",
+      "next_action": "Repair in smaller steps; a huge plan is a human decision.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_NOTHING_TO_REPAIR",
+      "message": "There is nothing the kit may repair right now.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "LAYOUT_REPAIRED",
+      "message": "The repair ran exactly the previewed actions and was recorded.",
+      "next_action": "Check the layout again to confirm it is intact.",
+      "severity": "success"
+    },
+    {
+      "code": "LAYOUT_AMBIGUOUS_SOURCE",
+      "message": "Two folders claim the same role, so the kit will not guess.",
+      "next_action": "Remove or mark one candidate, then preview again.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_RECORD_INVALID",
+      "message": "A durable layout record breaks its pinned schema.",
+      "next_action": "Report it: the repair capture is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_NOTES_REPORTED",
+      "message": "The knowledge tree was reported from the notes themselves.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "LAYOUT_NOTES_EMPTY",
+      "message": "The knowledge layer holds no notes yet.",
+      "next_action": "Capture and review something first.",
+      "severity": "info"
+    },
+    {
+      "code": "LAYOUT_PLACEMENT_OUTSIDE_ROOT",
+      "message": "A note sits outside every creation root: the hierarchy is the user's.",
+      "next_action": "None: creation roots say where new notes go, not where old ones must be.",
+      "severity": "info"
+    },
+    {
+      "code": "LAYOUT_MOVE_QUEUED",
+      "message": "The requested move is a typed proposal awaiting one Review decision.",
+      "next_action": "Decide the case, then apply it.",
+      "severity": "success"
+    },
+    {
+      "code": "LAYOUT_MOVE_UNCHANGED",
+      "message": "The requested move would change nothing.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "LAYOUT_MOVE_SOURCE_ABSENT",
+      "message": "The note to move is not there.",
+      "next_action": "Check the path against the knowledge tree.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_MOVE_TARGET_EXISTS",
+      "message": "A note already sits at the destination.",
+      "next_action": "Choose another destination; a move never overwrites.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_MOVE_OUTSIDE_LAYER",
+      "message": "A move may not cross out of the knowledge layer.",
+      "next_action": "Reorganization stays inside wiki/.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_MOVE_RESERVED_PATH",
+      "message": "The path is reserved for derived views.",
+      "next_action": "Move around it, not onto it.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_PATH_UNSAFE",
+      "message": "The path breaks the pinned shape, depth, or length bound.",
+      "next_action": "Shorten or rename the path.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_MOVE_NOT_REVIEWED",
+      "message": "A move reached the engine without a decision.",
+      "next_action": "Queue it with kdx layout reorganize.",
+      "severity": "error"
+    },
+    {
+      "code": "LAYOUT_MOVE_IDENTITY_KEPT",
+      "message": "The moved bytes are identical, so the note's identity follows it.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "UPGRADE_STATE_REPORTED",
+      "message": "The vault's recorded version and the edge that would run were reported.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "UPGRADE_STATE_MISSING",
+      "message": "The vault carries no state record, so it is read as version 0.",
+      "next_action": "Preview the upgrade to write one.",
+      "severity": "info"
+    },
+    {
+      "code": "UPGRADE_EDGE_UNDECLARED",
+      "message": "No declared edge connects the recorded version to the current one.",
+      "next_action": "Declare the edge in the contract bundle; the kit never guesses a migration.",
+      "severity": "error"
+    },
+    {
+      "code": "UPGRADE_CLASS_UNDECLARED",
+      "message": "A file matches no declared class, so its merge policy is unknown.",
+      "next_action": "Add the class to contracts/layout.json and re-pin.",
+      "severity": "warning"
+    },
+    {
+      "code": "UPGRADE_PLAN_PREVIEWED",
+      "message": "A zero-write preview named the edge, the actions, and their plan id.",
+      "next_action": "Apply with that exact plan id.",
+      "severity": "success"
+    },
+    {
+      "code": "UPGRADE_PLAN_REQUIRED",
+      "message": "No plan id was given, so nothing may be written.",
+      "next_action": "Run the preview and pass its plan id.",
+      "severity": "error"
+    },
+    {
+      "code": "UPGRADE_PLAN_STALE",
+      "message": "The vault moved after the preview, so the plan id no longer matches.",
+      "next_action": "Preview again and apply the new plan id.",
+      "severity": "warning"
+    },
+    {
+      "code": "UPGRADE_NOTHING_TO_DO",
+      "message": "The vault is already current: no edge runs and no file changes.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "UPGRADE_APPLIED",
+      "message": "The declared edge ran exactly as previewed and was recorded.",
+      "next_action": "Check the upgrade record and the activity log.",
+      "severity": "success"
+    },
+    {
+      "code": "UPGRADE_SNAPSHOT_RECORDED",
+      "message": "A pre-mutation snapshot of every file the upgrade touches was taken first.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "UPGRADE_MERGE_KEPT",
+      "message": "A human edit and the migration touch disjoint fields, so both were kept.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "UPGRADE_COLLISION_QUEUED",
+      "message": "A human edit and the migration touch the same field, so Review decides.",
+      "next_action": "Decide the upgrade_merge case.",
+      "severity": "review"
+    },
+    {
+      "code": "UPGRADE_ROLLBACK_PREVIEWED",
+      "message": "The files one upgrade touched were listed for rollback, with their hashes.",
+      "next_action": "Apply the rollback with its plan id.",
+      "severity": "success"
+    },
+    {
+      "code": "UPGRADE_ROLLBACK_APPLIED",
+      "message": "Every file the upgrade touched was restored from the snapshot.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "UPGRADE_ROLLBACK_HASH_MISMATCH",
+      "message": "A file moved since the upgrade wrote it, so rollback refused.",
+      "next_action": "Decide what to keep; nothing was touched.",
+      "severity": "warning"
+    },
+    {
+      "code": "UPGRADE_RECORD_INVALID",
+      "message": "A durable upgrade record breaks its pinned schema.",
+      "next_action": "Report it: the upgrade capture is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "UPGRADE_PLAN_TOO_LARGE",
+      "message": "The plan names more files than one upgrade may touch.",
+      "next_action": "Raise the bound in the contract bundle or upgrade in steps.",
+      "severity": "error"
+    },
+    {
+      "code": "TRUST_REPORTED",
+      "message": "The trust tier and the four provenance legs were reported from durable records.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "TRUST_NOTES_EMPTY",
+      "message": "The knowledge layer holds no notes, so there is nothing to tier.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "TRUST_NOTE_UNKNOWN",
+      "message": "The named path is not a knowledge note the layer holds.",
+      "next_action": "Name a note inside the knowledge layer; the path is vault-relative.",
+      "severity": "error"
+    },
+    {
+      "code": "TRUST_TIER_DEFAULTED",
+      "message": "A note carries no trust block, so it is Bronze by default.",
+      "next_action": "Review or attest it to raise the tier.",
+      "severity": "info"
+    },
+    {
+      "code": "TRUST_TIER_CURRENT",
+      "message": "The tier bound matches the live body hash.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "TRUST_TIER_STALE",
+      "message": "The body moved, so the recorded tier no longer describes these bytes.",
+      "next_action": "Re-review or re-attest the note.",
+      "severity": "warning"
+    },
+    {
+      "code": "TRUST_TIER_UNKNOWN",
+      "message": "The trust block cannot be trusted, so no tier is claimed.",
+      "next_action": "Repair the block through the trust commands.",
+      "severity": "warning"
+    },
+    {
+      "code": "TRUST_FRONT_MATTER_INVALID",
+      "message": "A trust block is malformed: an unknown tier, a bad hash, or a missing field.",
+      "next_action": "Rewrite the block through the trust commands.",
+      "severity": "error"
+    },
+    {
+      "code": "TRUST_CEILING_REACHED",
+      "message": "A machine actor cannot grant a tier above its ceiling.",
+      "next_action": "A human attestation is the only path to Gold.",
+      "severity": "error"
+    },
+    {
+      "code": "TRUST_HUMAN_REQUIRED",
+      "message": "This tier needs a named human grantor.",
+      "next_action": "Name the human who attests.",
+      "severity": "error"
+    },
+    {
+      "code": "TRUST_TIER_UNCHANGED",
+      "message": "The note already holds the requested tier over the same bytes.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "TRUST_ATTESTATION_PREVIEWED",
+      "message": "The attestation named its notes and body hashes, and a plan id binds them.",
+      "next_action": "Apply with that exact plan id.",
+      "severity": "success"
+    },
+    {
+      "code": "TRUST_ATTESTATION_RECORDED",
+      "message": "The attestation is durable and every note it bound is receipted.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "TRUST_ATTESTATION_EMPTY",
+      "message": "The attestation names no note, so nothing is granted.",
+      "next_action": "Name the notes or the folder.",
+      "severity": "info"
+    },
+    {
+      "code": "TRUST_ATTESTATION_STALE",
+      "message": "A note moved after the preview, so the plan id no longer matches.",
+      "next_action": "Preview again and apply the new plan id.",
+      "severity": "warning"
+    },
+    {
+      "code": "TRUST_ATTESTATION_INVALID",
+      "message": "A durable attestation breaks its pinned schema.",
+      "next_action": "Report it: the trust ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "TRUST_CHANGE_QUEUED",
+      "message": "Drift inside attested material re-opened Review for the affected note.",
+      "next_action": "Decide the trust_change case.",
+      "severity": "review"
+    },
+    {
+      "code": "TRUST_PROVENANCE_INCOMPLETE",
+      "message": "A provenance leg cannot be stated from durable records.",
+      "next_action": "It is reported as unknown; nothing is inferred.",
+      "severity": "warning"
+    },
+    {
+      "code": "TRUST_RECEIPT_MISSING",
+      "message": "A tier change was applied without a matching receipt.",
+      "next_action": "Report it: trust changes are receipted or they did not happen.",
+      "severity": "error"
+    },
+    {
+      "code": "IMPORT_PREVIEWED",
+      "message": "The import named every candidate, its hashes, and the action it would take.",
+      "next_action": "Apply with that exact plan id.",
+      "severity": "success"
+    },
+    {
+      "code": "IMPORT_APPLIED",
+      "message": "The corpus was captured and registered by identity, and the import is recorded.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "IMPORT_NOTHING_NEW",
+      "message": "Every candidate is already registered by identity, so nothing was captured.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "IMPORT_DUPLICATE_SKIPPED",
+      "message": "A file matches a source already registered by body hash, so it was skipped.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "IMPORT_DRIFT_SUPERSEDES",
+      "message": "A previously imported file changed; the new bytes supersede the old capture.",
+      "next_action": "The old capture stays; review the change if it matters.",
+      "severity": "warning"
+    },
+    {
+      "code": "IMPORT_COLLISION_HELD",
+      "message": "Two candidates claim one capture locator, so the kit picked neither.",
+      "next_action": "Resolve the collision case, then import again.",
+      "severity": "review"
+    },
+    {
+      "code": "IMPORT_SCOPE_EXCEEDED",
+      "message": "The corpus is larger than one import may take.",
+      "next_action": "Import it in parts, or raise the published bound deliberately.",
+      "severity": "review"
+    },
+    {
+      "code": "IMPORT_IGNORED",
+      "message": "Files the contract does not treat as notes were named and left alone.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "IMPORT_SOURCE_MISSING",
+      "message": "The folder to import does not exist.",
+      "next_action": "Name a readable folder.",
+      "severity": "error"
+    },
+    {
+      "code": "IMPORT_SOURCE_NOT_FOLDER",
+      "message": "The path to import is not a folder.",
+      "next_action": "Name a folder, not a single file.",
+      "severity": "error"
+    },
+    {
+      "code": "IMPORT_SOURCE_IS_LAYER",
+      "message": "The path is one of the vault's own layers, which are not importable input.",
+      "next_action": "Knowledge re-enters only through review.",
+      "severity": "error"
+    },
+    {
+      "code": "IMPORT_SOURCE_EMPTY",
+      "message": "The folder holds no importable notes.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "IMPORT_FILE_UNREADABLE",
+      "message": "A candidate file could not be read.",
+      "next_action": "Fix the file or exclude it, then preview again.",
+      "severity": "error"
+    },
+    {
+      "code": "IMPORT_FILE_TOO_LARGE",
+      "message": "A candidate file is larger than one import may read.",
+      "next_action": "Split it or raise the published bound deliberately.",
+      "severity": "warning"
+    },
+    {
+      "code": "IMPORT_PLAN_STALE",
+      "message": "A file changed after the preview, so the plan id no longer describes the corpus.",
+      "next_action": "Preview again and apply the new plan id.",
+      "severity": "warning"
+    },
+    {
+      "code": "IMPORT_PLAN_REQUIRED",
+      "message": "An import was asked for without a plan id from a preview.",
+      "next_action": "Preview first; the plan id is the consent.",
+      "severity": "error"
+    },
+    {
+      "code": "IMPORT_RECORD_INVALID",
+      "message": "A durable import record breaks its pinned schema.",
+      "next_action": "Report it: the import ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "TRIAGE_PLANNED",
+      "message": "The open cases were clustered, ranked, and bounded into a batch plan.",
+      "next_action": "Apply with that exact plan id.",
+      "severity": "success"
+    },
+    {
+      "code": "TRIAGE_APPLIED",
+      "message": "Every case in the batch was decided on its exact revision and receipted.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "TRIAGE_PARTIAL",
+      "message": "Some cases moved while the batch was applied, so they are back in Review.",
+      "next_action": "Plan again; the rest is already cleared.",
+      "severity": "review"
+    },
+    {
+      "code": "TRIAGE_NOTHING_NEW",
+      "message": "This plan id is already in the batch ledger, so nothing was decided twice.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "TRIAGE_REPLAYED",
+      "message": "A case in the batch already carries this decision, so it was not re-applied.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "TRIAGE_ITEM_STALE",
+      "message": "A case changed after the plan, so the batch refused to decide it blind.",
+      "next_action": "Read the new revision and decide it individually.",
+      "severity": "warning"
+    },
+    {
+      "code": "TRIAGE_ITEM_REFUSED",
+      "message": "A case refused the batch action for its own reason.",
+      "next_action": "Read the case and choose an action it allows.",
+      "severity": "warning"
+    },
+    {
+      "code": "TRIAGE_EXCEPTION_QUEUED",
+      "message": "Cases that must be read individually were queued, not batched.",
+      "next_action": "Clear the exceptions one at a time.",
+      "severity": "review"
+    },
+    {
+      "code": "TRIAGE_CLUSTER_EMPTY",
+      "message": "No open case matches the named cluster.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "TRIAGE_BATCH_TOO_LARGE",
+      "message": "The cluster is larger than one batch may take, so a bounded slice was planned.",
+      "next_action": "Apply the slice, then plan the next.",
+      "severity": "warning"
+    },
+    {
+      "code": "TRIAGE_PLAN_STALE",
+      "message": "The open cases no longer match the plan, so nothing was decided.",
+      "next_action": "Plan again.",
+      "severity": "warning"
+    },
+    {
+      "code": "TRIAGE_PLAN_REQUIRED",
+      "message": "A batch was asked for without a plan id from a triage plan.",
+      "next_action": "Plan first; the plan id is the consent.",
+      "severity": "error"
+    },
+    {
+      "code": "TRIAGE_PLAN_UNKNOWN",
+      "message": "No stored triage plan carries the plan id the batch named.",
+      "next_action": "Plan again; a plan is disposable and may have expired.",
+      "severity": "error"
+    },
+    {
+      "code": "TRIAGE_ACTION_NOT_ALLOWED",
+      "message": "The batch action is not legal for every case type in the batch.",
+      "next_action": "Choose an action the cluster allows.",
+      "severity": "error"
+    },
+    {
+      "code": "TRIAGE_NO_CASES",
+      "message": "There are no open review cases to triage.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "TRIAGE_RECORD_INVALID",
+      "message": "A durable batch record breaks its pinned schema.",
+      "next_action": "Report it: the batch ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "MACHINE_APPLIED",
+      "message": "The machine verdict was carried through the decision and transaction spine.",
+      "next_action": "Read the receipt and the tier it set.",
+      "severity": "success"
+    },
+    {
+      "code": "MACHINE_HELD",
+      "message": "The machine held the case, so it stays open with the rationale recorded.",
+      "next_action": "A human may still decide it.",
+      "severity": "review"
+    },
+    {
+      "code": "MACHINE_REJECTED",
+      "message": "The machine rejected the case, which closes it without touching trust.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "MACHINE_REPLAYED",
+      "message": "This exact verdict was already recorded, so nothing was decided twice.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "MACHINE_TIER_APPLIED",
+      "message": "The machine raised the target note to Silver, receipted and hash-bound.",
+      "next_action": "A human attestation is still the only path to Gold.",
+      "severity": "info"
+    },
+    {
+      "code": "MACHINE_CEILING_KEPT",
+      "message": "The note was already at or above the machine ceiling, so its tier was left alone.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "MACHINE_DISAGREEMENT_QUEUED",
+      "message": "The machine disagreed with a human decision, so a contradiction case opened.",
+      "next_action": "Decide the contradiction as a human.",
+      "severity": "review"
+    },
+    {
+      "code": "MACHINE_SCOPE_EXCEEDED",
+      "message": "The submission asks for more model verdicts than one run may take.",
+      "next_action": "Split the submission, or raise the published bound deliberately.",
+      "severity": "review"
+    },
+    {
+      "code": "MACHINE_DISABLED",
+      "message": "The machine reviewer is off, so it read nothing and wrote nothing.",
+      "next_action": "Enable it deliberately if you want machine review.",
+      "severity": "info"
+    },
+    {
+      "code": "MACHINE_CASE_STALE",
+      "message": "The case moved after the model read it, so the verdict was refused.",
+      "next_action": "Have the model read the new revision.",
+      "severity": "warning"
+    },
+    {
+      "code": "MACHINE_TIER_REFUSED",
+      "message": "The tier change the machine wanted was refused by the trust rules.",
+      "next_action": "A human attestation can still change the tier.",
+      "severity": "warning"
+    },
+    {
+      "code": "MACHINE_VERDICT_INVALID",
+      "message": "The verdict payload breaks its pinned schema.",
+      "next_action": "Fix the payload; the model identity and exact revision are mandatory.",
+      "severity": "error"
+    },
+    {
+      "code": "MACHINE_CASE_UNKNOWN",
+      "message": "The verdict names a case that does not exist.",
+      "next_action": "Name a real case id.",
+      "severity": "error"
+    },
+    {
+      "code": "MACHINE_HUMAN_ONLY",
+      "message": "This case type may only be decided by a human.",
+      "next_action": "Decide it yourself; the machine will not.",
+      "severity": "error"
+    },
+    {
+      "code": "MACHINE_RECORD_INVALID",
+      "message": "A durable verdict record breaks its pinned schema.",
+      "next_action": "Report it: the machine ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "CORPUS_CLASSIFIED",
+      "message": "The corpus was classified into a declared documentation type.",
+      "next_action": "Read the plan and apply it, or hold it for a human choice.",
+      "severity": "info"
+    },
+    {
+      "code": "CORPUS_REFRESHED",
+      "message": "The refresh preview is ready and bound to a plan id.",
+      "next_action": "Apply the plan id to capture what changed.",
+      "severity": "success"
+    },
+    {
+      "code": "CORPUS_APPLIED",
+      "message": "The refresh was applied: new captures supersede the old ones by identity.",
+      "next_action": "Run the spine: drift re-opens review for the affected items.",
+      "severity": "success"
+    },
+    {
+      "code": "CORPUS_NO_CHANGE",
+      "message": "Nothing real changed: every file is unchanged or formatting-only.",
+      "next_action": "None: the previous captures stay authoritative.",
+      "severity": "info"
+    },
+    {
+      "code": "CORPUS_FORMATTING_ONLY",
+      "message": "Upstream formatting moved without moving the content.",
+      "next_action": "No review is needed for a format-only change.",
+      "severity": "info"
+    },
+    {
+      "code": "CORPUS_PLAN_REPLAYED",
+      "message": "This refresh plan is already in the ledger.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "CORPUS_REOPENED",
+      "message": "Content changes re-opened review through the ordinary spine.",
+      "next_action": "Read the cases the spine opened.",
+      "severity": "info"
+    },
+    {
+      "code": "CORPUS_TYPE_UNKNOWN",
+      "message": "No declared documentation type matches this corpus.",
+      "next_action": "Choose an adapter explicitly, or declare a new type in the contract bundle.",
+      "severity": "review"
+    },
+    {
+      "code": "CORPUS_TYPE_AMBIGUOUS",
+      "message": "Two documentation types match this corpus equally.",
+      "next_action": "Choose the type; the kit never guesses.",
+      "severity": "review"
+    },
+    {
+      "code": "CORPUS_CONTENT_LOST",
+      "message": "Adapter output is not equivalent to the input modulo the declared transformations.",
+      "next_action": "The previous capture stays authoritative: declare the transformation or fix the adapter.",
+      "severity": "review"
+    },
+    {
+      "code": "CORPUS_LINK_BROKEN",
+      "message": "Adapter output links to a target that is not in the corpus.",
+      "next_action": "Check the corpus layout, or hold the refresh for a human.",
+      "severity": "review"
+    },
+    {
+      "code": "CORPUS_HELD",
+      "message": "The corpus is held for human attention.",
+      "next_action": "Read the named signals.",
+      "severity": "review"
+    },
+    {
+      "code": "CORPUS_SCOPE_EXCEEDED",
+      "message": "The corpus is larger than one refresh may take.",
+      "next_action": "Split the corpus, or raise the published bound deliberately.",
+      "severity": "review"
+    },
+    {
+      "code": "CORPUS_STALE",
+      "message": "The corpus changed after the preview, so the plan no longer matches.",
+      "next_action": "Preview again and apply the new plan id.",
+      "severity": "warning"
+    },
+    {
+      "code": "CORPUS_ADAPTER_MISMATCH",
+      "message": "An adapter implementation no longer matches its pinned declaration.",
+      "next_action": "Re-declare the adapter in the contract bundle and re-pin.",
+      "severity": "error"
+    },
+    {
+      "code": "CORPUS_ADAPTER_UNKNOWN",
+      "message": "The named adapter is not declared in the contract bundle.",
+      "next_action": "Name a declared type, or declare the adapter first.",
+      "severity": "error"
+    },
+    {
+      "code": "CORPUS_NAME_INVALID",
+      "message": "The corpus name is not a plain lowercase name the contract accepts.",
+      "next_action": "Use 2 to 40 characters: a letter first, then letters, digits, hyphen or underscore.",
+      "severity": "error"
+    },
+    {
+      "code": "CORPUS_PLAN_UNKNOWN",
+      "message": "No such refresh plan exists.",
+      "next_action": "Preview first and pass the plan id it named.",
+      "severity": "error"
+    },
+    {
+      "code": "CORPUS_RECORD_INVALID",
+      "message": "A durable corpus record breaks its pinned schema.",
+      "next_action": "Report it: the corpus ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "RETIRE_QUEUED",
+      "message": "The retirement is queued in Review as an ordinary case.",
+      "next_action": "Decide the case, then apply the plan id.",
+      "severity": "info"
+    },
+    {
+      "code": "RETIRE_APPLIED",
+      "message": "The note moved to the tombstone folder with its record, transaction, and receipt.",
+      "next_action": "Rebuild the derived views: links into a tombstone are lint findings.",
+      "severity": "success"
+    },
+    {
+      "code": "RETIRE_REPLAYED",
+      "message": "This retirement plan is already in the ledger.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "RETIRE_RESTORED",
+      "message": "The exact bytes returned to the exact path; the record is marked restored.",
+      "next_action": "Trust follows the note: the tier and attestation were never touched.",
+      "severity": "success"
+    },
+    {
+      "code": "RETIRE_PURGED",
+      "message": "The retired payload was deleted, and the loss is recorded.",
+      "next_action": "Undo is refused from here: compensation cannot invent a deleted body.",
+      "severity": "success"
+    },
+    {
+      "code": "RETIRE_NOT_RETIRED",
+      "message": "That note is not in the tombstone ledger.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "RETIRE_BACKLINKS_FOUND",
+      "message": "Other notes link the retiring note; they are reported, not rewritten.",
+      "next_action": "Read the lint findings after the derived views rebuild.",
+      "severity": "info"
+    },
+    {
+      "code": "RETIRE_PATH_OCCUPIED",
+      "message": "Something else now lives at the restore path.",
+      "next_action": "Move or retire the occupant; nothing is overwritten.",
+      "severity": "warning"
+    },
+    {
+      "code": "RETIRE_STALE",
+      "message": "The note moved after the preview, so the plan no longer matches.",
+      "next_action": "Preview again and apply the new plan id.",
+      "severity": "warning"
+    },
+    {
+      "code": "RETIRE_UNDO_REFUSED",
+      "message": "Undo is refused: the retired payload was purged.",
+      "next_action": "Re-capture the knowledge; the ledger still names what was lost.",
+      "severity": "warning"
+    },
+    {
+      "code": "RETIRE_SCOPE_EXCEEDED",
+      "message": "One retirement plan may not touch that many notes.",
+      "next_action": "Split the retirement, or raise the published bound deliberately.",
+      "severity": "review"
+    },
+    {
+      "code": "RETIRE_HELD",
+      "message": "The retirement is held for human attention.",
+      "next_action": "Read the named case.",
+      "severity": "review"
+    },
+    {
+      "code": "RETIRE_PLAN_UNKNOWN",
+      "message": "No such retirement plan exists.",
+      "next_action": "Preview first and pass the plan id it named.",
+      "severity": "error"
+    },
+    {
+      "code": "RETIRE_CASE_UNKNOWN",
+      "message": "No such retirement case exists.",
+      "next_action": "Queue the retirement first.",
+      "severity": "error"
+    },
+    {
+      "code": "RETIRE_RECORD_INVALID",
+      "message": "A durable retirement record breaks its pinned schema.",
+      "next_action": "Report it: the tombstone ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "RETIRE_UNCONFIRMED",
+      "message": "A destructive purge was attempted without confirmation.",
+      "next_action": "Pass the confirmation the contract requires; deletion is not reversible.",
+      "severity": "error"
+    },
+    {
+      "code": "LANG_CANONICAL_CURRENT",
+      "message": "The configured canonical language is the one asked for.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "LANG_CANONICAL_UNKNOWN",
+      "message": "The configured canonical language is not in the allowed set.",
+      "next_action": "Set modules.language.canonical to a language contracts/language.json allows.",
+      "severity": "error"
+    },
+    {
+      "code": "LANG_TARGET_UNKNOWN",
+      "message": "The requested target language is not in the allowed set.",
+      "next_action": "Choose a language contracts/language.json allows.",
+      "severity": "error"
+    },
+    {
+      "code": "LANG_NOTHING_TO_SHOW",
+      "message": "There are no projections, glossary terms, migrations or foreign sources yet.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "LANG_SAME_LANGUAGE",
+      "message": "The note is already in the requested language: nothing to render.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "LANG_NOTE_ABSENT",
+      "message": "No live knowledge note exists at that path.",
+      "next_action": "Name a note the layout layer reports.",
+      "severity": "error"
+    },
+    {
+      "code": "LANG_TRANSLATED",
+      "message": "A derived projection was written with the model that produced it recorded.",
+      "next_action": "Read it as a projection: it is not canonical knowledge.",
+      "severity": "success"
+    },
+    {
+      "code": "LANG_TRANSLATION_STALE",
+      "message": "A projection no longer matches the note or the glossary it was rendered under.",
+      "next_action": "Re-render it, or report it as stale.",
+      "severity": "warning"
+    },
+    {
+      "code": "LANG_MODEL_REQUIRED",
+      "message": "A translation arrived with no model identity.",
+      "next_action": "Name the model and version that produced the rendering.",
+      "severity": "error"
+    },
+    {
+      "code": "LANG_MODEL_INVALID",
+      "message": "The model name or version is malformed.",
+      "next_action": "Name the model exactly as it is identified.",
+      "severity": "error"
+    },
+    {
+      "code": "LANG_GLOSSARY_CONFLICT",
+      "message": "The rendering dropped or contradicted a glossary term.",
+      "next_action": "Use the glossary term, or correct the glossary through the human path.",
+      "severity": "warning"
+    },
+    {
+      "code": "LANG_GLOSSARY_DUPLICATE",
+      "message": "A glossary entry for that canonical term already exists.",
+      "next_action": "Edit the existing entry instead of adding a second one.",
+      "severity": "warning"
+    },
+    {
+      "code": "LANG_GLOSSARY_INVALID",
+      "message": "A glossary entry broke its pinned schema.",
+      "next_action": "Report it: a glossary record is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "LANG_GLOSSARY_UNKNOWN",
+      "message": "No glossary entry names that canonical term.",
+      "next_action": "Add the entry if the term needs a fixed translation.",
+      "severity": "info"
+    },
+    {
+      "code": "LANG_PLAN_UNKNOWN",
+      "message": "No language preview carries that plan id.",
+      "next_action": "Run the switch preview again.",
+      "severity": "error"
+    },
+    {
+      "code": "LANG_PLAN_STALE",
+      "message": "The notes changed after the language preview.",
+      "next_action": "Preview again and decide the new plan.",
+      "severity": "warning"
+    },
+    {
+      "code": "LANG_SWITCH_QUEUED",
+      "message": "A language migration preview is ready and a Review case is open.",
+      "next_action": "Decide the case, move the configuration, then apply the plan id.",
+      "severity": "success"
+    },
+    {
+      "code": "LANG_SWITCH_HELD",
+      "message": "The language migration has no human decision yet.",
+      "next_action": "Decide the case: a language switch is a human migration.",
+      "severity": "review"
+    },
+    {
+      "code": "LANG_SWITCH_APPLIED",
+      "message": "The language migration is recorded and prior projections are marked.",
+      "next_action": "Re-render projections in the new canonical language.",
+      "severity": "success"
+    },
+    {
+      "code": "LANG_SWITCH_REPLAYED",
+      "message": "That language migration is already recorded.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "LANG_SWITCH_CONFIG_DIVERGED",
+      "message": "The configured canonical language no longer matches the plan.",
+      "next_action": "Move the configuration to the plan target, or preview again.",
+      "severity": "warning"
+    },
+    {
+      "code": "LANG_RECORD_INVALID",
+      "message": "A language record broke its pinned schema.",
+      "next_action": "Report it: the projection ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "LANG_SOURCE_FOREIGN",
+      "message": "A captured source language differs from the canonical language.",
+      "next_action": "Route it through the translation layer before synthesis.",
+      "severity": "info"
+    },
+    {
+      "code": "LANG_GLOSSARY_CURRENT",
+      "message": "The glossary entry is in force.",
+      "next_action": "Re-render the projections it touched.",
+      "severity": "success"
+    },
+    {
+      "code": "LANG_SCOPE_EXCEEDED",
+      "message": "More notes need a language migration than one plan may carry.",
+      "next_action": "Split the migration, or raise the published bound through the contract.",
+      "severity": "warning"
+    },
+    {
+      "code": "MEM_READY",
+      "message": "A memory provider is declared; the kit holds no credential and has made no call.",
+      "next_action": "Recall is advice: it confers nothing.",
+      "severity": "info"
+    },
+    {
+      "code": "MEM_ABSENT",
+      "message": "No memory provider is declared: readiness is honestly absent.",
+      "next_action": "Declare modules.memory.provider to use memory as advice.",
+      "severity": "info"
+    },
+    {
+      "code": "MEM_RECALLED",
+      "message": "A bounded recall was recorded with a disposition per item.",
+      "next_action": "Read the dispositions: blocked items conferred nothing.",
+      "severity": "success"
+    },
+    {
+      "code": "MEM_EMPTY",
+      "message": "The provider returned nothing.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "MEM_USED",
+      "message": "At least one recalled item was consulted as advice.",
+      "next_action": "Advice never becomes evidence: a claim still needs an anchor.",
+      "severity": "info"
+    },
+    {
+      "code": "MEM_IGNORED",
+      "message": "A recalled item referred to something this vault does not have.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "MEM_BLOCKED_INJECTION",
+      "message": "A recalled item asked for authority, or exceeded the bound: blocked.",
+      "next_action": "Memory is advice: authority comes from the access contract alone.",
+      "severity": "warning"
+    },
+    {
+      "code": "MEM_LIMIT_EXCEEDED",
+      "message": "More items arrived than one recall may carry; the excess was dropped.",
+      "next_action": "Narrow the query: the bound is a published contract number.",
+      "severity": "warning"
+    },
+    {
+      "code": "MEM_SCAN_FIRST",
+      "message": "Recall was attempted before the deterministic scan completed.",
+      "next_action": "Run the scan: the deterministic pass always precedes any recall.",
+      "severity": "error"
+    },
+    {
+      "code": "MEM_PROVIDER_FAILED",
+      "message": "The memory provider failed: recorded, and the knowledge verdict is unchanged.",
+      "next_action": "The host may retry; the knowledge base did not move.",
+      "severity": "warning"
+    },
+    {
+      "code": "MEM_ACK_RECORDED",
+      "message": "A retention acknowledgement was recorded.",
+      "next_action": "The recall record itself was left untouched.",
+      "severity": "success"
+    },
+    {
+      "code": "MEM_ACK_DUPLICATE",
+      "message": "That retention acknowledgement is already recorded.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "MEM_EPISODE_UNKNOWN",
+      "message": "No recorded recall names that episode.",
+      "next_action": "Acknowledge an episode from a recorded recall.",
+      "severity": "error"
+    },
+    {
+      "code": "MEM_RECORD_INVALID",
+      "message": "A memory record broke its pinned schema.",
+      "next_action": "Report it: the memory ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "MEM_IMPORTED",
+      "message": "Exported memory re-entered as captured material awaiting Review.",
+      "next_action": "Run the spine: recalled knowledge always goes through Review.",
+      "severity": "success"
+    },
+    {
+      "code": "MEM_IMPORT_INVALID",
+      "message": "The memory export envelope broke its pinned schema.",
+      "next_action": "Fix the envelope: an export is data, not a request.",
+      "severity": "error"
+    },
+    {
+      "code": "MEM_IMPORT_DUPLICATE",
+      "message": "Those exact bytes are already captured: reconciled by identity.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "LEARN_READY",
+      "message": "The learning layer is loaded and its contract is readable.",
+      "next_action": "Propose a change from reviewed decisions.",
+      "severity": "info"
+    },
+    {
+      "code": "LEARN_GUIDANCE_LISTED",
+      "message": "The guidance currently in force, each entry citing its source change.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "LEARN_PROPOSED",
+      "message": "A learning candidate was recorded and put to Review.",
+      "next_action": "Decide the case, then activate with the plan id.",
+      "severity": "success"
+    },
+    {
+      "code": "LEARN_INSUFFICIENT_EVIDENCE",
+      "message": "Fewer reviewed decisions than the pinned minimum: guidance does not change.",
+      "next_action": "Review more cases.",
+      "severity": "info"
+    },
+    {
+      "code": "LEARN_DUPLICATE",
+      "message": "Those exact decisions already produced a learning change.",
+      "next_action": "Decide or activate the existing change.",
+      "severity": "info"
+    },
+    {
+      "code": "LEARN_DECISION_UNKNOWN",
+      "message": "No durable decision has that identifier.",
+      "next_action": "Read kdx review decisions.",
+      "severity": "error"
+    },
+    {
+      "code": "LEARN_DECISION_NOT_REVIEWED",
+      "message": "That decision is not an accepted reviewed action.",
+      "next_action": "Choose a decision whose action was accepted.",
+      "severity": "warning"
+    },
+    {
+      "code": "LEARN_TARGET_REFUSED",
+      "message": "That target is not on the allowlisted learning targets.",
+      "next_action": "Propose against editorial.guidance.",
+      "severity": "error"
+    },
+    {
+      "code": "LEARN_AUTHORITY_WIDENING",
+      "message": "The guidance text would widen authority, which learning may never do.",
+      "next_action": "Reword the guidance to preserve or tighten authority.",
+      "severity": "error"
+    },
+    {
+      "code": "LEARN_GUIDANCE_FULL",
+      "message": "The guidance bound is already reached.",
+      "next_action": "Retire a guidance entry through Review first.",
+      "severity": "warning"
+    },
+    {
+      "code": "LEARN_HELD",
+      "message": "The learning change waits on a human decision.",
+      "next_action": "Decide the case with kdx decide.",
+      "severity": "review"
+    },
+    {
+      "code": "LEARN_FIXTURE_STALE",
+      "message": "A replay fixture no longer matches the durable decision ledger.",
+      "next_action": "Re-propose from current decisions.",
+      "severity": "warning"
+    },
+    {
+      "code": "LEARN_UNDECIDED",
+      "message": "Activation was attempted with no approve recorded on the case.",
+      "next_action": "Decide the case first.",
+      "severity": "warning"
+    },
+    {
+      "code": "LEARN_PLAN_REQUIRED",
+      "message": "The zero-write preview ran; the exact plan id is required to apply.",
+      "next_action": "Re-run with the printed plan id and --confirmed.",
+      "severity": "info"
+    },
+    {
+      "code": "LEARN_PLAN_STALE",
+      "message": "That plan id no longer matches the live editorial state.",
+      "next_action": "Run the preview again.",
+      "severity": "warning"
+    },
+    {
+      "code": "LEARN_UNCONFIRMED",
+      "message": "Guarded activation needs explicit confirmation.",
+      "next_action": "Re-run with --confirmed.",
+      "severity": "warning"
+    },
+    {
+      "code": "LEARN_ACTIVATED",
+      "message": "Guidance was written into the editorial contract and the case applied.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "LEARN_ALREADY_ACTIVATED",
+      "message": "This change is already activated; nothing was written.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "LEARN_REJECTED",
+      "message": "A human rejected the learning change on its Review case.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "LEARN_UNDO_RESTORED",
+      "message": "The previous editorial bytes were restored as compensation.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "LEARN_UNDO_CONFLICT",
+      "message": "The editorial bytes changed since activation; nothing was written.",
+      "next_action": "Decide the change again against the new state.",
+      "severity": "warning"
+    },
+    {
+      "code": "LEARN_CHANGE_UNKNOWN",
+      "message": "No learning change carries that id.",
+      "next_action": "List the changes and use one of their ids.",
+      "severity": "error"
+    },
+    {
+      "code": "LEARN_RECORD_INVALID",
+      "message": "A learning record breaks its pinned schema.",
+      "next_action": "Report it: the learning ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "LEARN_EMPTY",
+      "message": "No guidance is in force and no learning change is on record.",
+      "next_action": "Propose a change from reviewed decisions.",
+      "severity": "info"
+    },
+    {
+      "code": "LEARN_NOT_ACTIVATED",
+      "message": "That change is not activated, so there is nothing to undo.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "RSRCH_READY",
+      "message": "The research layer is loaded and its contract is readable.",
+      "next_action": "Intake a research package.",
+      "severity": "info"
+    },
+    {
+      "code": "RSRCH_EMPTY",
+      "message": "No research package is on record.",
+      "next_action": "Intake a research package.",
+      "severity": "info"
+    },
+    {
+      "code": "RSRCH_LISTED",
+      "message": "The research packages on record and their states.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "RSRCH_INTAKE",
+      "message": "A research package was verified against captured originals and recorded as context.",
+      "next_action": "Use its verified anchors in a proposal.",
+      "severity": "success"
+    },
+    {
+      "code": "RSRCH_DUPLICATE",
+      "message": "That research package is already on record.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "RSRCH_CONTEXT_ONLY",
+      "message": "The package is context: it changed no knowledge.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "RSRCH_NO_SOURCES",
+      "message": "The research package names no captured source at all.",
+      "next_action": "Name the captured originals it consulted.",
+      "severity": "error"
+    },
+    {
+      "code": "RSRCH_SOURCE_UNKNOWN",
+      "message": "A named source is not in the durable source ledger.",
+      "next_action": "Capture the source first, or name the right source id.",
+      "severity": "error"
+    },
+    {
+      "code": "RSRCH_ANCHOR_UNVERIFIED",
+      "message": "An anchor does not appear verbatim in the source it cites.",
+      "next_action": "Quote the captured original exactly, or drop the claim.",
+      "severity": "error"
+    },
+    {
+      "code": "RSRCH_NO_CLAIMS",
+      "message": "The research package makes no claim: context with nothing to support.",
+      "next_action": "Intake claims when the report makes them.",
+      "severity": "warning"
+    },
+    {
+      "code": "RSRCH_BODY_MISSING",
+      "message": "The research package carries no report body.",
+      "next_action": "Include the generated report.",
+      "severity": "error"
+    },
+    {
+      "code": "RSRCH_MODEL_UNNAMED",
+      "message": "The generating model is not named: provenance is thin.",
+      "next_action": "Name the model and version.",
+      "severity": "warning"
+    },
+    {
+      "code": "RSRCH_PACKAGE_INVALID",
+      "message": "The research package does not answer its pinned schema.",
+      "next_action": "Fix the package against contracts/schemas/package.schema.json and submit it again.",
+      "severity": "error"
+    },
+    {
+      "code": "RSRCH_PACKAGE_UNKNOWN",
+      "message": "No research package has that id.",
+      "next_action": "Read kdx research packages.",
+      "severity": "error"
+    },
+    {
+      "code": "RSRCH_VERIFIED",
+      "message": "Every anchor still verifies against the captured bytes.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "RSRCH_ANCHOR_STALE",
+      "message": "A captured source changed and an anchor no longer verifies.",
+      "next_action": "Re-capture the source, then verify again.",
+      "severity": "warning"
+    },
+    {
+      "code": "RSRCH_CLAIM_UNVERIFIED",
+      "message": "This claim has no verified anchor.",
+      "next_action": "Quote a captured original exactly.",
+      "severity": "warning"
+    },
+    {
+      "code": "RSRCH_LIMIT_EXCEEDED",
+      "message": "The research package exceeds a pinned bound.",
+      "next_action": "Split the package or trim it to the bound.",
+      "severity": "warning"
+    },
+    {
+      "code": "RSRCH_RECORD_INVALID",
+      "message": "A research record breaks its pinned schema.",
+      "next_action": "Report it: the research ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "GARD_READY",
+      "message": "The gardening layer is loaded and its contract is readable.",
+      "next_action": "Run kdx garden plan.",
+      "severity": "info"
+    },
+    {
+      "code": "GARD_EMPTY",
+      "message": "Nothing in the knowledge layer needs gardening.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "GARD_PLANNED",
+      "message": "A delta-driven garden plan was computed and recorded.",
+      "next_action": "Propose its children, or read its findings.",
+      "severity": "success"
+    },
+    {
+      "code": "GARD_QUEUED",
+      "message": "The plan's operations were opened as independent Review children.",
+      "next_action": "Decide each child on its own revision.",
+      "severity": "success"
+    },
+    {
+      "code": "GARD_APPLIED",
+      "message": "A decided child was applied through the transaction spine.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "GARD_REPLAYED",
+      "message": "That child was already applied; the original receipt stands.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "GARD_HELD",
+      "message": "A child has no decision yet, so nothing was applied for it.",
+      "next_action": "Decide the child with kdx decide.",
+      "severity": "review"
+    },
+    {
+      "code": "GARD_ORPHAN_FOUND",
+      "message": "A note connects to nothing and declares no lineage.",
+      "next_action": "Gardening reported it; a human decides the connection.",
+      "severity": "info"
+    },
+    {
+      "code": "GARD_DUPLICATE_LINK",
+      "message": "That link already exists, so it was not proposed again.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "GARD_CYCLE_HELD",
+      "message": "The link would close a cycle, so it is held rather than applied.",
+      "next_action": "Decide the lineage by hand.",
+      "severity": "warning"
+    },
+    {
+      "code": "GARD_LINEAGE_UNRESOLVED",
+      "message": "Declared lineage names a note that does not exist.",
+      "next_action": "Repair the declaration or retire the note.",
+      "severity": "warning"
+    },
+    {
+      "code": "GARD_EMPTY_SYNTHESIS",
+      "message": "A synthesis section has no content.",
+      "next_action": "A human writes it; the kit never does.",
+      "severity": "warning"
+    },
+    {
+      "code": "GARD_SYNTHESIS_PROTECTED",
+      "message": "Human synthesis is never authored or revised by gardening.",
+      "next_action": "None.",
+      "severity": "warning"
+    },
+    {
+      "code": "GARD_SOURCES_REQUIRED",
+      "message": "A garden operation names no source, or no reason.",
+      "next_action": "Name the source and the reason for the link.",
+      "severity": "error"
+    },
+    {
+      "code": "GARD_TARGET_REFUSED",
+      "message": "A garden operation targets something outside the knowledge layer.",
+      "next_action": "Garden inside the knowledge layer.",
+      "severity": "error"
+    },
+    {
+      "code": "GARD_LIMIT_EXCEEDED",
+      "message": "The garden plan exceeds a pinned bound.",
+      "next_action": "Garden a smaller delta.",
+      "severity": "warning"
+    },
+    {
+      "code": "GARD_PLAN_UNKNOWN",
+      "message": "No garden plan has that id.",
+      "next_action": "Run kdx garden plan.",
+      "severity": "error"
+    },
+    {
+      "code": "GARD_STALE",
+      "message": "The knowledge layer moved since the plan was computed.",
+      "next_action": "Plan again.",
+      "severity": "warning"
+    },
+    {
+      "code": "GARD_RECORD_INVALID",
+      "message": "A gardening record breaks its pinned schema.",
+      "next_action": "Report it: the garden ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "INTX_READY",
+      "message": "The interchange layer is loaded and its contract is readable.",
+      "next_action": "Run kdx interchange.",
+      "severity": "info"
+    },
+    {
+      "code": "INTX_EMPTY",
+      "message": "There is no knowledge to export.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "INTX_PREVIEW",
+      "message": "A zero-write export preview was computed and identified.",
+      "next_action": "Present the plan id to write it.",
+      "severity": "success"
+    },
+    {
+      "code": "INTX_EXPORTED",
+      "message": "The bundle was written outside the vault and recorded.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "INTX_REPLAYED",
+      "message": "That export was already written; the original record stands.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "INTX_HELD",
+      "message": "The export is waiting: nothing was written.",
+      "next_action": "Present the plan id, or plan again.",
+      "severity": "review"
+    },
+    {
+      "code": "INTX_KIND_UNKNOWN",
+      "message": "That export kind is not one the interchange contract publishes.",
+      "next_action": "Use one of the kinds in contracts/interchange.json.",
+      "severity": "error"
+    },
+    {
+      "code": "INTX_DESTINATION_REQUIRED",
+      "message": "No export destination was named.",
+      "next_action": "Name a destination outside the vault.",
+      "severity": "error"
+    },
+    {
+      "code": "INTX_DESTINATION_INSIDE",
+      "message": "The destination is inside the vault; interchange writes only outside it.",
+      "next_action": "Choose a destination outside the vault.",
+      "severity": "error"
+    },
+    {
+      "code": "INTX_DESTINATION_UNWRITABLE",
+      "message": "The export destination could not be written.",
+      "next_action": "Check the destination's permissions.",
+      "severity": "error"
+    },
+    {
+      "code": "INTX_PLAN_UNKNOWN",
+      "message": "No export preview carries that plan id.",
+      "next_action": "Run the preview again.",
+      "severity": "error"
+    },
+    {
+      "code": "INTX_STALE",
+      "message": "The knowledge layer moved between the export preview and the write.",
+      "next_action": "Preview again.",
+      "severity": "warning"
+    },
+    {
+      "code": "INTX_LIMIT_EXCEEDED",
+      "message": "The export exceeds a pinned bound.",
+      "next_action": "Export a smaller set.",
+      "severity": "warning"
+    },
+    {
+      "code": "INTX_RECORD_INVALID",
+      "message": "An export record breaks its pinned schema.",
+      "next_action": "Report it: the export ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "INTX_REDACTED",
+      "message": "The support document carries counts and codes only: no bodies, no paths, no secrets.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "AUTO_READY",
+      "message": "The automation posture is readable.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "AUTO_EMPTY",
+      "message": "No automation schedule is declared.",
+      "next_action": "Declare one with kdx automation declare.",
+      "severity": "info"
+    },
+    {
+      "code": "AUTO_DECLARED",
+      "message": "An automation schedule was declared and recorded.",
+      "next_action": "The host runs it; the vault never does.",
+      "severity": "success"
+    },
+    {
+      "code": "AUTO_REPLAYED",
+      "message": "The same declaration or the same run id is already on record.",
+      "next_action": "None: the retry is idempotent.",
+      "severity": "success"
+    },
+    {
+      "code": "AUTO_RETIRED",
+      "message": "An automation schedule was retired; nothing was deleted.",
+      "next_action": "Re-declare it to resume.",
+      "severity": "success"
+    },
+    {
+      "code": "AUTO_RECORDED",
+      "message": "A host-reported run was recorded as durable evidence.",
+      "next_action": "None.",
+      "severity": "success"
+    },
+    {
+      "code": "AUTO_DUE",
+      "message": "At least one automation schedule is due now.",
+      "next_action": "The host runs the named ladder.",
+      "severity": "info"
+    },
+    {
+      "code": "AUTO_NOT_DUE",
+      "message": "No automation schedule is due.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "AUTO_HELD",
+      "message": "Automation needs human attention before it continues.",
+      "next_action": "Clear the Review case that holds it.",
+      "severity": "review"
+    },
+    {
+      "code": "AUTO_BLOCKED_HOLD",
+      "message": "The preflight verdict is blocked, so nothing is due.",
+      "next_action": "Resolve the block: kdx recover, then kdx doctor.",
+      "severity": "review"
+    },
+    {
+      "code": "AUTO_LIMIT_EXCEEDED",
+      "message": "A schedule exceeded its daily run bound and paused.",
+      "next_action": "Re-declare it with a deliberate bound.",
+      "severity": "warning"
+    },
+    {
+      "code": "AUTO_PAUSED",
+      "message": "The schedule is paused and refuses work until it is re-declared.",
+      "next_action": "Re-declare it, or retire it.",
+      "severity": "warning"
+    },
+    {
+      "code": "AUTO_NAME_TAKEN",
+      "message": "An active schedule already holds that name with a different shape.",
+      "next_action": "Retire it first, or choose another name.",
+      "severity": "error"
+    },
+    {
+      "code": "AUTO_NAME_INVALID",
+      "message": "The schedule name breaks the declared pattern.",
+      "next_action": "Use lowercase letters, digits, underscore, or dash.",
+      "severity": "error"
+    },
+    {
+      "code": "AUTO_CADENCE_INVALID",
+      "message": "The cadence is not one the contract declares.",
+      "next_action": "Use interval, on_change, or manual.",
+      "severity": "error"
+    },
+    {
+      "code": "AUTO_INTERVAL_REQUIRED",
+      "message": "An interval cadence needs a positive interval.",
+      "next_action": "Name interval_seconds in seconds.",
+      "severity": "error"
+    },
+    {
+      "code": "AUTO_TASK_UNDECLARED",
+      "message": "The task is not one the contract declares.",
+      "next_action": "Choose a task from contracts/automation.json.",
+      "severity": "error"
+    },
+    {
+      "code": "AUTO_BAND_UNKNOWN",
+      "message": "An exit code is not a published band.",
+      "next_action": "Read the published bands in contracts/exit_bands.json.",
+      "severity": "error"
+    },
+    {
+      "code": "AUTO_SCHEDULE_UNKNOWN",
+      "message": "No automation schedule has that name or id.",
+      "next_action": "List schedules with kdx automation schedules.",
+      "severity": "error"
+    },
+    {
+      "code": "AUTO_RECORD_INVALID",
+      "message": "An automation record breaks its pinned schema.",
+      "next_action": "Report it: the automation ledger is a contract failure.",
+      "severity": "error"
+    },
+    {
+      "code": "AUTO_STALE",
+      "message": "A schedule's last recorded run is far past its own interval.",
+      "next_action": "Run the ladder, or retire the schedule.",
+      "severity": "warning"
+    },
+    {
+      "code": "RETR_FOUND",
+      "message": "Notes matched the query.",
+      "next_action": "Read the best match with kdx kb read PATH.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_NO_MATCH",
+      "message": "No note matched the query.",
+      "next_action": "Try other words, or kdx kb map to see what exists.",
+      "severity": "info"
+    },
+    {
+      "code": "RETR_QUERY_EMPTY",
+      "message": "The query holds no searchable word.",
+      "next_action": "Give at least one word.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_READ",
+      "message": "The note was read.",
+      "next_action": "Cite it by path, hash and line.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_MAPPED",
+      "message": "The layer map was produced.",
+      "next_action": "Read a note with kdx kb read PATH.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_RELATED",
+      "message": "Links, backlinks and shared tags were found.",
+      "next_action": "Follow a link with kdx kb read PATH.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_NOTE_UNKNOWN",
+      "message": "No readable note has that path.",
+      "next_action": "Find the path with kdx kb find or kdx kb map.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_SECTION_UNKNOWN",
+      "message": "The note has no heading by that name.",
+      "next_action": "Use a heading from the outline in the answer.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_LAYER_UNKNOWN",
+      "message": "That layer is not searchable.",
+      "next_action": "Use a layer named in contracts/retrieval.json.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_BLOCKED",
+      "message": "Access policy refuses this path.",
+      "next_action": "Choose a path the policy allows.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_SUBMITTED",
+      "message": "The agent note was captured and registered.",
+      "next_action": "A human or the gate handles it as captured material.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_SUBMIT_DUPLICATE",
+      "message": "That note was already submitted.",
+      "next_action": "Nothing to do.",
+      "severity": "info"
+    },
+    {
+      "code": "RETR_SUBMIT_INVALID",
+      "message": "The submission is not valid.",
+      "next_action": "Give an agent id, a title, a body and a published kind.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_SUBMIT_TOO_LARGE",
+      "message": "The submission is larger than the published bound.",
+      "next_action": "Split it into smaller notes.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_SUBMIT_QUOTA",
+      "message": "This agent already has as many notes waiting as the published quota allows.",
+      "next_action": "Wait until the waiting notes are processed, then submit again.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_AGENT_INVALID",
+      "message": "The agent id is not a plain name.",
+      "next_action": "Use letters, digits, dash, underscore and dot.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_SEMANTIC_UNAVAILABLE",
+      "message": "Vector search was asked for but no embedder answered; lexical ranking was used.",
+      "next_action": "Configure modules.retrieval.embedder_command, or ignore.",
+      "severity": "warning"
+    },
+    {
+      "code": "RETR_SEMANTIC_PARTIAL",
+      "message": "Only some notes have vectors yet, so the semantic part of the ranking covers those alone.",
+      "next_action": "Run kdx kb embed --apply to fill the rest.",
+      "severity": "info"
+    },
+    {
+      "code": "RETR_EMBED_PLAN",
+      "message": "This is what an embedding run would do; nothing was sent to a model.",
+      "next_action": "Run kdx kb embed --apply to do it.",
+      "severity": "info"
+    },
+    {
+      "code": "RETR_EMBED_DONE",
+      "message": "The vector store was filled for the notes asked for.",
+      "next_action": "Search with kdx kb find QUERY --semantic.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_RERANK_UNAVAILABLE",
+      "message": "Reranking was asked for but no reranker answered; the earlier ranking stands.",
+      "next_action": "Configure modules.retrieval.reranker_command, or ignore.",
+      "severity": "warning"
+    },
+    {
+      "code": "RETR_MODEL_BUSY",
+      "message": "Another process is using the models, so this answer is lexical only.",
+      "next_action": "Try again in a moment; kdx kb models shows the lock.",
+      "severity": "warning"
+    },
+    {
+      "code": "RETR_MODELS",
+      "message": "This is the state of the embedder and the reranker.",
+      "next_action": "Run kdx kb models --probe to call each model once.",
+      "severity": "info"
+    },
+    {
+      "code": "RETR_NOTED",
+      "message": "The note was written to the agent's own notebook and registered: it is kept, searchable and labelled, and asks nobody for a decision.",
+      "next_action": "Find it again with kb find; promote it with kb promote when it should become knowledge.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_NOTE_DUPLICATE",
+      "message": "The same text is already in this agent's notebook.",
+      "next_action": "None: the existing note answers.",
+      "severity": "info"
+    },
+    {
+      "code": "RETR_NOTEBOOK_QUOTA",
+      "message": "This agent's notebook already holds as many notes or bytes as the published quota allows.",
+      "next_action": "Promote what matters; the notebook is append-only, so ask a person to retire old notes.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_NOTEBOOK_FALLBACK",
+      "message": "The knowledge layer found too little, so notes from the agents' notebooks were appended: they are unreviewed AI notes (bronze).",
+      "next_action": "Say so when you rely on a notebook hit; promote it if it proves right.",
+      "severity": "info"
+    },
+    {
+      "code": "RETR_PROMOTED",
+      "message": "The notebook note was handed in as an ordinary submission and now waits for the gate and Review.",
+      "next_action": "Run the pipeline; a person (or the machine reviewer, at most silver) decides.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_PROMOTE_INVALID",
+      "message": "The path is not a note in the caller's own notebook.",
+      "next_action": "Name a note under raw/notebook/<your agent>/.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_RETIRED",
+      "message": "The notebook note was retired: its bytes are kept as a tombstone and a durable record says who, when and why.",
+      "next_action": "None; the note no longer appears in searches.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_RETIRE_INVALID",
+      "message": "The path is not a live, unchanged note in the caller's own notebook, or no reason was given.",
+      "next_action": "Name a note under raw/notebook/<your agent>/ and say why it goes.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_CONTEXT",
+      "message": "A token-budgeted context pack was built from the best sections.",
+      "next_action": "Use the pieces and cite their path and line; read a note for more.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_GUIDE",
+      "message": "The knowledge base usage guide was produced.",
+      "next_action": "Follow it: map, find, context, read, related; submit to contribute.",
+      "severity": "info"
+    },
+    {
+      "code": "CORPUS_FETCH_UNDECLARED",
+      "message": "No fetch command is declared for that corpus.",
+      "next_action": "Declare modules.corpus.sources.<name>.fetch in kdx.local.yml.",
+      "severity": "error"
+    },
+    {
+      "code": "CORPUS_FETCH_FAILED",
+      "message": "The declared fetch or check command failed.",
+      "next_action": "Run the command by hand and read its output.",
+      "severity": "error"
+    },
+    {
+      "code": "CORPUS_FETCH_UNSAFE",
+      "message": "The staging folder is not inside disposable state.",
+      "next_action": "Leave dest empty, or point it below var/.",
+      "severity": "error"
+    },
+    {
+      "code": "CORPUS_UPSTREAM_SAME",
+      "message": "Upstream has not changed since the last fetch; nothing was downloaded.",
+      "next_action": "None.",
+      "severity": "info"
+    },
+    {
+      "code": "RETR_DOCS",
+      "message": "The official documentation held was listed.",
+      "next_action": "Search one with kdx kb find QUERY --corpus NAME.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_CORPUS_UNKNOWN",
+      "message": "That is not a valid documentation (corpus) name.",
+      "next_action": "Use a name from kdx kb docs.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_HEALTHY",
+      "message": "Nothing about the documents is waiting for a human.",
+      "next_action": "Nothing to do.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_ATTENTION",
+      "message": "Something about the documents needs a human.",
+      "next_action": "Work through the items; each names the command that starts the fix.",
+      "severity": "warning"
+    },
+    {
+      "code": "BNDL_LISTED",
+      "message": "The parts of this vault that can be packed were listed.",
+      "next_action": "Pack some with kdx bundle pack OUT.zip --item ID.",
+      "severity": "success"
+    },
+    {
+      "code": "BNDL_PACKED",
+      "message": "The chosen parts were written to one bundle file.",
+      "next_action": "Carry the file to the other vault and run kdx bundle unpack.",
+      "severity": "success"
+    },
+    {
+      "code": "BNDL_CONTENTS",
+      "message": "The bundle's contents were listed.",
+      "next_action": "Plan an unpack with kdx bundle unpack FILE.",
+      "severity": "success"
+    },
+    {
+      "code": "BNDL_PLANNED",
+      "message": "An unpack was planned; nothing was written.",
+      "next_action": "Apply it with --apply PLAN_ID --actor NAME --actor-kind human.",
+      "severity": "info"
+    },
+    {
+      "code": "BNDL_APPLIED",
+      "message": "The new files and records were added to this vault.",
+      "next_action": "Run kdx kb health to see whether anything needs a person.",
+      "severity": "success"
+    },
+    {
+      "code": "BNDL_NOTHING_NEW",
+      "message": "Everything chosen is already here, identical.",
+      "next_action": "Nothing to do.",
+      "severity": "info"
+    },
+    {
+      "code": "BNDL_EMPTY",
+      "message": "There is nothing to pack for that choice.",
+      "next_action": "Run kdx bundle list and name an item that has files.",
+      "severity": "warning"
+    },
+    {
+      "code": "BNDL_ITEM_UNKNOWN",
+      "message": "That is not an item of this vault or bundle.",
+      "next_action": "Use an id from kdx bundle list or kdx bundle contents.",
+      "severity": "error"
+    },
+    {
+      "code": "BNDL_DESTINATION_INVALID",
+      "message": "The bundle file cannot be written there.",
+      "next_action": "Name a new .zip file outside the vault, in an existing folder.",
+      "severity": "error"
+    },
+    {
+      "code": "BNDL_BUNDLE_INVALID",
+      "message": "That file is not a usable bundle.",
+      "next_action": "Pack it again from the source vault.",
+      "severity": "error"
+    },
+    {
+      "code": "BNDL_VERIFY_FAILED",
+      "message": "A member of the bundle does not match its recorded hash.",
+      "next_action": "The file is damaged or altered; pack it again and carry it over.",
+      "severity": "error"
+    },
+    {
+      "code": "BNDL_CONFLICT",
+      "message": "Some files here already exist with other content; nothing was overwritten.",
+      "next_action": "Look at the clashes, then use --skip-clashes to add only the rest.",
+      "severity": "review"
+    },
+    {
+      "code": "BNDL_HUMAN_REQUIRED",
+      "message": "Only a named human may unpack a bundle.",
+      "next_action": "Add --actor NAME --actor-kind human.",
+      "severity": "error"
+    },
+    {
+      "code": "BNDL_PLAN_UNKNOWN",
+      "message": "That plan id does not match what unpacking would do now.",
+      "next_action": "Plan again and use the new plan id.",
+      "severity": "error"
+    },
+    {
+      "code": "BNDL_LIMIT_EXCEEDED",
+      "message": "The bundle is larger than the contract allows.",
+      "next_action": "Pack fewer items.",
+      "severity": "error"
+    },
+    {
+      "code": "BNDL_RECORD_INVALID",
+      "message": "A record in the bundle does not answer to the pinned schema.",
+      "next_action": "Pack it again from a healthy vault; nothing was written.",
+      "severity": "error"
+    },
+    {
+      "code": "BNDL_AUTHOR_INVALID",
+      "message": "A shared bundle needs an author name made of letters, digits, dashes or underscores.",
+      "next_action": "Add --author NAME.",
+      "severity": "error"
+    },
+    {
+      "code": "BNDL_TRUST_UNKNOWN",
+      "message": "That trust choice does not apply to this bundle.",
+      "next_action": "For a shared bundle use --trust review, bronze or silver; a copy bundle takes none.",
+      "severity": "error"
+    },
+    {
+      "code": "PROPOSER_IDLE",
+      "message": "Nothing for the proposer robot: no open work contract, or the proposer is set to agents.",
+      "next_action": "None; agents propose with kdx propose (spec 0047).",
+      "severity": "info"
+    },
+    {
+      "code": "PROPOSER_WAITING",
+      "message": "The open work contract waits for an agent until the robot's wait is over.",
+      "next_action": "Let an agent propose, or run kdx proposals robot to file it now.",
+      "severity": "info"
+    },
+    {
+      "code": "PROPOSER_READY",
+      "message": "The proposer robot may file the open work contract now.",
+      "next_action": "Wait for its next tick, or run kdx proposals robot.",
+      "severity": "info"
+    },
+    {
+      "code": "PROPOSER_NOT_ELIGIBLE",
+      "message": "The open work contract holds sources that are not agent submissions; the robot files only those.",
+      "next_action": "An agent or a person proposes: kdx assign current, then kdx propose.",
+      "severity": "review"
+    },
+    {
+      "code": "PROPOSER_FILED",
+      "message": "The model-free proposer robot filed the agent submissions verbatim as a proposal.",
+      "next_action": "A person checks the text in Review: kdx review list.",
+      "severity": "success"
+    }
+  ],
+  "schema_version": "1"
+}

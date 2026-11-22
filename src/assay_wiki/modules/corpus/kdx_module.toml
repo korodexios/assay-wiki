@@ -1,0 +1,12 @@
+[module]
+name = "corpus"
+description = "Refresh external documentation through declared versioned adapters, with fail-closed output validation."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+priority = 180
+depends_on = ["vault", "reasons", "selfcheck", "identity", "review", "trust"]
+requires_core = "==0.8.1"
+
+[metadata]
+author = "assay-wiki"
+spec = "specs/0027_corpus_refresh.md"

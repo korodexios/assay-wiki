@@ -1,0 +1,7 @@
+{
+  "folder": "data/bundles",
+  "id_prefix": "bd-",
+  "max_bytes": 4294967296,
+  "max_files": 50000,
+  "max_member_bytes": 134217728
+}

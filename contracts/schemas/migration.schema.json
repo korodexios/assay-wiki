@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "case_id": {
+      "pattern": "^rc-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "decision_id": {
+      "pattern": "^dc-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "from_language": {
+      "pattern": "^[a-z]{2}$",
+      "type": "string"
+    },
+    "migration_id": {
+      "pattern": "^ls-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "notes": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "plan_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    },
+    "to_language": {
+      "pattern": "^[a-z]{2}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "migration_id",
+    "plan_id",
+    "from_language",
+    "to_language",
+    "case_id",
+    "decision_id",
+    "notes",
+    "actor",
+    "stamps"
+  ],
+  "title": "language migration",
+  "type": "object"
+}

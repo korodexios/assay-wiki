@@ -1,0 +1,143 @@
+{
+  "schema_version": "1",
+  "schedule_folder": "data/automation/schedules",
+  "tick_folder": "data/automation/ticks",
+  "state_folder": "var/automation",
+  "schedule_prefix": "sc-",
+  "tick_prefix": "tk-",
+  "task_prefix": "automation_",
+  "cadences": [
+    "interval",
+    "on_change",
+    "manual"
+  ],
+  "sources": [
+    "host",
+    "chassis"
+  ],
+  "tasks": [
+    {
+      "name": "preflight",
+      "commands": [
+        "kdx preflight"
+      ],
+      "mutates": false
+    },
+    {
+      "name": "sweep",
+      "commands": [
+        "kdx sweep"
+      ],
+      "mutates": false
+    },
+    {
+      "name": "index",
+      "commands": [
+        "kdx index rebuild"
+      ],
+      "mutates": false
+    }
+  ],
+  "default_max_runs_per_day": 24,
+  "stale_multiple": 3,
+  "triggers": [
+    {
+      "exit_code": 0,
+      "band": "DONE",
+      "next_action": "stop: the run completed and is receipted; read the receipt for what changed",
+      "commands": [
+        "kdx receipt show RECEIPT_ID"
+      ]
+    },
+    {
+      "exit_code": 10,
+      "band": "NO_WORK",
+      "next_action": "stop: nothing changed, zero model calls, zero memory calls, no state written",
+      "commands": []
+    },
+    {
+      "exit_code": 11,
+      "band": "WORK_REQUIRED",
+      "next_action": "take the frozen assignment the verdict issued, then submit a proposal against its fingerprint",
+      "commands": [
+        "kdx assign",
+        "kdx propose --file FILE"
+      ]
+    },
+    {
+      "exit_code": 12,
+      "band": "BLOCKED",
+      "next_action": "resolve the block before anything new starts; recovery is receipted",
+      "commands": [
+        "kdx recover",
+        "kdx doctor"
+      ]
+    },
+    {
+      "exit_code": 20,
+      "band": "VALIDATION_FAILED",
+      "next_action": "fix the payload or the contract; the knowledge base is unchanged",
+      "commands": [
+        "kdx contracts check"
+      ]
+    },
+    {
+      "exit_code": 21,
+      "band": "CONTRACT_DRIFT",
+      "next_action": "restore the pinned file or re-pin the bundle; the run is blocked until then",
+      "commands": [
+        "kdx contracts check",
+        "uv run make pin"
+      ]
+    },
+    {
+      "exit_code": 30,
+      "band": "HELD",
+      "next_action": "surface the case to a human: held is action_required, never done",
+      "commands": [
+        "kdx review"
+      ]
+    },
+    {
+      "exit_code": 31,
+      "band": "QUEUED",
+      "next_action": "a queued case is a terminal success for an agent turn; stop the turn",
+      "commands": [
+        "kdx review"
+      ]
+    },
+    {
+      "exit_code": 40,
+      "band": "STALE",
+      "next_action": "re-read the new state and decide again on the revision now shown",
+      "commands": [
+        "kdx review"
+      ]
+    },
+    {
+      "exit_code": 41,
+      "band": "CONFLICT",
+      "next_action": "show the human the changed state; never overwrite post-crash edits",
+      "commands": [
+        "kdx review",
+        "kdx txn show TXN_ID"
+      ]
+    },
+    {
+      "exit_code": 42,
+      "band": "UNDO_REFUSED",
+      "next_action": "undo through Review instead of compensation; newer content is preserved",
+      "commands": [
+        "kdx review"
+      ]
+    },
+    {
+      "exit_code": 50,
+      "band": "ENVIRONMENT",
+      "next_action": "stop: the environment or ledger is invalid; read the diagnostics",
+      "commands": [
+        "kdx doctor"
+      ]
+    }
+  ]
+}

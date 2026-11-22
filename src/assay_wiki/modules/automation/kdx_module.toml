@@ -1,0 +1,12 @@
+[module]
+name = "automation"
+description = "Automation: host-managed schedules, exit-band triggers, and durable run evidence; the vault never runs a command by itself."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+priority = 260
+depends_on = ["vault", "reasons", "selfcheck", "preflight", "sweep", "projections"]
+requires_core = "==0.8.1"
+
+[metadata]
+author = "assay-wiki"
+spec = "specs/0035_automation.md"

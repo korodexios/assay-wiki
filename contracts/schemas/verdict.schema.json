@@ -1,0 +1,75 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "pattern": "^rc-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "etag": {
+      "pattern": "^[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "invoker": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "model": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-z0-9._-]{1,63}$",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "rationale": {
+      "maxLength": 500,
+      "minLength": 1,
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "verdict": {
+      "enum": [
+        "accept",
+        "hold",
+        "reject"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "revision",
+    "etag",
+    "verdict",
+    "confidence",
+    "rationale",
+    "model",
+    "invoker"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki machine review verdict",
+  "type": "object"
+}

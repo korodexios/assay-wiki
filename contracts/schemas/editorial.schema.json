@@ -1,0 +1,49 @@
+{
+  "schema_version": "1",
+  "title": "assay-wiki editorial contract",
+  "type": "object",
+  "required": [
+    "canonical_language",
+    "profile",
+    "templates",
+    "guidance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "canonical_language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "guidance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "source_decision"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_decision": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

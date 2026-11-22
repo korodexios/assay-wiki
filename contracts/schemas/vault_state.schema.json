@@ -1,0 +1,54 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "kit_identity": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    },
+    "vault_version": {
+      "pattern": "^[0-9]{1,4}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "vault_version",
+    "kit_identity",
+    "stamps"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki vault state record",
+  "type": "object"
+}

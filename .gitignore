@@ -1,0 +1,68 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.venv/
+var/
+*.log
+.env
+.env.local
+kdx.local.*
+korodexios.local.*
+# disposable runtime state inside the vault
+data/staging/
+data/backups/
+data/cache/
+# derived views: rebuilt from durable records by kdx index rebuild, never a second authority
+data/projections/
+data/activity/
+# the user's real documentation copies: read by the system, never committed
+wiki/corpora/
+# agents' own notes: kept in the vault, never committed
+raw/notebook/
+raw/agents/
+data/sources/
+data/sources-retired/
+
+# Per-user console layout the daemon rewrites on every use (not knowledge, not a contract)
+data/ui/prefs-*.json
+
+# Named-user tokens (credentials)
+data/users.json
+data/users.json.lock
+
+# The chassis control-plane audit (who ran what, from which address): machine-local, grows on every call
+data/audit.jsonl
+# Live vault records: the durable state of this machine's vault, never part of the code.
+data/assignments/
+data/proposals/
+data/review/
+data/decisions/
+data/transactions/
+data/receipts/
+
+# Private working notes of this installation (handoff, audits, deployment): see dev/README.md
+dev/
+# Session and agent tooling of whoever works here
+.claude/
+.mcp.json
+
+# Everything a vault grows while it is used stays out of git. Only the empty skeleton
+# (the three layer roots, the vault marker and the knowledge-layer schema) is tracked.
+raw/*
+!raw/.gitkeep
+review/*
+!review/.gitkeep
+wiki/*
+!wiki/.gitkeep
+!wiki/SCHEMA.md
+data/*
+!data/.gitkeep
+!data/.assay-wiki.json
+!data/state.json

@@ -1,0 +1,16 @@
+{
+  "capture_folder": "raw/research",
+  "claim_prefix": "cl-",
+  "max_anchors_per_claim": 4,
+  "max_body_chars": 20000,
+  "max_claims": 24,
+  "max_excerpt_chars": 300,
+  "max_sources": 12,
+  "max_title_chars": 120,
+  "min_excerpt_chars": 12,
+  "model_name_pattern": "^[a-z0-9][a-z0-9._-]{0,39}$",
+  "package_folder": "data/research/packages",
+  "package_prefix": "rp-",
+  "schema_version": "1",
+  "state_folder": "var/research"
+}

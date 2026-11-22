@@ -1,0 +1,83 @@
+{
+  "schema_version": "1",
+  "intents": ["read", "index", "model", "advise", "propose", "apply", "create"],
+  "modes": ["managed", "human", "read_only"],
+  "protections": ["no_read", "protected_tags", "human_synthesis"],
+  "write_intents": ["propose", "apply", "create"],
+  "read_intents": ["read", "index", "model", "advise"],
+  "protected_tags": ["no-ai-revision", "attested-corpus"],
+  "human_synthesis_tags": ["human-synthesis"],
+  "collections": [
+    {
+      "name": "raw",
+      "prefix": "raw/",
+      "mode": "managed",
+      "intents": ["read", "index", "model", "advise", "propose"],
+      "protections": []
+    },
+    {
+      "name": "raw_quarantine",
+      "prefix": "raw/quarantine/",
+      "mode": "managed",
+      "intents": ["read", "index"],
+      "protections": ["no_read"]
+    },
+    {
+      "name": "review",
+      "prefix": "review/",
+      "mode": "human",
+      "intents": ["read", "index", "advise", "propose", "apply", "create"],
+      "protections": []
+    },
+    {
+      "name": "wiki",
+      "prefix": "wiki/",
+      "mode": "managed",
+      "intents": ["read", "index", "model", "advise", "propose", "apply", "create"],
+      "protections": ["protected_tags", "human_synthesis"]
+    },
+    {
+      "name": "projections",
+      "prefix": "data/projections/",
+      "mode": "managed",
+      "intents": ["read", "index"],
+      "protections": []
+    },
+    {
+      "name": "activity",
+      "prefix": "data/activity/",
+      "mode": "managed",
+      "intents": ["read", "index"],
+      "protections": []
+    },
+    {
+      "name": "ledger",
+      "prefix": "data/",
+      "mode": "read_only",
+      "intents": ["read", "index"],
+      "protections": []
+    },
+    {
+      "name": "contracts",
+      "prefix": "contracts/",
+      "mode": "read_only",
+      "intents": ["read", "index"],
+      "protections": []
+    },
+    {
+      "name": "specs",
+      "prefix": "specs/",
+      "mode": "read_only",
+      "intents": ["read", "index"],
+      "protections": []
+    },
+    {
+      "name": "tests",
+      "prefix": "tests/",
+      "mode": "read_only",
+      "intents": ["read", "index"],
+      "protections": []
+    }
+  ]
+}
+

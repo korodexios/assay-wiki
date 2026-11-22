@@ -1,0 +1,70 @@
+{
+  "adapters": [
+    {
+      "extensions": [
+        ".md",
+        ".markdown"
+      ],
+      "frontmatter": false,
+      "markers": [
+        "## ",
+        "```"
+      ],
+      "probes": {
+        "fenced_code": 1,
+        "heading_sections": 2,
+        "tables": 1
+      },
+      "transformations": [
+        "normalize_heading_spacing",
+        "unwrap_callouts"
+      ],
+      "type": "korodexios-docs",
+      "version": "1"
+    },
+    {
+      "extensions": [
+        ".md"
+      ],
+      "frontmatter": true,
+      "markers": [
+        "[["
+      ],
+      "probes": {
+        "frontmatter": 1,
+        "tags": 1,
+        "wikilinks": 1
+      },
+      "transformations": [
+        "strip_frontmatter",
+        "wikilinks_to_links"
+      ],
+      "type": "obsidian-vault",
+      "version": "1"
+    },
+    {
+      "extensions": [
+        ".md",
+        ".markdown",
+        ".txt"
+      ],
+      "frontmatter": false,
+      "markers": [],
+      "probes": {
+        "plain_paragraphs": 1
+      },
+      "transformations": [
+        "normalize_heading_spacing"
+      ],
+      "type": "plain-markdown",
+      "version": "1"
+    }
+  ],
+  "corpus_folder": "data/corpora",
+  "corpus_id_prefix": "cp-",
+  "max_files": 2000,
+  "min_score": 2,
+  "plan_folder": "var/corpora/plans",
+  "refresh_id_prefix": "rf-",
+  "schema_version": "1"
+}

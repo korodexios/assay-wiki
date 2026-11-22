@@ -1,0 +1,186 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "adapter": {
+      "maxLength": 60,
+      "minLength": 1,
+      "type": "string"
+    },
+    "adapter_version": {
+      "maxLength": 16,
+      "minLength": 1,
+      "type": "string"
+    },
+    "chosen_by": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "classification": {
+      "additionalProperties": false,
+      "properties": {
+        "runner_up": {
+          "maxLength": 60,
+          "type": "string"
+        },
+        "runner_up_score": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "score": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "signals": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "adapter": {
+                "maxLength": 60,
+                "minLength": 1,
+                "type": "string"
+              },
+              "signal": {
+                "maxLength": 40,
+                "minLength": 1,
+                "type": "string"
+              },
+              "value": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "signal",
+              "adapter",
+              "value"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "type": {
+          "maxLength": 60,
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "score",
+        "runner_up",
+        "signals"
+      ],
+      "type": "object"
+    },
+    "corpus_id": {
+      "pattern": "^cp-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "files": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "body_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "external_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "file_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "locator": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "path": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_id": {
+            "pattern": "^src-[0-9a-f]{16}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "locator",
+          "source_id",
+          "file_hash",
+          "body_hash"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "name": {
+      "pattern": "^[a-z][a-z0-9_-]{1,39}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "source_root": {
+      "maxLength": 500,
+      "minLength": 1,
+      "type": "string"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    },
+    "type": {
+      "maxLength": 60,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "corpus_id",
+    "name",
+    "source_root",
+    "type",
+    "adapter",
+    "adapter_version",
+    "classification",
+    "files",
+    "actor",
+    "stamps"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki corpus registration",
+  "type": "object"
+}

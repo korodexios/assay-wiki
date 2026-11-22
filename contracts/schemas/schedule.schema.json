@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "assay-wiki automation schedule",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "schedule_id",
+    "name",
+    "cadence",
+    "interval_seconds",
+    "task",
+    "commands",
+    "max_runs_per_day",
+    "stop_on",
+    "state",
+    "actor",
+    "declared_at",
+    "stamps"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "schedule_id": {
+      "type": "string",
+      "pattern": "^sc-[0-9a-f]{16}$"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+    },
+    "cadence": {
+      "type": "string",
+      "enum": [
+        "interval",
+        "on_change",
+        "manual"
+      ]
+    },
+    "interval_seconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "task": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}$"
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    },
+    "max_runs_per_day": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "stop_on": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      }
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused",
+        "retired"
+      ]
+    },
+    "actor": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "stamps": {
+      "type": "object",
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "properties": {
+        "kit": {
+          "type": "string"
+        },
+        "schema": {
+          "type": "string"
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "policy": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "declared_at": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

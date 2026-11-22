@@ -1,0 +1,161 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index ec0a99b..48f30a6 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -12,6 +12,11 @@ history lives in [docs/ROADMAP.md](docs/ROADMAP.md).
+ 
+ ### Added
+ 
++- **`contributor` role and `IpcRoute(role=...)`**: a role between `viewer` and `operator` that may
++  call only the module routes which name it (`IpcRoute(role="contributor")`), never run a command
++  or a job. A module gets a drop-box for an agent or a service that may add material but not
++  operate the system; a route without `role` keeps today's rule (viewer reads, operator writes).
++
+ - **`korodexios_core.kernel.txn`** and **`kdx txn list|show|recover|undo`**: a reusable
+   phase-checkpointed file transaction (`prepared` -> `backed_up` -> `applied` -> `committed` ->
+   `finalized`) with a crash-safe journal, backups, recovery that finishes or compensates, and
+diff --git a/docs/CLI_REFERENCE.md b/docs/CLI_REFERENCE.md
+index b9f8e0f..f53b418 100644
+--- a/docs/CLI_REFERENCE.md
++++ b/docs/CLI_REFERENCE.md
+@@ -523,6 +523,7 @@ kdx audit --user jana --action rpc --json
+ | Role | May |
+ | --- | --- |
+ | `viewer` | status, logs, configuration, events, jobs - read only |
++| `contributor` | also call module routes that declare `role="contributor"` (a drop-box); runs no command |
+ | `operator` | also run module commands, in the foreground or as jobs |
+ | `admin` | also commands marked `danger`, reload, stop, the audit log in the GUI |
+ 
+diff --git a/src/korodexios_core/kernel/ipc.py b/src/korodexios_core/kernel/ipc.py
+index 5fab07e..e51a54d 100644
+--- a/src/korodexios_core/kernel/ipc.py
++++ b/src/korodexios_core/kernel/ipc.py
+@@ -39,7 +39,7 @@ from ..version import CORE_API_VERSION
+ from .audit import AuditLog
+ from .instance_lock import pid_alive
+ from .jobs import JobLimitError
+-from .users import OWNER_NAME, Caller, UserStore, acting_as
++from .users import OWNER_NAME, ROLES, Caller, UserStore, acting_as
+ 
+ DISCOVERY_NAME = "chassis.ipc"
+ TOKEN_HEADER = "X-Kdx-Token"
+@@ -219,8 +219,16 @@ class IpcRoute:
+     module: str = ""
+     summary: str = ""
+     content_type: str = CONTENT_JSON
++    role: str = ""
++    """The least role allowed to call the route; empty: viewer for reads, operator for writes."""
+ 
+     def __post_init__(self) -> None:
++        if self.role and self.role not in ROLES:
++            raise IpcError(
++                f"route {self.path!r} asks for role {self.role!r}, which is not one of "
++                f"{', '.join(ROLES)}",
++                hint="Leave role empty for the default, or name an existing role.",
++            )
+         raw = str(self.path)
+         illegal = ROUTE_PATH_UNSAFE.search(raw)
+         if illegal is not None:
+@@ -265,6 +273,7 @@ class IpcRoute:
+             "module": self.module,
+             "summary": self.summary,
+             "content_type": self.content_type,
++            "role": self.role,
+         }
+ 
+     def declared_content_type(self) -> str:
+@@ -1100,7 +1109,7 @@ class _ControlHandler(BaseHTTPRequestHandler):
+             return
+         if route.auth:
+             # A read needs a viewer; a module route that accepts a write needs an operator.
+-            required = "viewer" if method in ("GET", "HEAD") else "operator"
++            required = route.role or ("viewer" if method in ("GET", "HEAD") else "operator")
+             if caller is None or not caller.allows(required):
+                 self._refuse(ipc, route.path, caller, required)
+                 return
+diff --git a/src/korodexios_core/kernel/users.py b/src/korodexios_core/kernel/users.py
+index 361008f..05bba12 100644
+--- a/src/korodexios_core/kernel/users.py
++++ b/src/korodexios_core/kernel/users.py
+@@ -6,9 +6,12 @@ that store: users live in '<durable_dir>/users.json', each with a role and the S
+ a token that is shown exactly once, when it is minted. The file never holds a token in
+ clear, so a copy of it lets no one in; it is restricted to its owner all the same.
+ 
+-Roles are ordered - ``viewer`` < ``operator`` < ``admin``:
++Roles are ordered - ``viewer`` < ``contributor`` < ``operator`` < ``admin``:
+ 
+ - viewer: status, logs, configuration, events, jobs - reading only;
++- contributor: also calls the module routes that declare themselves open to contributors
++  (``IpcRoute(role="contributor")``) - a drop-box for an agent or a service that may add
++  material but never runs a command;
+ - operator: also runs module commands, in the foreground or as jobs;
+ - admin: also runs commands marked 'danger', reloads, stops the daemon.
+ 
+@@ -38,7 +41,7 @@ from typing import Any, Final
+ from .. import jsonio
+ from ..fsio import atomic_write_text
+ 
+-ROLES: Final[tuple[str, ...]] = ("viewer", "operator", "admin")
++ROLES: Final[tuple[str, ...]] = ("viewer", "contributor", "operator", "admin")
+ """Every role, weakest first; a role holds every right of the roles before it."""
+ 
+ OWNER_NAME: Final[str] = "owner"
+diff --git a/tests/test_users.py b/tests/test_users.py
+index 62e2db4..d4473d7 100644
+--- a/tests/test_users.py
++++ b/tests/test_users.py
+@@ -267,3 +267,54 @@ def test_the_user_file_is_owner_only_on_windows(tmp_path: Path) -> None:
+         ["icacls", str(tmp_path / "users.json")], capture_output=True, text=True, check=True
+     ).stdout
+     assert "(I)" not in listing
++
++
++def test_a_contributor_may_use_a_drop_box_route_and_nothing_else(project_root) -> None:
++    from korodexios_core.kernel.ipc import IpcError, IpcRoute
++
++    with pytest.raises(IpcError, match="role"):
++        IpcRoute(path="/api/v1/x/bad", handler=lambda request: {}, role="root")
++    assert IpcRoute(path="/api/v1/x/ok", handler=lambda request: {}, role="contributor").as_dict()[
++        "role"
++    ] == "contributor"
++
++    chassis = ipc_chassis(project_root)
++    chassis.initialize()
++    assert chassis.users is not None
++    tokens = {
++        role: chassis.users.add(f"{role}-user", role)
++        for role in ("viewer", "contributor", "operator")
++    }
++    chassis.start()
++    base = chassis.ipc.discovery.base_url()  # type: ignore[union-attr]
++    try:
++        chassis.ipc.add_route(  # type: ignore[union-attr]
++            IpcRoute(
++                path="/api/v1/x/drop",
++                handler=lambda request: {"accepted": True},
++                methods=("POST",),
++                module="test",
++                role="contributor",
++            )
++        )
++        chassis.ipc.add_route(  # type: ignore[union-attr]
++            IpcRoute(
++                path="/api/v1/x/plain",
++                handler=lambda request: {"accepted": True},
++                methods=("POST",),
++                module="test",
++            )
++        )
++        drop = "/api/v1/x/drop"
++        assert http_call(base, drop, method="POST", token=tokens["viewer"])[0] == 403
++        assert http_call(base, drop, method="POST", token=tokens["contributor"])[0] == 200
++        assert http_call(base, drop, method="POST", token=tokens["operator"])[0] == 200
++        # Without a role the old rule stands: a write needs an operator.
++        plain = "/api/v1/x/plain"
++        assert http_call(base, plain, method="POST", token=tokens["contributor"])[0] == 403
++        assert http_call(base, plain, method="POST", token=tokens["operator"])[0] == 200
++        # A contributor still cannot run a command.
++        assert rpc(base, tokens["contributor"], "heartbeat status")[0] == 403
++        assert http_call(base, STATUS_PATH, token=tokens["contributor"])[0] == 200
++    finally:
++        chassis.shutdown()

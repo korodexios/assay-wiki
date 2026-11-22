@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "entry_id": {
+      "pattern": "^gl-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    },
+    "term": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "terms": {
+      "additionalProperties": false,
+      "minProperties": 2,
+      "properties": {
+        "cs": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "de": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "en": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "es": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "fr": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "ja": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "pattern": "^[a-z]{2}$"
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "entry_id",
+    "term",
+    "terms",
+    "actor",
+    "stamps"
+  ],
+  "title": "glossary entry",
+  "type": "object"
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assay Wiki</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="gate" class="gate" hidden>
+  <form id="gate-form" class="card gate-card">
+    <h1>Assay Wiki</h1>
+    <p class="mut">Vlož token riadiacej roviny. <span class="cmd">kdx gui</span> ho odovzdá v URL za <span class="cmd">#</span>, takže sa nedostane do logov.</p>
+    <label class="lab" for="gate-token">Token</label>
+    <input id="gate-token" class="inp" type="password" autocomplete="off">
+    <p id="gate-error" class="err" role="alert"></p>
+    <button class="tb pri" type="submit">Pripojiť</button>
+  </form>
+</div>
+<div id="app" class="app" hidden>
+  <div class="row">
+    <nav id="ribbon" class="ribbon" aria-label="Hlavná navigácia"></nav>
+    <aside class="lp" aria-label="Bočný panel">
+      <div class="lph" id="lp-tabs"></div>
+      <div class="lpl" id="lp-body"></div>
+    </aside>
+    <main class="main">
+      <div class="tabs">
+        <div class="tab" id="tab-title"></div>
+        <div class="grow"></div>
+        <button class="tb" id="btn-console" type="button">Konzola</button>
+        <button class="tb" id="btn-palette" type="button">Príkazy</button>
+      </div>
+      <div class="content" id="content"></div>
+      <div class="con" id="console" role="log" aria-label="Konzola príkazov" hidden></div>
+    </main>
+    <aside class="rp" id="right" aria-label="Detaily poznámky" hidden></aside>
+  </div>
+  <div class="sb"><span id="status">Pripravené</span><span class="grow"></span><span id="open-count"></span><span id="ver"></span></div>
+</div>
+<div id="overlay" class="ov" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

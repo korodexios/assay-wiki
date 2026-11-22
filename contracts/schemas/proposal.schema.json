@@ -1,0 +1,181 @@
+{
+  "schema_version": "1",
+  "title": "assay-wiki semantic proposal",
+  "type": "object",
+  "required": [
+    "assignment_id",
+    "outcome",
+    "pages",
+    "uncertainties",
+    "coverage"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "assignment_id": {
+      "type": "string",
+      "pattern": "^as-[0-9a-f]{16}$"
+    },
+    "invoker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "trigger": {
+      "enum": [
+        "host",
+        "manual",
+        "scheduler",
+        "agent"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "supported",
+        "supported_with_scope",
+        "needs_review",
+        "abstain"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "detail",
+          "resolution_action"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "missing_evidence",
+              "conflict",
+              "scope",
+              "staleness",
+              "other"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "resolution_action": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate",
+          "disposition",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "disposition": {
+            "enum": [
+              "page",
+              "no_page",
+              "deferred"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "target",
+          "body",
+          "sources",
+          "anchors"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^src-[0-9a-f]{16}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "source_id",
+                "excerpt"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "source_id": {
+                  "type": "string",
+                  "pattern": "^src-[0-9a-f]{16}$"
+                },
+                "excerpt": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "action": {
+            "enum": [
+              "create_note",
+              "revise_note",
+              "add_link",
+              "record_uncertainty"
+            ]
+          },
+          "base_hash": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

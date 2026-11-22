@@ -1,0 +1,125 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "actor_kind": {
+      "enum": [
+        "automation",
+        "human",
+        "machine"
+      ],
+      "type": "string"
+    },
+    "attestation_id": {
+      "pattern": "^at-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "notes": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "after_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "before_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "body_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "path": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "body_hash",
+          "before_hash",
+          "after_hash"
+        ],
+        "type": "object"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "type": "array"
+    },
+    "plan_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "receipts": {
+      "items": {
+        "pattern": "^rt-[0-9a-f]{16}$",
+        "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array"
+    },
+    "rolled_back": {
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    },
+    "tier": {
+      "enum": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "attestation_id",
+    "plan_id",
+    "tier",
+    "actor",
+    "actor_kind",
+    "notes",
+    "receipts",
+    "stamps"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki trust attestation",
+  "type": "object"
+}

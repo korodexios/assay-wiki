@@ -1,0 +1,12 @@
+[module]
+name = "machinereview"
+description = "Machine review of Review cases, capped at the Silver ceiling."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+priority = 170
+depends_on = ["vault", "reasons", "selfcheck", "review", "txn", "receipts", "trust", "policy"]
+requires_core = "==0.8.1"
+
+[metadata]
+author = "assay-wiki"
+spec = "specs/0026_machine_review.md"

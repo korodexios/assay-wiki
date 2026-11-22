@@ -1,0 +1,12 @@
+[module]
+name = "gardening"
+description = "Gardening: explicit delta-driven link work that enters Review as independently decidable children, with declared lineage, mandatory sources, and protected synthesis."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+priority = 240
+depends_on = ["vault", "reasons", "selfcheck", "layout", "review", "txn", "receipts"]
+requires_core = "==0.8.1"
+
+[metadata]
+author = "assay-wiki"
+spec = "specs/0033_gardening.md"

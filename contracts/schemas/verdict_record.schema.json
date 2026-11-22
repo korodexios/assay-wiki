@@ -1,0 +1,167 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "pattern": "^rc-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "case_opened": {
+      "pattern": "^(|rc-[0-9a-f]{16})$",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "decision_id": {
+      "pattern": "^(|dc-[0-9a-f]{16})$",
+      "type": "string"
+    },
+    "etag": {
+      "pattern": "^[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "invoker": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "model": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-z0-9._-]{1,63}$",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "outcome": {
+      "enum": [
+        "",
+        "applied",
+        "held",
+        "rejected",
+        "disagreed",
+        "stale",
+        "refused"
+      ]
+    },
+    "rationale": {
+      "maxLength": 500,
+      "minLength": 1,
+      "type": "string"
+    },
+    "receipt_id": {
+      "pattern": "^(|rt-[0-9a-f]{16})$",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    },
+    "submission": {
+      "pattern": "^[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "tier_actor": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "tier_after": {
+      "enum": [
+        "",
+        "bronze",
+        "silver",
+        "gold"
+      ]
+    },
+    "tier_before": {
+      "enum": [
+        "",
+        "bronze",
+        "silver",
+        "gold"
+      ]
+    },
+    "tier_receipt_id": {
+      "pattern": "^(|rt-[0-9a-f]{16})$",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "accept",
+        "hold",
+        "reject"
+      ]
+    },
+    "verdict_id": {
+      "pattern": "^mv-[0-9a-f]{16}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "verdict_id",
+    "case_id",
+    "submission",
+    "verdict",
+    "model",
+    "invoker",
+    "confidence",
+    "rationale",
+    "revision",
+    "etag",
+    "outcome",
+    "decision_id",
+    "receipt_id",
+    "tier_before",
+    "tier_after",
+    "tier_actor",
+    "tier_receipt_id",
+    "stamps"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki machine verdict record",
+  "type": "object"
+}

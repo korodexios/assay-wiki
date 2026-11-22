@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "actor_kind": {
+      "enum": [
+        "automation",
+        "human",
+        "machine"
+      ]
+    },
+    "bundle_id": {
+      "pattern": "^bd-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "counts": {
+      "type": "object"
+    },
+    "items": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "record_id": {
+      "pattern": "^bd-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "stamps": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "bundle_id",
+    "manifest_sha256",
+    "actor",
+    "actor_kind",
+    "items",
+    "counts",
+    "stamps"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+[module]
+name = "identity"
+description = "Source identity: normalized-body hash, stored-file hash, canonical locator, duplicate detection, and family chains."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 20
+depends_on = ["vault"]
+requires_core = "==0.8.1"
+
+[metadata]
+tags = ["sources", "identity", "provenance"]
+owner = "assay-wiki"

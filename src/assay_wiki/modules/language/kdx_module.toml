@@ -1,0 +1,12 @@
+[module]
+name = "language"
+description = "Canonical language, model-attributed translation projections, a glossary, and a reviewed language switch."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+priority = 200
+depends_on = ["vault", "reasons", "selfcheck", "identity", "review", "layout", "assignment"]
+requires_core = "==0.8.1"
+
+[metadata]
+author = "assay-wiki"
+spec = "specs/0029_language.md"

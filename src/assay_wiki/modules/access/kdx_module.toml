@@ -1,0 +1,13 @@
+[module]
+name = "access"
+description = "Intent-scoped access: registered collections, authority modes, protections, fail-closed ownership."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 16
+depends_on = ["vault", "reasons", "selfcheck"]
+requires_core = "==0.8.1"
+
+[metadata]
+tags = ["access", "collections", "intent", "protection"]
+owner = "assay-wiki"

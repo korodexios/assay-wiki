@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "body": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "episode_id": {
+      "pattern": "^ep-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "language": {
+      "pattern": "^[a-z]{2}$",
+      "type": "string"
+    },
+    "provider": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "provider",
+    "body",
+    "language"
+  ],
+  "title": "memory export envelope",
+  "type": "object"
+}

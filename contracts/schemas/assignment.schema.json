@@ -1,0 +1,210 @@
+{
+  "schema_version": "1",
+  "title": "assay-wiki work contract",
+  "type": "object",
+  "required": [
+    "assignment_id",
+    "state",
+    "revision",
+    "scan_fingerprint",
+    "editorial_fingerprint",
+    "bundle_fingerprint",
+    "sources",
+    "read_paths",
+    "allowed_actions",
+    "stop_conditions",
+    "limits",
+    "stamps",
+    "issued_at",
+    "corrections_used",
+    "submissions",
+    "superseded_by",
+    "contract_hash"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "assignment_id": {
+      "type": "string",
+      "pattern": "^as-[0-9a-f]{16}$"
+    },
+    "state": {
+      "enum": [
+        "issued",
+        "submitted",
+        "stale",
+        "superseded",
+        "closed",
+        "failed"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "scan_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "editorial_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "bundle_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "locator",
+          "body_hash"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^src-[0-9a-f]{16}$"
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "read_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "allowed_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{2,}$"
+      },
+      "uniqueItems": true
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "max_sources",
+        "max_pages",
+        "max_anchors",
+        "max_bytes_per_page"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_sources": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_pages": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_anchors": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_bytes_per_page": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "stamps": {
+      "type": "object",
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protocol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "issued_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "corrections_used": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "submissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "proposal_id",
+          "outcome",
+          "at"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "proposal_id": {
+            "type": "string",
+            "pattern": "^pr-[0-9a-f]{16}$"
+          },
+          "outcome": {
+            "enum": [
+              "accepted",
+              "held",
+              "fatal",
+              "stale"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+          }
+        }
+      }
+    },
+    "superseded_by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^as-[0-9a-f]{16}$"
+      }
+    },
+    "contract_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

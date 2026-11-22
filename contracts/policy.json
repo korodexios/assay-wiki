@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "policy_version": "1",
+  "limits": {
+    "max_files": 5000,
+    "max_lines": 2000,
+    "max_runtime_seconds": 120,
+    "max_model_calls": 8,
+    "max_tokens": 40000,
+    "max_notes_touched": 20,
+    "max_operations": 20,
+    "max_decisions_per_pass": 25,
+    "max_auto_promotions": 50
+  },
+  "retention": {
+    "sources": "payload",
+    "proposals": "payload",
+    "assignments": "metadata",
+    "cases": "payload",
+    "decisions": "payload",
+    "transactions": "metadata",
+    "receipts": "payload",
+    "ledger": "payload",
+    "retired_notes": "payload",
+    "staging": "none",
+    "backups": "none",
+    "cache": "none",
+    "locks": "none"
+  },
+  "promotion_modes": ["reviewed", "automatic"],
+  "promotion_mode": "reviewed"
+}
+

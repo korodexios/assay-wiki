@@ -1,0 +1,17 @@
+{
+  "action": "add_link",
+  "case_kind": "garden_link",
+  "lineage_key": "lineage",
+  "link_heading": "## Related",
+  "max_notes": 200,
+  "max_ops_per_plan": 20,
+  "min_overlap": 1,
+  "min_word_chars": 4,
+  "op_prefix": "go-",
+  "plan_folder": "data/garden/plans",
+  "plan_prefix": "gp-",
+  "protected_synthesis": "human",
+  "schema_version": "1",
+  "state_folder": "var/garden",
+  "synthesis_heading": "## Synthesis"
+}

@@ -1,0 +1,64 @@
+{
+  "agent_folder": "raw/agents",
+  "b": 0.75,
+  "context_max_tokens": 8000,
+  "context_per_note_tokens": 500,
+  "context_tokens": 1500,
+  "default_layer": "wiki",
+  "default_limit": 8,
+  "docs_boost": 1.4,
+  "docs_prefix": "wiki/corpora/",
+  "embedder_batch": 32,
+  "embedder_chars": 1500,
+  "embedder_max_chunks": 8,
+  "embedder_new_per_find": 64,
+  "model_lock_seconds": 120,
+  "rerank_candidates": 20,
+  "rerank_chars": 1500,
+  "rerank_max_candidates": 50,
+  "rerank_timeout_seconds": 120,
+  "embedder_timeout_seconds": 60,
+  "field_weights": {
+    "body": 1.0,
+    "heading": 2.0,
+    "path": 1.5,
+    "tag": 2.5,
+    "title": 3.0
+  },
+  "k1": 1.2,
+  "large_note_bytes": 524288,
+  "layers": [
+    "wiki",
+    "raw"
+  ],
+  "max_agent_bytes": 8388608,
+  "max_agent_notes": 200,
+  "max_limit": 50,
+  "max_notebook_bytes": 67108864,
+  "max_notebook_notes": 2000,
+  "max_notes": 5000,
+  "max_query_chars": 400,
+  "max_read_chars": 24000,
+  "max_submit_bytes": 65536,
+  "note_extensions": [
+    ".md",
+    ".txt"
+  ],
+  "notebook_fallback_below": 3,
+  "notebook_folder": "raw/notebook",
+  "notebook_scan_share": 0.5,
+  "schema_version": "1",
+  "snippet_chars": 240,
+  "submit_kinds": [
+    "correction",
+    "finding",
+    "note",
+    "question",
+    "source"
+  ],
+  "summary_chars": 140,
+  "tier_boost": {
+    "gold": 1.2,
+    "silver": 1.1
+  }
+}

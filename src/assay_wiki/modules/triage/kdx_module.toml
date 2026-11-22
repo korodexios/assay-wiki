@@ -1,0 +1,13 @@
+[module]
+name = "triage"
+description = "Cluster and rank the review backlog, hold exceptions individually, and clear batches behind a plan id."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 175
+depends_on = ["vault", "reasons", "selfcheck", "review", "txn", "receipts", "trust", "access"]
+requires_core = "==0.8.1"
+
+[metadata]
+tags = ["triage", "batch", "review", "plan-id"]
+owner = "assay-wiki"

@@ -1,0 +1,28 @@
+{
+  "$schema": "assay-wiki/contract-schema/1",
+  "schema_version": "1",
+  "title": "assay-wiki source retirement record",
+  "type": "object",
+  "required": [
+    "source_id",
+    "locator",
+    "file_hash",
+    "tombstone",
+    "retired_at",
+    "actor",
+    "reason"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source_id": { "type": "string", "pattern": "^src-[0-9a-f]{16}$" },
+    "locator": { "type": "string", "minLength": 1, "pattern": "^[^/].*$" },
+    "file_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "tombstone": { "type": "string", "minLength": 1, "pattern": "^[^/].*$" },
+    "retired_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "actor": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "reason": { "type": "string", "minLength": 1, "maxLength": 400 }
+  }
+}

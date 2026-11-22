@@ -1,0 +1,152 @@
+{
+  "human_fields": [
+    "title",
+    "body",
+    "target"
+  ],
+  "schema_version": "1",
+  "types": [
+    {
+      "actions": [
+        "approve",
+        "modify",
+        "reject",
+        "resolve_rename_target"
+      ],
+      "type": "collision"
+    },
+    {
+      "actions": [
+        "modify",
+        "defer",
+        "reject",
+        "resolve_prefer_source",
+        "resolve_keep_both_scoped"
+      ],
+      "type": "contradiction"
+    },
+    {
+      "actions": [
+        "approve",
+        "modify",
+        "defer",
+        "reject"
+      ],
+      "type": "drift"
+    },
+    {
+      "actions": [
+        "approve",
+        "defer",
+        "reject"
+      ],
+      "type": "garden_link"
+    },
+    {
+      "actions": [
+        "modify",
+        "defer",
+        "reject"
+      ],
+      "type": "injection"
+    },
+    {
+      "actions": [
+        "approve",
+        "defer",
+        "reject"
+      ],
+      "type": "language_switch"
+    },
+    {
+      "actions": [
+        "approve",
+        "defer",
+        "reject"
+      ],
+      "type": "learning_change"
+    },
+    {
+      "actions": [
+        "approve",
+        "modify",
+        "defer",
+        "reject",
+        "resolve_keep_both_scoped"
+      ],
+      "type": "overlap"
+    },
+    {
+      "actions": [
+        "approve",
+        "modify",
+        "defer",
+        "reject"
+      ],
+      "type": "proposal_apply"
+    },
+    {
+      "actions": [
+        "approve",
+        "modify",
+        "defer",
+        "reject"
+      ],
+      "type": "proposal_hold"
+    },
+    {
+      "actions": [
+        "approve",
+        "modify",
+        "defer",
+        "reject"
+      ],
+      "type": "reorganization"
+    },
+    {
+      "actions": [
+        "approve",
+        "defer",
+        "reject"
+      ],
+      "type": "retirement"
+    },
+    {
+      "actions": [
+        "approve",
+        "modify",
+        "defer",
+        "reject",
+        "resolve_split"
+      ],
+      "type": "scope_exceeded"
+    },
+    {
+      "actions": [
+        "approve",
+        "defer",
+        "reject",
+        "demote_silver"
+      ],
+      "type": "trust_change"
+    },
+    {
+      "actions": [
+        "approve",
+        "modify",
+        "defer",
+        "reject"
+      ],
+      "type": "uncertainty"
+    },
+    {
+      "actions": [
+        "approve",
+        "modify",
+        "reject",
+        "resolve_rename_target"
+      ],
+      "type": "upgrade_merge"
+    }
+  ]
+}

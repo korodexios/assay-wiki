@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "phases": [
+    "prepared",
+    "files_applied",
+    "backup_recorded",
+    "committed",
+    "finalized"
+  ],
+  "transitions": {
+    "prepared": [
+      "files_applied",
+      "aborted"
+    ],
+    "files_applied": [
+      "backup_recorded",
+      "recovered",
+      "aborted"
+    ],
+    "backup_recorded": [
+      "committed",
+      "recovered",
+      "aborted"
+    ],
+    "committed": [
+      "finalized",
+      "recovered"
+    ],
+    "finalized": [],
+    "aborted": [],
+    "recovered": []
+  },
+  "terminal": [
+    "finalized",
+    "aborted",
+    "recovered"
+  ],
+  "crash_recovery": {
+    "prepared": "abort",
+    "files_applied": "compensate",
+    "backup_recorded": "compensate",
+    "committed": "complete"
+  }
+}

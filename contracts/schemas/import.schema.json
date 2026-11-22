@@ -1,0 +1,129 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+    },
+    "collection": {
+      "maxLength": 40,
+      "minLength": 2,
+      "type": "string"
+    },
+    "files": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "new",
+              "drift"
+            ],
+            "type": "string"
+          },
+          "body_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "file_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "locator": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "path": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "supersedes": {
+            "pattern": "^src-[0-9a-f]{16}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "locator",
+          "file_hash",
+          "body_hash",
+          "action"
+        ],
+        "type": "object"
+      },
+      "maxItems": 4000,
+      "minItems": 1,
+      "type": "array"
+    },
+    "import_id": {
+      "pattern": "^im-[0-9a-f]{16}$",
+      "type": "string"
+    },
+    "plan_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "source_root": {
+      "maxLength": 500,
+      "minLength": 1,
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "pattern": "^src-[0-9a-f]{16}$",
+        "type": "string"
+      },
+      "maxItems": 4000,
+      "minItems": 1,
+      "type": "array"
+    },
+    "stamps": {
+      "additionalProperties": false,
+      "properties": {
+        "kit": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "policy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kit",
+        "schema",
+        "protocol",
+        "policy"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "import_id",
+    "plan_id",
+    "collection",
+    "source_root",
+    "files",
+    "sources",
+    "actor",
+    "stamps"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki import record",
+  "type": "object"
+}

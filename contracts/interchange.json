@@ -1,0 +1,17 @@
+{
+  "export_folder": "data/interchange/exports",
+  "export_prefix": "ix-",
+  "kinds": [
+    "knowledge",
+    "provenance",
+    "support"
+  ],
+  "manifest_name": "manifest.json",
+  "max_document_chars": 200000,
+  "max_notes": 400,
+  "notes_folder": "knowledge",
+  "provenance_name": "provenance.json",
+  "schema_version": "1",
+  "state_folder": "var/interchange",
+  "support_name": "support.json"
+}

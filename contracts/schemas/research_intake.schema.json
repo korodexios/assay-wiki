@@ -1,0 +1,126 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "body": {
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "anchors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "excerpt": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "source_id": {
+                  "pattern": "^src-[0-9a-f]{16}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source_id",
+                "excerpt"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "claim_id": {
+            "pattern": "^cl-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "anchors"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "generated_at": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "invoker": {
+      "type": "string"
+    },
+    "language": {
+      "pattern": "^[a-z]{2}$",
+      "type": "string"
+    },
+    "model": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1"
+    },
+    "sources": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "locator": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_id": {
+            "pattern": "^src-[0-9a-f]{16}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "locator",
+          "hash"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "title",
+    "language",
+    "model",
+    "generated_at",
+    "body",
+    "sources",
+    "claims"
+  ],
+  "schema_version": "1",
+  "title": "assay-wiki research package envelope",
+  "type": "object"
+}

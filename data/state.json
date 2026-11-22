@@ -1,0 +1,11 @@
+{
+  "kit_identity": "assay-wiki",
+  "schema_version": "1",
+  "stamps": {
+    "kit": "0.1.0",
+    "policy": "1",
+    "protocol": "1",
+    "schema": "1"
+  },
+  "vault_version": "1"
+}

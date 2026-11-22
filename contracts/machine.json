@@ -1,0 +1,36 @@
+{
+  "actor_prefix": "machine",
+  "ceiling_tier": "silver",
+  "confidence_bounds": [
+    0.0,
+    1.0
+  ],
+  "disagreement_case": "contradiction",
+  "human_only_kinds": [
+    "collision",
+    "contradiction",
+    "drift",
+    "garden_link",
+    "injection",
+    "language_switch",
+    "learning_change",
+    "reorganization",
+    "retirement",
+    "trust_change",
+    "upgrade_merge"
+  ],
+  "max_verdicts_per_run": 8,
+  "model_name_pattern": "^[a-z][a-z0-9._-]{1,39}$",
+  "model_version_pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$",
+  "rationale_bounds": [
+    1,
+    500
+  ],
+  "schema_version": "1",
+  "verdict_folder": "data/machine/verdicts",
+  "verdicts": {
+    "accept": "approve",
+    "hold": "defer",
+    "reject": "reject"
+  }
+}

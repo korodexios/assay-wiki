@@ -1,0 +1,13 @@
+[module]
+name = "recovery"
+description = "Crash recovery over the transaction journals: finish or compensate, never guess."
+version = "0.1.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 95
+depends_on = ["txn", "preflight", "selfcheck", "vault"]
+requires_core = "==0.8.1"
+
+[metadata]
+tags = ["recovery", "crash", "journal"]
+owner = "assay-wiki"

@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "assay-wiki"
+version = "0.1.0"
+description = "assay-wiki: a local-first knowledge gate — capture to review to knowledge, with receipts."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "korodexios" }]
+keywords = ["knowledge-base", "wiki", "review", "provenance", "mcp", "obsidian", "agents"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Text Processing :: Markup :: Markdown",
+]
+dependencies = [
+  # Pinned to the exact chassis version this project was built and tested against:
+  # a project must never run on an untested chassis. [tool.uv.sources] resolves it
+  # from the chassis repository's v0.8.1 tag on GitHub; uv.lock fixes the exact commit.
+  "korodexios-core==0.8.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/korodexios/assay-wiki"
+Repository = "https://github.com/korodexios/assay-wiki"
+Changelog = "https://github.com/korodexios/assay-wiki/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = [
+  "hatchling>=1.24",
+  "mypy>=1.10",
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+assay-wiki = "assay_wiki.cli:main"
+
+[tool.uv.sources]
+korodexios-core = { git = "https://github.com/korodexios/korodexios-core.git", tag = "v0.8.1" }
+
+[tool.hatch.build.targets.sdist]
+# The vault's own state (audit log, sources, notes, documentation copies) is never packaged.
+exclude = ["/data", "/raw", "/review", "/wiki", "/var"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/assay_wiki"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tools/testbed.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+files = ["src/assay_wiki", "tests", "tools"]
+
+[[tool.mypy.overrides]]
+module = ["korodexios_core.*"]
+follow_imports = "normal"

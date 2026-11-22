@@ -1,0 +1,55 @@
+{
+  "edit_folder": "data/review/edits",
+  "human_fields": [
+    "title",
+    "body",
+    "target"
+  ],
+  "lane_order": [
+    "capture",
+    "knowledge",
+    "conflict",
+    "destructive",
+    "attention",
+    "authority",
+    "infrastructure",
+    "trust"
+  ],
+  "lanes": {
+    "collision": "conflict",
+    "contradiction": "conflict",
+    "drift": "capture",
+    "garden_link": "knowledge",
+    "injection": "authority",
+    "language_switch": "infrastructure",
+    "learning_change": "authority",
+    "overlap": "knowledge",
+    "proposal_apply": "knowledge",
+    "proposal_hold": "knowledge",
+    "reorganization": "infrastructure",
+    "retirement": "destructive",
+    "scope_exceeded": "attention",
+    "trust_change": "trust",
+    "uncertainty": "knowledge",
+    "upgrade_merge": "infrastructure"
+  },
+  "lock_folder": "var/locks/humanio",
+  "machine_fields": [
+    "assay",
+    "note_format",
+    "case_id",
+    "kind",
+    "state",
+    "revision",
+    "etag",
+    "lane",
+    "question",
+    "choices"
+  ],
+  "max_choices": 6,
+  "max_question_chars": 400,
+  "note_folder": "review/cases",
+  "note_format": "1",
+  "schema_version": "1",
+  "surface_pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+}
