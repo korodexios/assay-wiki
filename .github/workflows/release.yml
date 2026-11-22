@@ -1,7 +1,7 @@
 name: Release
 
 # CD: a v* tag re-runs the full bar, builds the wheel/sdist and publishes a GitHub Release.
-# The project is internal: nothing is uploaded to PyPI. Runtime state (data/, wiki/, raw/) is never packaged.
+# Nothing is uploaded to PyPI: the release carries the wheel and sdist. Vault state (data/, wiki/, raw/) is never packaged.
 
 on:
   push:

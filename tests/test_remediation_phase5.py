@@ -1,4 +1,4 @@
-"""Phase 5 of REMEDIATION_PLAN.md: configuration, layout validation, module hygiene."""
+"""Remediation phase 5: configuration, layout validation, module hygiene."""
 
 from __future__ import annotations
 

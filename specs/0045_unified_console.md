@@ -37,7 +37,7 @@ The project now runs on 0.6.6. Text cells draw, a folder or case chosen in the s
 phone layout has its bottom bar. Verified in a browser at desktop and 375 px width. The section below is the
 record of what was found on 0.6.5.
 
-## Was left for the chassis on 0.6.5 (UPSTREAM_PROPOSALS.md, proposal 19)
+## Was left for the chassis on 0.6.5 (chassis request 19, delivered in 0.6.6)
 
 Plain text cells fail in the 0.6.5 shell (worked around with `kind = "link"`), a selected tree node is not passed
 to the panel it opens (so a folder does not filter the table and a case does not open itself), and the phone
@@ -119,8 +119,8 @@ script (stage 1). Built in: **Graphite violet** (default, dark), **Light**, **Hi
 (compact or comfortable) and font size. Contrast of every text token against its surface is checked in a
 test (WCAG AA, 4.5:1; High contrast 7:1).
 
-A theme as a *module of the chassis* is a chassis feature, so it is an upstream proposal (see
-`UPSTREAM_PROPOSALS.md`): a theme service that modules and projects fill and that every console reads
+A theme as a *module of the chassis* is a chassis feature, so it was requested from the chassis (request 18,
+delivered in 0.6.4): a theme service that modules and projects fill and that every console reads
 (`GET /api/v1/ui/theme`). Until then the theme lives in this project and is applied to the chassis console by
 the shell.
 

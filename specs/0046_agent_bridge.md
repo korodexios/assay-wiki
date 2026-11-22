@@ -4,7 +4,7 @@
 
 Agents (Claude Code, Cursor, n8n, any MCP client) use the knowledge base as their memory with one
 client entry and their own token. Until chassis 0.8.1 the chassis `mcp` module could not do this
-safely (every CLI-derived tool needed at least operator; UPSTREAM_PROPOSALS.md, proposal 17), so
+safely (every CLI-derived tool needed at least operator; chassis request 17), so
 assay-wiki shipped its own stdio/HTTP bridge, `assay_wiki.mcp_bridge`. Since 0.8.1 (2026-11-22) the
 chassis server does it, and the bridge is deleted (history: git, commit before its removal).
 

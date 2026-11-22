@@ -1,4 +1,4 @@
-"""Phase 3 of REMEDIATION_PLAN.md: state machines (AUDIT.md A2-01, A2-15, A2-19, ...)."""
+"""Remediation phase 3: state machines (audit findings A2-01, A2-15, A2-19, ...)."""
 
 from __future__ import annotations
 

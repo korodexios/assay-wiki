@@ -162,3 +162,24 @@ def test_health_flags_a_note_too_large_for_editors(
     assert "there are more notes than search covers" in {
         item["problem"] for item in module.problems().data["items"]
     }
+
+
+def test_a_broken_link_inside_a_corpus_is_inherited_not_work(chassis: Any, vault: Path) -> None:
+    """Spec 0037 R-17: the copy's dead links came with the source; a person's own stay work."""
+    corpus_note = vault / "wiki" / "corpora" / "lib" / "guide.md"
+    corpus_note.parent.mkdir(parents=True, exist_ok=True)
+    corpus_note.write_text("# Guide\n\nSee [the API](api.md).\n", encoding="utf-8")
+    health = retrieval(chassis).problems()
+    assert health.data["inherited_links"] == 1
+    assert not any("link" in str(item["problem"]) for item in health.data["items"])
+    checks = {check.name: check for check in module_of(chassis, "projections").diagnostics()}
+    assert checks["corpus-links"].severity.value == "info"
+    assert "lint" not in checks
+    own = vault / "wiki" / "inbox" / "mine.md"
+    own.parent.mkdir(parents=True, exist_ok=True)
+    own.write_text("# Mine\n\nSee [missing](gone.md).\n", encoding="utf-8")
+    health = retrieval(chassis).problems()
+    links = [item for item in health.data["items"] if "link" in str(item["problem"])]
+    assert links and links[0]["where"] == ["wiki/inbox/mine.md"]
+    lint = [c for c in module_of(chassis, "projections").diagnostics() if c.name == "lint"]
+    assert len(lint) == 1 and lint[0].severity.value == "warning"

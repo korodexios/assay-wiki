@@ -1,4 +1,4 @@
-"""Phases 1.6/1.7 of REMEDIATION_PLAN.md: the Gold boundary (AUDIT.md T-01..C2-04, MR-01)."""
+"""Remediation phases 1.6/1.7: the Gold boundary (audit findings T-01..C2-04, MR-01)."""
 
 from __future__ import annotations
 

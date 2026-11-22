@@ -745,6 +745,31 @@ def lint_findings(
     return tuple(findings)
 
 
+#: Where documentation corpora live when the retrieval contract does not say (spec 0037).
+DEFAULT_DOCS_PREFIX: Final[str] = "wiki/corpora/"
+
+
+def split_inherited(
+    findings: Sequence[Mapping[str, Any]], docs_prefix: str = DEFAULT_DOCS_PREFIX
+) -> tuple[list[Mapping[str, Any]], list[Mapping[str, Any]]]:
+    """Separate a person's own lint findings from broken links inherited by a corpus.
+
+    A corpus under ``docs_prefix`` is a read-only copy of someone else's documentation: a
+    link there that points outside the copy came with the source, and nobody here should
+    edit the copy to fix it. Those are reported for information, never as work.
+    """
+    prefix = docs_prefix if docs_prefix.endswith("/") else docs_prefix + "/"
+    own: list[Mapping[str, Any]] = []
+    inherited: list[Mapping[str, Any]] = []
+    for item in findings:
+        corpus = str(item.get("path", "")).startswith(prefix)
+        if corpus and item.get("code") == "LINT_LINK_BROKEN":
+            inherited.append(item)
+        else:
+            own.append(item)
+    return own, inherited
+
+
 def _site_path(bare: str, tails: set[str]) -> bool:
     """True when a link written the way documentation sites write it names some note.
 
@@ -799,6 +824,7 @@ __all__ = [
     "ACTIVITY_FILE",
     "CATALOG_SCHEMA",
     "COUNTS_SCHEMA",
+    "DEFAULT_DOCS_PREFIX",
     "EMITTED_CODES",
     "PROJECTION_FILES",
     "Finding",
@@ -829,6 +855,7 @@ __all__ = [
     "projections_dir_for",
     "resolve_link",
     "review_note",
+    "split_inherited",
     "state_fingerprint",
     "stem_index",
     "title_of",

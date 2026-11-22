@@ -13,9 +13,6 @@ tags = ["review", "decision", "human-judgment"]
 owner = "assay-wiki"
 
 # The console (spec 0045): the area "Review" in the chassis shell (`kdx ui --shell`).
-# TEMPORARY (chassis 0.6.5 shell.js:721 draws a plain-text cell as `el("td", { plain })`, an undefined name):
-# columns say kind = "link", which draws plain text for anything that is not a web address.
-# Remove when the chassis fixes it (UPSTREAM_PROPOSALS.md, proposal 19).
 [ui]
 title = "Review"
 icon = "task"

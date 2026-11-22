@@ -1,4 +1,4 @@
-"""Phase 4.5: the corpus parser and diff (AUDIT.md C2-12, C2-14, C2-15, C2-16)."""
+"""Phase 4.5: the corpus parser and diff (audit findings C2-12, C2-14, C2-15, C2-16)."""
 
 from __future__ import annotations
 

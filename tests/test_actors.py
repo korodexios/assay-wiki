@@ -74,6 +74,8 @@ def test_over_rpc_a_named_operator_cannot_act_as_somebody_else(vault: Path) -> N
                 "core.log.level": "CRITICAL",
                 "modules.vault.root": str(vault),
                 "core.paths.durable_dir": str(vault / "data"),
+                # A live daemon may run from this checkout: its var/chassis.ipc is not ours.
+                "core.paths.state_dir": str(vault / "var"),
             },
         )
     )

@@ -33,6 +33,7 @@ from assay_wiki.domain.projections import (
     ACTIVITY_FILE,
     CATALOG_SCHEMA,
     COUNTS_SCHEMA,
+    DEFAULT_DOCS_PREFIX,
     PROJECTION_FILES,
     NoteEntry,
     activity_dir_for,
@@ -45,6 +46,7 @@ from assay_wiki.domain.projections import (
     knowledge_notes,
     lint_findings,
     projections_dir_for,
+    split_inherited,
     state_fingerprint,
     unreadable_notes,
 )
@@ -429,6 +431,14 @@ class ProjectionsModule(Module):
             REBUILT, tuple(codes), written=written, state_fingerprint=self.state_fingerprint()
         )
 
+    def docs_prefix(self) -> str:
+        """Where documentation corpora live, from the pinned retrieval contract."""
+        from assay_wiki.domain.retrieval import retrieval_rules
+
+        contract_dir = contract_dir_of(self._context)
+        rules = retrieval_rules(contract_dir) if contract_dir is not None else None
+        return rules.docs_prefix if rules is not None else DEFAULT_DOCS_PREFIX
+
     def lint(self) -> tuple[tuple[str, ...], tuple[Mapping[str, Any], ...]]:
         """Report what is wrong inside the knowledge layer, writing nothing."""
         layout = vault_layout(self._context)
@@ -480,7 +490,20 @@ class ProjectionsModule(Module):
                 )
             )
         codes, findings = self.lint()
-        for finding in findings:
+        own, inherited = split_inherited(findings, self.docs_prefix())
+        if inherited:
+            checks.append(
+                DiagnosticCheck(
+                    name="corpus-links",
+                    message=f"{len(inherited)} links in documentation corpora point at pages the "
+                    "copy does not hold; they came with the source (kdx lint lists them)",
+                    severity=DiagnosticSeverity.INFO,
+                    hint="Nothing to do by hand: a corpus is a read-only copy. A refresh picks up "
+                    "the source's own fixes.",
+                    module=self.name,
+                )
+            )
+        for finding in own:
             checks.append(
                 DiagnosticCheck(
                     name="lint",

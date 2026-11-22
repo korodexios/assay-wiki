@@ -68,9 +68,6 @@ src = ["src", "tests", "tools"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF"]
 
-[tool.ruff.lint.per-file-ignores]
-"tools/testbed.py" = ["E501"]
-
 [tool.mypy]
 python_version = "3.11"
 strict = true

@@ -470,8 +470,8 @@ system verifies against itself; editing a file there without `make pin` blocks w
 | Agents over MCP with viewer/contributor roles, and who writes proposals: agents or the model-free robot (specs 0046, 0047) | done |
 | The system as a whole: 34 modules, 64 pinned contract files, 544 reason codes, 912 tests, 48 specs (numbers: `make stats`) | done |
 
-See `PLAN.md` for the full architecture and `UPSTREAM_PROPOSALS.md` for the chassis gaps
-worked around locally.
+The architecture is described above and, capability by capability, in `specs/`;
+`VERIFICATION.md` maps every acceptance scenario to its tests.
 
 ## Official documentation: keep it current and find it first
 

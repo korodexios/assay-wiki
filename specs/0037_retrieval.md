@@ -71,6 +71,11 @@ deterministic, and an optional embedding command can be fused with it.
   that user: `agent` may be left out (it becomes the user's name) and any other name is refused
   (`RETR_AGENT_INVALID`, 400), so a contributor cannot leave notes under another agent's name. The
   shared owner token may name any agent.
+- **R-17 A corpus's broken links are inherited, not work (2026-11-22).** A link inside a corpus
+  (`docs_prefix`, `wiki/corpora/`) that points at a page the copy does not hold came with the source.
+  `kb health` counts them as `inherited_links` and lists no item for them; `kdx doctor` shows one
+  `corpus-links` INFO line instead of a warning per link; `kdx lint` still lists every one. A broken
+  link in a person's own note stays a warning and a health item.
 - **R-16 A submitter has a quota.** An agent's folder may hold at most `max_agent_notes` files and
   `max_agent_bytes` bytes (published in `contracts/retrieval.json`; config can only tighten). A
   further submission is refused with `RETR_SUBMIT_QUOTA` and nothing is written; the folder drains

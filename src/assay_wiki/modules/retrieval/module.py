@@ -57,6 +57,7 @@ from assay_wiki.domain.actors import bound_user
 from assay_wiki.domain.fsio import atomic_write_text
 from assay_wiki.domain.ids import is_safe_id
 from assay_wiki.domain.jsonio import loads as json_loads
+from assay_wiki.domain.projections import split_inherited
 from assay_wiki.domain.reasons import Outcome
 from assay_wiki.domain.services import (
     contract_dir_of,
@@ -675,6 +676,7 @@ class RetrievalModule(Module):
         if self._rules is None:
             return KbResult("refused", ("CONTRACT_MISSING",))
         items: list[dict[str, Any]] = []
+        inherited_links = 0
         for row in self.docs().data.get("corpora", ()):
             if row["stale"]:
                 items.append(
@@ -688,7 +690,10 @@ class RetrievalModule(Module):
                 )
         projections = module_instance(self._context, "projections")
         if projections is not None:
-            _codes, findings = projections.lint()
+            _codes, everything = projections.lint()
+            # A broken link inside a corpus came with the source: information, not work.
+            findings, inherited = split_inherited(everything, self._rules.docs_prefix)
+            inherited_links = len(inherited)
             labels = {
                 "LINT_LINK_BROKEN": (
                     "a link points at a note that does not exist",
@@ -790,9 +795,13 @@ class RetrievalModule(Module):
                             "do": "kdx review list, then kdx decide CASE_ID --action approve",
                         }
                     )
+        # Reported for information only: a corpus is a read-only copy (spec 0037 R-17).
+        info = {"inherited_links": inherited_links}
         if not items:
-            return KbResult("healthy", ("RETR_HEALTHY",), {"items": [], "total": 0})
-        return KbResult("attention", ("RETR_ATTENTION",), {"items": items, "total": len(items)})
+            return KbResult("healthy", ("RETR_HEALTHY",), {"items": [], "total": 0, **info})
+        return KbResult(
+            "attention", ("RETR_ATTENTION",), {"items": items, "total": len(items), **info}
+        )
 
     def _large_item(self, sizes: Sequence[tuple[int, str]]) -> dict[str, Any]:
         """The health entry for notes over the limit, with the plan a human can confirm."""

@@ -1,4 +1,4 @@
-"""Phase 1 of REMEDIATION_PLAN.md: every test here failed before its fix (see AUDIT.md ids)."""
+"""Remediation phase 1: every test here failed before its fix (ids are audit findings)."""
 
 from __future__ import annotations
 

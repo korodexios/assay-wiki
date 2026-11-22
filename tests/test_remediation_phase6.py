@@ -1,4 +1,4 @@
-"""Phase 6 of REMEDIATION_PLAN.md: the optional layers (AUDIT.md D2-xx)."""
+"""Remediation phase 6: the optional layers (audit findings D2-xx)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Phase 2 of REMEDIATION_PLAN.md: crash safety (AUDIT.md R-01, R-02, E2-09, E2-10)."""
+"""Remediation phase 2: crash safety (audit findings R-01, R-02, E2-09, E2-10)."""
 
 from __future__ import annotations
 

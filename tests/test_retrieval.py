@@ -488,6 +488,8 @@ def test_roles_over_the_wire_viewer_reads_contributor_submits(vault: Path) -> No
                 "core.log.level": "CRITICAL",
                 "modules.vault.root": str(vault),
                 "core.paths.durable_dir": str(vault / "data"),
+                # A live daemon may run from this checkout: its var/chassis.ipc is not ours.
+                "core.paths.state_dir": str(vault / "var"),
             },
         )
     )

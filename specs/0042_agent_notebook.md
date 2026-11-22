@@ -72,8 +72,8 @@ The resulting order for a lookup is the one a careful person uses:
 - `kdx kb find Q [--notebook auto|only|off] [--agent A]`
 - `POST /api/v1/kb/note` `{agent, title, body, kind}` and `POST /api/v1/kb/promote`
   `{agent, path}` and `POST /api/v1/kb/retire` `{agent, path, reason}`, role `contributor`; `GET /api/v1/kb/find?...&notebook=&agent=`.
-- MCP stays disabled for now: chassis 0.6.1 exposes every CLI tool at the operator role, which
-  would include `decide` and `trust attest` (UPSTREAM_PROPOSALS.md, proposal 17).
+- MCP: since chassis 0.8.1 (request 17) the chassis MCP server gives a contributor these tools and
+  nothing for `decide` or `trust attest` (spec 0046).
 
 ## Reason codes
 
