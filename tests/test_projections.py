@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.modules.projections.module import (
     _index_command,
@@ -255,3 +257,30 @@ def test_the_lint_follows_links_the_way_docs_and_obsidian_do(chassis: Any, vault
     assert [(item["path"], item["detail"].split(" which ")[0]) for item in findings] == [
         ("wiki/docs/tools/other/README.md", "links to ../embedding")
     ]
+
+
+def test_one_status_reads_the_vault_once(
+    chassis: Any, vault: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """status() used to fingerprint the whole vault five times; once is enough."""
+    import assay_wiki.modules.projections.module as projections_module
+
+    (vault / "wiki" / "a.md").write_text("# A\n\nText.\n", encoding="utf-8")
+    module = module_of(chassis, "projections")
+    from assay_wiki.domain.projections import state_fingerprint as real
+
+    calls: list[int] = []
+
+    def counted(*args: Any, **kwargs: Any) -> str:
+        calls.append(1)
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(projections_module, "state_fingerprint", counted)
+    module.rebuild()
+    calls.clear()
+    current, _, details = module.status()
+    assert current and len(calls) == 1
+    assert details["state_fingerprint"] == module.state_fingerprint()
+    assert len(calls) == 2, "outside one call nothing is remembered"
+    (vault / "wiki" / "b.md").write_text("# B\n\nMore.\n", encoding="utf-8")
+    assert module.status()[0] is False, "a new note makes the views stale again"

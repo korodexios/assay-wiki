@@ -7,10 +7,13 @@ an authority: if a projection disagrees with the records it derives from, the re
 
 from __future__ import annotations
 
+import functools
 import json
-from collections.abc import Mapping, Sequence
+import threading
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 
 from korodexios_core import (
     CliCommand,
@@ -44,11 +47,11 @@ from assay_wiki.domain.projections import (
     is_catalog_part,
     is_extra_part,
     knowledge_notes,
+    knowledge_scan,
     lint_findings,
     projections_dir_for,
     split_inherited,
     state_fingerprint,
-    unreadable_notes,
 )
 from assay_wiki.domain.reasons import Outcome
 from assay_wiki.domain.receipts import (
@@ -98,6 +101,22 @@ class ProjectionResult:
         self.problems = tuple(problems)
 
 
+_T = TypeVar("_T")
+
+
+def _reads_once(method: Callable[..., _T]) -> Callable[..., _T]:
+    """Run a method with one reading of the vault: the fingerprint and the note list are
+    computed once for the whole call instead of once per view (nothing they cover is written
+    while it runs)."""
+
+    @functools.wraps(method)
+    def wrapper(self: ProjectionsModule, *args: Any, **kwargs: Any) -> _T:
+        with self._one_reading():
+            return method(self, *args, **kwargs)
+
+    return wrapper
+
+
 class ProjectionsModule(Module):
     """The derived-view layer: rebuild, status, and the knowledge lint."""
 
@@ -114,6 +133,7 @@ class ProjectionsModule(Module):
         self._catalog_schema: Mapping[str, Any] | None = None
         self._counts_schema: Mapping[str, Any] | None = None
         self._record_schemas: dict[str, Mapping[str, Any]] = {}
+        self._local = threading.local()
 
     def init(self, context: CoreContext) -> None:
         """Load the pinned projection schemas."""
@@ -217,32 +237,64 @@ class ProjectionsModule(Module):
                 out[str(entry["type"])] = tuple(str(item) for item in entry.get("actions", ()))
         return out
 
+    @contextmanager
+    def _one_reading(self) -> Iterator[None]:
+        """Remember the fingerprint and the notes until the outermost reading ends.
+
+        Kept per thread: the daemon may serve two requests at once, and one must never see
+        the other's reading.
+        """
+        outer = self._reading is None
+        if outer:
+            self._local.reading = {}
+        try:
+            yield
+        finally:
+            if outer:
+                self._local.reading = None
+
+    @property
+    def _reading(self) -> dict[str, Any] | None:
+        reading: dict[str, Any] | None = getattr(self._local, "reading", None)
+        return reading
+
     def note_entries(self) -> tuple[NoteEntry, ...]:
         """Return the readable knowledge notes, in path order."""
+        reading = self._reading
+        if reading is not None and "notes" in reading:
+            return tuple(reading["notes"])
         layout = vault_layout(self._context)
         if layout is None:
             return ()
-        return knowledge_notes(layout)
+        notes = knowledge_notes(layout)
+        if reading is not None:
+            reading["notes"] = notes
+        return notes
 
     def state_fingerprint(self) -> str:
         """Return the fingerprint of the durable state the views derive from."""
+        reading = self._reading
+        if reading is not None and "fingerprint" in reading:
+            return str(reading["fingerprint"])
         layout = vault_layout(self._context)
         if layout is None:
             return ""
         report = bundle_report(self._context)
-        return state_fingerprint(layout, bundle_fingerprint=report.fingerprint if report else "")
+        found = state_fingerprint(layout, bundle_fingerprint=report.fingerprint if report else "")
+        if reading is not None:
+            reading["fingerprint"] = found
+        return found
 
     # ------------------------------------------------------------- rendering
 
     def catalog(self) -> dict[str, Any]:
         """Return the catalog projection payload."""
         from assay_wiki.domain.projections import catalog_payload
-        from assay_wiki.domain.projections import knowledge_notes as notes_of
 
         layout = vault_layout(self._context)
         if layout is None:
             return {"schema_version": "1", "state_fingerprint": "", "notes": []}
-        return catalog_payload(notes_of(layout), self.state_fingerprint())
+        return catalog_payload(self.note_entries(), self.state_fingerprint())
 
     def counts(self) -> dict[str, Any]:
         """Return the counts projection payload."""
@@ -253,7 +305,7 @@ class ProjectionsModule(Module):
             return {}
         return counts_payload(
             sources=self.source_count(),
-            notes=len(knowledge_notes(layout)),
+            notes=len(self.note_entries()),
             cases=self.case_records(),
             transactions=self.transaction_records(),
             receipts=self.receipt_records(),
@@ -291,6 +343,7 @@ class ProjectionsModule(Module):
         broken = broken_receipts(folder, self._schema_for(RECEIPT_SCHEMA))
         return activity_log(receipts, broken)
 
+    @_reads_once
     def views(self) -> Mapping[str, str]:
         """Return every projection file's content, keyed by name."""
         return {
@@ -352,6 +405,7 @@ class ProjectionsModule(Module):
                 broken.append(name)
         return tuple(broken)
 
+    @_reads_once
     def status(self) -> tuple[bool, tuple[str, ...], dict[str, Any]]:
         """Say whether the projections match durable truth, writing nothing."""
         broken = self.invalid_files()
@@ -381,6 +435,7 @@ class ProjectionsModule(Module):
             },
         )
 
+    @_reads_once
     def rebuild(self) -> ProjectionResult:
         """Recompute every projection, writing only what disagrees with durable truth."""
         if self._catalog_schema is None or self._counts_schema is None:
@@ -444,8 +499,7 @@ class ProjectionsModule(Module):
         layout = vault_layout(self._context)
         if layout is None:
             return ("LINT_OK",), ()
-        notes = knowledge_notes(layout)
-        unreadable = unreadable_notes(layout)
+        notes, unreadable = knowledge_scan(layout)
         findings = lint_findings(layout, notes, unreadable)
         if not findings:
             return ("LINT_OK",), ()

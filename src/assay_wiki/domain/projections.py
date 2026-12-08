@@ -256,6 +256,13 @@ def _scan_notes(layout: VaultLayout) -> tuple[tuple[NoteEntry, ...], tuple[Unrea
     return tuple(notes), tuple(unreadable)
 
 
+def knowledge_scan(
+    layout: VaultLayout,
+) -> tuple[tuple[NoteEntry, ...], tuple[UnreadableNote, ...]]:
+    """The readable notes and the unreadable ones from one walk (both cost the same walk)."""
+    return _scan_notes(layout)
+
+
 def knowledge_notes(layout: VaultLayout) -> tuple[NoteEntry, ...]:
     """Return every readable knowledge note, in path order."""
     return _scan_notes(layout)[0]
@@ -411,9 +418,10 @@ def state_fingerprint(
                 entries.append(
                     (kind, path.relative_to(root).as_posix(), hashlib.sha256(data).hexdigest())
                 )
-    for note in knowledge_notes(layout):
+    notes, unreadable = _scan_notes(layout)
+    for note in notes:
         entries.append(("note", note.path, note.hash))
-    for item in unreadable_notes(layout):
+    for item in unreadable:
         entries.append(("note-unreadable", item.path, ""))
     payload = {"bundle": bundle_fingerprint, "entries": entries}
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode("utf-8")).hexdigest()
@@ -845,6 +853,7 @@ __all__ = [
     "is_catalog_part",
     "is_extra_part",
     "knowledge_notes",
+    "knowledge_scan",
     "links_of",
     "lint_findings",
     "load_cases",
