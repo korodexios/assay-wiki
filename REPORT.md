@@ -181,10 +181,10 @@ Pomocné skripty a dočasné vaulty sú v `~/lab-scratch` (mimo repozitára, daj
 # 2. kolo (vetva `lab/kolo2`)
 
 Práca 2026-12-08 večer – 2026-12-09 00:20 na `~/assay-wiki-lab`. Vetva `lab/kolo2` začína
-z `lab/hladanie` (tá obsahuje celé 1. kolo okrem tejto správy). 17 lokálnych commitov, nič
+z `lab/hladanie` (tá obsahuje celé 1. kolo okrem tejto správy). 19 lokálnych commitov, nič
 neodoslané (žiadny push, tag ani release). Všetko v dočasných vaultoch, ostrá wiki nedotknutá.
 
-Stav na konci: **978 testov prešlo**, ruff čistý, mypy čistý (227 súborov), kontrakty 64/64
+Stav na konci: **979 testov prešlo**, ruff čistý, mypy čistý (227 súborov), kontrakty 64/64
 (žiadny kontrakt som nemenil).
 
 ## Súhrnné skóre hľadania
@@ -260,7 +260,7 @@ Hranicu 0,5 som skúsil a zamietol: strácala odpovede.
 `tests/test_random_inputs.py`: desaťtisíce ciest a textov pre `kb read`, `retire`, `promote`,
 `bundle` (safe_member), `split_block`, `parse_block`, `carry_block` a `submission_parts`. Trvá asi
 1 s. Kontroluje: žiadna neočakávaná výnimka, nič mimo vaultu, žiadne zvýšenie dôvery.
-Našiel **3 chyby**, každú som najprv dokázal zlyhávajúcim testom, potom opravil:
+Našiel **3 chyby** (štvrtú som opravil neskôr, pozri bod 3 nižšie), každú som najprv dokázal zlyhávajúcim testom, potom opravil:
 
 1. **Bezpečnosť (9db4ad0):** oprava z 1. kola odstránila z revízie agenta len **prvý** blok
    `assay:`. Keď agent poslal dva bloky, druhý zostal a čítal sa ako blok poznámky. Po schválení
@@ -319,9 +319,10 @@ a nová funkcia, preto len návrh.
 2. **Zlúčenie:** `lab/kolo2` obsahuje 1. kolo aj hľadanie. Odporúčam zlúčiť ju namiesto
    `lab/hladanie`. Bezpečnostná oprava 9db4ad0 platí aj pre ostrú verziu: oprava z 1. kola bola
    neúplná.
-3. `carry_block` pri **neplatnom** bloku od pisateľa (neuzavretá hlavička) nechá text tak.
-   Poznámka potom pre vrstvu dôvery nie je čitateľná (unknown), nikdy nie dôveryhodná. Je to
-   viditeľné, nie tiché. Má to radšej skončiť odmietnutím návrhu?
+3. ~~Neplatná hlavička od pisateľa~~ **Vyriešené (04bd7c8)**: keď agent pošle hlavičku, ktorá sa
+   nikdy neuzavrie, poznámka s platným blokom ho už nestratí. Blok ostane vpredu a poznámka je
+   „zastaraná“ ako po každej úprave. Poznámka bez bloku sa nezmení: vrstva dôvery ju nahlási
+   a nikdy jej neverí.
 4. Návrh `kb note --supersedes` a počet v `kb health` (vyššie).
 5. Jadro (nemenené): diagnostiky pri každom štarte stoja každé CLI volanie asi 0,4–0,6 s;
    MCP hlási každý nenulový exit ako chybu. Platí naďalej, pozri kapitolu „Jadro“.
