@@ -15,8 +15,10 @@ import math
 import posixpath
 import re
 import unicodedata
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
+from itertools import chain
 from pathlib import Path, PurePosixPath
 from typing import Any, Final
 
@@ -776,7 +778,13 @@ def build_index(
     for note in ordered:
         entry = store.items.get(note.path) if store is not None else None
         if entry is not None and entry.get("hash") == note.file_hash and "bag" in entry:
-            bag = {str(word): float(weight) for word, weight in dict(entry["bag"]).items()}
+            saved = entry["bag"]
+            # The cache is our own JSON: its weights are floats already, so the saved dict is
+            # used as it is (no copy of every word). Anything else is converted.
+            if type(saved) is dict and all(type(weight) is float for weight in saved.values()):
+                bag = saved
+            else:
+                bag = {str(word): float(weight) for word, weight in dict(saved).items()}
             length = float(entry["length"])
         else:
             bag, length = _bag(note, rules)
@@ -787,8 +795,8 @@ def build_index(
         index.notes[note.path] = note
         index.bags[note.path] = bag
         index.lengths[note.path] = length
-        for word in bag:
-            index.document_frequency[word] = index.document_frequency.get(word, 0) + 1
+    # Counted in C, in the same first-seen order as a loop over the bags would give.
+    index.document_frequency.update(Counter(chain.from_iterable(index.bags.values())))
     count = len(index.notes)
     index.average_length = (sum(index.lengths.values()) / count) if count else 0.0
     return index
