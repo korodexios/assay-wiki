@@ -3,6 +3,15 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [Unreleased]
+
+### Added
+
+- `kb note --supersedes PATH` (also `supersedes` in `POST /api/v1/kb/note` and the MCP tool
+  `kb_note`): a new notebook note names one of the agent's own notes it replaces, and the old one
+  is retired with "superseded by <new path>" as the reason (spec 0042, N-11). Search then returns
+  only the current note.
+
 ## [0.1.1] - 2026-12-09
 
 Built on korodexios-core 0.9.24.

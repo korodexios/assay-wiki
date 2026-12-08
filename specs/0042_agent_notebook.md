@@ -63,14 +63,25 @@ The resulting order for a lookup is the one a careful person uses:
   `GET /api/v1/kb/map?under=...`) maps the `raw` layer: without `--layer`, the first folder of `under`
   names the layer when it is one. Before, the map always used the default layer (`wiki`) and showed
   0 notes (`tests/test_notebook.py::test_the_map_lists_an_agents_own_notebook`).
+- **N-11 A new note can replace an old one (2026-12-09).** A notebook is a diary: the same subject
+  comes back as it changes, and search returned the old note next to the new one.
+  `kb note ... --supersedes PATH` names a note of the caller's own notebook that the new one
+  replaces. The path is checked before anything is written (not a live note of the caller's own:
+  `RETR_RETIRE_INVALID`, nothing written). The new note is kept first, then the old one is retired
+  exactly as N-9 does, with the reason `superseded by <new path>`: the answer carries
+  `RETR_NOTED` and `RETR_RETIRED` and names the tombstone. If the retirement fails (the old note
+  was edited, `SOURCE_DRIFT`), both notes stay and the answer carries `RETR_RETIRE_INVALID` with
+  the reason: never neither. The replaced note does not count against a full notebook. The same
+  text written again is a duplicate and retires nothing. `tools/notebook_review.py` finds notes
+  that were likely replaced without saying so (`tests/test_notebook_supersedes.py`).
 
 ## Commands and routes
 
-- `kdx kb note --agent A --title T (--body TEXT | --file FILE|-) [--kind K]`
+- `kdx kb note --agent A --title T (--body TEXT | --file FILE|-) [--kind K] [--supersedes PATH]`
 - `kdx kb promote PATH --agent A`
 - `kdx kb retire PATH --agent A --reason TEXT`
 - `kdx kb find Q [--notebook auto|only|off] [--agent A]`
-- `POST /api/v1/kb/note` `{agent, title, body, kind}` and `POST /api/v1/kb/promote`
+- `POST /api/v1/kb/note` `{agent, title, body, kind, supersedes}` and `POST /api/v1/kb/promote`
   `{agent, path}` and `POST /api/v1/kb/retire` `{agent, path, reason}`, role `contributor`; `GET /api/v1/kb/find?...&notebook=&agent=`.
 - MCP: since chassis 0.8.1 (request 17) the chassis MCP server gives a contributor these tools and
   nothing for `decide` or `trust attest` (spec 0046).

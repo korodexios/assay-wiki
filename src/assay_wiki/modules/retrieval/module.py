@@ -126,6 +126,13 @@ def _waiting_of(folder: Path) -> tuple[int, int]:
     return count, size
 
 
+def _size_of(path: Path) -> int:
+    try:
+        return path.stat().st_size
+    except OSError:
+        return 0
+
+
 class RetrievalModule(Module):
     """Find, read, map and relate the notes; accept agent submissions into the capture layer."""
 
@@ -966,8 +973,14 @@ class RetrievalModule(Module):
         body: str,
         *,
         kind: str = DEFAULT_SUBMIT_KIND,
+        supersedes: str = "",
     ) -> KbResult:
-        """Keep one working note in the agent's own notebook: registered, so it is not work."""
+        """Keep one working note in the agent's own notebook: registered, so it is not work.
+
+        With *supersedes* the agent names one of its own notes the new one replaces: the path is
+        checked before anything is written, and once the new note is kept the old one is retired
+        as `kb retire` would, with "superseded by <new path>" as the reason (spec 0042, N-11).
+        """
         rules = self._rules
         layout = vault_layout(self._context)
         identity = module_instance(self._context, "identity")
@@ -983,6 +996,15 @@ class RetrievalModule(Module):
                 ("RETR_SUBMIT_INVALID",),
                 {"kinds": list(contract), "title": bool(title), "body": bool(str(body).strip())},
             )
+        replaced: Path | None = None
+        if supersedes:
+            replaced_path, replaced = self._own_note(supersedes, agent)
+            if replaced is None:
+                return KbResult(
+                    "refused",
+                    ("RETR_RETIRE_INVALID",),
+                    {"supersedes": str(supersedes).strip(), "agent": agent},
+                )
         text = rt.submission_text(agent, title, str(body), kind)
         data = text.encode("utf-8")
         if len(data) > rules.max_submit_bytes:
@@ -1000,6 +1022,11 @@ class RetrievalModule(Module):
         if target.is_file() and target.read_bytes() == data:
             return KbResult("duplicate", ("RETR_NOTE_DUPLICATE",), row)
         held, held_bytes = _waiting_of(target.parent)
+        leaving = 0
+        if replaced is not None:
+            # The replaced note leaves in the same call, so it does not count against the room.
+            leaving = 1
+            held, held_bytes = held - 1, held_bytes - _size_of(replaced)
         if held + 1 > rules.max_notebook_notes or held_bytes + len(data) > rules.max_notebook_bytes:
             return KbResult(
                 "refused",
@@ -1016,7 +1043,7 @@ class RetrievalModule(Module):
         # capture layer always keeps room for a person's own material (spec 0042, N-4).
         shared = self._notebook_budget()
         total = self._notebook_total(layout.root / rules.notebook_folder)
-        if shared and total + 1 > shared:
+        if shared and total - leaving + 1 > shared:
             return KbResult(
                 "refused",
                 ("RETR_NOTEBOOK_QUOTA",),
@@ -1047,7 +1074,15 @@ class RetrievalModule(Module):
         row["hash"] = hashlib.sha256(data).hexdigest()
         row["source_id"] = str(getattr(captured.identity, "source_id", ""))
         row["pending"] = False
-        return KbResult("submitted", ("RETR_NOTED",), row)
+        if replaced is None:
+            return KbResult("submitted", ("RETR_NOTED",), row)
+        # The new note is kept first: a replacement that fails leaves both notes, never none.
+        retired = self.retire(replaced_path, agent, f"superseded by {relative}")
+        if retired.kind != "submitted":
+            row["superseded_error"] = str(retired.data.get("why", "RETR_RETIRE_INVALID"))
+            return KbResult("submitted", ("RETR_NOTED", "RETR_RETIRE_INVALID"), row)
+        row["superseded"] = {"path": replaced_path, "tombstone": retired.data["tombstone"]}
+        return KbResult("submitted", ("RETR_NOTED", "RETR_RETIRED"), row)
 
     def _notebook_budget(self) -> int:
         """How many notes all notebooks together may hold: a share of the scan's file bound."""
@@ -1088,18 +1123,10 @@ class RetrievalModule(Module):
             return KbResult("refused", ("CONTRACT_MISSING",))
         if not is_safe_id(agent):
             return KbResult("refused", ("RETR_AGENT_INVALID",), {"agent": agent})
-        clean = str(path).strip().replace(chr(92), "/").lstrip("/")
+        clean, source = self._own_note(path, agent)
         why = " ".join(str(reason).split())
         refused = KbResult("refused", ("RETR_RETIRE_INVALID",), {"path": clean, "agent": agent})
-        depth = rules.notebook_folder.count("/") + 2
-        if (
-            not why
-            or not rt.in_notebook(clean, rules.notebook_folder, agent)
-            or clean.count("/") != depth
-        ):
-            return refused
-        source = layout.root / clean
-        if source.is_symlink() or not source.is_file():
+        if not why or source is None:
             return refused
         tombstone = layout.root / rules.notebook_folder / RETIRED_FOLDER / agent / source.name
         locator = clean.split("/", 1)[1]
@@ -1119,6 +1146,21 @@ class RetrievalModule(Module):
                 "reason": entry["reason"],
             },
         )
+
+    def _own_note(self, path: str, agent: str) -> tuple[str, Path | None]:
+        """The cleaned path, and the file when it is a plain note in the agent's own notebook."""
+        clean = str(path).strip().replace(chr(92), "/").lstrip("/")
+        rules = self._rules
+        layout = vault_layout(self._context)
+        if rules is None or layout is None:
+            return clean, None
+        depth = rules.notebook_folder.count("/") + 2
+        if not rt.in_notebook(clean, rules.notebook_folder, agent) or clean.count("/") != depth:
+            return clean, None
+        source = layout.root / clean
+        if source.is_symlink() or not source.is_file():
+            return clean, None
+        return clean, source
 
     def promote(self, path: str, agent: str) -> KbResult:
         """Hand a note from the agent's own notebook in as an ordinary submission."""
@@ -1709,9 +1751,7 @@ class RetrievalModule(Module):
         store = self._vector_store(rules.default_layer)
         if store is not None:
             index = self._index(rules.default_layer)
-            covered = sum(
-                1 for p, n in index.notes.items() if self._covered(store, p, n.file_hash)
-            )
+            covered = sum(1 for p, n in index.notes.items() if self._covered(store, p, n.file_hash))
             data["embedder"]["coverage"] = {"covered": covered, "total": len(index.notes)}
         if probe:
             with self._model_session(embedder is not None or reranker is not None) as free:
@@ -1936,7 +1976,7 @@ class RetrievalModule(Module):
                 handler=self._route_note,
                 methods=("POST",),
                 module=self.name,
-                summary="keep a note in the agent's notebook: {agent, title, body, kind}",
+                summary="keep a note in the notebook: {agent, title, body, kind, supersedes}",
                 role="contributor",
             ),
             IpcRoute(
@@ -2055,6 +2095,7 @@ class RetrievalModule(Module):
                 str(request.argument("title", "")),
                 str(request.argument("body", "")),
                 kind=str(request.argument("kind", DEFAULT_SUBMIT_KIND)),
+                supersedes=str(request.argument("supersedes", "") or ""),
             )
         )
 
@@ -2178,7 +2219,7 @@ class RetrievalModule(Module):
                         module_name=self.name,
                         role="contributor",
                         handler=_note_command,
-                        args=_submit_args(),
+                        args=_note_args(),
                     ),
                     CliCommand(
                         name="retire",
@@ -2334,9 +2375,7 @@ def _models_command(request: CliRequest) -> int:
 def _models_args() -> tuple[CliArgument, ...]:
     return (
         *_json_args(),
-        CliArgument(
-            ("--probe",), dest="probe", action="store_true", help="call each model once"
-        ),
+        CliArgument(("--probe",), dest="probe", action="store_true", help="call each model once"),
     )
 
 
@@ -2474,16 +2513,12 @@ def _write_command(request: CliRequest, how: str) -> int:
     agent, refused = _command_agent(request)
     if refused is not None:
         return _outcome(request, refused)
-    write = module.submit if how == "submit" else module.note
-    return _outcome(
-        request,
-        write(
-            agent,
-            str(request.option("title", "")),
-            body,
-            kind=str(request.option("kind", DEFAULT_SUBMIT_KIND)),
-        ),
-    )
+    title = str(request.option("title", ""))
+    kind = str(request.option("kind", DEFAULT_SUBMIT_KIND))
+    if how == "submit":
+        return _outcome(request, module.submit(agent, title, body, kind=kind))
+    supersedes = str(request.option("supersedes", "") or "")
+    return _outcome(request, module.note(agent, title, body, kind=kind, supersedes=supersedes))
 
 
 def _retire_command(request: CliRequest) -> int:
@@ -2625,6 +2660,19 @@ def _submit_args() -> tuple[CliArgument, ...]:
             type="str",
             default=DEFAULT_SUBMIT_KIND,
             help="note, finding, question, correction or source",
+        ),
+    )
+
+
+def _note_args() -> tuple[CliArgument, ...]:
+    return (
+        *_submit_args(),
+        CliArgument(
+            ("--supersedes",),
+            dest="supersedes",
+            type="str",
+            default="",
+            help="a note of yours this one replaces (it is retired, kept as a tombstone)",
         ),
     )
 
