@@ -46,7 +46,7 @@ class SelfCheckModule(Module):
 
     name = "selfcheck"
     description = "Declares and verifies the hash-pinned contract bundle and the version stamps."
-    version = "0.1.0"
+    version = "0.1.1"
 
     def __init__(self) -> None:
         super().__init__()

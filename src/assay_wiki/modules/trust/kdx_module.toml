@@ -1,7 +1,7 @@
 [module]
 name = "trust"
 description = "Trust tiers as hash-bound metadata: Bronze by default, Silver by review, Gold only by attestation."
-version = "0.1.0"
+version = "0.1.1"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 150

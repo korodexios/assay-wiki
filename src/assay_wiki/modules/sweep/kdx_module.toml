@@ -1,7 +1,7 @@
 [module]
 name = "sweep"
 description = "Model-free completion sweep: finish authorized decisions, report held cases as action required."
-version = "0.1.0"
+version = "0.1.1"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 120

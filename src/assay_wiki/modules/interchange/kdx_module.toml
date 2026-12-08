@@ -1,7 +1,7 @@
 [module]
 name = "interchange"
 description = "Interchange: export-only knowledge and provenance bundles written outside the vault behind a zero-write preview and its exact plan id, plus a redacted support document."
-version = "0.1.0"
+version = "0.1.1"
 entrypoint = "module.MODULE"
 priority = 250
 depends_on = ["vault", "reasons", "selfcheck", "layout", "trust", "identity", "review", "txn", "receipts"]
