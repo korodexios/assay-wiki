@@ -10,6 +10,9 @@ found nothing at all, and the time per question.
     python tools/search_eval.py --filler 3000 --json
     python tools/search_eval.py --golden calibration/golden/sk-native.json
 
+A set whose questions name no path holds questions the vault cannot answer: there only the
+`empty` share counts (higher is better, a hit there is noise).
+
 Used to check a change to lexical ranking: keep it only when no set gets worse.
 """
 
@@ -103,7 +106,7 @@ def measure(module: Any, item: dict[str, Any], top: int) -> dict[str, Any]:
         found = module.find(question["q"], limit=max(top, 10), notebook="off")
         seconds = time.monotonic() - tick
         paths = [row["path"] for row in found.data.get("results", [])]
-        wanted = prefix + question["path"]
+        wanted = prefix + question["path"] if question["path"] else ""
         rank = paths.index(wanted) + 1 if wanted in paths else 0
         rows.append(
             {
@@ -114,6 +117,19 @@ def measure(module: Any, item: dict[str, Any], top: int) -> dict[str, Any]:
                 "seconds": seconds,
             }
         )
+    if all(not question["path"] for question in item["questions"]):
+        # A set of questions the vault has no answer to: the less it returns, the better.
+        total = len(rows) or 1
+        return {
+            "set": item["name"],
+            "questions": len(rows),
+            "hit1": 0.0,
+            "hit5": 0.0,
+            "mrr": 0.0,
+            "empty": sum(1 for row in rows if row["found"] == 0) / total,
+            "ms_per_question": 1000 * sum(row["seconds"] for row in rows) / total,
+            "rows": rows,
+        }
     total = len(rows) or 1
     return {
         "set": item["name"],
@@ -162,7 +178,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         if args.misses:
             for row in result["rows"]:
-                if not 0 < row["rank"] <= 5:
+                if not 0 < row["rank"] <= 5 and (row["found"] or result["hit5"]):
                     print(f"    miss rank={row['rank']} found={row['found']}  {row['q']}")
     return 0
 

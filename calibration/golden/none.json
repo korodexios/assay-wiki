@@ -1,0 +1,78 @@
+{
+  "language": "mixed",
+  "corpus": "calibration/corpus-sk",
+  "questions": [
+    {
+      "id": "none-01",
+      "q": "Aké je počasie v Bratislave zajtra?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-02",
+      "q": "Kto vyhral majstrovstvá sveta v hokeji?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-03",
+      "q": "Ako upiecť bábovku bez vajec?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-04",
+      "q": "Koľko stojí letenka do Londýna?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-05",
+      "q": "Aký je recept na guláš?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-06",
+      "q": "Kedy otvára pošta v sobotu?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-07",
+      "q": "What is the capital of Australia?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-08",
+      "q": "How do I bake sourdough bread?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-09",
+      "q": "Who wrote the novel about the white whale?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-10",
+      "q": "Ako sa volá prezident Francúzska?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-11",
+      "q": "Kde kúpim lacné topánky?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-12",
+      "q": "What time does the football match start?",
+      "path": "",
+      "kind": "none"
+    }
+  ]
+}
