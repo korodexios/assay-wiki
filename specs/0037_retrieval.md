@@ -55,8 +55,10 @@ deterministic, and an optional embedding command can be fused with it.
   fuses the cosine ranking with the lexical one by reciprocal rank. Any failure leaves the
   lexical result and adds `RETR_SEMANTIC_UNAVAILABLE`.
 - **R-11 A context pack fits a budget.** `context` takes the best sections of the top hits, not
-  whole notes: for each hit the section that holds its snippet line, cut to a per-note token
-  share, until the token budget (default 1500, at most 8000; a token is estimated as four
+  whole notes: for each hit the sections (a heading up to the next heading of any level) that
+  hold its matched words, the one holding the most of the query's weight first and the others
+  while they fit in a per-note token share, shown in note order and named after the best one
+  (the section of the snippet line when none holds a matched word), until the token budget (default 1500, at most 8000; a token is estimated as four
   characters) is spent. Each piece names its note, heading, line, hash and tier, so a small model
   can use it and cite it without reading anything else.
 - **R-12 The base explains itself.** `guide` returns, in plain words, the tiers, the order in which

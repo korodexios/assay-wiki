@@ -996,6 +996,63 @@ def section_around(note: ParsedNote, line: int) -> tuple[str, int, str]:
     return owner[1], found[1], found[0]
 
 
+def leaf_sections(note: ParsedNote) -> list[tuple[str, int, str]]:
+    """Every heading with the text up to the next heading of any level, and the intro before them.
+
+    Each item is (heading, its line, its text with the heading line); an empty intro is left out.
+    """
+    lines = note.body.split(NL)
+    marks = [(text, at) for _level, text, at in note.headings]
+    found: list[tuple[str, int, str]] = []
+    first = (marks[0][1] - note.body_start) if marks else len(lines)
+    intro = NL.join(lines[:first]).strip(NL)
+    if intro.strip():
+        found.append(("", note.body_start, intro))
+    for position, (text, at) in enumerate(marks):
+        start = at - note.body_start
+        end = marks[position + 1][1] - note.body_start if position + 1 < len(marks) else len(lines)
+        found.append((text, at, NL.join(lines[start:end]).strip(NL)))
+    return found
+
+
+def best_sections(
+    index: Index, note: ParsedNote, hit: Hit, room_chars: int
+) -> tuple[str, int, str] | None:
+    """The sections of a hit that hold the query, best first, as one piece in note order.
+
+    A section counts a matched word when it holds the word or a word with its stem; rare words
+    weigh more. The best section is always taken; the others that hold a query word follow while
+    they fit in *room_chars*, so a short note comes whole and a long one only where it answers.
+    The piece is named after the best section. None when no section with text below its heading
+    holds a matched word.
+    """
+    wanted = [(term, stem_of(term), _idf(index, term)) for term in hit.matched]
+    scored: list[tuple[float, int, tuple[str, int, str]]] = []
+    for position, section in enumerate(leaf_sections(note)):
+        heading, _at, text = section
+        below = text.split(NL)[1:] if heading else [text]
+        if not "".join(below).strip():
+            continue
+        words = set(tokens(text))
+        cut = {word[:STEM_LENGTH] for word in words}
+        weight = sum(idf for term, stem, idf in wanted if term in words or (stem and stem in cut))
+        if weight > 0:
+            scored.append((weight, position, section))
+    if not scored:
+        return None
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    chosen = [scored[0]]
+    used = len(scored[0][2][2])
+    for item in scored[1:]:
+        if used + 2 + len(item[2][2]) > room_chars:
+            continue
+        chosen.append(item)
+        used += 2 + len(item[2][2])
+    chosen.sort(key=lambda item: item[1])
+    heading, at, _text = scored[0][2]
+    return heading, at, (NL + NL).join(item[2][2] for item in chosen)
+
+
 def approx_tokens(text: str) -> int:
     """A language-free token estimate (four characters a token) used only for budgeting."""
     return (len(text) + 3) // 4
@@ -1004,7 +1061,10 @@ def approx_tokens(text: str) -> int:
 def pack_context(
     index: Index, hits: Sequence[Hit], *, budget_tokens: int, per_note_tokens: int
 ) -> tuple[list[dict[str, Any]], int]:
-    """The best section of each hit, in rank order, until the token budget is spent.
+    """The best sections of each hit, in rank order, until the token budget is spent.
+
+    Each piece is made of the sections that hold the query (see `best_sections`), not the section
+    of the first line that holds a query word, which is often the whole note below its title.
 
     This is what a small model can be handed instead of whole notes: every piece names its
     note, heading, line and hash, so the model can cite it or ask for more with `read`.
@@ -1015,13 +1075,14 @@ def pack_context(
         note = index.notes.get(hit.path)
         if note is None:
             continue
-        heading, at, text = section_around(note, hit.line)
-        text = text.strip()
-        if not text:
-            continue
         room = min(per_note_tokens, budget_tokens - used)
         if room <= 0:
             break
+        picked = best_sections(index, note, hit, room * 4)
+        heading, at, text = picked if picked is not None else section_around(note, hit.line)
+        text = text.strip()
+        if not text:
+            continue
         allowed = room * 4
         cut = len(text) > allowed
         shown = text[:allowed].rstrip() + ("…" if cut else "")
