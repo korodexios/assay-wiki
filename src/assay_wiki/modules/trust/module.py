@@ -12,6 +12,7 @@ import hashlib
 import json
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
+from fnmatch import fnmatchcase
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -52,6 +53,8 @@ from assay_wiki.presentation import detail_or_plain, emit
 DEFAULT_ACTOR: str = ""
 MODE_REVIEWED: str = "reviewed"
 PLAN_FOLDER = "var/trust/plans"
+#: Up to this many paths, tiers_of looks each note up instead of walking the whole layer.
+DIRECT_LOOKUP_PATHS = 64
 
 EMITTED_CODES: tuple[str, ...] = tr.EMITTED_CODES
 
@@ -546,12 +549,54 @@ class TrustModule(Module):
         tier = str(self._reader()(path, target)["tier"])
         return tier if tier in rules.ranks else ""
 
+    def _entries_of(self, paths: Sequence[str]) -> dict[str, Path]:
+        """The notes among *paths* that note_entries would list, looked up one by one.
+
+        A search shows a handful of results; walking the whole layer for them cost far more
+        than the search itself. The same rules hold: inside the layer, a matching name, no
+        hidden part, a regular file (or a link to one), no linked folder on the way.
+        """
+        layout = vault_layout(self._context)
+        rules = self._rules
+        if layout is None or rules is None:
+            return {}
+        try:
+            folder = layout.layer_path(rules.layer)
+        except RECORD_ERRORS:
+            return {}
+        if not folder.is_dir():
+            return {}
+        prefix = layout.layer_folder(rules.layer) + "/"
+        found: dict[str, Path] = {}
+        for path in paths:
+            if not path.startswith(prefix):
+                continue
+            parts = path[len(prefix) :].split("/")
+            if any(not part or part.startswith(".") for part in parts):
+                continue
+            if not fnmatchcase(parts[-1], rules.note_glob):
+                continue
+            here = folder
+            for part in parts[:-1]:
+                here = here / part
+                if here.is_symlink() or not here.is_dir():
+                    break
+            else:
+                target = here / parts[-1]
+                if target.is_file():
+                    found[path] = target
+        return found
+
     def tiers_of(self, paths: Sequence[str]) -> dict[str, str]:
         """Tiers for many notes at once: one walk of the layer and one read of the attestations."""
         rules = self._rules
         if rules is None:
             return {}
-        entries = dict(self.note_entries())
+        entries = (
+            self._entries_of(paths)
+            if len(paths) <= DIRECT_LOOKUP_PATHS
+            else dict(self.note_entries())
+        )
         read = self._reader()
         found: dict[str, str] = {}
         for path in paths:
