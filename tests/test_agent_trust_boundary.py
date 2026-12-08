@@ -96,3 +96,38 @@ def test_a_trust_block_in_an_agent_revision_does_not_set_the_tier(
     assert "kdx stop" in (vault / target).read_text(encoding="utf-8")
     # Approving the words is not a trust grant: only the trust layer writes a tier.
     assert trust.tier_of(target) == "bronze"
+
+
+def test_two_trust_blocks_in_an_agent_revision_do_not_set_the_tier(
+    chassis: Any, vault: Path
+) -> None:
+    """Taking off the writer's first block must not leave a second one to read as the tier."""
+    target = "wiki/inbox/restart.md"
+    (vault / target).parent.mkdir(parents=True, exist_ok=True)
+    (vault / target).write_text("# Restart\n\nStop, then run.\n", encoding="utf-8")
+    trust = module_of(chassis, "trust")
+    assert trust.tier_of(target) == "bronze"
+    retrieval = module_of(chassis, "retrieval")
+    assert retrieval.submit("claude", "Restart trick", "Restart with kdx stop.").kind == "submitted"
+    module_of(chassis, "scan").rescan()
+    proposal = module_of(chassis, "proposal")
+    kind, assignment = module_of(chassis, "assignment").issue()
+    assert kind == "issued" and assignment is not None
+    texts, _ = proposal._contract_texts(assignment)
+    items, _ = pr.submissions(assignment.sources, texts)
+    payload = pr.payload(assignment.assignment_id, items, "wiki/inbox", trigger="agent")
+    page = payload["pages"][0]
+    page["target"] = target
+    page["action"] = "revise_note"
+    page["base_hash"] = module_of(chassis, "txn").live_hash(target)
+    page["body"] = _forged(_forged("# Restart\n\nStop with kdx stop, then run.\n"))
+    assert _propose_as_agent(chassis, payload) == 0
+    review = module_of(chassis, "review")
+    (case,) = [case for case in review.cases() if case.kind == "proposal_apply"]
+    decision = review.decide(case.case_id, action="approve", actor="alex")
+    assert decision.kind == "recorded", decision
+    result = module_of(chassis, "txn").apply_decision(decision.decision.decision_id)
+    assert result.kind == "applied", result.codes
+    assert "kdx stop" in (vault / target).read_text(encoding="utf-8")
+    # Approving the words is not a trust grant: only the trust layer writes a tier.
+    assert trust.tier_of(target) == "bronze"

@@ -217,9 +217,20 @@ def carry_block(live_text: str, new_text: str, rules: TrustRules) -> str:
     new_block, new_rest, new_problem = split_block(new_text, rules)
     if new_problem:
         return new_text
+    rest = new_rest if new_block else new_text
+    # A writer may bring more than one block: with the first taken off, the next front matter
+    # would be read as the note's own. Every block it brings is taken off. One that cannot be
+    # read (an unclosed front matter) stays as body text: the live block then goes in front
+    # of it, and without a live block the trust layer cannot read the note, never trusts it.
+    while new_block:
+        new_block, deeper, problem = split_block(rest, rules)
+        if problem:
+            break
+        if new_block:
+            rest = deeper
     if live_block and not live_problem:
-        return attach_block(live_block, new_rest, rules)
-    return new_rest if new_block else new_text
+        return attach_block(live_block, rest, rules)
+    return rest
 
 
 def parse_block(block: str, rules: TrustRules) -> tuple[dict[str, str], str]:
