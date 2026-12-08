@@ -5,6 +5,41 @@ All notable changes to assay-wiki. The numbered specs in `specs/` are the detail
 
 ## [Unreleased]
 
+### Security
+
+- An agent's revision of a note could set the note's trust tier: `carry_block` kept a trust block
+  the writer put in the text when the note had none yet (ddb7179), and kept the second one when
+  the writer sent two (9db4ad0). Every block a writer brings is now taken off; only the trust
+  layer writes one.
+
+### Fixed
+
+- A rewrite whose text began with `--- ` (trailing space) or carried an unclosed header of its own
+  dropped the note's tier to unknown; the live block is now kept and the note reads stale.
+- A bundle member could be named several ways (`wiki/./a.md`, `wiki//a.md`, `wiki/a.md/`) and so
+  bring one file twice; a member name must now be in normal form.
+- Search: a question that matches one word of a note only no longer returns it when the rest of
+  the question is about something the vault never names; one-letter words are not search terms.
+- `kb context` hands over the sections that hold the question, not the section of the first
+  match, and leaves out hits under 0.3 of the best score.
+
+### Performance
+
+- `kb find` in the daemon about 4x faster (0.5-0.67 s -> 0.12-0.16 s at 4 000 notes), `kb context`
+  likewise; CLI `kb find`, `kb context` and `doctor` 12-14 % faster than before this round. The
+  trust tier of a few notes is looked up directly, the layer is walked once per command, the
+  saved search index is read without copying it.
+
+### Added
+
+- `tools/search_eval.py` (search and context quality on golden sets with sentence filler, one
+  score, a per-question compare), `tools/perf_guard.py` (find and context speed as a ratio to a
+  reference operation, with a saved baseline), `tools/notebook_review.py` (similar and outdated
+  notes in the agents' notebooks, read-only).
+- Golden sets: native Slovak, agent questions (en, sk) and questions the vault cannot answer.
+- Random-input tests for paths, trust blocks and notebook headers; behaviour tests for the
+  contract package, the command entry point, import rules and selfcheck failures (979 tests).
+
 ### Changed
 
 - Built on korodexios-core 0.9.24 (was 0.8.1). The chassis now imports a project module by its real
