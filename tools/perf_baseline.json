@@ -1,0 +1,9 @@
+{
+  "notes": 4028,
+  "seed": 7,
+  "reference_ms": 170.07,
+  "find_ms": 97.31,
+  "context_ms": 188.04,
+  "find_ratio": 0.5722,
+  "context_ratio": 1.1056
+}
