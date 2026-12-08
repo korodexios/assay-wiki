@@ -8,6 +8,7 @@ from typing import Any
 
 import pytest
 
+from assay_wiki.modules.trust.module import DIRECT_LOOKUP_PATHS
 from tests.conftest import module_of
 
 
@@ -50,7 +51,7 @@ def test_direct_lookup_matches_the_layer_walk(chassis: Any, vault: Path, tmp_pat
     walked = {path: entry for path, entry in trust.note_entries() if path in asked}
     assert trust._entries_of(asked) == walked
     assert set(walked) == {"wiki/a.md", "wiki/topics/b.md", "wiki/topics/g.md"}
-    many = asked + [f"wiki/none-{number}.md" for number in range(80)]
+    many = asked + [f"wiki/none-{number}.md" for number in range(DIRECT_LOOKUP_PATHS)]
     assert trust.tiers_of(asked) == {
         path: tier for path, tier in trust.tiers_of(many).items() if path in asked
     }

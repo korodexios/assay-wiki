@@ -54,7 +54,7 @@ DEFAULT_ACTOR: str = ""
 MODE_REVIEWED: str = "reviewed"
 PLAN_FOLDER = "var/trust/plans"
 #: Up to this many paths, tiers_of looks each note up instead of walking the whole layer.
-DIRECT_LOOKUP_PATHS = 64
+DIRECT_LOOKUP_PATHS = 256
 
 EMITTED_CODES: tuple[str, ...] = tr.EMITTED_CODES
 
