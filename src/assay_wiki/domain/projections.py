@@ -336,6 +336,12 @@ def links_of(text: str) -> tuple[str, ...]:
     return tuple(seen)
 
 
+def _stem(path: str) -> str:
+    """The file stem of a vault-relative posix path, as ``Path(path).stem`` gives it, without
+    building a Path for each of thousands of notes."""
+    return posixpath.splitext(posixpath.basename(path))[0]
+
+
 def stem_index(notes: Sequence[NoteEntry]) -> dict[str, list[str]]:
     """Note paths by file stem, nearest to the layer root first: the lookup a bare link needs.
 
@@ -343,7 +349,7 @@ def stem_index(notes: Sequence[NoteEntry]) -> dict[str, list[str]]:
     """
     found: dict[str, list[str]] = {}
     for note in notes:
-        found.setdefault(Path(note.path).stem, []).append(note.path)
+        found.setdefault(_stem(note.path), []).append(note.path)
     for paths in found.values():
         paths.sort(key=lambda item: (len(item.split("/")), item))
     return found
@@ -399,8 +405,11 @@ def state_fingerprint(
     *,
     bundle_fingerprint: str,
     durable_dirs: Sequence[str] = (),
+    scan: tuple[tuple[NoteEntry, ...], tuple[UnreadableNote, ...]] | None = None,
 ) -> str:
     """Return the hash of every durable record and knowledge note.
+
+    *scan* is a walk of the knowledge layer the caller already made in the same reading.
 
     The fingerprint is the identity of the state a projection was derived from. It covers
     durable records by file hash and knowledge notes by content hash, so any change to
@@ -423,7 +432,7 @@ def state_fingerprint(
                 entries.append(
                     (kind, path.relative_to(root).as_posix(), hashlib.sha256(data).hexdigest())
                 )
-    notes, unreadable = _scan_notes(layout)
+    notes, unreadable = scan if scan is not None else _scan_notes(layout)
     for note in notes:
         entries.append(("note", note.path, note.hash))
     for item in unreadable:
@@ -700,12 +709,12 @@ def lint_findings(
     landing = {
         posixpath.dirname(path).casefold()
         for path in known
-        if Path(path).stem.casefold() in LANDING_STEMS
+        if _stem(path).casefold() in LANDING_STEMS
     }
     # A bare name may name a folder that has a landing page, as `[[agent-tools]]` does.
     landing_names = {folder.rsplit("/", 1)[-1] for folder in landing}
     # Obsidian matches a bare name to a file of that name whatever its case.
-    names = {Path(path).stem.casefold() for path in known}
+    names = {_stem(path).casefold() for path in known}
     aliases = {alias.casefold() for note in notes for alias in note.aliases}
     tails = {
         "/".join(parts[start:])
@@ -717,7 +726,7 @@ def lint_findings(
         for parts in (
             posixpath.dirname(path).split("/")
             for path in known
-            if Path(path).stem.casefold() in LANDING_STEMS
+            if _stem(path).casefold() in LANDING_STEMS
         )
         for start in range(len(parts))
     }

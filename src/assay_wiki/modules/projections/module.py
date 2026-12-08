@@ -39,6 +39,7 @@ from assay_wiki.domain.projections import (
     DEFAULT_DOCS_PREFIX,
     PROJECTION_FILES,
     NoteEntry,
+    UnreadableNote,
     activity_dir_for,
     activity_log,
     broken_receipts,
@@ -46,7 +47,6 @@ from assay_wiki.domain.projections import (
     index_parts,
     is_catalog_part,
     is_extra_part,
-    knowledge_notes,
     knowledge_scan,
     lint_findings,
     projections_dir_for,
@@ -260,16 +260,21 @@ class ProjectionsModule(Module):
 
     def note_entries(self) -> tuple[NoteEntry, ...]:
         """Return the readable knowledge notes, in path order."""
+        return self._scan()[0]
+
+    def _scan(self) -> tuple[tuple[NoteEntry, ...], tuple[UnreadableNote, ...]]:
+        """The readable and the unreadable notes, walked once per reading."""
         reading = self._reading
-        if reading is not None and "notes" in reading:
-            return tuple(reading["notes"])
+        if reading is not None and "scan" in reading:
+            found: tuple[tuple[NoteEntry, ...], tuple[UnreadableNote, ...]] = reading["scan"]
+            return found
         layout = vault_layout(self._context)
         if layout is None:
-            return ()
-        notes = knowledge_notes(layout)
+            return (), ()
+        found = knowledge_scan(layout)
         if reading is not None:
-            reading["notes"] = notes
-        return notes
+            reading["scan"] = found
+        return found
 
     def state_fingerprint(self) -> str:
         """Return the fingerprint of the durable state the views derive from."""
@@ -280,7 +285,9 @@ class ProjectionsModule(Module):
         if layout is None:
             return ""
         report = bundle_report(self._context)
-        found = state_fingerprint(layout, bundle_fingerprint=report.fingerprint if report else "")
+        found = state_fingerprint(
+            layout, bundle_fingerprint=report.fingerprint if report else "", scan=self._scan()
+        )
         if reading is not None:
             reading["fingerprint"] = found
         return found
@@ -494,12 +501,13 @@ class ProjectionsModule(Module):
         rules = retrieval_rules(contract_dir) if contract_dir is not None else None
         return rules.docs_prefix if rules is not None else DEFAULT_DOCS_PREFIX
 
+    @_reads_once
     def lint(self) -> tuple[tuple[str, ...], tuple[Mapping[str, Any], ...]]:
         """Report what is wrong inside the knowledge layer, writing nothing."""
         layout = vault_layout(self._context)
         if layout is None:
             return ("LINT_OK",), ()
-        notes, unreadable = knowledge_scan(layout)
+        notes, unreadable = self._scan()
         findings = lint_findings(layout, notes, unreadable)
         if not findings:
             return ("LINT_OK",), ()
@@ -511,6 +519,7 @@ class ProjectionsModule(Module):
 
     # ----------------------------------------------------------- diagnostics
 
+    @_reads_once
     def diagnostics(self) -> tuple[DiagnosticCheck, ...]:
         """Report the state of the derived views."""
         checks: list[DiagnosticCheck] = []
