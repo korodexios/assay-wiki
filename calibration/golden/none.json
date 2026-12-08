@@ -73,6 +73,96 @@
       "q": "What time does the football match start?",
       "path": "",
       "kind": "none"
+    },
+    {
+      "id": "none-13",
+      "q": "Kde je konfigurácia Kubernetes klastra?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-14",
+      "q": "Ako spustím Docker Compose pre ComfyUI?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-15",
+      "q": "Aké heslo má Wi-Fi v kuchyni?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-16",
+      "q": "Kto je zodpovedný za fakturáciu?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-17",
+      "q": "How do I renew the domain registration?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-18",
+      "q": "Which VPN client do laptops use?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-19",
+      "q": "How do I configure email on the phone?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-20",
+      "q": "Where is the printer driver?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-21",
+      "q": "Ako nastavím tlačiareň v kancelárii?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-22",
+      "q": "What is the Kubernetes ingress controller?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-23",
+      "q": "Koľko stojí licencia Windows?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-24",
+      "q": "Kedy príde kuriér s balíkom?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-25",
+      "q": "How many vacation days do I have left?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-26",
+      "q": "Ako zmeniť tapetu na pracovnej ploche?",
+      "path": "",
+      "kind": "none"
+    },
+    {
+      "id": "none-27",
+      "q": "Which Grafana dashboard shows the weather station?",
+      "path": "",
+      "kind": "none"
     }
   ]
 }

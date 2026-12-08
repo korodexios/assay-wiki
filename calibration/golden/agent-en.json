@@ -1,0 +1,174 @@
+{
+  "language": "en",
+  "corpus": "calibration/corpus",
+  "questions": [
+    {
+      "id": "age-01",
+      "q": "Where is the exclusion list for backups kept?",
+      "path": "backup/policy.md",
+      "kind": "agent",
+      "answer": "kept in the repository of the backup scripts"
+    },
+    {
+      "id": "age-02",
+      "q": "How do I reload the proxy after changing its config?",
+      "path": "network/reverse-proxy.md",
+      "kind": "agent",
+      "answer": "caddy reload"
+    },
+    {
+      "id": "age-03",
+      "q": "Where does the DNS provider token live?",
+      "path": "network/reverse-proxy.md",
+      "kind": "agent",
+      "answer": "environment file that only root can read"
+    },
+    {
+      "id": "age-04",
+      "q": "How do I check the status of the ZFS pool?",
+      "path": "storage/zfs-pools.md",
+      "kind": "agent",
+      "answer": "zpool status tank"
+    },
+    {
+      "id": "age-05",
+      "q": "Where is the spare disk kept?",
+      "path": "storage/zfs-pools.md",
+      "kind": "agent",
+      "answer": "drawer of the rack"
+    },
+    {
+      "id": "age-06",
+      "q": "Which port does the inference server listen on?",
+      "path": "inference/gpu-server.md",
+      "kind": "agent",
+      "answer": "port 8181"
+    },
+    {
+      "id": "age-07",
+      "q": "Where do alerts get delivered?",
+      "path": "monitoring/alerts.md",
+      "kind": "agent",
+      "answer": "Matrix room named operations"
+    },
+    {
+      "id": "age-08",
+      "q": "How do I flush the DNS cache?",
+      "path": "network/dns.md",
+      "kind": "agent",
+      "answer": "flushed by restarting the service"
+    },
+    {
+      "id": "age-09",
+      "q": "Where is the captive portal password?",
+      "path": "network/vlans.md",
+      "kind": "agent",
+      "answer": "printed on a card in the hallway"
+    },
+    {
+      "id": "age-10",
+      "q": "How do I run the restore test?",
+      "path": "backup/restore-test.md",
+      "kind": "agent",
+      "answer": "Pick three folders at random"
+    },
+    {
+      "id": "age-11",
+      "q": "Is it safe to keep the storage pool almost full?",
+      "path": "storage/zfs-pools.md",
+      "kind": "paraphrase",
+      "answer": "under 80 percent full"
+    },
+    {
+      "id": "age-12",
+      "q": "Can one guest see the devices of another guest?",
+      "path": "network/vlans.md",
+      "kind": "paraphrase",
+      "answer": "clients cannot see each other"
+    },
+    {
+      "id": "age-13",
+      "q": "How do we know the UPS battery is wearing out?",
+      "path": "power/outage.md",
+      "kind": "paraphrase",
+      "answer": "below ten minutes"
+    },
+    {
+      "id": "age-14",
+      "q": "Who can log in as root over ssh?",
+      "path": "security/accounts.md",
+      "kind": "paraphrase",
+      "answer": "root login over SSH is disabled"
+    },
+    {
+      "id": "age-15",
+      "q": "What do we do with access when someone leaves?",
+      "path": "security/accounts.md",
+      "kind": "paraphrase",
+      "answer": "removed on the same day"
+    },
+    {
+      "id": "age-16",
+      "q": "Is the ban list kept after a reboot?",
+      "path": "security/firewall.md",
+      "kind": "paraphrase",
+      "answer": "not persistent"
+    },
+    {
+      "id": "age-17",
+      "q": "What happens to a VM when an upgrade goes wrong?",
+      "path": "maintenance/updates.md",
+      "kind": "paraphrase",
+      "answer": "rolled back to the snapshot"
+    },
+    {
+      "id": "age-18",
+      "q": "How long is a small container offline during a move?",
+      "path": "vm/migration.md",
+      "kind": "paraphrase",
+      "answer": "about three minutes"
+    },
+    {
+      "id": "age-19",
+      "q": "fail2ban",
+      "path": "security/firewall.md",
+      "kind": "keyword",
+      "answer": "five failures within ten minutes"
+    },
+    {
+      "id": "age-20",
+      "q": "unattended upgrades",
+      "path": "maintenance/updates.md",
+      "kind": "keyword",
+      "answer": "every night by unattended upgrades"
+    },
+    {
+      "id": "age-21",
+      "q": "flash attention",
+      "path": "inference/gpu-server.md",
+      "kind": "keyword",
+      "answer": "Flash attention is enabled"
+    },
+    {
+      "id": "age-22",
+      "q": "HSTS",
+      "path": "network/reverse-proxy.md",
+      "kind": "keyword",
+      "answer": "HSTS with a one year lifetime"
+    },
+    {
+      "id": "age-23",
+      "q": "Where are the recovery codes for two-factor login stored?",
+      "path": "security/accounts.md",
+      "kind": "agent",
+      "answer": "stored on paper"
+    },
+    {
+      "id": "age-24",
+      "q": "Why did nobody react to the disk warning before the outage in March?",
+      "path": "incidents/2026-03-disk-full.md",
+      "kind": "paraphrase",
+      "answer": "quiet hours queue"
+    }
+  ]
+}

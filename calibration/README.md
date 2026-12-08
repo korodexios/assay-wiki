@@ -24,7 +24,14 @@ suggested `kdx.local.yml` snippet; you copy it if you agree.
   the second half of a longer note).
 - `golden/sk.json` the same 36 targets asked in Slovak, over the same English notes. Asking in one language
   over documents in another is a common real situation, and plain keyword search finds nothing in it
-  (measured: 0.0), so it shows clearly whether an embedder is needed.
+  (measured: 0.0), so it shows clearly whether an embedder is needed. It is marked `"in_score": false`, so
+  the one score of `tools/search_eval.py` leaves it out.
+- `golden/sk-native.json` Slovak questions over the Slovak notes in `corpus-sk/`.
+- `golden/agent-en.json`, `golden/agent-sk.json` questions as an agent asks them ("where is…", "how do I
+  run…"), paraphrases and bare keywords (kind `agent`, `paraphrase`, `keyword`).
+- `golden/none.json` questions the notes cannot answer (Slovak and English); the right answer is nothing.
+- Every answerable question also names its `answer`: a phrase of its note. `tools/search_eval.py --context`
+  checks that `kb context` hands that phrase over.
 
 ## Using another language
 

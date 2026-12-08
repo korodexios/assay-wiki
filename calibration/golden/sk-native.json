@@ -6,253 +6,295 @@
       "id": "skn-01",
       "q": "assay-wiki projekt umiestnenie repozitár korodexios-core aktualizácia na novú verziu",
       "path": "projekty/assay-wiki-umiestnenie.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "~/assay-wiki"
     },
     {
       "id": "skn-02",
       "q": "Kde sa nachádza repozitár projektu assay-wiki na serveri?",
       "path": "projekty/assay-wiki-umiestnenie.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "~/assay-wiki"
     },
     {
       "id": "skn-03",
       "q": "Ako aktualizujem korodexios-core na novšiu verziu?",
       "path": "projekty/assay-wiki-umiestnenie.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "uv lock"
     },
     {
       "id": "skn-04",
       "q": "Odkiaľ sa sťahuje jadro, z GitHubu alebo z kontajnera?",
       "path": "projekty/assay-wiki-umiestnenie.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "Jadro sa sťahuje vždy z GitHubu"
     },
     {
       "id": "skn-05",
       "q": "Ako zistím stav služby assay-wiki?",
       "path": "projekty/assay-wiki-umiestnenie.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "systemctl --user status assay-wiki"
     },
     {
       "id": "skn-06",
       "q": "Koľko stojí rozšírený balík workflow pre ComfyUI s podporou?",
       "path": "projekty/comfyui-balicky.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "rozšírený s podporou 19 eur"
     },
     {
       "id": "skn-07",
       "q": "Čo musí obsahovať každý balík pre ComfyUI?",
       "path": "projekty/comfyui-balicky.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "zoznam modelov"
     },
     {
       "id": "skn-08",
       "q": "Aký mesačný príjem chceme dosiahnuť z balíkov?",
       "path": "projekty/comfyui-balicky.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "mesačný príjem sto eur"
     },
     {
       "id": "skn-09",
       "q": "V akom priečinku je nový lab na lokálne modely?",
       "path": "projekty/local-model-lab.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "~/local-model-lab-dev"
     },
     {
       "id": "skn-10",
       "q": "S akým kontextovým oknom sa majú robiť merania modelov?",
       "path": "projekty/local-model-lab.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "256 tisíc tokenov"
     },
     {
       "id": "skn-11",
       "q": "Kto pridáva pravidlá do firewallu v labe?",
       "path": "projekty/local-model-lab.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "Pravidlá firewallu pridáva používateľ ručne"
     },
     {
       "id": "skn-12",
       "q": "Prečo spadol GPU server v decembri?",
       "path": "servery/gpu-server.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "prehriatie napájacieho zdroja"
     },
     {
       "id": "skn-13",
       "q": "Akú najvyššiu teplotu môžu mať grafické karty?",
       "path": "servery/gpu-server.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "83 stupňov"
     },
     {
       "id": "skn-14",
       "q": "Ako dlho môže trvať záťažový test na serveri?",
       "path": "servery/gpu-server.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "najviac desať minút"
     },
     {
       "id": "skn-15",
       "q": "Ako pridám nový disk do kontajnera na Proxmoxe?",
       "path": "servery/proxmox.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "pct set"
     },
     {
       "id": "skn-16",
       "q": "Kedy sa robia nočné zálohy kontajnerov LXC?",
       "path": "servery/proxmox.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "o tretej hodine"
     },
     {
       "id": "skn-17",
       "q": "Smiem meniť nastavenia kontajnera bez dovolenia?",
       "path": "servery/proxmox.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "len s dovolením správcu"
     },
     {
       "id": "skn-18",
       "q": "Čo urobiť, keď agent stratí svoj token do chatu?",
       "path": "servery/buzz.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "starý zneplatní a vydá sa nový"
     },
     {
       "id": "skn-19",
       "q": "Na akej adrese beží chat pre agentov?",
       "path": "servery/buzz.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "Adresa je chat.example.org"
     },
     {
       "id": "skn-20",
       "q": "Ktorú číslicu verzie mám zvýšiť pri oprave chyby?",
       "path": "postupy/vydanie-verzie.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "len v poslednej číslici"
     },
     {
       "id": "skn-21",
       "q": "Aké sú kroky pri vydaní novej verzie?",
       "path": "postupy/vydanie-verzie.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "Prejdú všetky testy"
     },
     {
       "id": "skn-22",
       "q": "Kde je uložený token na vydania?",
       "path": "postupy/vydanie-verzie.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "~/.config/release/token"
     },
     {
       "id": "skn-23",
       "q": "Ako obnovím jeden súbor zo zálohy restic?",
       "path": "postupy/obnova-zo-zalohy.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "restic restore latest"
     },
     {
       "id": "skn-24",
       "q": "Kde nájdem heslo k úložisku záloh?",
       "path": "postupy/obnova-zo-zalohy.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "v správcovi hesiel"
     },
     {
       "id": "skn-25",
       "q": "Ako spustím tím agentov?",
       "path": "postupy/tim-agentov.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "~/tim/spusti.sh"
     },
     {
       "id": "skn-26",
       "q": "Kto overuje výsledok práce pracovníkov v tíme?",
       "path": "postupy/tim-agentov.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "Kontrolór potom nezávisle overí"
     },
     {
       "id": "skn-27",
       "q": "Aký rozsah adries dostávajú hostia z DHCP?",
       "path": "siet/vlan.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "192.168.50.100 až 200"
     },
     {
       "id": "skn-28",
       "q": "Majú zariadenia IoT prístup na internet?",
       "path": "siet/vlan.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "nemajú prístup na internet"
     },
     {
       "id": "skn-29",
       "q": "Na koľko sietí VLAN je rozdelená domáca sieť?",
       "path": "siet/vlan.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "štyri VLAN"
     },
     {
       "id": "skn-30",
       "q": "Ako overím, že funguje preklad mien?",
       "path": "siet/dns.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "dig chat.example.org @10.1.1.1"
     },
     {
       "id": "skn-31",
       "q": "Ako dlho sa držia denné snímky ZFS?",
       "path": "zalohy/plan-zaloh.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "štrnásť dní"
     },
     {
       "id": "skn-32",
       "q": "Čo sa nezálohuje a prečo?",
       "path": "zalohy/plan-zaloh.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "dajú sa znova stiahnuť"
     },
     {
       "id": "skn-33",
       "q": "Môže agent schváliť zmenu poznámky vo wiki?",
       "path": "agenti/pravidla-pre-agentov.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "Nikdy nesmie schváliť"
     },
     {
       "id": "skn-34",
       "q": "Akú úroveň dôvery majú poznámky v zápisníku agenta?",
       "path": "agenti/pravidla-pre-agentov.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "úroveň bronz"
     },
     {
       "id": "skn-35",
       "q": "Ktorý model sa používa na kódovanie?",
       "path": "agenti/lokalne-modely-vyber.md",
-      "kind": "sentence"
+      "kind": "sentence",
+      "answer": "Na kódovanie sa používa Qwen"
     },
     {
       "id": "skn-36",
       "q": "restic obnova súboru",
       "path": "postupy/obnova-zo-zalohy.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "restic restore latest"
     },
     {
       "id": "skn-37",
       "q": "proxmox disk",
       "path": "servery/proxmox.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "pct set"
     },
     {
       "id": "skn-38",
       "q": "vlan rozsahy adries",
       "path": "siet/vlan.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "10.1.2.0/24"
     },
     {
       "id": "skn-39",
       "q": "comfyui ceny",
       "path": "projekty/comfyui-balicky.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "Základný balík stojí 9 eur"
     },
     {
       "id": "skn-40",
       "q": "nvidia-smi teplota",
       "path": "servery/gpu-server.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "nvidia-smi"
     },
     {
       "id": "skn-41",
       "q": "assay-wiki",
       "path": "projekty/assay-wiki-umiestnenie.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "~/assay-wiki"
     },
     {
       "id": "skn-42",
       "q": "tag release github",
       "path": "postupy/vydanie-verzie.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "Značka (tag) a odoslanie na GitHub"
     }
   ]
 }

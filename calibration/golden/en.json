@@ -6,217 +6,253 @@
       "id": "en-01",
       "q": "What is the DHCP range of the guest network?",
       "path": "network/vlans.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "10.40.0.50 to 10.40.0.250"
     },
     {
       "id": "en-02",
       "q": "How fast may guests download?",
       "path": "network/vlans.md",
-      "kind": "deep"
+      "kind": "deep",
+      "answer": "20 Mbit per second"
     },
     {
       "id": "en-03",
       "q": "Can a smart camera upload its video to a cloud service?",
       "path": "network/vlans.md",
-      "kind": "paraphrase"
+      "kind": "paraphrase",
+      "answer": "will simply fail"
     },
     {
       "id": "en-04",
       "q": "Which addresses do the hypervisors use?",
       "path": "network/vlans.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "10.20.0.11 and 10.20.0.12"
     },
     {
       "id": "en-05",
       "q": "Which upstream does the resolver ask for outside names?",
       "path": "network/dns.md",
-      "kind": "paraphrase"
+      "kind": "paraphrase",
+      "answer": "Quad9 over TLS"
     },
     {
       "id": "en-06",
       "q": "When is the advertising blocklist refreshed?",
       "path": "network/dns.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "every Sunday at 04:00"
     },
     {
       "id": "en-07",
       "q": "How do I test that name resolution works?",
       "path": "network/dns.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "dig @10.20.0.2 nas.lab.example"
     },
     {
       "id": "en-08",
       "q": "How long before expiry are certificates renewed?",
       "path": "network/reverse-proxy.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "fewer than 30 days"
     },
     {
       "id": "en-09",
       "q": "What should I check when a browser shows a certificate warning?",
       "path": "network/reverse-proxy.md",
-      "kind": "deep"
+      "kind": "deep",
+      "answer": "check the clock of the proxy first"
     },
     {
       "id": "en-10",
       "q": "What are the steps to publish a new web service?",
       "path": "network/reverse-proxy.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "Create a DNS entry for the hostname"
     },
     {
       "id": "en-11",
       "q": "How do I replace a failed disk in the pool?",
       "path": "storage/zfs-pools.md",
-      "kind": "deep"
+      "kind": "deep",
+      "answer": "zpool replace tank <old> <new>"
     },
     {
       "id": "en-12",
       "q": "How long does a resilver of a 4 TB disk take?",
       "path": "storage/zfs-pools.md",
-      "kind": "deep"
+      "kind": "deep",
+      "answer": "about nine hours"
     },
     {
       "id": "en-13",
       "q": "When does the monthly scrub run?",
       "path": "storage/zfs-pools.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "first Sunday of every month"
     },
     {
       "id": "en-14",
       "q": "Will a third disk in the mirror give me more space?",
       "path": "storage/zfs-pools.md",
-      "kind": "paraphrase"
+      "kind": "paraphrase",
+      "answer": "does not add capacity"
     },
     {
       "id": "en-15",
       "q": "How long are daily snapshots kept?",
       "path": "backup/policy.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "kept for 14 days"
     },
     {
       "id": "en-16",
       "q": "At what time does the off-site upload start?",
       "path": "backup/policy.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "02:30"
     },
     {
       "id": "en-17",
       "q": "What happens if the backup repository password is lost?",
       "path": "backup/policy.md",
-      "kind": "paraphrase"
+      "kind": "paraphrase",
+      "answer": "cannot be read by anyone"
     },
     {
       "id": "en-18",
       "q": "How would I notice that the backup silently failed?",
       "path": "backup/policy.md",
-      "kind": "deep"
+      "kind": "deep",
+      "answer": "within 26 hours, an alert is sent"
     },
     {
       "id": "en-19",
       "q": "How often is a restore test performed?",
       "path": "backup/restore-test.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "Every quarter"
     },
     {
       "id": "en-20",
       "q": "How long did the full restore of the photo archive take?",
       "path": "backup/restore-test.md",
-      "kind": "deep"
+      "kind": "deep",
+      "answer": "took 5 hours"
     },
     {
       "id": "en-21",
       "q": "How long can the UPS keep the rack running?",
       "path": "power/outage.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "roughly 18 minutes"
     },
     {
       "id": "en-22",
       "q": "In which order are the machines shut down when the battery is low?",
       "path": "power/outage.md",
-      "kind": "paraphrase"
+      "kind": "paraphrase",
+      "answer": "virtual machines first, then the hypervisors"
     },
     {
       "id": "en-23",
       "q": "What should be started first after the power returns?",
       "path": "power/outage.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "Start the storage host first"
     },
     {
       "id": "en-24",
       "q": "Why can the embedding model and the reranker not run together?",
       "path": "inference/gpu-server.md",
-      "kind": "paraphrase"
+      "kind": "paraphrase",
+      "answer": "Two large models do not fit into 12 GB together"
     },
     {
       "id": "en-25",
       "q": "How do I free the GPU memory before starting a game?",
       "path": "inference/gpu-server.md",
-      "kind": "deep"
+      "kind": "deep",
+      "answer": "unload endpoint"
     },
     {
       "id": "en-26",
       "q": "How long does a cold start of the embedding model take?",
       "path": "inference/gpu-server.md",
-      "kind": "deep"
+      "kind": "deep",
+      "answer": "about seven seconds"
     },
     {
       "id": "en-27",
       "q": "At what disk usage is an alert critical?",
       "path": "monitoring/alerts.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "above 95 percent it is critical"
     },
     {
       "id": "en-28",
       "q": "How do quiet hours treat alerts?",
       "path": "monitoring/alerts.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "silence warnings but never critical alerts"
     },
     {
       "id": "en-29",
       "q": "How often are service account passwords rotated?",
       "path": "security/accounts.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "every 90 days"
     },
     {
       "id": "en-30",
       "q": "Which kind of SSH keys are accepted?",
       "path": "security/accounts.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "Only ed25519 keys"
     },
     {
       "id": "en-31",
       "q": "How many failed logins lead to a ban?",
       "path": "security/firewall.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "five failures within ten minutes"
     },
     {
       "id": "en-32",
       "q": "When are the servers rebooted after a kernel update?",
       "path": "maintenance/updates.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "Sundays at 03:00"
     },
     {
       "id": "en-33",
       "q": "How do I move a container to another hypervisor?",
       "path": "vm/migration.md",
-      "kind": "keyword"
+      "kind": "keyword",
+      "answer": "Create a backup archive with vzdump"
     },
     {
       "id": "en-34",
       "q": "Why did the proxy stop accepting connections in March?",
       "path": "incidents/2026-03-disk-full.md",
-      "kind": "paraphrase"
+      "kind": "paraphrase",
+      "answer": "log partition of the proxy host reached 100 percent"
     },
     {
       "id": "en-35",
       "q": "What was changed in the log rotation after the incident?",
       "path": "incidents/2026-03-disk-full.md",
-      "kind": "deep"
+      "kind": "deep",
+      "answer": "keep three days and to compress after one day"
     },
     {
       "id": "en-36",
       "q": "What should be checked first when a service suddenly refuses connections?",
       "path": "incidents/2026-03-disk-full.md",
-      "kind": "deep"
+      "kind": "deep",
+      "answer": "first suspect for a service that suddenly refuses connections is a full disk"
     }
   ]
 }
