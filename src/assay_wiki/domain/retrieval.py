@@ -84,6 +84,10 @@ UNKNOWN_WORD_SHARE: Final[float] = 0.5
 #: domain registration?" is not answered by the one note that says "domain". One-letter words
 #: ("s", "v", "a") are not content words. Measured with tools/search_eval.py.
 LONE_WORD_SHARE: Final[float] = 1.5
+#: kb context leaves out a hit scoring below this share of the best one: it shares a word
+#: with the question rather than answering it, and its tokens are better left unspent.
+#: Measured with tools/search_eval.py --context 1500 (0.3 and 0.5 tried; 0.5 lost answers).
+CONTEXT_MIN_SHARE: Final[float] = 0.3
 #: A map of more notes than this is shown as folders with counts; zoom with --under.
 MAP_NOTES: Final[int] = 150
 
@@ -1071,9 +1075,12 @@ def pack_context(
     """
     pieces: list[dict[str, Any]] = []
     used = 0
+    top = max((hit.score for hit in hits), default=0.0)
     for hit in hits:
         note = index.notes.get(hit.path)
         if note is None:
+            continue
+        if pieces and hit.score < CONTEXT_MIN_SHARE * top:
             continue
         room = min(per_note_tokens, budget_tokens - used)
         if room <= 0:

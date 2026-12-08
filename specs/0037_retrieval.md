@@ -58,7 +58,8 @@ deterministic, and an optional embedding command can be fused with it.
   whole notes: for each hit the sections (a heading up to the next heading of any level) that
   hold its matched words, the one holding the most of the query's weight first and the others
   while they fit in a per-note token share, shown in note order and named after the best one
-  (the section of the snippet line when none holds a matched word), until the token budget (default 1500, at most 8000; a token is estimated as four
+  (the section of the snippet line when none holds a matched word); a hit scoring below 0.3 of
+  the best one is left out, until the token budget (default 1500, at most 8000; a token is estimated as four
   characters) is spent. Each piece names its note, heading, line, hash and tier, so a small model
   can use it and cite it without reading anything else.
 - **R-12 The base explains itself.** `guide` returns, in plain words, the tiers, the order in which
