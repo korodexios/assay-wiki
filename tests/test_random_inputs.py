@@ -308,16 +308,14 @@ def test_a_rewrite_keeps_the_live_block_whatever_body_comes() -> None:
     body = "# Note" + NL + NL + "Text." + NL
     fields = {"tier": "silver", "bound_hash": HEX, "origin": "human"}
     live = tr.compose(fields, body, rules())
-    kept = 0
+    broken = 0
     for _ in range(4000):
         new = crafted(rng)
         result = tr.carry_block(live, new, rules())
-        _block, _rest, problem = tr.split_block(new, rules())
-        if problem:
-            continue
-        kept += 1
+        # A header the writer never closed counts too: the live block stays in front of it.
+        broken += bool(tr.split_block(new, rules())[2])
         assert held(result) == fields, (new, result)
-    assert kept > 1000
+    assert broken >= 5
 
 
 # ---------------------------------------------------------------------------- notebook headers

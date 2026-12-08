@@ -370,3 +370,16 @@ def test_a_body_opening_with_a_near_delimiter_keeps_the_live_block() -> None:
         block, _rest, problem = tr.split_block(kept, rules())
         assert not problem, kept
         assert tr.parse_block(block, rules())[0] == FIELDS, kept
+
+
+def test_a_broken_header_from_the_writer_keeps_the_live_block() -> None:
+    # A rewrite whose own header is never closed must not cost the note its tier: the live
+    # block stays in front, the writer's lines stay body text, and the note reads stale.
+    live = tr.compose(FIELDS, "# Body" + NL, rules())
+    new = NL.join(["---", "assay:", "  tier: gold", "# Body", "", "Changed body", ""])
+    assert tr.split_block(new, rules())[2] == tr.INVALID_BLOCK
+    kept = tr.carry_block(live, new, rules())
+    block, rest, problem = tr.split_block(kept, rules())
+    assert not problem, kept
+    assert tr.parse_block(block, rules())[0] == FIELDS, kept
+    assert "Changed body" in rest

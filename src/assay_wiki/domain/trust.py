@@ -218,6 +218,11 @@ def carry_block(live_text: str, new_text: str, rules: TrustRules) -> str:
     live_block, _, live_problem = split_block(live_text, rules)
     new_block, new_rest, new_problem = split_block(new_text, rules)
     if new_problem:
+        # The writer's header is never closed: its lines stay body text. A live block still
+        # goes in front, so the note reads stale instead of losing its tier; without one the
+        # note is left for a person to fix (the trust layer reports it and never trusts it).
+        if live_block and not live_problem:
+            return attach_block(live_block, new_text, rules)
         return new_text
     rest = new_rest if new_block else new_text
     # A writer may bring more than one block: with the first taken off, the next front matter
