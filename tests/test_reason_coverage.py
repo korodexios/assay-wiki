@@ -44,7 +44,6 @@ UNASSERTED: frozenset[str] = frozenset(
         "CASE_STALE",
         "CONTRACT_BUNDLE_OK",
         "CONTRACT_DRIFT_DETECTED",
-        "CONTRACT_FILE_MISSING",
         "CONTRACT_SCHEMA_VERSION_UNSUPPORTED",
         "CORPUS_ADAPTER_UNKNOWN",
         "CORPUS_APPLIED",
