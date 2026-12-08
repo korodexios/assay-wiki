@@ -84,6 +84,8 @@ class NoteEntry:
     links: tuple[str, ...]
     #: The other names the note answers to (front matter `aliases`); not part of the catalog.
     aliases: tuple[str, ...] = ()
+    #: Whether the text is only white space; not part of the catalog (the lint reads it).
+    blank: bool = False
 
     def as_dict(self) -> dict[str, Any]:
         """Return the record shape the pinned catalog schema describes."""
@@ -130,7 +132,7 @@ def activity_dir_for(layout_root: Path, durable_dir: str) -> Path:
 #: A saved fact is trusted only when the file had been quiet this long before it was read, so a
 #: rewrite within the filesystem's timestamp tick can never hide behind an old signature.
 RACY_NS: Final[int] = 2_000_000_000
-NOTE_CACHE_VERSION: Final[str] = "notes-2"
+NOTE_CACHE_VERSION: Final[str] = "notes-3"
 NOTE_CACHE_FOLDER: Final[str] = "cache/notes"
 _STORES: dict[str, ShardStore] = {}
 
@@ -175,6 +177,7 @@ def _facts_of(entry: os.DirEntry[str], relative: str, store: ShardStore) -> dict
         "title": "",
         "links": [],
         "aliases": [],
+        "blank": False,
     }
     try:
         text = data.decode("utf-8")
@@ -186,6 +189,7 @@ def _facts_of(entry: os.DirEntry[str], relative: str, store: ShardStore) -> dict
         facts["title"] = title_of(text, Path(entry.path))
         facts["links"] = list(links_of(text))
         facts["aliases"] = list(aliases_of(text))
+        facts["blank"] = not text.strip()
     store.put(relative, facts)
     return facts
 
@@ -249,6 +253,7 @@ def _scan_notes(layout: VaultLayout) -> tuple[tuple[NoteEntry, ...], tuple[Unrea
                 bytes=int(facts["bytes"]),
                 links=tuple(str(item) for item in facts["links"]),
                 aliases=tuple(str(item) for item in facts.get("aliases", ())),
+                blank=bool(facts.get("blank", False)),
             )
         )
     store.drop_except(seen)
@@ -717,14 +722,8 @@ def lint_findings(
         for start in range(len(parts))
     }
     for note in notes:
-        body = layout.layer_path("wiki") / note.path[len(layout.layer_folder("wiki")) + 1 :]
-        try:
-            text = body.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
-        if text.startswith("\ufeff"):
-            text = text[1:]
-        if not text.strip():
+        # Whether the note is blank was read with the rest of its facts in the same walk.
+        if note.blank:
             findings.append(
                 Finding(code="LINT_NOTE_EMPTY", path=note.path, detail="the note has no body")
             )

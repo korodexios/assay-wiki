@@ -284,3 +284,16 @@ def test_one_status_reads_the_vault_once(
     assert len(calls) == 2, "outside one call nothing is remembered"
     (vault / "wiki" / "b.md").write_text("# B\n\nMore.\n", encoding="utf-8")
     assert module.status()[0] is False, "a new note makes the views stale again"
+
+
+def test_the_lint_sees_a_note_turn_blank_and_back(chassis: Any, vault: Path) -> None:
+    """Blankness comes from the cached facts: a byte order mark and spaces are still blank,
+    and an edit is seen at once in both directions."""
+    applied(chassis, vault)
+    target = vault.joinpath("wiki/inbox/turns.md")
+    target.write_bytes("\ufeff  \n\t\n".encode())
+    codes, findings = projections(chassis).lint()
+    assert codes == ("LINT_NOTE_EMPTY",)
+    assert [item["path"] for item in findings] == ["wiki/inbox/turns.md"]
+    target.write_text("# Back\n\nText again, a longer file.\n", encoding="utf-8")
+    assert projections(chassis).lint() == (("LINT_OK",), ())
