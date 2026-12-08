@@ -1,7 +1,7 @@
 [module]
 name = "layout"
 description = "Layout check and repair behind a plan id: role folders, markers, adoption, manual knowledge layers."
-version = "0.1.1"
+version = "0.1.2"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 140

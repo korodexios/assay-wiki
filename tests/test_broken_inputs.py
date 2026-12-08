@@ -266,7 +266,7 @@ def test_a_superseded_capture_stops_owning_its_locator() -> None:
         layer = Path(raw)
         (layer / "note.md").write_text("# Captured\n\nNew bytes.\n", encoding="utf-8")
         digest = hashlib.sha256((layer / "note.md").read_bytes()).hexdigest()
-        stamps = {"kit": "0.1.1", "schema": "1", "protocol": "1", "policy": "1"}
+        stamps = {"kit": "0.1.2", "schema": "1", "protocol": "1", "policy": "1"}
         old = SourceIdentity(
             source_id="src-0000000000000001",
             body_hash="b" * 64,

@@ -1,7 +1,7 @@
 [module]
 name = "triage"
 description = "Cluster and rank the review backlog, hold exceptions individually, and clear batches behind a plan id."
-version = "0.1.1"
+version = "0.1.2"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 175

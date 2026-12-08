@@ -1,7 +1,7 @@
 [module]
 name = "scan"
 description = "Deterministic capture-layer scan: content fingerprint, classified changes, and scope bounds."
-version = "0.1.1"
+version = "0.1.2"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 30

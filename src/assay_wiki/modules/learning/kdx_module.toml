@@ -1,7 +1,7 @@
 [module]
 name = "learning"
 description = "Slow learning: guidance rebuilt from immutable reviewed decisions with hash-verified replay fixtures, Review, and a distinct guarded activation that never widens authority."
-version = "0.1.1"
+version = "0.1.2"
 entrypoint = "module.MODULE"
 priority = 220
 depends_on = ["vault", "reasons", "selfcheck", "review", "assignment"]

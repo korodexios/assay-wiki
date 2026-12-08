@@ -3,7 +3,7 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
-## [Unreleased]
+## [0.1.2] - 2026-12-09
 
 ### Added
 

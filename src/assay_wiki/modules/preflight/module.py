@@ -60,7 +60,7 @@ class PreflightModule(Module):
 
     name = "preflight"
     description = "The deterministic verdict: no_work, work_required, or blocked, with its band."
-    version = "0.1.1"
+    version = "0.1.2"
 
     def __init__(self) -> None:
         super().__init__()

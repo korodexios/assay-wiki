@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Final
 
 PROJECT_NAME: Final[str] = "assay-wiki"
-__version__: Final[str] = "0.1.1"
+__version__: Final[str] = "0.1.2"
 
 KIT_VERSION: Final[str] = __version__
 """The build of the contract bundle this code understands."""
