@@ -21,7 +21,10 @@ deterministic, and an optional embedding command can be fused with it.
   "where", "ako", "kde", … a fixed Slovak and English list) neither score nor decide a match
   when the query holds other words. A multi-word query must be met by words carrying a third
   of its weight; a word no note holds weighs half there, so a question in a person's own words
-  still finds the note, and a question with no known content word finds nothing.
+  still finds the note, and a question with no known content word finds nothing. A note that
+  meets only one content word must clear a higher bar (each word no note holds weighs one and a
+  half there), so one shared common word does not answer a question about something the vault
+  never names. One-letter words do not count as content words.
 - **R-3 A hit is quotable.** Each result carries the path, title, tier, content hash, the
   matched words, and a snippet that is a verbatim slice of one line, with that line's number.
 - **R-4 Only readable notes exist.** Search, read, map and related see only notes under a

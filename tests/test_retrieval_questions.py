@@ -58,3 +58,27 @@ def test_a_question_the_vault_cannot_answer_finds_nothing(
 def test_single_words_search_as_before(chassis: Any, corpus: Path) -> None:
     assert _paths(chassis, "proxmox")[:1] == ["wiki/sk/servery/proxmox.md"]
     assert _paths(chassis, "ako")
+
+
+@pytest.fixture()
+def both(vault: Path) -> Path:
+    shutil.copytree(CORPUS, vault / "wiki" / "sk")
+    shutil.copytree(REPO_ROOT / "calibration" / "corpus", vault / "wiki" / "en")
+    return vault
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "Koľko stojí letenka do Londýna?",
+        "Koľko stojí licencia Windows?",
+        "How do I renew the domain registration?",
+        "What is the Kubernetes ingress controller?",
+    ],
+)
+def test_words_the_vault_never_uses_keep_a_question_from_being_half_answered(
+    chassis: Any, both: Path, query: str
+) -> None:
+    # One common word the vault does use ("stojí", "is", "do") is not an answer to a
+    # question whose subject the vault never mentions.
+    assert _paths(chassis, query) == []

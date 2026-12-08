@@ -79,6 +79,11 @@ MIN_COVERAGE: Final[float] = 0.34
 #: notes that meet the words the vault does use, while a question about something the vault
 #: never mentions still finds nothing.
 UNKNOWN_WORD_SHARE: Final[float] = 0.5
+#: A note that meets only one content word of a question shares a word with it, not a subject:
+#: there each word no note holds raises the bar by this share instead, so "How do I renew the
+#: domain registration?" is not answered by the one note that says "domain". One-letter words
+#: ("s", "v", "a") are not content words. Measured with tools/search_eval.py.
+LONE_WORD_SHARE: Final[float] = 1.5
 #: A map of more notes than this is shown as folders with counts; zoom with --under.
 MAP_NOTES: Final[int] = 150
 
@@ -840,7 +845,7 @@ def search(
     if not terms or not index.notes:
         return []
     folded_query = " ".join(tokens(query))
-    terms = [term for term in terms if term not in QUESTION_WORDS] or terms
+    terms = [term for term in terms if term not in QUESTION_WORDS and len(term) > 1] or terms
     weights = {term: _cover_weight(index, term) for term in terms}
     known = [term for term in terms if _known(index, term)]
     if not known:
@@ -853,6 +858,10 @@ def search(
         )
         if len(terms) > 1
         else 0.0
+    )
+    # The bar for a note that meets a single content word (see LONE_WORD_SHARE).
+    lone = needed + MIN_COVERAGE * (LONE_WORD_SHARE - UNKNOWN_WORD_SHARE) * sum(
+        weights[term] for term in terms if term not in known
     )
     ranked: list[tuple[float, str, tuple[str, ...]]] = []
     for path in sorted(index.notes):
@@ -887,7 +896,9 @@ def search(
             if part:
                 matched.append(term)
                 score += part
-        if matched and sum(weights[term] for term in matched) >= needed:
+        if matched and sum(weights[term] for term in matched) >= (
+            needed if len(matched) > 1 else lone
+        ):
             if " ".join(tokens(note.title)) == folded_query:
                 score += TITLE_BONUS
             ranked.append((score, path, tuple(matched)))
