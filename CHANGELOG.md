@@ -3,6 +3,17 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [Unreleased]
+
+### Changed
+
+- Built on korodexios-core 0.9.24 (was 0.8.1). The chassis now imports a project module by its real
+  name, so `assay_wiki.modules.<name>.module` is the code it runs.
+
+### Fixed
+
+- `modules.corpus.sources` written in `kdx.yml` was never read; it is now (`get_mapping`).
+
 ## [0.1.0] - 2026-11-22
 
 First public release. Built on korodexios-core 0.8.1.

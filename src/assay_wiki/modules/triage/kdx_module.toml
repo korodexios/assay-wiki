@@ -6,7 +6,7 @@ entrypoint = "module.MODULE"
 enabled = true
 priority = 175
 depends_on = ["vault", "reasons", "selfcheck", "review", "txn", "receipts", "trust", "access"]
-requires_core = "==0.8.1"
+requires_core = "==0.9.24"
 
 [metadata]
 tags = ["triage", "batch", "review", "plan-id"]

@@ -19,7 +19,7 @@ PROTOCOL_VERSION: Final[str] = "1"
 POLICY_VERSION: Final[str] = "1"
 """The version of the policy vocabulary (limits, retention classes, promotion modes)."""
 
-CHASSIS_VERSION: Final[str] = "0.8.1"
+CHASSIS_VERSION: Final[str] = "0.9.24"
 """The chassis release this project was built and tested against."""
 
 

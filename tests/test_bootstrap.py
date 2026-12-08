@@ -27,7 +27,7 @@ def test_project_identity_is_assay_wiki(chassis: Any) -> None:
 def test_chassis_version_is_pinned_exactly() -> None:
     assert korodexios_core.__version__ == CHASSIS_VERSION
     pyproject = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert "korodexios-core==0.8.1" in pyproject
+    assert "korodexios-core==0.9.24" in pyproject
     assert "korodexios-core>=" not in pyproject
 
 

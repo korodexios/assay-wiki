@@ -17,7 +17,7 @@ from tests.conftest import REPO_ROOT, module_of, request_for
 def discovered(name: str) -> Any:
     import sys
 
-    return sys.modules[f"korodexios_ext_modules_{name}.module"]
+    return sys.modules[f"assay_wiki.modules.{name}.module"]
 
 
 SCHEMA_DIR = REPO_ROOT / "contracts"

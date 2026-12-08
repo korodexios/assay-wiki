@@ -2,7 +2,7 @@
 
 A module never imports another module's package: it asks the registry for a named
 attribute. That keeps the battery independently discoverable and keeps the chassis'
-own import rules (a discovered plugin is not an importable package name) honest.
+own lifecycle (which instance is live, and whether it is enabled) the only authority.
 """
 
 from __future__ import annotations

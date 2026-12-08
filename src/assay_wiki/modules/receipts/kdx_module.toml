@@ -6,7 +6,7 @@ entrypoint = "module.MODULE"
 enabled = true
 priority = 90
 depends_on = ["txn", "selfcheck", "vault"]
-requires_core = "==0.8.1"
+requires_core = "==0.9.24"
 
 [metadata]
 tags = ["receipt", "ledger", "proof"]

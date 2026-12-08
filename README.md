@@ -229,7 +229,7 @@ Key project settings in `kdx.yml`:
   types must be read individually, and the risk weights are the pinned
   `contracts/triage.json`; configuration cannot widen a batch or soften a risk.
 
-- `modules.corpus.*` — none. Which documentation types exist, which transformations each
+- `modules.corpus.sources` — per corpus, the operator's own fetch commands (spec 0027). Which documentation types exist, which transformations each
   adapter may perform, how large one refresh may be, and where registrations live are the
   pinned `contracts/adapters.json`; configuration cannot add an adapter or widen a refresh.
 

@@ -5,7 +5,7 @@ version = "0.1.0"
 entrypoint = "module.MODULE"
 priority = 175
 depends_on = ["vault", "reasons", "selfcheck", "layout", "identity", "trust", "corpus"]
-requires_core = "==0.8.1"
+requires_core = "==0.9.24"
 
 [metadata]
 author = "assay-wiki"

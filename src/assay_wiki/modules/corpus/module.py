@@ -150,7 +150,7 @@ class CorpusModule(Module):
             fields=(
                 ConfigField(
                     "sources",
-                    ConfigKind.ANY,
+                    ConfigKind.MAPPING,
                     {},
                     description="per corpus: fetch/check argument lists, dest, timeout",
                 ),
@@ -764,7 +764,7 @@ class CorpusModule(Module):
     def sources(self) -> dict[str, fetching.FetchSpec]:
         """The operator's fetch declarations (configuration, never a request value)."""
         try:
-            return fetching.fetch_specs(self.config.get("sources", {}))
+            return fetching.fetch_specs(self.config.get_mapping("sources"))
         except CONFIG_ERRORS:
             return {}
 

@@ -35,7 +35,7 @@ def discovered(name: str) -> Any:
     """Return the module namespace the chassis actually imported and runs."""
     import sys
 
-    return sys.modules[f"korodexios_ext_modules_{name}.module"]
+    return sys.modules[f"assay_wiki.modules.{name}.module"]
 
 
 def proposal(chassis: Any) -> Any:

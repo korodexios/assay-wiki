@@ -6,7 +6,7 @@ entrypoint = "module.MODULE"
 enabled = true
 priority = 180
 depends_on = ["vault", "selfcheck", "retrieval"]
-requires_core = "==0.8.1"
+requires_core = "==0.9.24"
 
 [metadata]
 author = "assay-wiki"

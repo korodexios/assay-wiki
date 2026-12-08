@@ -5,7 +5,7 @@
   "schema": "1",
   "protocol": "1",
   "policy": "1",
-  "chassis": "0.8.1",
+  "chassis": "0.9.24",
   "layers": ["raw", "review", "wiki"],
   "note": "Every assay-wiki artifact carries these stamps; a mismatch is a validation failure, and drift in this bundle blocks work before anything starts."
 }

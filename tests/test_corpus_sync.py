@@ -163,6 +163,33 @@ def declaration(manifest: Path) -> dict[str, Any]:
     }
 
 
+def test_sources_written_as_yaml_leaves_are_read_back(vault: Path, tmp_path: Path) -> None:
+    """kdx.yml is flattened to leaves; the declarations must come back as one mapping."""
+    entry = declaration(tmp_path / "manifest.json")["chassis-docs"]
+    instance = Chassis.create(
+        ChassisOptions(
+            home=REPO_ROOT,
+            instance_lock=False,
+            install_signals=False,
+            cli_overrides={
+                "core.ipc.enabled": False,
+                "core.log.file_enabled": False,
+                "core.log.level": "CRITICAL",
+                "modules.vault.root": str(vault),
+                **{f"modules.corpus.sources.chassis-docs.{key}": entry[key] for key in entry},
+            },
+        )
+    )
+    instance.ensure_initialized()
+    try:
+        found = module_of(instance, "corpus").sources()
+    finally:
+        instance.shutdown()
+    assert list(found) == ["chassis-docs"]
+    assert found["chassis-docs"].fetch == tuple(entry["fetch"])
+    assert found["chassis-docs"].timeout == 60
+
+
 def test_the_fetch_tool_checks_cheaply_and_writes_deterministic_markdown(tmp_path: Path) -> None:
     with Site(pages()) as site:
         manifest = manifest_for(site, tmp_path)
