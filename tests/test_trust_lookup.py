@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 import pytest
@@ -55,3 +55,32 @@ def test_direct_lookup_matches_the_layer_walk(chassis: Any, vault: Path, tmp_pat
     assert trust.tiers_of(asked) == {
         path: tier for path, tier in trust.tiers_of(many).items() if path in asked
     }
+
+
+def _walk_as_before(folder: Path, prefix: str, glob: str) -> tuple[tuple[str, Path], ...]:
+    """The layer walk as it was written first (rglob), the reference for the faster one."""
+    found: list[tuple[str, Path]] = []
+    for path in sorted(folder.rglob(glob)):
+        if not path.is_file() or path.name.startswith("."):
+            continue
+        relative = prefix + "/" + path.relative_to(folder).as_posix()
+        if any(part.startswith(".") for part in PurePosixPath(relative).parts):
+            continue
+        found.append((relative, path))
+    return tuple(found)
+
+
+@pytest.mark.skipif(os.name == "nt", reason="symlinks need privileges on Windows")
+def test_the_layer_walk_keeps_its_notes_and_their_order(
+    chassis: Any, vault: Path, tmp_path: Path
+) -> None:
+    wiki = vault / "wiki"
+    for rel in ("a.md", "a-b.md", "a/b.md", "a/c/d.md", "a.b/e.md", "Z.md", "z/.x/y.md", "n.MD"):
+        _write(wiki / rel)
+    outside = tmp_path / "outside"
+    _write(outside / "f.md")
+    (wiki / "linked").symlink_to(outside, target_is_directory=True)
+    (wiki / "a" / "g.md").symlink_to(wiki / "a.md")
+    (wiki / "a" / "broken.md").symlink_to(wiki / "gone.md")
+    trust = module_of(chassis, "trust")
+    assert trust.note_entries() == _walk_as_before(wiki, "wiki", "*.md")

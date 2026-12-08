@@ -10,10 +10,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
-from fnmatch import fnmatchcase
-from pathlib import Path, PurePosixPath
+from fnmatch import fnmatch
+from pathlib import Path
 from typing import Any
 
 from korodexios_core import (
@@ -438,16 +439,23 @@ class TrustModule(Module):
             return ()
         if not folder.is_dir():
             return ()
-        found: list[tuple[str, Path]] = []
+        # One os.walk instead of rglob + relative_to: the same notes in the same order (by path
+        # parts), linked folders not entered, linked files kept when they lead to a file.
+        found: list[tuple[tuple[str, ...], str, Path]] = []
         prefix = layout.layer_folder(rules.layer)
-        for path in sorted(folder.rglob(rules.note_glob)):
-            if not path.is_file() or path.name.startswith("."):
-                continue
-            relative = prefix + "/" + path.relative_to(folder).as_posix()
-            if any(part.startswith(".") for part in PurePosixPath(relative).parts):
-                continue
-            found.append((relative, path))
-        return tuple(found)
+        for here, folders, names in os.walk(folder):
+            folders[:] = [name for name in folders if not name.startswith(".")]
+            below = Path(here).relative_to(folder).parts
+            for name in names:
+                if name.startswith(".") or not fnmatch(name, rules.note_glob):
+                    continue
+                path = Path(here, name)
+                if not path.is_file():
+                    continue
+                parts = (*below, name)
+                found.append((parts, prefix + "/" + "/".join(parts), path))
+        found.sort(key=lambda row: row[0])
+        return tuple((relative, path) for _parts, relative, path in found)
 
     def _reader(self) -> Callable[[str, Path], dict[str, Any]]:
         """Read notes so that Gold counts only where a human attestation record backs it."""
@@ -574,7 +582,7 @@ class TrustModule(Module):
             parts = path[len(prefix) :].split("/")
             if any(not part or part.startswith(".") for part in parts):
                 continue
-            if not fnmatchcase(parts[-1], rules.note_glob):
+            if not fnmatch(parts[-1], rules.note_glob):
                 continue
             here = folder
             for part in parts[:-1]:
