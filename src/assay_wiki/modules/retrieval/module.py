@@ -1179,24 +1179,32 @@ class RetrievalModule(Module):
         folder = layout.layer_path(layer)
         if not folder.is_dir():
             return []
-        candidates: list[Path] = []
-        for here, folders, names in os.walk(folder):
+        # Plain strings until the end: building, comparing and relativising a Path per note
+        # cost more than the search itself on a few thousand notes.
+        base = os.fspath(folder)
+        candidates: list[tuple[str, str]] = []  # (posix path below the layer, full path)
+        for here, folders, names in os.walk(base):
             folders[:] = sorted(
                 name for name in folders if not name.startswith(".") and not _is_link(here, name)
             )
+            below = os.path.relpath(here, base)
+            lead = "" if below == os.curdir else below.replace(os.sep, "/") + "/"
             for name in names:
-                if name.startswith(".") or Path(name).suffix.lower() not in rules.note_extensions:
+                if name.startswith("."):
+                    continue
+                if os.path.splitext(name)[1].lower() not in rules.note_extensions:
                     continue
                 if _is_link(here, name):
                     continue  # a symlinked note could point outside the vault (spec 0037 R-4)
-                candidates.append(Path(here, name))
+                candidates.append((lead + name, os.path.join(here, name)))
+        candidates.sort(key=lambda item: item[0])
         found: list[tuple[str, Path]] = []
         prefix = layout.layer_folder(layer)
-        for path in sorted(candidates, key=lambda item: item.as_posix()):
-            relative = prefix + "/" + path.relative_to(folder).as_posix()
+        for below_layer, full in candidates:
+            relative = prefix + "/" + below_layer
             if access is not None and not access.evaluate("read", relative).allowed:
                 continue
-            found.append((relative, path))
+            found.append((relative, Path(full)))
             if len(found) >= rules.max_notes:
                 break
         return found
