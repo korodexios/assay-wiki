@@ -193,6 +193,10 @@ def safe_member(path: str, layers: Sequence[str]) -> bool:
     if any(ord(ch) < 32 for ch in path):
         return False
     parts = PurePosixPath(path).parts
+    if "/".join(parts) != path:
+        # "wiki/./a.md", "wiki//a.md" and "wiki/a.md/" are "wiki/a.md" once joined: a member
+        # is named one way only, so one file cannot come twice with two contents.
+        return False
     if len(parts) < 2 or parts[0] not in layers:
         return False
     if ":" in parts[0]:

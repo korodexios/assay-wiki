@@ -516,3 +516,14 @@ def test_a_corpus_saved_in_chunks_travels_whole(
         arrived = module_of(there, "corpus").corpora()
         assert len(arrived) == 1 and arrived[0]["files"] == files
         assert module.unpack(str(out)).kind == "unchanged", "a chunked record compares as same"
+
+
+def test_a_member_is_named_one_way_only() -> None:
+    # The same file must not travel under two names: "wiki/./a.md" and "wiki//a.md" are
+    # "wiki/a.md" once joined to the vault.
+    from assay_wiki.domain.bundle import safe_member
+
+    layers = ("raw", "wiki")
+    assert safe_member("wiki/a.md", layers)
+    for odd in ("wiki/./a.md", "wiki//a.md", "wiki/a.md/", "wiki/sub//a.md", "raw/./x/a.md"):
+        assert not safe_member(odd, layers), odd
