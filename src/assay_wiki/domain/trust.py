@@ -209,13 +209,17 @@ def carry_block(live_text: str, new_text: str, rules: TrustRules) -> str:
 
     Only the trust layer changes a block. Anyone else rewriting a note supplies a body; the
     block already on the note stays exactly as it was, so the new bytes read as stale instead
-    of silently dropping a tier or accepting a block the writer made up.
+    of silently dropping a tier or accepting a block the writer made up. A note that has no
+    usable block yet gets none from the writer either: the block it brings is taken off, so
+    an approved revision never grants a tier the trust layer did not write.
     """
     live_block, _, live_problem = split_block(live_text, rules)
-    _, new_rest, new_problem = split_block(new_text, rules)
-    if live_problem or new_problem or not live_block:
+    new_block, new_rest, new_problem = split_block(new_text, rules)
+    if new_problem:
         return new_text
-    return attach_block(live_block, new_rest, rules)
+    if live_block and not live_problem:
+        return attach_block(live_block, new_rest, rules)
+    return new_rest if new_block else new_text
 
 
 def parse_block(block: str, rules: TrustRules) -> tuple[dict[str, str], str]:
