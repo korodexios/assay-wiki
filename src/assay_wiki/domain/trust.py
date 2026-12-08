@@ -197,7 +197,9 @@ def attach_block(block: str, rest: str, rules: TrustRules) -> str:
     """Put a block (``assay:`` and its indented lines) last among the properties of ``rest``."""
     lines = block.split(NL)
     rest_lines = rest.split(NL)
-    if rest_lines and rest_lines[0].rstrip() == rules.delimiter:
+    # The same opener split_block reads: the delimiter alone on the first line. A first line
+    # such as "--- " is body text to the reader, so a block put below it would be lost.
+    if rest_lines and rest_lines[0].removesuffix(CR) == rules.delimiter:
         for end in range(1, len(rest_lines)):
             if rest_lines[end].rstrip() == rules.delimiter:
                 return NL.join([*rest_lines[:end], *lines, *rest_lines[end:]])

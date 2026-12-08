@@ -358,3 +358,15 @@ def test_an_automatic_split_is_recorded_as_automatic_and_can_be_undone(
     assert not (vault / "wiki/inbox/plain").exists() or not any(
         (vault / "wiki/inbox/plain").iterdir()
     )
+
+
+def test_a_body_opening_with_a_near_delimiter_keeps_the_live_block() -> None:
+    # "--- " (a trailing space) does not open a front matter for the reader, so the writer
+    # must not put the block inside it either: the tier would be lost instead of read stale.
+    live = tr.compose(FIELDS, "# Body" + NL, rules())
+    for opener in ("--- ", "---" + chr(9), "---  "):
+        new = opener + NL + "title: x" + NL + "---" + NL + "Changed body" + NL
+        kept = tr.carry_block(live, new, rules())
+        block, _rest, problem = tr.split_block(kept, rules())
+        assert not problem, kept
+        assert tr.parse_block(block, rules())[0] == FIELDS, kept
