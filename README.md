@@ -468,7 +468,7 @@ system verifies against itself; editing a file there without `make pin` blocks w
 | Official documentation as corpora: import, refresh, attestation, search first (specs 0027, 0037) | done |
 | Bundles, Obsidian compatibility, a persistent index cache, the browser window (specs 0038 to 0041, 0045) | done |
 | Agents over MCP with viewer/contributor roles, and who writes proposals: agents or the model-free robot (specs 0046, 0047) | done |
-| The system as a whole: 34 modules, 64 pinned contract files, 544 reason codes, 921 tests, 48 specs (numbers: `make stats`) | done |
+| The system as a whole: 34 modules, 64 pinned contract files, 544 reason codes, 930 tests, 48 specs (numbers: `make stats`) | done |
 
 The architecture is described above and, capability by capability, in `specs/`;
 `VERIFICATION.md` maps every acceptance scenario to its tests.
@@ -546,8 +546,9 @@ under `raw/agents/<agent>/` for the gate to pick up (an unregistered raw file is
 `kdx users add NAME --role viewer`, and a drop-box token (read plus submit, no commands) with
 `kdx users add NAME --role contributor`.
 
-Search is BM25 over title, headings, tags, path and body (accents folded, long words also match
-on a six-letter stem). For a larger base, set `modules.retrieval.embedder_command` (a local
+Search is BM25 over title, headings, tags, path and body (accents folded, words longer than five
+letters also match on a five-letter stem, question words such as "how" or "ako" are ignored when
+the query has other words). For a larger base, set `modules.retrieval.embedder_command` (a local
 command that reads `{"model","texts"}` and prints `{"vectors"}`) in `kdx.local.yml`, and
 `kdx kb find --semantic` fuses cosine ranking with the lexical one; without it nothing changes.
 The contract is `contracts/retrieval.json`, the rules are `specs/0037_retrieval.md`.

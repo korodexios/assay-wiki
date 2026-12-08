@@ -66,7 +66,7 @@ EMITTED_CODES: Final[tuple[str, ...]] = (
 )
 
 NL: Final[str] = chr(10)
-STEM_LENGTH: Final[int] = 6
+STEM_LENGTH: Final[int] = 5
 STEM_WEIGHT: Final[float] = 0.4
 PHRASE_BONUS: Final[float] = 2.0
 #: A note whose whole title is the query leads a long note that merely repeats the word.
@@ -74,8 +74,191 @@ TITLE_BONUS: Final[float] = 4.0
 #: A multi-word query must be matched by words carrying at least this share of its
 #: weight (rare words weigh more), so a query that only meets filler words finds nothing.
 MIN_COVERAGE: Final[float] = 0.34
+#: A word no note holds (not even by its stem) cannot be matched, so it raises that bar by
+#: only this share of its weight: a long question in the user's own words still finds the
+#: notes that meet the words the vault does use, while a question about something the vault
+#: never mentions still finds nothing.
+UNKNOWN_WORD_SHARE: Final[float] = 0.5
 #: A map of more notes than this is shown as folders with counts; zoom with --under.
 MAP_NOTES: Final[int] = 150
+
+#: Folded words that only shape a question (Slovak and English). When a query holds other
+#: words, these neither score nor count towards coverage, so "how do I" or "ako môžem" never
+#: decide which notes a question finds.
+QUESTION_WORDS: Final[frozenset[str]] = frozenset(
+    [
+        "a",
+        "aj",
+        "ak",
+        "ako",
+        "ale",
+        "alebo",
+        "ani",
+        "by",
+        "bez",
+        "bol",
+        "bola",
+        "bolo",
+        "byt",
+        "ci",
+        "co",
+        "do",
+        "este",
+        "i",
+        "iba",
+        "ich",
+        "ja",
+        "je",
+        "jeho",
+        "jej",
+        "k",
+        "kam",
+        "kde",
+        "kedy",
+        "kto",
+        "ktora",
+        "ktore",
+        "ktori",
+        "ktorou",
+        "ktory",
+        "ktoru",
+        "ktorej",
+        "ktorom",
+        "ktorym",
+        "ku",
+        "len",
+        "ma",
+        "mam",
+        "mame",
+        "mat",
+        "mi",
+        "mne",
+        "moj",
+        "moze",
+        "mozem",
+        "mozu",
+        "na",
+        "nad",
+        "nas",
+        "nie",
+        "o",
+        "od",
+        "odkial",
+        "po",
+        "pod",
+        "potom",
+        "pre",
+        "preco",
+        "pred",
+        "pri",
+        "sa",
+        "si",
+        "sme",
+        "so",
+        "som",
+        "su",
+        "ste",
+        "ta",
+        "tak",
+        "tam",
+        "teda",
+        "ten",
+        "to",
+        "toto",
+        "tu",
+        "u",
+        "uz",
+        "v",
+        "vo",
+        "z",
+        "za",
+        "ze",
+        "zo",
+        "aka",
+        "ake",
+        "aku",
+        "aky",
+        "akou",
+        "akym",
+        "akej",
+        "kolko",
+        "vsetko",
+        "ked",
+        "aby",
+        "lebo",
+        "pretoze",
+        "my",
+        "vy",
+        "oni",
+        "the",
+        "an",
+        "and",
+        "or",
+        "of",
+        "to",
+        "in",
+        "on",
+        "for",
+        "with",
+        "by",
+        "at",
+        "from",
+        "is",
+        "are",
+        "was",
+        "were",
+        "be",
+        "been",
+        "do",
+        "does",
+        "did",
+        "how",
+        "what",
+        "which",
+        "who",
+        "whom",
+        "whose",
+        "when",
+        "where",
+        "why",
+        "can",
+        "could",
+        "should",
+        "would",
+        "will",
+        "shall",
+        "may",
+        "might",
+        "must",
+        "i",
+        "me",
+        "my",
+        "we",
+        "our",
+        "you",
+        "your",
+        "it",
+        "its",
+        "this",
+        "that",
+        "these",
+        "those",
+        "there",
+        "if",
+        "as",
+        "into",
+        "about",
+        "than",
+        "then",
+        "so",
+        "not",
+        "no",
+        "have",
+        "has",
+        "had",
+        "am",
+    ]
+)
 
 _TOKEN: Final[re.Pattern[str]] = re.compile(r"[^\W_]+")
 #: The combining accent marks NFKD splits off a letter (a with a caron becomes a, then the mark).
@@ -555,7 +738,7 @@ def _bag(note: ParsedNote, rules: RetrievalRules) -> tuple[dict[str, float], flo
 
 
 #: Bump when tokens, stems, parsing or the bag change, so every saved entry is thrown away.
-INDEX_CACHE_VERSION: Final[int] = 2
+INDEX_CACHE_VERSION: Final[int] = 3
 #: A saved signature is trusted only for a file that was quiet this long when it was read.
 RACY_NS: Final[int] = 2_000_000_000
 
@@ -624,6 +807,22 @@ def _idf(index: Index, key: str) -> float:
     return math.log(1.0 + (count - seen + 0.5) / (seen + 0.5))
 
 
+def _known(index: Index, term: str) -> bool:
+    """Whether any note holds the word, or a word with its stem."""
+    if index.document_frequency.get(term):
+        return True
+    stem = stem_of(term)
+    return bool(stem) and bool(index.document_frequency.get("~" + stem))
+
+
+def _cover_weight(index: Index, term: str) -> float:
+    """What a word weighs towards coverage: its rarity, or its stem's when only that is held."""
+    stem = stem_of(term)
+    if not index.document_frequency.get(term) and stem and index.document_frequency.get("~" + stem):
+        return _idf(index, "~" + stem)
+    return _idf(index, term)
+
+
 def search(
     index: Index,
     query: str,
@@ -641,8 +840,20 @@ def search(
     if not terms or not index.notes:
         return []
     folded_query = " ".join(tokens(query))
-    weights = {term: _idf(index, term) for term in terms}
-    needed = MIN_COVERAGE * sum(weights.values()) if len(terms) > 1 else 0.0
+    terms = [term for term in terms if term not in QUESTION_WORDS] or terms
+    weights = {term: _cover_weight(index, term) for term in terms}
+    known = [term for term in terms if _known(index, term)]
+    if not known:
+        return []
+    needed = (
+        MIN_COVERAGE
+        * (
+            sum(weights[term] for term in known)
+            + UNKNOWN_WORD_SHARE * sum(weights[term] for term in terms if term not in known)
+        )
+        if len(terms) > 1
+        else 0.0
+    )
     ranked: list[tuple[float, str, tuple[str, ...]]] = []
     for path in sorted(index.notes):
         note = index.notes[path]

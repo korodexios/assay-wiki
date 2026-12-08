@@ -14,8 +14,14 @@ deterministic, and an optional embedding command can be fused with it.
   model and no memory provider. The same notes always give the same ranking.
 - **R-2 The index is a function of the notes.** Titles, headings, tags, path and body are
   folded (lower case, accents removed), weighted (title 3, tag 2.5, heading 2, path 1.5,
-  body 1) and ranked with BM25. A long word also matches on its first six letters at a lower
-  weight, so "příhodný" finds "příhoda". Ties break by path.
+  body 1) and ranked with BM25. A word longer than five letters also matches on its first five
+  at a lower weight, so "příhodný" finds "příhoda" and "balíkov" finds "balíky". Ties break by
+  path.
+- **R-2a A question is about its content words.** Words that only shape a question ("how",
+  "where", "ako", "kde", … a fixed Slovak and English list) neither score nor decide a match
+  when the query holds other words. A multi-word query must be met by words carrying a third
+  of its weight; a word no note holds weighs half there, so a question in a person's own words
+  still finds the note, and a question with no known content word finds nothing.
 - **R-3 A hit is quotable.** Each result carries the path, title, tier, content hash, the
   matched words, and a snippet that is a verbatim slice of one line, with that line's number.
 - **R-4 Only readable notes exist.** Search, read, map and related see only notes under a

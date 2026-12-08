@@ -69,7 +69,7 @@ def test_a_saved_index_does_not_read_the_text_until_it_is_needed(chassis: Any, v
 def test_a_changed_note_is_never_served_from_an_old_index(chassis: Any, vault: Path) -> None:
     seed(vault)
     assert answers(chassis)
-    note(vault, "wiki/a.md", doc("# Tunnels", "", "Nothing about that here anymore."))
+    note(vault, "wiki/a.md", doc("# Moved", "", "Nothing about that here anymore."))
     forget(chassis)
     assert all(path != "wiki/a.md" for path, _ in answers(chassis))
 
