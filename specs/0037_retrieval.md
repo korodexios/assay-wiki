@@ -43,7 +43,8 @@ deterministic, and an optional embedding command can be fused with it.
   `raw/agents/<agent>/<slug>-<hash>.md` with provenance in front matter (`agent`, `kind`,
   `origin: ai`) and **does not register it**. An unregistered raw file is exactly what the change
   gate reports as work (`work_required`, naming `agents/<agent>/...`), so the ordinary pipeline
-  takes it from there: assignment, proposal with verbatim anchors, Review, a person's decision.
+  takes it from there: assignment, proposal with verbatim anchors, Review, a person's decision;
+  once that case is applied or rejected the submission is registered (spec 0047, P-7).
   (Registering it on submit would mark it settled and nothing would ever read it.) The agent id
   must be a plain name; size and kind are bounded by the contract; access must allow `propose` on
   the path. The same text submitted twice is one file and a duplicate answer. Text in a

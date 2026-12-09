@@ -1,7 +1,7 @@
 [module]
 name = "proposal"
 description = "Proposal intake: pinned schemas, verbatim anchors, coverage accounting, allowlist, idempotence."
-version = "0.2.4"
+version = "0.2.5"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 60

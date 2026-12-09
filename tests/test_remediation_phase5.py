@@ -66,7 +66,7 @@ def test_a_stamp_mismatch_stops_the_work(chassis: Any) -> None:
     selfcheck = module_of(chassis, "selfcheck")
     first = selfcheck.verify()
     assert first is not None and first.ok
-    report = selfcheck.verify(extra_stamp_problems=("kit: code 0.2.4, kit.json 9",))
+    report = selfcheck.verify(extra_stamp_problems=("kit: code 0.2.5, kit.json 9",))
     assert report is not None and not report.ok
     assert any(item.kind == "stamp" for item in report.drifted)
     restored = selfcheck.verify()

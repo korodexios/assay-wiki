@@ -80,7 +80,7 @@ class BundleModule(Module):
         "Pack chosen corpora and folders with the records they rest on into one file, and "
         "unpack chosen parts into another vault by plan, without ever overwriting."
     )
-    version = "0.2.4"
+    version = "0.2.5"
 
     def __init__(self) -> None:
         super().__init__()

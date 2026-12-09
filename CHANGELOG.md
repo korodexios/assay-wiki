@@ -3,6 +3,17 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.2.5] - 2026-12-09
+
+### Fixed
+
+- An agent submission stayed unregistered after a person applied or rejected its case, so the
+  gate kept reporting it as new work. The next submission then put every earlier one into the
+  same work contract again; the robot refiled them, the proposal failed and the new submission
+  never reached Review. A settled submission is now registered with the origin its front matter
+  states, so the gate rests and the next one is filed alone (spec 0047, P-7). A submission left
+  unregistered by an earlier version is settled by `kdx source capture PATH --origin ai`.
+
 ## [0.2.4] - 2026-12-09
 
 ### Fixed

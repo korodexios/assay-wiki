@@ -104,7 +104,7 @@ class AutomationModule(Module):
         "The vault never runs a command by itself; a scheduled task runs the deterministic "
         "spine and mutates no knowledge."
     )
-    version = "0.2.4"
+    version = "0.2.5"
 
     def __init__(self) -> None:
         super().__init__()

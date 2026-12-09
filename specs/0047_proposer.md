@@ -55,6 +55,11 @@ would have answered within it. Nothing pings agents, nothing is polled outside t
   not `agents`): if the gate says `work_required` and no contract is open, the robot issues one
   (the issue time starts the wait); then it files the open contract when the mode allows and P-3
   holds. `kdx proposals robot` runs one pass now in any mode: a person's explicit request.
+- **P-7 A settled submission rests.** When a person applies or rejects a proposal's case, every
+  source of its work contract that has no record yet and still holds the bytes the contract froze
+  is registered, with the origin its front matter states. The gate then reports no work for it,
+  and the next submission is filed alone instead of with every submission ever settled. A
+  submission edited after its contract was frozen stays unregistered: it is new work.
 - **P-6 Honest status.** `kdx proposals proposer` shows the mode, the wait, the open contract, its
   age, whether the robot may file it and when: `PROPOSER_WAITING` (an agent still has time),
   `PROPOSER_NOT_ELIGIBLE`, `PROPOSER_READY`, `PROPOSER_IDLE` (no open work, or mode `agents`).

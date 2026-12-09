@@ -209,3 +209,36 @@ def test_the_commands_name_every_proposer_state(
     gate(chassis)
     band, out = run(_robot_command)
     assert band == 30 and "PROPOSER_NOT_ELIGIBLE" in out
+
+
+def settle(chassis: Any, action: str = "approve") -> None:
+    """A person decides the one open case and, when it applies, the spine applies it."""
+    review = module_of(chassis, "review")
+    (case,) = [case for case in review.cases() if case.state == "open"]
+    decided = review.decide(case.case_id, action=action, actor="alex")
+    assert decided.decision is not None, decided.codes
+    if action == "approve":
+        applied = module_of(chassis, "txn").apply_decision(decided.decision.decision_id)
+        assert applied.kind == "applied", applied.codes
+
+
+@pytest.mark.parametrize("action", ["approve", "reject"])
+def test_a_settled_submission_is_not_filed_again(
+    chassis: Any, vault: Path, monkeypatch: pytest.MonkeyPatch, action: str
+) -> None:
+    """P-4: once a person settled a submission, the next one is filed alone and the gate rests."""
+    module = proposal(chassis, pr.MODE_ROBOT, monkeypatch)
+    submit(chassis, "Backups", "Backups run at night.")
+    gate(chassis)
+    module.robot_pass(trigger="manual")
+    settle(chassis, action)
+    assert gate(chassis) == "no_work"
+    second = submit(chassis, "Printer", "The printer is in the study.")
+    gate(chassis)
+    _status, result = module.robot_pass(trigger="manual")
+    assert result is not None and result.kind == KIND_ACCEPTED, result.codes
+    assert result.typed is not None
+    targets = [operation.target for operation in result.typed.operations]
+    assert targets == ["wiki/inbox/claude/" + Path(second).name]
+    settle(chassis)
+    assert gate(chassis) == "no_work"

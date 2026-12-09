@@ -113,7 +113,7 @@ class GardeningModule(Module):
         "Gardening: explicit delta-driven link work that enters Review as independently "
         "decidable children, with declared lineage, mandatory sources, and protected synthesis."
     )
-    version = "0.2.4"
+    version = "0.2.5"
 
     def __init__(self) -> None:
         super().__init__()

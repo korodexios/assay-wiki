@@ -122,7 +122,7 @@ class ReasonsModule(Module):
 
     name = "reasons"
     description = "Loads, validates, and serves the fixed severity-stamped reason-code registry."
-    version = "0.2.4"
+    version = "0.2.5"
 
     def __init__(self) -> None:
         super().__init__()

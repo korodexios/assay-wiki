@@ -37,6 +37,7 @@ from assay_wiki.domain.actors import acting_user
 from assay_wiki.domain.assignment import proposals_dir_for
 from assay_wiki.domain.cases import (
     CASE_SCHEMA,
+    STATE_APPLIED,
     STATE_CLOSED,
     STATE_DECIDED,
     STATE_OPEN,
@@ -78,7 +79,9 @@ from assay_wiki.domain.decisions import (
     save_decision,
 )
 from assay_wiki.domain.ids import id_path
+from assay_wiki.domain.layout import LAYER_RAW
 from assay_wiki.domain.reasons import Outcome
+from assay_wiki.domain.retrieval import split_front_matter
 from assay_wiki.domain.services import (
     bundle_report,
     contract_dir_of,
@@ -86,7 +89,8 @@ from assay_wiki.domain.services import (
     reason_registry,
     vault_layout,
 )
-from assay_wiki.errors import AssayError, ReviewViolation
+from assay_wiki.domain.sources import ORIGINS, body_hash_of, read_bytes
+from assay_wiki.errors import RECORD_ERRORS, AssayError, ReviewViolation
 from assay_wiki.presentation import detail_or_plain, emit, json_arg
 
 _HEX64_LEN = 64
@@ -100,7 +104,7 @@ class ReviewModule(Module):
         "Content-addressed deduplicated review "
         + "cases, typed decisions on exact revisions, apply-time revalidation."
     )
-    version = "0.2.4"
+    version = "0.2.5"
 
     def __init__(self) -> None:
         super().__init__()
@@ -530,7 +534,42 @@ class ReviewModule(Module):
             return None
         moved = with_state(case, state)
         save_case(folder, moved, self._schema)
+        if state == STATE_APPLIED:
+            self._settle_sources(moved)
         return moved
+
+    def _settle_sources(self, case: Case) -> None:
+        """Register what a person just settled, so the gate stops offering it as new work.
+
+        A proposal accounts for every source of its work contract. Once its case is applied
+        or rejected, each of those sources that still has no record and still holds the bytes
+        the contract froze is captured, with the origin its own front matter states (kb submit
+        writes `origin: ai`). Changed bytes stay unregistered: they are new work again.
+        """
+        if not case.base.proposal_id or not case.base.assignment_id:
+            return
+        assignment = module_instance(self._context, "assignment")
+        identity = module_instance(self._context, "identity")
+        layout = vault_layout(self._context)
+        if assignment is None or identity is None or layout is None:
+            return
+        record = assignment.record(case.base.assignment_id)
+        if record is None:
+            return
+        layer = layout.layer_path(LAYER_RAW)
+        known = {item.locator for item in identity.records()}
+        for source in record.sources:
+            if source.locator in known:
+                continue
+            path = layer / source.locator
+            try:
+                text = read_bytes(path).decode("utf-8")
+                if body_hash_of(text) != source.body_hash:
+                    continue
+                origin = str(split_front_matter(text)[0].get("origin", "unknown"))
+                identity.capture(path, origin=origin if origin in ORIGINS else "unknown")
+            except RECORD_ERRORS:
+                continue
 
     def authorized_decision(self, case_id: str) -> Decision | None:
         """Return the decision that lets this case be applied, or None.
@@ -674,6 +713,8 @@ class ReviewModule(Module):
         case_folder = self.folder()
         if case_folder is not None and self._schema is not None:
             save_case(case_folder, updated, self._schema)
+            if state == STATE_CLOSED:
+                self._settle_sources(updated)
             # A decision moves the case, and the review queue view is built from cases: the
             # derived views catch up now, not at the next 'kdx index rebuild' (D-13).
             self._rebuild_views()
