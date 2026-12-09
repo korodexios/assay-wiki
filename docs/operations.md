@@ -142,7 +142,20 @@ uv run kdx ui --shell --no-browser    # prints a sign-in link instead; it works 
 
 The console is the korodexios-core shell over the control plane (spec 0045): Notes, Review,
 Trust and AI agents, plus Commands, Activity, System, Settings and Help. Every action is a
-`kdx` command with the same envelope as the CLI. Review offers only the typed actions the
-contract allows, on the case's exact revision and ETag.
+`kdx` command with the same envelope as the CLI.
+
+**Answering Review without a terminal** (spec 0048). A count on the Review icon and two Home
+cards say what waits: cases for your decision and agent notes not yet filed. Review lists each
+case in words (what, the proposed text, who sent it, its status) with three buttons: **Approve**
+writes the notes into the wiki at once (`kdx review approve`), **Reject** writes nothing
+(`kdx review reject`, "Reject with a reason" adds why), **Later** puts it off. The buttons carry
+the case's revision and ETag themselves; a row that changed meanwhile is refused, never applied.
+**Details** shows every proposed note in full; the record with its hashes is under Advanced →
+Technical details. **Tidy up** files the waiting agent notes for Review (`kdx proposals robot`)
+and refreshes the list (`kdx review sync`): after an upgrade an open case reads "out of date",
+and Refresh opens it again as a new case you can answer.
+
+The panels speak Slovak when the browser or your Settings choose it
+(`src/assay_wiki/locales/sk/assay-wiki.po`); a text with no translation stays English.
 
 [Back to the README](../README.md)

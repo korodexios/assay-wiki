@@ -60,6 +60,13 @@ would have answered within it. Nothing pings agents, nothing is polled outside t
   is registered, with the origin its front matter states. The gate then reports no work for it,
   and the next submission is filed alone instead of with every submission ever settled. A
   submission edited after its contract was frozen stays unregistered: it is new work.
+- **P-8 A submission waiting in Review is not filed again.** While a page of an accepted proposal
+  holds a submission in a case a person has not settled (open or decided), the robot accounts for
+  it as `deferred` ("already waits in Review in an earlier case") and files only the new
+  submissions, so the next one gets its own case instead of merging into the older case by its
+  first target. When nothing new is left, the robot files nothing (`answered`). Found by the
+  console audit (spec 0048): a second note filed while the first waited vanished into the first
+  case and reached no person.
 - **P-6 Honest status.** `kdx proposals proposer` shows the mode, the wait, the open contract, its
   age, whether the robot may file it and when: `PROPOSER_WAITING` (an agent still has time),
   `PROPOSER_NOT_ELIGIBLE`, `PROPOSER_READY`, `PROPOSER_IDLE` (no open work, or mode `agents`).

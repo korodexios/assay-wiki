@@ -1,7 +1,7 @@
 [module]
 name = "policy"
 description = "Published policy: numeric limits, retention classes, promotion-mode switch; scope exceeded routes to Review."
-version = "0.2.6"
+version = "0.3.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 15

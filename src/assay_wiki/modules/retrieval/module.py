@@ -68,6 +68,7 @@ from assay_wiki.domain.services import (
 from assay_wiki.domain.shards import ShardStore
 from assay_wiki.errors import RECORD_ERRORS
 from assay_wiki.presentation import detail_or_plain, emit
+from assay_wiki.texts import register_texts
 
 EMITTED_CODES: tuple[str, ...] = rt.EMITTED_CODES
 
@@ -141,7 +142,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.2.6"
+    version = "0.3.0"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}
@@ -157,6 +158,7 @@ class RetrievalModule(Module):
     def init(self, context: CoreContext) -> None:
         super().init(context)
         self._context = context
+        register_texts(context)
         self._parsed = {}
         self._indexes = {}
         self._stores = {}
@@ -799,7 +801,8 @@ class RetrievalModule(Module):
                             "problem": problem,
                             "where": "review",
                             "count": count,
-                            "do": "kdx review list, then kdx decide CASE_ID --action approve",
+                            "do": "open Review in the console and press Approve or Reject "
+                            "(terminal: kdx review list)",
                         }
                     )
         # Reported for information only: a corpus is a read-only copy (spec 0037 R-17).

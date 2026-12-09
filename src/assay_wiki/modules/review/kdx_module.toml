@@ -1,7 +1,7 @@
 [module]
 name = "review"
 description = "Content-addressed deduplicated review cases, typed decisions on exact revisions, apply-time revalidation."
-version = "0.2.6"
+version = "0.3.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 70
@@ -12,56 +12,101 @@ requires_core = "==0.10.2"
 tags = ["review", "decision", "human-judgment"]
 owner = "assay-wiki"
 
-# The console (spec 0045): the area "Review" in the chassis shell (`kdx ui --shell`).
+# The console (spec 0045, made for a person in spec 0048): the area "Review" in the chassis
+# shell. A person answers a case with the row buttons; nobody types a revision or an ETag.
 [ui]
 title = "Review"
 icon = "task"
 order = 20
+i18n = "assay-wiki"
+help = "What waits for your decision: read what the agents propose, then approve or reject it."
 badge = "/api/v1/review/count"
 
+[[ui.cards]]
+id = "waiting"
+label = "Waiting for your decision"
+source = "/api/v1/review/count"
+path = "cases"
+kind = "number"
+tones = { "0" = "muted" }
+opens = "cases"
+
+[[ui.cards]]
+id = "submissions"
+label = "Agent notes not yet filed"
+source = "/api/v1/review/submissions"
+path = "count"
+kind = "number"
+tones = { "0" = "muted" }
+opens = "submissions"
+
+# WORKAROUND(core-proposal 007): no count beside a side-list entry, so waiting work is a node.
 [[ui.sections]]
 id = "cases"
-title = "Cases"
+title = "Waiting for you"
 tree = "/api/v1/review/tree"
-empty = "Nothing waits for a human."
+empty = "Nothing waits for you."
 
 [[ui.panels]]
 id = "cases"
 type = "table"
-title = "Cases"
-help = "Open and stale cases first. Click a case for its revision and ETag, then decide it with the form."
-source = "/api/v1/review/cases"
+title = "Waiting for your decision"
+help = "Read what is proposed, then press Approve (the notes go into the wiki) or Reject. Details shows the whole text."
+source = "/api/v1/review/cases?id={node}"
 path = "cases"
 refresh = 15
-detail = { source = "/api/v1/review/case?id={case_id}", path = "case" }
+refresh_on = ["review.", "txn."]
+detail = { source = "/api/v1/review/read?id={case_id}", path = "case" }
 columns = [
-  { key = "case_id", label = "Case", kind = "code" },
-  { key = "kind", label = "Kind" },
-  { key = "target", label = "Target" },
-  { key = "state", label = "State", kind = "chip", tones = { open = "warn", stale = "bad", decided = "busy", applied = "ok", closed = "muted" } },
-  { key = "revision", label = "Rev" },
-  { key = "opened_at", label = "Opened", kind = "time" },
+  { key = "what", label = "What" },
+  { key = "text", label = "Proposed text", kind = "code" },
+  { key = "who", label = "From" },
+  { key = "status", label = "Status", kind = "chip", tones = { "waits for you" = "warn", "out of date" = "bad", "approved, not written yet" = "busy", "done" = "muted", "closed" = "muted", "replaced by a newer case" = "muted" } },
+  { key = "opened_at", label = "Since", kind = "time" },
+]
+actions = [
+  { id = "approve", label = "Approve", command = "review approve", args = { case_id = "{case_id}", revision = "{revision}", etag = "{etag}" }, confirm = true },
+  { id = "reject", label = "Reject", command = "review reject", args = { case_id = "{case_id}", revision = "{revision}", etag = "{etag}" }, danger = true },
+  { id = "defer", label = "Later", command = "review defer", args = { case_id = "{case_id}", revision = "{revision}", etag = "{etag}" } },
+]
+
+# WORKAROUND(core-proposal 004): a row button cannot ask for a reason, so this form does.
+[[ui.panels]]
+id = "reject"
+type = "form"
+title = "Reject with a reason"
+help = "Pick the case and write why. The agent can read the reason."
+command = "review reject"
+fields = { case_id = { choices_from = "/api/v1/review/cases", path = "cases", value = "case_id", label = "what" }, note = { kind = "textarea", rows = 3 } }
+
+[[ui.panels]]
+id = "submissions"
+type = "table"
+title = "Agent notes not yet filed"
+help = "Notes agents handed in that are not in Review yet. Press 'File them for Review' to see them here as a case."
+source = "/api/v1/review/submissions"
+path = "submissions"
+refresh = 60
+columns = [
+  { key = "agent", label = "Agent" },
+  { key = "file", label = "File" },
+]
+
+[[ui.panels]]
+id = "upkeep"
+type = "actions"
+title = "Tidy up"
+help = "File the waiting agent notes for Review, or check every case again (an out-of-date case is renewed)."
+buttons = [
+  { id = "file", label = "File them for Review", command = "proposals robot", confirm = true },
+  { id = "sync", label = "Refresh the list", command = "review sync" },
 ]
 
 [[ui.panels]]
 id = "case"
 type = "keyvalue"
-title = "Case"
-help = "The case chosen in the list: its revision and ETag are what a decision must quote."
+title = "Technical details"
+heading = "Advanced"
+help = "The record of the case chosen on the left: what a typed decision (kdx decide) quotes."
 source = "/api/v1/review/case?id={node}"
 path = "case"
-
-[[ui.panels]]
-id = "decide"
-type = "form"
-title = "Decide a case"
-help = "A typed decision on an exact revision. A stale revision is refused, never applied."
-command = "decide"
-
-[[ui.panels]]
-id = "sync"
-type = "actions"
-title = "Case upkeep"
-buttons = [
-  { id = "sync", label = "Refresh cases", command = "review sync" },
-]

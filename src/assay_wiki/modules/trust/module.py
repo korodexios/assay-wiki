@@ -50,6 +50,7 @@ from assay_wiki.domain.services import (
 from assay_wiki.domain.transactions import hash_of
 from assay_wiki.errors import RECORD_ERRORS
 from assay_wiki.presentation import detail_or_plain, emit
+from assay_wiki.texts import register_texts
 
 DEFAULT_ACTOR: str = ""
 MODE_REVIEWED: str = "reviewed"
@@ -383,7 +384,7 @@ class TrustModule(Module):
         "Trust tiers as hash-bound metadata: Bronze "
         + "by default, Silver by review, Gold only by attestation."
     )
-    version = "0.2.6"
+    version = "0.3.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -394,6 +395,7 @@ class TrustModule(Module):
     def init(self, context: CoreContext) -> None:
         self._context = context
         self._rules = None
+        register_texts(context)
         self._schema = None
         contract_dir = contract_dir_of(context)
         if contract_dir is not None:

@@ -1,7 +1,7 @@
 [module]
 name = "receipts"
 description = "Read side of the terminal receipt ledger: what succeeded and what exactly changed."
-version = "0.2.6"
+version = "0.3.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 90

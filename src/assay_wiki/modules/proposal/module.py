@@ -89,7 +89,7 @@ class ProposalModule(Module):
 
     name = "proposal"
     description = "Proposal intake: schema, verbatim anchors, coverage, allowlist, idempotence."
-    version = "0.2.6"
+    version = "0.3.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -233,8 +233,18 @@ class ProposalModule(Module):
         layout = vault_layout(self.context)
         if layout is None or not layout.creation_roots:
             return {**status, "state": pr.STATE_NOT_ELIGIBLE}, None
+        held = self._waiting_in_review()
+        fresh = [item for item in items if item.locator not in held]
+        if not fresh:
+            # Everything in the contract already waits for a person: filing it again would
+            # only merge into the older case (P-8).
+            return {**status, "state": pr.STATE_IDLE, "answered": True}, None
         payload = pr.payload(
-            open_one.assignment_id, items, str(layout.creation_roots[0]), trigger=trigger
+            open_one.assignment_id,
+            fresh,
+            str(layout.creation_roots[0]),
+            trigger=trigger,
+            waiting=[item for item in items if item.locator in held],
         )
         result = self.submit(payload)
         self.logger.info(
@@ -244,6 +254,24 @@ class ProposalModule(Module):
             pages=len(items),
         )
         return {**status, "filed": True}, result
+
+    def _waiting_in_review(self) -> set[str]:
+        """Submissions a page of an accepted proposal holds in a case a person has not settled."""
+        review = module_instance(self.context, "review")
+        if review is None:
+            return set()
+        live = {
+            str(case.base.proposal_id)
+            for case in review.cases()
+            if case.base.proposal_id and case.state in ("open", "decided")
+        }
+        return {
+            str(item.get("candidate", ""))
+            for proposal in self.records()
+            if proposal.proposal_id in live
+            for item in proposal.coverage
+            if item.get("disposition") == "page"
+        }
 
     @staticmethod
     def _answered(assignment_module: Any) -> bool:

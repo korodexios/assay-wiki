@@ -1,7 +1,7 @@
 [module]
 name = "retrieval"
 description = "Find, read and map the knowledge layer without a model or a write, and give agents one place to submit what they learn."
-version = "0.2.6"
+version = "0.3.0"
 entrypoint = "module.MODULE"
 priority = 165
 depends_on = ["vault", "reasons", "selfcheck", "access", "identity", "layout", "trust"]
@@ -16,6 +16,8 @@ spec = "specs/0037_retrieval.md"
 title = "Notes"
 icon = "document"
 order = 10
+i18n = "assay-wiki"
+help = "Everything the wiki knows: read notes, search them, and see what needs a person."
 
 [[ui.sections]]
 id = "folders"
@@ -34,7 +36,7 @@ detail = { source = "/api/v1/kb/read?path={path}", path = "data" }
 columns = [
   { key = "path", label = "Note" },
   { key = "title", label = "Title" },
-  { key = "tier", label = "Tier", kind = "chip", tones = { gold = "ok", silver = "muted", bronze = "warn" } },
+  { key = "tier", label = "Trust", kind = "chip", tones = { gold = "ok", silver = "muted", bronze = "warn" } },
   { key = "tags", label = "Tags" },
 ]
 
@@ -42,14 +44,14 @@ columns = [
 id = "find"
 type = "form"
 title = "Search"
-help = "Words from the note, or a question. Add --semantic / --rerank when models are set up."
+help = "Type words from the note, or a question, into 'query' and press Run."
 command = "kb find"
 
 [[ui.panels]]
 id = "health"
 type = "table"
 title = "Problems"
-help = "What about the notes needs a human."
+help = "What about the notes needs a person, and where to do it."
 source = "/api/v1/kb/health"
 path = "data.items"
 refresh = 60
@@ -63,20 +65,20 @@ columns = [
 id = "docs"
 type = "table"
 title = "Documentation"
-help = "The official documentation held, with version and trust."
+help = "The official documentation the wiki keeps, with its version and trust."
 source = "/api/v1/kb/docs"
 path = "data.corpora"
 columns = [
   { key = "name", label = "Name" },
   { key = "version", label = "Version" },
   { key = "notes", label = "Notes" },
-  { key = "tier", label = "Tier" },
+  { key = "tier", label = "Trust" },
 ]
 
 [[ui.panels]]
 id = "embedder"
 type = "keyvalue"
-title = "Embedder"
+title = "Search model"
 dock = "bottom"
 source = "/api/v1/kb/models"
 path = "data.embedder"
@@ -85,7 +87,7 @@ refresh = 30
 [[ui.panels]]
 id = "reranker"
 type = "keyvalue"
-title = "Reranker"
+title = "Ranking model"
 dock = "bottom"
 source = "/api/v1/kb/models"
 path = "data.reranker"
@@ -94,8 +96,9 @@ refresh = 30
 [[ui.panels]]
 id = "models"
 type = "actions"
-title = "Models"
-help = "Embed the notes that have no vector yet (one model at a time)."
+title = "Search models"
+heading = "Advanced"
+help = "Prepare new notes for search by meaning (needs a search model set up)."
 buttons = [
   { id = "embed", label = "Embed new notes", command = "kb embed", confirm = true },
 ]

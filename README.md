@@ -53,9 +53,8 @@ One reviewed change, end to end: an agent hands in a note, a person decides.
 ```bash
 uv run kdx kb submit --agent demo --title "Restart trick" --body "Restart with kdx stop, then kdx run."
 uv run kdx proposals robot   # the model-free robot turns the submission into a proposal
-uv run kdx review list       # one open case: note its case id, revision and etag
-uv run kdx decide CASE_ID --action approve --revision 1 --etag ETAG --actor YOU
-uv run kdx apply DECISION_ID # writes wiki/inbox/demo/restart-trick-….md, with a receipt
+uv run kdx review list       # one open case: note its case id
+uv run kdx review approve CASE_ID --actor YOU   # decides and writes wiki/inbox/demo/restart-trick-….md, with a receipt
 uv run kdx kb find restart   # the new note, tier bronze until you vouch for it
 ```
 
@@ -66,7 +65,10 @@ uv run kdx run               # the daemon (control plane on 127.0.0.1)
 uv run kdx ui --shell        # notes, review and trust in the browser
 ```
 
-![Review: one case waits for a decision, four were applied](docs/images/console-review.png)
+In the console a person answers Review with buttons: read the proposed text, press **Approve**
+(the notes go into the wiki) or **Reject**. The count on Review says when something waits.
+
+![Review: a case waits for a decision with Approve, Reject and Later; one is done](docs/images/console-review.png)
 
 The screenshots come from a demo vault with made-up notes.
 

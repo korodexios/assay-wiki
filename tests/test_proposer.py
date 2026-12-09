@@ -242,3 +242,29 @@ def test_a_settled_submission_is_not_filed_again(
     assert targets == ["wiki/inbox/claude/" + Path(second).name]
     settle(chassis)
     assert gate(chassis) == "no_work"
+
+
+def test_a_note_waiting_in_review_is_not_filed_again_with_the_next(
+    chassis: Any, vault: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """P-8: while a person has not answered the first case, the next submission gets its own
+    case; the first one is accounted for as deferred and nothing merges into the older case."""
+    module = proposal(chassis, pr.MODE_ROBOT, monkeypatch)
+    first = submit(chassis, "Shed key", "The shed key hangs in the kitchen.")
+    gate(chassis)
+    module.robot_pass(trigger="manual")
+    second = submit(chassis, "Potatoes", "Plant potatoes in April.")
+    gate(chassis)
+    _status, result = module.robot_pass(trigger="manual")
+    assert result is not None and result.kind == KIND_ACCEPTED, result.codes
+    assert result.typed is not None
+    assert [op.target for op in result.typed.operations] == [
+        "wiki/inbox/claude/" + Path(second).name
+    ]
+    deferred = [c for c in result.typed.coverage if c["disposition"] == "deferred"]
+    assert [c["candidate"] for c in deferred] == ["agents/claude/" + Path(first).name]
+    open_cases = [c for c in module_of(chassis, "review").cases() if c.state == "open"]
+    assert len(open_cases) == 2
+    assert all(len(case.evidence) == 1 for case in open_cases), "nothing merged"
+    again, repeat = module.robot_pass(trigger="manual")
+    assert repeat is None and again.get("answered") is True

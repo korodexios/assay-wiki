@@ -104,7 +104,7 @@ class SweepModule(Module):
         "Model-free completion sweep: finish "
         + "authorized decisions, report held cases as action required."
     )
-    version = "0.2.6"
+    version = "0.3.0"
 
     def __init__(self) -> None:
         super().__init__()

@@ -63,7 +63,7 @@ class PolicyModule(Module):
         "Published policy: numeric limits, "
         + "retention classes, promotion-mode switch; scope exceeded routes to Review."
     )
-    version = "0.2.6"
+    version = "0.3.0"
 
     def __init__(self) -> None:
         super().__init__()

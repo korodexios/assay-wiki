@@ -122,14 +122,23 @@ def _submission(source_id: str, locator: str, text: str) -> Submission | None:
     return Submission(source_id, locator, agent, title[:200], body.strip(), anchor)
 
 
+WAITING_REASON: Final[str] = "already waits in Review in an earlier case"
+
+
 def payload(
     assignment_id: str,
     items: Sequence[Submission],
     creation_root: str,
     *,
     trigger: str,
+    waiting: Sequence[Submission] = (),
 ) -> dict[str, Any]:
-    """P-4: one verbatim page per submission, every source accounted for."""
+    """P-4: one verbatim page per submission, every source accounted for.
+
+    *waiting* are submissions a page of an earlier proposal already holds in a live Review
+    case (P-8): they are accounted for as ``deferred``, so the new case carries only the new
+    ones and never merges into the older case.
+    """
     root = creation_root.strip("/")
     pages = [
         {
@@ -144,6 +153,9 @@ def payload(
     coverage = [
         {"candidate": item.locator, "disposition": "page", "reason": "filed verbatim"}
         for item in items
+    ] + [
+        {"candidate": item.locator, "disposition": "deferred", "reason": WAITING_REASON}
+        for item in waiting
     ]
     return {
         "assignment_id": assignment_id,
@@ -171,6 +183,7 @@ __all__ = [
     "STATE_READY",
     "STATE_WAITING",
     "TICK_SECONDS",
+    "WAITING_REASON",
     "Submission",
     "Timing",
     "mode_of",

@@ -3,6 +3,53 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.3.0] - 2026-12-09
+
+### Added
+
+- Review can be answered from the console without a terminal (spec 0048). Each case in the list
+  has **Approve**, **Reject** and **Later**; they run the new `kdx review approve|reject|defer CASE
+  --revision R --etag E [--note TEXT]` with the row's revision and ETag, so nobody types them and a
+  row that changed meanwhile is refused. `review approve` records the same typed decision as
+  `kdx decide` and applies it at once, as `kdx apply` would.
+- The case list reads as words: what is proposed (note titles), the proposed text, who sent it and a
+  status ("waits for you", "out of date", "done" ...). `GET /api/v1/review/read?id=` answers a case
+  in plain words with every proposed note in full; Details shows it. The record with hashes moved
+  to Advanced → Technical details.
+- Waiting work is visible: the Review count includes agent notes not yet filed
+  (`GET /api/v1/review/count` now answers `count`, `cases`, `submissions`), Home has the cards
+  "Waiting for your decision" and "Agent notes not yet filed", `GET /api/v1/review/submissions`
+  lists them, and "Tidy up" has **File them for Review** (`kdx proposals robot`) and **Refresh the
+  list** (`kdx review sync`). The side list shows waiting work first, orange; out of date red;
+  finished grey.
+- The console texts of Notes, Review and Trust are plainer and translated into Slovak
+  (`src/assay_wiki/locales/sk/assay-wiki.po`, domain `assay-wiki`); the browser or the person's
+  Settings choose the language.
+- Six proposals for korodexios-core (docs/core-proposals/004 to 009) for what the console cannot
+  do without the core: buttons that ask for a reason, module words in the page language, forms
+  that hide arguments, counts on side-list entries, prose cells, and a tool the MCP instructions name.
+
+### Changed
+
+- Breaking for scripts reading `GET /api/v1/review/count`: it answers `{"count", "cases",
+  "submissions"}`; `count` now also includes agent notes not yet filed. `cases` is the old number.
+  The Review panel `decide` (the bare `kdx decide` form) is gone from the console; the command stays.
+- Notes → Problems says "open Review in the console and press Approve or Reject" instead of the
+  terminal commands.
+
+### Fixed
+
+- A case that went stale could never be answered again: every release changes the contract bundle,
+  which makes every open case stale, and `kdx review sync` skipped any proposal that already had a
+  case. `review sync` now marks such cases stale and opens each one again as a new occurrence
+  (spec 0009 re-detect); the old one reads "replaced by a newer case" and no longer counts. The
+  list also shows an open case whose base moved as "out of date" before anyone presses a button.
+- A note an agent handed in while an earlier one still waited in Review never reached a person:
+  the robot filed both again, and the new proposal merged into the older case because both
+  started with the same note. The robot now files only the new notes and marks the waiting one
+  as deferred, so each gets its own case (spec 0047 P-8).
+- `kdx doctor` (sweep) counted a stale case that a newer one replaced as still waiting.
+
 ## [0.2.6] - 2026-12-09
 
 ### Fixed

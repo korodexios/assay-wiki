@@ -1,7 +1,7 @@
 [module]
 name = "trust"
 description = "Trust tiers as hash-bound metadata: Bronze by default, Silver by review, Gold only by attestation."
-version = "0.2.6"
+version = "0.3.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 150
@@ -17,12 +17,14 @@ owner = "assay-wiki"
 title = "Trust"
 icon = "shield"
 order = 30
+i18n = "assay-wiki"
+help = "How far each note is trusted: bronze (not checked), silver (checked), gold (a person vouched for it)."
 
 [[ui.panels]]
 id = "summary"
 type = "keyvalue"
-title = "Tiers"
-help = "Only a human attestation reaches gold. Everything else stays bronze or silver."
+title = "Trust levels"
+help = "How many notes are bronze, silver and gold. Only a person can make a note gold."
 source = "/api/v1/trust/summary"
 path = "summary"
 refresh = 30
@@ -30,12 +32,13 @@ refresh = 30
 [[ui.panels]]
 id = "notes"
 type = "table"
-title = "Notes by tier"
+title = "Notes by trust"
+help = "Every note with its trust level and where it came from."
 source = "/api/v1/trust/notes"
 path = "notes"
 columns = [
   { key = "path", label = "Note" },
-  { key = "tier", label = "Tier", kind = "chip", tones = { gold = "ok", silver = "muted", bronze = "warn" } },
+  { key = "tier", label = "Trust", kind = "chip", tones = { gold = "ok", silver = "muted", bronze = "warn" } },
   { key = "state", label = "State" },
   { key = "origin", label = "Origin" },
   { key = "sources", label = "Sources" },
@@ -44,6 +47,7 @@ columns = [
 [[ui.panels]]
 id = "attest"
 type = "form"
-title = "Attest"
-help = "Preview first; a plan is bound to the exact text it saw."
+title = "Vouch for notes"
+heading = "Advanced"
+help = "Run it once without --apply to see the plan, then again with --apply and the plan id it printed."
 command = "trust attest"

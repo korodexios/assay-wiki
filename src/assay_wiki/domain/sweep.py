@@ -88,7 +88,17 @@ def plan(decisions: Sequence[Mapping[str, Any]], cases: Sequence[Mapping[str, An
             pending.append(decision_subject(decision_id))
         elif state == STATE_APPLIED:
             finished.append(decision_subject(decision_id))
-    stale = sum(1 for case in cases if str(case.get("state", "")) == STATE_STALE)
+    # A stale case a newer occurrence of the same issue took over is history (spec 0048 C-8).
+    latest: dict[str, int] = {}
+    for case in cases:
+        issue = str(case.get("issue_fingerprint", ""))
+        latest[issue] = max(latest.get(issue, 0), int(case.get("occurrence", 0) or 0))
+    stale = sum(
+        1
+        for case in cases
+        if str(case.get("state", "")) == STATE_STALE
+        and int(case.get("occurrence", 0) or 0) >= latest[str(case.get("issue_fingerprint", ""))]
+    )
     action_required = stale + sum(1 for case in cases if str(case.get("state", "")) == STATE_OPEN)
     return SweepPlan(
         to_apply=tuple(pending + finished),

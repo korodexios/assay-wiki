@@ -78,10 +78,13 @@ def test_the_note_table_lists_rows_the_console_can_open(chassis: Any, vault: Pat
 
 def test_review_and_trust_answer_for_an_empty_system(chassis: Any, vault: Path) -> None:
     review = module_of(chassis, "review")
-    assert get(review, "/api/v1/review/count") == (200, {"count": 0})
+    assert get(review, "/api/v1/review/count") == (
+        200,
+        {"count": 0, "cases": 0, "submissions": 0},
+    )
     assert get(review, "/api/v1/review/cases")[1]["cases"] == []
     assert get(review, "/api/v1/review/tree")[1] == {"nodes": []}
-    assert get(review, "/api/v1/review/case", id="nope")[0] == 404
+    assert get(review, "/api/v1/review/read", id="nope")[0] == 404
     note(vault, "wiki/a.md", "Alpha")
     trust = module_of(chassis, "trust")
     status, body = get(trust, "/api/v1/trust/summary")

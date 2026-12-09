@@ -74,7 +74,7 @@ class GuiModule(Module):
 
     name = "gui"
     description = "Obsidian-style browser console over the control plane."
-    version = "0.2.6"
+    version = "0.3.0"
 
     def static_dirs(self) -> tuple[IpcStaticMount, ...]:
         """Serve the page's files; they hold no secret, so they need no token."""

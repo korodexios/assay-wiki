@@ -8,7 +8,9 @@ here writes knowledge: the apply belongs to the transaction layer.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import time
 from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from pathlib import Path, PurePosixPath
@@ -92,8 +94,13 @@ from assay_wiki.domain.services import (
 from assay_wiki.domain.sources import ORIGINS, body_hash_of, read_bytes
 from assay_wiki.errors import RECORD_ERRORS, AssayError, ReviewViolation
 from assay_wiki.presentation import detail_or_plain, emit, json_arg
+from assay_wiki.texts import register_texts
+
+from . import console
 
 _HEX64_LEN = 64
+SUBMISSIONS_TTL = 30.0
+"""Seconds a scan for waiting agent submissions is reused by the console."""
 
 
 class ReviewModule(Module):
@@ -104,7 +111,7 @@ class ReviewModule(Module):
         "Content-addressed deduplicated review "
         + "cases, typed decisions on exact revisions, apply-time revalidation."
     )
-    version = "0.2.6"
+    version = "0.3.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -114,10 +121,12 @@ class ReviewModule(Module):
         self._actions: Mapping[str, Any] = {}
         self._human_fields: tuple[str, ...] = ()
         self._max_open = 200
+        self._submissions_cache: tuple[float, tuple[dict[str, str], ...]] | None = None
 
     def init(self, context: CoreContext) -> None:
         """Load the pinned schemas and the review contract."""
         self._context = context
+        register_texts(context)
         root = contract_dir_of(context)
         if root is not None:
             self._schema = load_schema(root, CASE_SCHEMA)
@@ -353,8 +362,20 @@ class ReviewModule(Module):
         opened = 0
         merged = 0
         codes: list[str] = []
-        # One case per proposal, always through the one path that knows its kind and source.
-        known = {str(case.base.proposal_id) for case in self.cases() if case.base.proposal_id}
+        # Staleness is detected here too (spec 0009): an open case whose base no longer holds
+        # (a new contract bundle after an upgrade, a changed contract) is marked stale ...
+        for current in self.cases():
+            if current.state == STATE_OPEN and self.is_stale(current):
+                self._mark_stale(current)
+                codes.append("CASE_STALE")
+        # ... and a proposal whose cases are all stale is re-detected as a new occurrence, so a
+        # person can answer it again (spec 0048 C-8). One live case per proposal, always through
+        # the one path that knows its kind and source.
+        known = {
+            str(item.base.proposal_id)
+            for item in self.cases()
+            if item.base.proposal_id and item.state != STATE_STALE
+        }
         proposal = module_instance(self._context, "proposal")
         for typed in proposal.records() if proposal is not None else ():
             if typed.state not in ("held", "accepted") or typed.proposal_id in known:
@@ -895,19 +916,25 @@ class ReviewModule(Module):
     # ------------------------------------------------------------- console routes
 
     def ipc_routes(self) -> tuple[IpcRoute, ...]:
-        """Read-only views for the console (spec 0045). Deciding stays a typed command."""
+        """Views for the console (spec 0045, 0048). Deciding stays a typed command."""
         return (
             IpcRoute(
                 path="/api/v1/review/cases",
                 handler=self._route_cases,
                 module=self.name,
-                summary="every case as a row: id, kind, target, state, revision",
+                summary="every case as a row: what, from whom, status, and its revision and ETag",
             ),
             IpcRoute(
                 path="/api/v1/review/case",
                 handler=self._route_case,
                 module=self.name,
-                summary="one case with its evidence and ETag: ?id=",
+                summary="one case's technical record (ETag, hashes, counts): ?id=",
+            ),
+            IpcRoute(
+                path="/api/v1/review/read",
+                handler=self._route_read,
+                module=self.name,
+                summary="one case in plain words, with the text of the proposed notes: ?id=",
             ),
             IpcRoute(
                 path="/api/v1/review/count",
@@ -921,49 +948,139 @@ class ReviewModule(Module):
                 module=self.name,
                 summary="cases as tree nodes, open ones first (console side list)",
             ),
+            IpcRoute(
+                path="/api/v1/review/submissions",
+                handler=self._route_submissions,
+                module=self.name,
+                summary="agent submissions that wait to be filed for Review",
+            ),
         )
 
+    def _proposals(self) -> dict[str, Any]:
+        module = module_instance(self._context, "proposal")
+        if module is None:
+            return {}
+        try:
+            return console.proposals_by_id(module.records())
+        except RECORD_ERRORS:
+            return {}
+
     def _route_cases(self, request: IpcRequest) -> Any:
-        cases = _by_attention(self.cases())
+        cases = console.by_attention(self.cases())
+        proposals = self._proposals()
+        shown = self._shown_states(cases)
         rows = [
-            {
-                "case_id": item.case_id,
-                "kind": item.kind,
-                "target": item.target,
-                "reason": item.reason_code,
-                "state": item.state,
-                "revision": item.revision,
-                "opened_at": item.opened_at,
-            }
+            console.row(item, proposals.get(item.base.proposal_id), shown[item.case_id])
             for item in cases
         ]
-        return 200, {"cases": rows, "count": len(rows), "open": _open_count(cases)}
+        chosen = str(request.argument("id", "") or "")
+        picked = [row for row in rows if row["case_id"] == chosen]
+        # a node from the side list narrows the list to its case; anything else shows them all
+        listed = picked or rows
+        return 200, {"cases": listed, "count": len(rows), "open": console.waiting_count(cases)}
+
+    def _shown_states(self, cases: Sequence[Case]) -> dict[str, str]:
+        """The state a person sees: an open case whose base moved already reads as stale.
+
+        Staleness is recomputed (spec 0009), so a case opened before an upgrade shows red with
+        "Refresh the list" before anyone presses a button on it.
+        """
+        gone = console.replaced(cases)
+        shown: dict[str, str] = {}
+        for item in cases:
+            state = console.shown_state(item, gone)
+            if state == STATE_OPEN and self.is_stale(item):
+                state = STATE_STALE
+            shown[item.case_id] = state
+        return shown
 
     def _route_case(self, request: IpcRequest) -> Any:
         found = self.case(str(request.argument("id", "")))
         if found is None:
-            return 404, {"error": "no such case"}
+            return 200, {"case": {"": "Pick a case in the list."}}
         record = found.as_record()
         flat = {key: value for key, value in record.items() if not isinstance(value, dict | list)}
         flat["evidence"] = len(found.evidence)
         flat["operations"] = len(found.base.operations)
         return 200, {"case": flat}
 
+    def _route_read(self, request: IpcRequest) -> Any:
+        found = self.case(str(request.argument("id", "")))
+        if found is None:
+            return 404, {"error": "This case is gone. Refresh the list."}
+        proposal = self._proposals().get(found.base.proposal_id) if found.base.proposal_id else None
+        registry = reason_registry(self._context)
+        why = detail_or_plain(registry, found.reason_code).message if found.reason_code else ""
+        state = self._shown_states(self.cases()).get(found.case_id, found.state)
+        return 200, {"case": console.readable(found, proposal, why, state)}
+
     def _route_count(self, request: IpcRequest) -> Any:
-        return 200, {"count": _open_count(self.cases())}
+        cases = console.waiting_count(self.cases())
+        submissions = len(self.waiting_submissions())
+        return 200, {"count": cases + submissions, "cases": cases, "submissions": submissions}
 
     def _route_tree(self, request: IpcRequest) -> Any:
+        proposals = self._proposals()
+        cases = self.cases()
+        shown = self._shown_states(cases)
         items = [
             {
                 "id": item.case_id,
-                "label": f"{item.kind}: {item.target}"[:80],
-                "meta": item.state,
-                "tone": _CASE_TONES.get(item.state, ""),
-                "opens": "case",
+                "label": console.summary(item, proposals.get(item.base.proposal_id))[:80],
+                "meta": console.STATE_WORDS.get(shown[item.case_id], shown[item.case_id]),
+                "tone": console.STATE_TONES.get(shown[item.case_id], ""),
+                "opens": "cases",
             }
-            for item in _by_attention(self.cases())
+            for item in console.by_attention(cases)
         ]
+        waiting = len(self.waiting_submissions())
+        if waiting:
+            items.insert(
+                0,
+                {
+                    "id": "submissions",
+                    "label": f"Agent notes not yet filed: {waiting}",
+                    "meta": "waits for you",
+                    "tone": "warn",
+                    "opens": "submissions",
+                },
+            )
         return 200, page_nodes(items, after=str(request.argument("after", "")))
+
+    def _route_submissions(self, request: IpcRequest) -> Any:
+        rows = self.waiting_submissions()
+        return 200, {"submissions": rows, "count": len(rows)}
+
+    def waiting_submissions(self) -> list[dict[str, str]]:
+        """Agent submissions in raw/agents/ that no proposal has filed yet (spec 0048 C-5).
+
+        A fresh scan at most every SUBMISSIONS_TTL seconds: the panel and the Home card read
+        this, and an unchanged vault must not be walked on every refresh.
+        """
+        now = time.monotonic()
+        cached = self._submissions_cache
+        if cached is not None and now - cached[0] < SUBMISSIONS_TTL:
+            return list(cached[1])
+        rows: list[dict[str, str]] = []
+        scan = module_instance(self._context, "scan")
+        report = None
+        if scan is not None:
+            with contextlib.suppress(*RECORD_ERRORS):
+                report = scan.rescan()
+        if report is not None:
+            # a submission a proposal already covers waits in a case, not here
+            covered = {
+                str(item.get("candidate", ""))
+                for proposal in self._proposals().values()
+                for item in proposal.coverage
+                if item.get("disposition") == "page"
+            }
+            for locator in sorted({*report.new_locators, *report.drifted_locators} - covered):
+                parts = PurePosixPath(locator).parts
+                if len(parts) >= 3 and parts[0] == "agents":
+                    rows.append({"agent": parts[1], "file": parts[-1], "path": locator})
+        self._submissions_cache = (now, tuple(rows))
+        return rows
 
     def health(self) -> dict[str, Any]:
         """Report the review lifecycle for the control plane."""
@@ -1018,6 +1135,7 @@ class ReviewModule(Module):
                             *json_arg(),
                         ),
                     ),
+                    *_settle_commands(),
                 ),
             )
         )
@@ -1163,7 +1281,7 @@ def _sync_command(request: CliRequest) -> int:
         return _outcome(request, "blocked", int(ExitBand.BLOCKED), codes, {})
 
     opened, merged, codes = module.sync()
-    if opened == 0 and merged == 0:
+    if opened == 0 and merged == 0 and "CASE_STALE" not in codes:
         return _outcome(
             request,
             "no_work",
@@ -1182,26 +1300,6 @@ def _sync_command(request: CliRequest) -> int:
             "open_cases": len([item for item in module.cases() if item.state == STATE_OPEN]),
         },
     )
-
-
-_CASE_TONES = {
-    "open": "warn",
-    "stale": "bad",
-    "decided": "busy",
-    "applied": "ok",
-    "closed": "muted",
-}
-_ATTENTION = {"open": 0, "stale": 1, "decided": 2, "applied": 3, "closed": 4}
-
-
-def _by_attention(cases: Sequence[Case]) -> list[Case]:
-    """Cases that need a human first, then the rest, each group newest first."""
-    ordered = sorted(cases, key=lambda item: item.opened_at, reverse=True)
-    return sorted(ordered, key=lambda item: _ATTENTION.get(item.state, 9))
-
-
-def _open_count(cases: Sequence[Case]) -> int:
-    return len([item for item in cases if item.state in (STATE_OPEN, STATE_STALE)])
 
 
 def _list_command(request: CliRequest) -> int:
@@ -1310,6 +1408,115 @@ def _decide_command(request: CliRequest) -> int:
     if result.problems:
         data["problems"] = list(result.problems)
     return _outcome(request, result.kind, band, result.codes, data)
+
+
+_SETTLE_HELP = {
+    "approve": "Approve the case and write what it proposes into the wiki at once.",
+    "reject": "Reject the case; nothing is written. Say why with --note.",
+    "defer": "Put the case off; it comes back later.",
+}
+
+
+def _settle_commands() -> tuple[CliCommand, ...]:
+    """The console's buttons as commands (spec 0048 C-1): one per answer a person gives."""
+    return tuple(
+        CliCommand(
+            name=action,
+            help=help_text,
+            module_name="review",
+            handler=_settle_handler(action),
+            args=(
+                CliArgument(("case_id",), dest="case_id", nargs="?", default="", help="The case."),
+                CliArgument(
+                    ("--revision",),
+                    dest="revision",
+                    default="",
+                    help="The revision you saw (the console fills it in).",
+                ),
+                CliArgument(
+                    ("--etag",),
+                    dest="etag",
+                    default="",
+                    help="The ETag you saw (the console fills it in).",
+                ),
+                CliArgument(("--note",), dest="note", default="", help="Why, in your own words."),
+                CliArgument(
+                    ("--actor",),
+                    dest="actor",
+                    default="",
+                    help="Who answers, in a terminal; the console takes it from your sign-in.",
+                ),
+                *json_arg(),
+            ),
+        )
+        for action, help_text in _SETTLE_HELP.items()
+    )
+
+
+def _settle_handler(action: str) -> Any:
+    def handler(request: CliRequest) -> int:
+        return _settle_command(request, action)
+
+    handler.__doc__ = _SETTLE_HELP[action]
+    return handler
+
+
+def _settle_command(request: CliRequest, action: str) -> int:
+    """Decide one case as a person; an approval is applied in the same step.
+
+    The decision is the same typed decision as `kdx decide` (exact revision and ETag, the
+    acting user recorded); approving then runs the transaction `kdx apply` would run, so a
+    person's "yes" ends with the notes in the wiki or with the reason they are not.
+    """
+    module = _review(request)
+    if module is None:
+        return _outcome(request, "unregistered", int(ExitBand.ENVIRONMENT), (), {})
+    raw_revision = str(request.option("revision", "") or "")
+    try:
+        revision = int(raw_revision) if raw_revision else None
+    except ValueError:
+        return _outcome(
+            request,
+            "malformed",
+            int(ExitBand.VALIDATION_FAILED),
+            ("DECISION_MALFORMED",),
+            {"problem": "--revision must be a number"},
+        )
+    result = module.decide(
+        str(request.option("case_id", "")),
+        action=action,
+        revision=revision,
+        etag=str(request.option("etag", "") or "") or None,
+        actor=acting_user(request, ""),
+        note=str(request.option("note", "") or ""),
+    )
+    data: dict[str, Any] = {"action": action}
+    if result.case is not None:
+        data["case_id"] = result.case.case_id
+    if result.decision is None or result.kind not in ("recorded", "replay"):
+        band = int(ExitBand.STALE) if result.kind == "stale" else int(ExitBand.VALIDATION_FAILED)
+        if result.problems:
+            data["problems"] = list(result.problems)
+        return _outcome(request, result.kind, band, result.codes, data)
+    data["decision_id"] = result.decision.decision_id
+    if action != "approve":
+        return _outcome(request, result.kind, int(ExitBand.DONE), result.codes, data)
+    txn = module_instance(request.context, "txn")
+    if txn is None:
+        return _outcome(request, "recorded", int(ExitBand.DONE), result.codes, data)
+    applied = txn.apply_decision(result.decision.decision_id)
+    if applied.receipt is not None:
+        data["changed"] = applied.receipt.changed
+    if applied.problems:
+        data["problems"] = list(applied.problems)
+    band = {
+        "applied": int(ExitBand.DONE),
+        "replay": int(ExitBand.DONE),
+        "held": int(ExitBand.HELD),
+        "stale": int(ExitBand.STALE),
+        "blocked": int(ExitBand.BLOCKED),
+    }.get(applied.kind, int(ExitBand.VALIDATION_FAILED))
+    return _outcome(request, applied.kind, band, (*result.codes, *applied.codes), data)
 
 
 MODULE = ReviewModule()
