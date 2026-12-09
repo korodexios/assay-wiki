@@ -66,7 +66,7 @@ class VaultModule(Module):
         "Owns the layer contract: the fixed raw/review/wiki roots, creation roots, "
         "and the durable/disposable state roles."
     )
-    version = "0.2.0"
+    version = "0.2.1"
 
     def __init__(self) -> None:
         super().__init__()

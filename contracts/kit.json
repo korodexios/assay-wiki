@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "project": "assay-wiki",
-  "kit": "0.2.0",
+  "kit": "0.2.1",
   "schema": "1",
   "protocol": "1",
   "policy": "1",

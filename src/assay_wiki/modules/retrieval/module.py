@@ -141,7 +141,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.2.0"
+    version = "0.2.1"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}
@@ -1074,6 +1074,9 @@ class RetrievalModule(Module):
         row["hash"] = hashlib.sha256(data).hexdigest()
         row["source_id"] = str(getattr(captured.identity, "source_id", ""))
         row["pending"] = False
+        # A registered note is a new durable record: the derived views catch up now, or
+        # every note would leave them stale until someone ran 'kdx index rebuild' (N-12).
+        self._rebuild_views()
         if replaced is None:
             return KbResult("submitted", ("RETR_NOTED",), row)
         # The new note is kept first: a replacement that fails leaves both notes, never none.
@@ -1083,6 +1086,12 @@ class RetrievalModule(Module):
             return KbResult("submitted", ("RETR_NOTED", "RETR_RETIRE_INVALID"), row)
         row["superseded"] = {"path": replaced_path, "tombstone": retired.data["tombstone"]}
         return KbResult("submitted", ("RETR_NOTED", "RETR_RETIRED"), row)
+
+    def _rebuild_views(self) -> None:
+        """Ask the projections layer to catch up; retrieval never writes a derived view."""
+        projections = module_instance(self._context, "projections")
+        if projections is not None:
+            projections.rebuild()
 
     def _notebook_budget(self) -> int:
         """How many notes all notebooks together may hold: a share of the scan's file bound."""

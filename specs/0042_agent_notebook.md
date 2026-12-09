@@ -74,6 +74,12 @@ The resulting order for a lookup is the one a careful person uses:
   the reason: never neither. The replaced note does not count against a full notebook. The same
   text written again is a duplicate and retires nothing. `tools/notebook_review.py` finds notes
   that were likely replaced without saying so (`tests/test_notebook_supersedes.py`).
+- **N-12 A note keeps the derived views current (2026-12-09).** A registered note is a new
+  durable record, and the views in `data/projections/` (catalog, counts, index, review) are
+  built from durable records. Every note left them stale until someone ran `kdx index
+  rebuild`, so `kdx doctor` and `kdx_health` always showed `projection-stale` on a vault agents
+  write to. A registered note now asks the projections layer to rebuild, as trust does after a
+  tier change; a refused note writes no view (`tests/test_notebook_projections.py`).
 
 ## Commands and routes
 

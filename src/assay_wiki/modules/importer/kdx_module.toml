@@ -1,7 +1,7 @@
 [module]
 name = "importer"
 description = "Import an existing vault as captured material: identity reconciliation, drift supersession, plan-id consent."
-version = "0.2.0"
+version = "0.2.1"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 160

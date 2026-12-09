@@ -3,6 +3,15 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.2.1] - 2026-12-09
+
+### Fixed
+
+- A notebook note left the derived views (`data/projections/`: catalog, counts, index, review)
+  stale until someone ran `kdx index rebuild`, so `kdx doctor` and `kdx_health` kept warning
+  `projection-stale` on any vault agents write to. A registered note now rebuilds them (spec
+  0042, N-12).
+
 ## [0.2.0] - 2026-12-09
 
 Built on korodexios-core 0.10.0 (was 0.9.24). Raised from this project as core issues #3-#5

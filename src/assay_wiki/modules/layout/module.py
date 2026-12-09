@@ -561,7 +561,7 @@ class LayoutModule(Module):
         "Layout check and repair behind a plan id: "
         + "role folders, markers, adoption, manual knowledge layers."
     )
-    version = "0.2.0"
+    version = "0.2.1"
 
     def __init__(self) -> None:
         super().__init__()
