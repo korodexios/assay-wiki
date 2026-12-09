@@ -21,6 +21,11 @@ jobs:
     name: check (${{ matrix.os }}, python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
+    env:
+      # .python-version pins 3.13 for local work; without this every uv run after
+      # the install recreated the venv on 3.13 without the dev extras, so the 3.11
+      # jobs failed on a missing ruff and never ran their tests.
+      UV_PYTHON: ${{ matrix.python }}
     strategy:
       fail-fast: false
       matrix:
