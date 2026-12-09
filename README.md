@@ -656,8 +656,8 @@ uv run kdx service install     # start at logon/boot: Task Scheduler, systemd us
 uv run kdx service status
 ```
 
-For an unattended server set `core.ipc.host`/`port` and a token in `kdx.local.yml` (never in
-`kdx.yml`), keep the vault on a local disk, and drive it from a host scheduler with
+For an unattended server set `core.ipc.host`/`port` in `kdx.local.yml` (never in `kdx.yml`),
+give every agent its own user and token (`kdx users add NAME --role contributor`), keep the vault on a local disk, and drive it from a host scheduler with
 `kdx run --once` and the exit bands (`10` nothing to do, `11` work required, `12` blocked,
 `30`/`31` waiting on a human). Review decisions stay with a person on every platform.
 
@@ -713,6 +713,12 @@ holds no secret. Never hand an agent `core.ipc.token`: that is the admin `owner`
 no agent answered within `robot_wait_hours` (24) is filed verbatim by a model-free robot; `robot` — the robot
 files agent submissions every 10 minutes. `kdx proposals proposer` shows what will happen,
 `kdx proposals robot` lets the robot file the open work now. Either way a person decides in Review.
+
+## Security
+
+Report a vulnerability privately (the repository's Security tab, "Report a vulnerability"),
+never in a public issue. `SECURITY.md` names what counts and how to run assay-wiki safely;
+`CONTRIBUTING.md` says how a change is made.
 
 ## License
 

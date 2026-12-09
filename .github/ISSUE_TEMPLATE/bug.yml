@@ -1,0 +1,23 @@
+name: Bug
+description: Something does not work as the README or a spec says.
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The two `version` lines of `kdx doctor` (korodexios-core and assay-wiki).
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected and what you got (the envelope or `--json` output helps). Remove tokens and private paths.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: OS and Python version.
