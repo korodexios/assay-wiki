@@ -33,7 +33,7 @@ from assay_wiki.contract.bundle import (
     stamp_violations,
     verify_bundle,
 )
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.pins import CONTRACT_PINS
 from assay_wiki.domain.reasons import Outcome, ReasonDetail, ReasonRegistry, detail_for
 from assay_wiki.domain.services import reason_registry
@@ -46,7 +46,7 @@ class SelfCheckModule(Module):
 
     name = "selfcheck"
     description = "Declares and verifies the hash-pinned contract bundle and the version stamps."
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -207,6 +207,7 @@ class SelfCheckModule(Module):
         surface.add_command(
             CliCommand(
                 name="selfcheck",
+                outcome_codes=OUTCOME_CODES,
                 help="The system's own contract: the pinned bundle and the version stamps.",
                 module_name=self.name,
                 subcommands=(

@@ -1,12 +1,12 @@
 [module]
 name = "identity"
 description = "Source identity: normalized-body hash, stored-file hash, canonical locator, duplicate detection, and family chains."
-version = "0.1.2"
+version = "0.2.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 20
 depends_on = ["vault"]
-requires_core = "==0.9.24"
+requires_core = "==0.10.0"
 
 [metadata]
 tags = ["sources", "identity", "provenance"]

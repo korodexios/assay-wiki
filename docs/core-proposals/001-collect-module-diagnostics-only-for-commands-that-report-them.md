@@ -1,6 +1,6 @@
 # 001 - Collect module diagnostics only for commands that report them
 
-Status: proposed     Date: 2026-12-09     Raised in: assay-wiki
+Status: done     Date: 2026-12-09     Raised in: assay-wiki
 Issue: https://github.com/korodexios/korodexios-core/issues/3
 
 A project does not edit the core. When the core is wrong or missing something, the
@@ -25,6 +25,9 @@ No API change. diagnostics() keeps its signature. A check that fails at load tod
 
 ## Workaround until then
 assay-wiki keeps its checks as cheap as it can, and its search goes through the daemon, where the cost is paid once.
+
+## Done
+korodexios-core 0.10.0; assay-wiki 0.2.0 uses it.
 
 ## Implementation offered
 none

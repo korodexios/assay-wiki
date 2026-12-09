@@ -31,7 +31,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema, validate_payload
 from assay_wiki.domain import learning as lr
 from assay_wiki.domain.actors import acting_user
@@ -128,7 +128,7 @@ class LearningModule(Module):
         "verified replay fixtures, held in Review, and activated only through a distinct "
         "guarded step that can never widen authority."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -914,6 +914,7 @@ class LearningModule(Module):
         surface.add_command(
             CliCommand(
                 name="learn",
+                outcome_codes=OUTCOME_CODES,
                 help=(
                     "The slow learning loop: guidance rebuilt from reviewed decisions, held "
                     "in Review, and activated only through a distinct guarded step."

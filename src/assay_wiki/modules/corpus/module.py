@@ -29,7 +29,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain import corpus as cp
 from assay_wiki.domain import fetching
@@ -115,7 +115,7 @@ class CorpusModule(Module):
         "deterministic classification, fail-closed output validation, and a "
         "classified content-versus-formatting diff behind a plan id."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -858,6 +858,7 @@ class CorpusModule(Module):
         surface.add_command(
             CliCommand(
                 name="corpus",
+                outcome_codes=OUTCOME_CODES,
                 help="Refresh external documentation through declared versioned adapters.",
                 module_name=self.name,
                 subcommands=(

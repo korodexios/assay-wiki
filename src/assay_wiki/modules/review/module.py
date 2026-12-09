@@ -31,7 +31,7 @@ from korodexios_core import (
 )
 from korodexios_core.kernel.ui_tree import page_nodes
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain.actors import acting_user
 from assay_wiki.domain.assignment import proposals_dir_for
@@ -100,7 +100,7 @@ class ReviewModule(Module):
         "Content-addressed deduplicated review "
         + "cases, typed decisions on exact revisions, apply-time revalidation."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -933,6 +933,7 @@ class ReviewModule(Module):
         surface.add_command(
             CliCommand(
                 name="review",
+                outcome_codes=OUTCOME_CODES,
                 help="The review lifecycle: cases, staleness, and the queue.",
                 module_name=self.name,
                 subcommands=(
@@ -972,6 +973,7 @@ class ReviewModule(Module):
         surface.add_command(
             CliCommand(
                 name="decide",
+                outcome_codes=OUTCOME_CODES,
                 help="Take one typed decision on an exact case revision.",
                 module_name=self.name,
                 handler=_decide_command,

@@ -3,6 +3,23 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.2.0] - 2026-12-09
+
+Built on korodexios-core 0.10.0 (was 0.9.24). Raised from this project as core issues #3-#5
+(`docs/core-proposals/001-003`).
+
+### Changed
+
+- **Breaking for MCP clients:** the chassis tool `kdx_health` now returns a short summary
+  (version, modules by state, daemon, only the checks that are not ok). Migration: call it with
+  `{"detail": true}` for the whole report, or `{"module": "NAME"}` for one module.
+- Over MCP, the exit codes that are results are no longer errors: 10 NO_WORK, 11 WORK_REQUIRED,
+  30 HELD and 31 QUEUED come back without `isError` and with `outcome` in the structured result,
+  and every tool description lists them. 12 BLOCKED and the failure bands stay errors (spec 0046,
+  A-5). Every root command declares them (`OUTCOME_CODES` in `contract/exitbands.py`).
+- Commands no longer run every module's diagnostics while the chassis loads; only `doctor`,
+  `status`, `kdx_health` and the status route do (core #3).
+
 ## [0.1.2] - 2026-12-09
 
 ### Added

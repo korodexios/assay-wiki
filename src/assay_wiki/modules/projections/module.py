@@ -26,7 +26,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema, validate_payload
 from assay_wiki.domain.cases import cases_dir_for, load_cases, load_review_actions
 from assay_wiki.domain.decisions import decisions_dir_for, load_decisions
@@ -125,7 +125,7 @@ class ProjectionsModule(Module):
         "Rebuildable derived views: index note, "
         + "catalog, counts, review queue, activity log, and the knowledge lint."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -613,6 +613,7 @@ class ProjectionsModule(Module):
         surface.add_command(
             CliCommand(
                 name="index",
+                outcome_codes=OUTCOME_CODES,
                 help="Rebuild or check the derived views; they are never edited by hand.",
                 module_name=self.name,
                 subcommands=(
@@ -636,6 +637,7 @@ class ProjectionsModule(Module):
         surface.add_command(
             CliCommand(
                 name="lint",
+                outcome_codes=OUTCOME_CODES,
                 help="Check the knowledge layer for unreadable, empty, and broken-link notes.",
                 module_name=self.name,
                 handler=_lint_command,

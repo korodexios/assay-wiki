@@ -21,7 +21,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.domain.reasons import Outcome
 from assay_wiki.domain.run import CallLedger
 from assay_wiki.domain.services import bundle_report, module_instance, reason_registry
@@ -104,7 +104,7 @@ class SweepModule(Module):
         "Model-free completion sweep: finish "
         + "authorized decisions, report held cases as action required."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -311,6 +311,7 @@ class SweepModule(Module):
         surface.add_command(
             CliCommand(
                 name="sweep",
+                outcome_codes=OUTCOME_CODES,
                 help="Finish authorized decisions and report what still awaits a human.",
                 module_name=self.name,
                 handler=_sweep_command,

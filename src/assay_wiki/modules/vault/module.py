@@ -25,7 +25,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.domain.layout import (
     LAYER_RAW,
     LAYER_REVIEW,
@@ -66,7 +66,7 @@ class VaultModule(Module):
         "Owns the layer contract: the fixed raw/review/wiki roots, creation roots, "
         "and the durable/disposable state roles."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -217,6 +217,7 @@ class VaultModule(Module):
         surface.add_command(
             CliCommand(
                 name="vault",
+                outcome_codes=OUTCOME_CODES,
                 help="Vault layout: the fixed capture, review, and knowledge layers.",
                 module_name=self.name,
                 subcommands=(

@@ -31,7 +31,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain import gardening as gd
 from assay_wiki.domain import knowledge as kn
@@ -113,7 +113,7 @@ class GardeningModule(Module):
         "Gardening: explicit delta-driven link work that enters Review as independently "
         "decidable children, with declared lineage, mandatory sources, and protected synthesis."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -948,6 +948,7 @@ class GardeningModule(Module):
         surface.add_command(
             CliCommand(
                 name="garden",
+                outcome_codes=OUTCOME_CODES,
                 help=(
                     "Gardening: explicit delta-driven link work that enters Review as "
                     "independently decidable children."

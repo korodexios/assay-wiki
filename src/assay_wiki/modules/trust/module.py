@@ -31,7 +31,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain import trust as tr
 from assay_wiki.domain.actors import acting_user
@@ -383,7 +383,7 @@ class TrustModule(Module):
         "Trust tiers as hash-bound metadata: Bronze "
         + "by default, Silver by review, Gold only by attestation."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -1589,6 +1589,7 @@ class TrustModule(Module):
         surface.add_command(
             CliCommand(
                 name="trust",
+                outcome_codes=OUTCOME_CODES,
                 help="Trust tiers: report them, attest a corpus, change one, re-open drift.",
                 module_name=self.name,
                 subcommands=(

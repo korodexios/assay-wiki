@@ -26,7 +26,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain.layout import LAYER_RAW, VaultLayout
 from assay_wiki.domain.reasons import Outcome, Severity
@@ -74,7 +74,7 @@ class IdentityModule(Module):
         "Source identity: normalized-body hash, stored-file hash, canonical locator, "
         "duplicate detection, and family chains."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -470,6 +470,7 @@ class IdentityModule(Module):
         surface.add_command(
             CliCommand(
                 name="source",
+                outcome_codes=OUTCOME_CODES,
                 help="Source identity: capture material and inspect how it is known.",
                 module_name=self.name,
                 subcommands=(

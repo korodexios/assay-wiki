@@ -1,12 +1,12 @@
 [module]
 name = "importer"
 description = "Import an existing vault as captured material: identity reconciliation, drift supersession, plan-id consent."
-version = "0.1.2"
+version = "0.2.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 160
 depends_on = ["vault", "reasons", "selfcheck", "identity", "review"]
-requires_core = "==0.9.24"
+requires_core = "==0.10.0"
 
 [metadata]
 tags = ["import", "identity", "capture", "plan-id"]

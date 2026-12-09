@@ -1,6 +1,6 @@
 # 003 - Make kdx_health return a short summary by default
 
-Status: proposed     Date: 2026-12-09     Raised in: assay-wiki
+Status: done     Date: 2026-12-09     Raised in: assay-wiki
 Issue: https://github.com/korodexios/korodexios-core/issues/5
 
 A project does not edit the core. When the core is wrong or missing something, the
@@ -25,6 +25,9 @@ The default output of one MCP tool changes; the full report stays available behi
 
 ## Workaround until then
 Agents use kb_health (the project's own short report) and kdx_health only when needed.
+
+## Done
+korodexios-core 0.10.0; assay-wiki 0.2.0 uses it.
 
 ## Implementation offered
 none

@@ -29,7 +29,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema, validate_payload
 from assay_wiki.domain import proposer as pr
 from assay_wiki.domain.assignment import STATE_ISSUED, STATE_SUBMITTED, proposals_dir_for
@@ -89,7 +89,7 @@ class ProposalModule(Module):
 
     name = "proposal"
     description = "Proposal intake: schema, verbatim anchors, coverage, allowlist, idempotence."
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -606,6 +606,7 @@ class ProposalModule(Module):
         surface.add_command(
             CliCommand(
                 name="propose",
+                outcome_codes=OUTCOME_CODES,
                 help="Submit one semantic proposal against the open work contract.",
                 module_name=self.name,
                 role="contributor",  # spec 0047 P-1: agents write proposals, people decide
@@ -632,6 +633,7 @@ class ProposalModule(Module):
         surface.add_command(
             CliCommand(
                 name="proposals",
+                outcome_codes=OUTCOME_CODES,
                 help="Read the durable typed proposals.",
                 module_name=self.name,
                 role="viewer",

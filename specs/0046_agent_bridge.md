@@ -25,6 +25,10 @@ chassis server does it, and the bridge is deleted (history: git, commit before i
   `{"type": "http", "url": "http://127.0.0.1:8765/api/v1/mcp", "headersHelper":
   "ASSAY_WIKI_TOKEN_FILE=... python -m assay_wiki.kb_client --headers"}`; the helper prints the
   token header at connect time. Never give an agent `core.ipc.token` (the admin `owner`).
+- **A-5 A result is not an error.** Every root command declares `outcome_codes` (chassis
+  0.10.0): 10 NO_WORK, 11 WORK_REQUIRED, 30 HELD, 31 QUEUED. Over MCP such a code returns
+  without `isError` and with `outcome` set to its name; the tool description lists them. 12
+  BLOCKED and the bands 20-59 stay errors (`tests/test_mcp_outcomes.py`).
 
 ## Helper client (`assay_wiki.kb_client`)
 

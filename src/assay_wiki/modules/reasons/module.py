@@ -27,7 +27,7 @@ from korodexios_core import (
 
 from assay_wiki.contract.bundle import EMITTED_CODES as BUNDLE_CODES
 from assay_wiki.contract.bundle import contract_root
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.domain.access import EMITTED_CODES as ACCESS_CODES
 from assay_wiki.domain.assignment import EMITTED_CODES as ASSIGNMENT_CODES
 from assay_wiki.domain.automation import EMITTED_CODES as AUTOMATION_CODES
@@ -122,7 +122,7 @@ class ReasonsModule(Module):
 
     name = "reasons"
     description = "Loads, validates, and serves the fixed severity-stamped reason-code registry."
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -238,6 +238,7 @@ class ReasonsModule(Module):
         surface.add_command(
             CliCommand(
                 name="reasons",
+                outcome_codes=OUTCOME_CODES,
                 help="The reason-code registry: every code the system can name.",
                 module_name=self.name,
                 subcommands=(

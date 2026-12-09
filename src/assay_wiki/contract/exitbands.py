@@ -113,3 +113,14 @@ def band_meaning(code: int) -> str:
     if band:
         return f"unpublished code inside the {band} band"
     return "outside every published band"
+
+
+OUTCOME_CODES: Final[dict[int, str]] = {
+    int(band): band.name
+    for band in (ExitBand.NO_WORK, ExitBand.WORK_REQUIRED, ExitBand.HELD, ExitBand.QUEUED)
+}
+"""Codes that are a normal result, not a failure: MCP reports them without isError.
+
+Every root command declares them (CliCommand.outcome_codes) and its subcommands inherit
+them. BLOCKED stays an error on purpose: nothing new starts until someone acts.
+"""

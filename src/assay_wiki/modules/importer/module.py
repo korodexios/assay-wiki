@@ -27,7 +27,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain import importer as imp
 from assay_wiki.domain.actors import acting_user
@@ -223,7 +223,7 @@ class ImporterModule(Module):
         "Import an existing vault as captured "
         + "material: identity reconciliation, drift supersession, plan-id consent."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -726,6 +726,7 @@ class ImporterModule(Module):
         surface.add_command(
             CliCommand(
                 name="import",
+                outcome_codes=OUTCOME_CODES,
                 help="Import an existing corpus as captured material, reconciled by identity.",
                 module_name=self.name,
                 subcommands=(

@@ -1,12 +1,12 @@
 [module]
 name = "access"
 description = "Intent-scoped access: registered collections, authority modes, protections, fail-closed ownership."
-version = "0.1.2"
+version = "0.2.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 16
 depends_on = ["vault", "reasons", "selfcheck"]
-requires_core = "==0.9.24"
+requires_core = "==0.10.0"
 
 [metadata]
 tags = ["access", "collections", "intent", "protection"]

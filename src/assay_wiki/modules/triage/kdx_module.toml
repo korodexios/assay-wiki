@@ -1,12 +1,12 @@
 [module]
 name = "triage"
 description = "Cluster and rank the review backlog, hold exceptions individually, and clear batches behind a plan id."
-version = "0.1.2"
+version = "0.2.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 175
 depends_on = ["vault", "reasons", "selfcheck", "review", "txn", "receipts", "trust", "access"]
-requires_core = "==0.9.24"
+requires_core = "==0.10.0"
 
 [metadata]
 tags = ["triage", "batch", "review", "plan-id"]

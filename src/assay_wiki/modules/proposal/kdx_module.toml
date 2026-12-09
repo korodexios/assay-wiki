@@ -1,12 +1,12 @@
 [module]
 name = "proposal"
 description = "Proposal intake: pinned schemas, verbatim anchors, coverage accounting, allowlist, idempotence."
-version = "0.1.2"
+version = "0.2.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 60
 depends_on = ["assignment", "identity", "vault", "selfcheck"]
-requires_core = "==0.9.24"
+requires_core = "==0.10.0"
 
 [metadata]
 tags = ["proposal", "evidence", "anchors"]

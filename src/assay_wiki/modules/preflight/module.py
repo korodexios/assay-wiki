@@ -22,7 +22,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.domain.reasons import Outcome, Severity
 from assay_wiki.domain.run import CallLedger
 from assay_wiki.domain.scan import ScanReport
@@ -60,7 +60,7 @@ class PreflightModule(Module):
 
     name = "preflight"
     description = "The deterministic verdict: no_work, work_required, or blocked, with its band."
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -275,6 +275,7 @@ class PreflightModule(Module):
         surface.add_command(
             CliCommand(
                 name="preflight",
+                outcome_codes=OUTCOME_CODES,
                 help="Run the change gate: no_work, work_required, or blocked.",
                 module_name=self.name,
                 handler=_preflight_command,

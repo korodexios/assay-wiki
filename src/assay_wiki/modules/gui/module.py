@@ -36,6 +36,7 @@ from korodexios_core import (
 )
 from korodexios_core.kernel.ipc import DISCOVERY_NAME
 
+from assay_wiki.contract.exitbands import OUTCOME_CODES
 from assay_wiki.domain.fsio import LockHeld, atomic_write_text, exclusive_lock
 from assay_wiki.domain.jsonio import loads as json_loads
 from assay_wiki.domain.services import contract_dir_of
@@ -73,7 +74,7 @@ class GuiModule(Module):
 
     name = "gui"
     description = "Obsidian-style browser console over the control plane."
-    version = "0.1.2"
+    version = "0.2.0"
 
     def static_dirs(self) -> tuple[IpcStaticMount, ...]:
         """Serve the page's files; they hold no secret, so they need no token."""
@@ -103,6 +104,7 @@ class GuiModule(Module):
         surface.add_command(
             CliCommand(
                 name="gui",
+                outcome_codes=OUTCOME_CODES,
                 help="Open the assay-wiki console (starts the daemon when none is running).",
                 module_name=self.name,
                 handler=self._gui_command,

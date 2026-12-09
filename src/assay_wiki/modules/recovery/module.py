@@ -23,7 +23,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain.cases import STATE_APPLIED
 from assay_wiki.domain.fsio import LockHeld, atomic_write_bytes, exclusive_lock
@@ -99,7 +99,7 @@ class RecoveryModule(Module):
 
     name = "recovery"
     description = "Crash recovery over the transaction journals: finish or compensate, never guess."
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -467,6 +467,7 @@ class RecoveryModule(Module):
         surface.add_command(
             CliCommand(
                 name="recover",
+                outcome_codes=OUTCOME_CODES,
                 help="Finish or compensate every interrupted transaction.",
                 module_name=self.name,
                 handler=_recover_command,

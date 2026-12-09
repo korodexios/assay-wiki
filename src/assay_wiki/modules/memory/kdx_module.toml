@@ -1,11 +1,11 @@
 [module]
 name = "memory"
 description = "Memory boundary: advice only, bounded recall recorded, retention acks, and exported memory re-entering as captured material."
-version = "0.1.2"
+version = "0.2.0"
 entrypoint = "module.MODULE"
 priority = 210
 depends_on = ["vault", "reasons", "selfcheck", "scan", "identity", "layout"]
-requires_core = "==0.9.24"
+requires_core = "==0.10.0"
 
 [metadata]
 author = "assay-wiki"

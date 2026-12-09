@@ -23,7 +23,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain.ids import id_path
 from assay_wiki.domain.reasons import Outcome
@@ -53,7 +53,7 @@ class ReceiptsModule(Module):
     description = (
         "Read side of the terminal receipt ledger: what succeeded and what exactly changed."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -163,6 +163,7 @@ class ReceiptsModule(Module):
         surface.add_command(
             CliCommand(
                 name="receipt",
+                outcome_codes=OUTCOME_CODES,
                 help="Read the terminal proof of what the system actually changed.",
                 module_name=self.name,
                 subcommands=(

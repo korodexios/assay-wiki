@@ -29,7 +29,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain.cases import STATE_APPLIED, STATE_CLOSED, STATE_OPEN
 from assay_wiki.domain.fsio import LockHeld, atomic_write_bytes, atomic_write_text, exclusive_lock
@@ -135,7 +135,7 @@ class TxnModule(Module):
     description = (
         "Phase-checkpointed allowlisted transactions, terminal receipts, and compensating undo."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -1087,6 +1087,7 @@ class TxnModule(Module):
         surface.add_command(
             CliCommand(
                 name="apply",
+                outcome_codes=OUTCOME_CODES,
                 help="Apply what a human decided, through a phase-checkpointed transaction.",
                 module_name=self.name,
                 handler=_apply_command,
@@ -1105,6 +1106,7 @@ class TxnModule(Module):
         surface.add_command(
             CliCommand(
                 name="promote",
+                outcome_codes=OUTCOME_CODES,
                 help="The bounded automatic promotion path; always undoable.",
                 module_name=self.name,
                 handler=_promote_command,
@@ -1123,6 +1125,7 @@ class TxnModule(Module):
         surface.add_command(
             CliCommand(
                 name="undo",
+                outcome_codes=OUTCOME_CODES,
                 help="Compensate an automatic promotion; never a history rewrite.",
                 module_name=self.name,
                 handler=_undo_command,
@@ -1141,6 +1144,7 @@ class TxnModule(Module):
         surface.add_command(
             CliCommand(
                 name="journal",
+                outcome_codes=OUTCOME_CODES,
                 help="Read the transaction journals and their health.",
                 module_name=self.name,
                 subcommands=(

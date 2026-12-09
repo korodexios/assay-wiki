@@ -29,7 +29,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain import interchange as ix
 from assay_wiki.domain import knowledge as kn
@@ -87,7 +87,7 @@ class InterchangeModule(Module):
         "Interchange: export-only knowledge and provenance bundles written outside the vault "
         "behind a zero-write preview and its exact plan id, plus a redacted support document."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -817,6 +817,7 @@ class InterchangeModule(Module):
         surface.add_command(
             CliCommand(
                 name="interchange",
+                outcome_codes=OUTCOME_CODES,
                 help=(
                     "Interchange: export-only knowledge and provenance bundles outside the "
                     "vault, behind a zero-write preview and its exact plan id."

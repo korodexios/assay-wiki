@@ -29,7 +29,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema, validate_payload
 from assay_wiki.domain import research as rs
 from assay_wiki.domain.actors import acting_user
@@ -98,7 +98,7 @@ class ResearchModule(Module):
         "Research intake: a generated report is context, never proof; every claim anchor is "
         "verified verbatim against captured originals, and the package fails closed without them."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -601,6 +601,7 @@ class ResearchModule(Module):
         surface.add_command(
             CliCommand(
                 name="research",
+                outcome_codes=OUTCOME_CODES,
                 help=(
                     "Research intake: a generated report is context, never proof; anchors are "
                     "verified against captured originals and the package fails closed without them."

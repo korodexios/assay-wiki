@@ -27,7 +27,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain import knowledge as kn
 from assay_wiki.domain import retirement as rt
@@ -105,7 +105,7 @@ class RetirementModule(Module):
         "payload under the published retention class, undo by compensation, and gate "
         "hard deletion as an explicit destructive act."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -684,6 +684,7 @@ class RetirementModule(Module):
         surface.add_command(
             CliCommand(
                 name="retire",
+                outcome_codes=OUTCOME_CODES,
                 help=(
                     "Retire a knowledge note into a tombstone, undo by compensation, "
                     "purge with care."

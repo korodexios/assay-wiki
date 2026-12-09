@@ -24,7 +24,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.domain.layout import LAYER_RAW, VaultLayout
 from assay_wiki.domain.reasons import Outcome, Severity
 from assay_wiki.domain.scan import ScanReport, scan_capture_layer
@@ -58,7 +58,7 @@ class ScanModule(Module):
 
     name = "scan"
     description = "Deterministic capture-layer scan: fingerprint, changes, and scope bounds."
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -206,6 +206,7 @@ class ScanModule(Module):
         surface.add_command(
             CliCommand(
                 name="scan",
+                outcome_codes=OUTCOME_CODES,
                 help="Scan the capture layer deterministically and report the difference.",
                 module_name=self.name,
                 handler=_scan_command,

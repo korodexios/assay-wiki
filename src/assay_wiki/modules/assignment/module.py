@@ -26,7 +26,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain.assignment import (
     ASSIGNMENT_SCHEMA,
@@ -82,7 +82,7 @@ class AssignmentModule(Module):
 
     name = "assignment"
     description = "The frozen bounded work contract: scope, limits, and staleness by hash."
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -457,6 +457,7 @@ class AssignmentModule(Module):
         surface.add_command(
             CliCommand(
                 name="assign",
+                outcome_codes=OUTCOME_CODES,
                 help="The bounded work contract the system issues, not the agent.",
                 module_name=self.name,
                 # Spec 0047 P-1: an agent (contributor) may freeze the contract and read it;

@@ -22,7 +22,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.domain.access import (
     ACTOR_AUTOMATION,
     ACTOR_HUMAN,
@@ -62,7 +62,7 @@ class AccessModule(Module):
         "Intent-scoped access: registered "
         + "collections, authority modes, protections, fail-closed ownership."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -185,6 +185,7 @@ class AccessModule(Module):
         surface.add_command(
             CliCommand(
                 name="access",
+                outcome_codes=OUTCOME_CODES,
                 help="Ask what the registered collections allow, and why.",
                 module_name=self.name,
                 subcommands=(

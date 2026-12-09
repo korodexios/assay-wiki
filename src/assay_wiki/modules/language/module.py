@@ -32,7 +32,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain import knowledge as kn
 from assay_wiki.domain import language as lg
@@ -131,7 +131,7 @@ class LanguageModule(Module):
         "Canonical-language posture, model-attributed translation projections, a glossary that "
         "keeps terminology consistent, and a language switch as a reviewed migration."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -958,6 +958,7 @@ class LanguageModule(Module):
         surface.add_command(
             CliCommand(
                 name="language",
+                outcome_codes=OUTCOME_CODES,
                 help=(
                     "Canonical language, derived translations, the glossary, and a reviewed "
                     "language switch."

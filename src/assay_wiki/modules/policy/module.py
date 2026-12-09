@@ -24,7 +24,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.domain.policy import (
     LIMIT_NAMES,
     MODE_AUTOMATIC,
@@ -63,7 +63,7 @@ class PolicyModule(Module):
         "Published policy: numeric limits, "
         + "retention classes, promotion-mode switch; scope exceeded routes to Review."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -299,6 +299,7 @@ class PolicyModule(Module):
         surface.add_command(
             CliCommand(
                 name="policy",
+                outcome_codes=OUTCOME_CODES,
                 help="Show the published envelope, and ask whether a scope fits inside it.",
                 module_name=self.name,
                 subcommands=(

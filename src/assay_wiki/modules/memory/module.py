@@ -28,7 +28,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema, validate_payload
 from assay_wiki.domain import knowledge as kn
 from assay_wiki.domain import memory as mm
@@ -123,7 +123,7 @@ class MemoryModule(Module):
         "ignored, or blocked, retention acknowledgements without deletion, and exported "
         "memory re-entering as captured material."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -628,6 +628,7 @@ class MemoryModule(Module):
         surface.add_command(
             CliCommand(
                 name="memory",
+                outcome_codes=OUTCOME_CODES,
                 help=(
                     "The memory boundary: honest readiness, bounded recall, retention acks, "
                     "and exported memory re-entering as captured material."

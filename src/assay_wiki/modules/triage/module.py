@@ -23,7 +23,7 @@ from korodexios_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain import triage as tri
 from assay_wiki.domain.actors import acting_user
@@ -270,7 +270,7 @@ class TriageModule(Module):
         "Cluster and rank the review backlog, hold "
         + "exceptions individually, and clear batches behind a plan id."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -768,6 +768,7 @@ class TriageModule(Module):
         surface.add_command(
             CliCommand(
                 name="triage",
+                outcome_codes=OUTCOME_CODES,
                 help="Cluster, rank, and clear the review backlog in bounded batches.",
                 module_name=self.name,
                 subcommands=(

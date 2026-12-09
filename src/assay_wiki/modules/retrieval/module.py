@@ -50,7 +50,7 @@ from korodexios_core import (
 from korodexios_core.exceptions import LockTimeoutError
 from korodexios_core.kernel.ui_tree import page_nodes
 
-from assay_wiki.contract.exitbands import ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.domain import retrieval as rt
 from assay_wiki.domain import vectors as vt
 from assay_wiki.domain.actors import bound_user
@@ -141,7 +141,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.1.2"
+    version = "0.2.0"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}
@@ -2120,6 +2120,7 @@ class RetrievalModule(Module):
         surface.add_command(
             CliCommand(
                 name="kb",
+                outcome_codes=OUTCOME_CODES,
                 help="The knowledge base for agents: find, read, map, related, note, submit.",
                 module_name=self.name,
                 # A group's role is a floor for its children (chassis 0.8.1): viewer lets the
