@@ -1,7 +1,7 @@
 [module]
 name = "identity"
 description = "Source identity: normalized-body hash, stored-file hash, canonical locator, duplicate detection, and family chains."
-version = "0.2.5"
+version = "0.2.6"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 20

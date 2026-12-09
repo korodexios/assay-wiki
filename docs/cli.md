@@ -116,7 +116,7 @@ that explain it — in tagged lines or with `--json`.
 | `kdx retire restore --path PATH [--actor NAME] [--json]` | compensate one retirement: the exact bytes back at the exact path, tier and attestation intact: 0 restored, 10 not retired, 41 the path is occupied, 42 the payload was purged, 20 a record that breaks its schema |
 | `kdx retire purge [--plan PLAN_ID] [--apply] [--confirm-destructive] [--actor NAME] [--json]` | preview the deletion of retired payloads, then delete exactly that plan: 0 planned or purged, 10 nothing retired, 20 deletion not confirmed, 40 the plan no longer matches |
 | `kdx retire list [--json]` | read the durable tombstone ledger: path, tombstone, tier, case, transaction, receipt, and state (0, 10 when none exist, 20 a record that breaks its schema) |
-| `kdx layout upgrade [--preview] [--apply PLAN_ID] [--actor NAME] [--json]` | preview the declared version edge and its plan id, then run exactly that plan: 0, 10 already current, 20 no declared edge or too large a plan, 31 collisions left in Review, 40 stale plan id |
+| `kdx layout upgrade [--apply PLAN_ID] [--actor NAME] [--json]` | without `--apply`, preview the declared version edge and its plan id; with it, run exactly that plan: 0, 10 already current, 20 no declared edge or too large a plan, 31 collisions left in Review, 40 stale plan id |
 | `kdx layout rollback [--upgrade ID] [--apply PLAN_ID] [--actor NAME] [--json]` | preview and apply the hash-checked undo of one upgrade: 0, 10 nothing to roll back, 20 an unreadable record, 41 a file moved since the upgrade wrote it |
 
 | `kdx contracts check` | the chassis hashes the declared files and exits 3 on drift |

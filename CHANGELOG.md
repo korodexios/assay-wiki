@@ -3,6 +3,15 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.2.6] - 2026-12-09
+
+### Fixed
+
+- `kdx automation due` crashed (`KeyError: 'empty'`, exit 1) when no schedule was declared yet.
+  It now answers 10, nothing due, as documented.
+- The command reference named a `--preview` flag for `kdx layout upgrade` that does not exist;
+  running it without `--apply` is the preview.
+
 ## [0.2.5] - 2026-12-09
 
 ### Fixed

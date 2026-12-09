@@ -20,7 +20,7 @@ from tests.conftest import REPO_ROOT, module_of
 def test_project_identity_is_assay_wiki(chassis: Any) -> None:
     identity = project_identity(chassis.config, REPO_ROOT)
     assert identity.name == PROJECT_NAME == "assay-wiki"
-    assert identity.version == "0.2.5"
+    assert identity.version == "0.2.6"
     assert identity.contract_dir == str(REPO_ROOT / "contracts")
 
 

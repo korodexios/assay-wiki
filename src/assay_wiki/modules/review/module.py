@@ -104,7 +104,7 @@ class ReviewModule(Module):
         "Content-addressed deduplicated review "
         + "cases, typed decisions on exact revisions, apply-time revalidation."
     )
-    version = "0.2.5"
+    version = "0.2.6"
 
     def __init__(self) -> None:
         super().__init__()

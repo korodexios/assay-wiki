@@ -199,6 +199,13 @@ def test_due_is_deterministic_from_the_recorded_runs(vault: Path) -> None:
         assert _automation_due_command(request_for(instance, as_json=True)) == 10
 
 
+def test_due_with_no_schedule_is_nothing_due(vault: Path) -> None:
+    """An empty schedule ledger answers 10 (nothing due), never a crash."""
+    with automation_chassis(vault) as instance:
+        assert auto(instance).due().kind == "empty"
+        assert _automation_due_command(request_for(instance, as_json=True)) == 10
+
+
 def test_a_blocked_verdict_holds_everything(vault: Path) -> None:
     with automation_chassis(vault) as instance:
         auto(instance).declare("daily", cadence="interval", interval_seconds=600)
