@@ -4,38 +4,38 @@
   "questions": [
     {
       "id": "ags-01",
-      "q": "Kde je pokusná kópia assay-wiki?",
-      "path": "projekty/assay-wiki-umiestnenie.md",
+      "q": "Kde je pokusná kópia receptára?",
+      "path": "projekty/receptar-umiestnenie.md",
       "kind": "agent",
-      "answer": "~/assay-wiki-lab"
+      "answer": "~/receptar-skusky"
     },
     {
       "id": "ags-02",
-      "q": "Ako spustím démona assay-wiki ako službu?",
-      "path": "projekty/assay-wiki-umiestnenie.md",
+      "q": "Ako spustím démona receptára ako službu?",
+      "path": "projekty/receptar-umiestnenie.md",
       "kind": "agent",
       "answer": "používateľská služba systemd"
     },
     {
       "id": "ags-03",
       "q": "Kde je pin verzie jadra?",
-      "path": "projekty/assay-wiki-umiestnenie.md",
+      "path": "projekty/receptar-umiestnenie.md",
       "kind": "agent",
       "answer": "pyproject.toml"
     },
     {
       "id": "ags-04",
-      "q": "Ktorým skriptom sa spúšťa tím?",
-      "path": "postupy/tim-agentov.md",
+      "q": "Ktorým skriptom sa spúšťa prekladový tím?",
+      "path": "postupy/prekladovy-tim.md",
       "kind": "agent",
-      "answer": "~/tim/spusti.sh"
+      "answer": "~/preklad/start.sh"
     },
     {
       "id": "ags-05",
       "q": "Kde nájdem token na vydanie releasu?",
       "path": "postupy/vydanie-verzie.md",
       "kind": "agent",
-      "answer": "~/.config/release/token"
+      "answer": "~/.config/vydania/token"
     },
     {
       "id": "ags-06",
@@ -53,22 +53,22 @@
     },
     {
       "id": "ags-08",
-      "q": "Kde je nový lab na modely a v akom jazyku je napísaný?",
-      "path": "projekty/local-model-lab.md",
+      "q": "Kde je nový firmvér meteostanice a v akom jazyku je napísaný?",
+      "path": "projekty/meteostanica.md",
       "kind": "agent",
-      "answer": "~/local-model-lab-dev"
+      "answer": "~/meteo-firmver"
     },
     {
       "id": "ags-09",
       "q": "Môžem si sám spustiť dlhú záťaž na grafickom serveri?",
       "path": "servery/gpu-server.md",
       "kind": "paraphrase",
-      "answer": "len na výslovný pokyn"
+      "answer": "len so zapnutým sledovaním teplôt"
     },
     {
       "id": "ags-10",
-      "q": "Čo spravím, keď niekto ukradne prihlasovací kľúč agenta do chatu?",
-      "path": "servery/buzz.md",
+      "q": "Čo spravím, keď niekto ukradne prihlasovací kľúč bota do chatu?",
+      "path": "servery/chat.md",
       "kind": "paraphrase",
       "answer": "starý zneplatní"
     },
@@ -137,24 +137,24 @@
     },
     {
       "id": "ags-20",
-      "q": "buzz token",
-      "path": "servery/buzz.md",
+      "q": "matrix token",
+      "path": "servery/chat.md",
       "kind": "keyword",
       "answer": "vlastný token"
     },
     {
       "id": "ags-21",
-      "q": "comfyui test pred zverejnením",
-      "path": "projekty/comfyui-balicky.md",
+      "q": "med test pred predajom",
+      "path": "projekty/medovy-obchod.md",
       "kind": "keyword",
-      "answer": "čistej inštalácii ComfyUI"
+      "answer": "otestuje v laboratóriu"
     },
     {
       "id": "ags-22",
-      "q": "Kto zapína lokálny model pre tím?",
-      "path": "postupy/tim-agentov.md",
+      "q": "Kto schvaľuje slovník pojmov pre tím?",
+      "path": "postupy/prekladovy-tim.md",
       "kind": "paraphrase",
-      "answer": "zapína ho používateľ"
+      "answer": "schvaľuje ho redaktor"
     },
     {
       "id": "ags-23",
@@ -165,8 +165,8 @@
     },
     {
       "id": "ags-24",
-      "q": "Môžu sa agenti v chate deliť o heslá?",
-      "path": "servery/buzz.md",
+      "q": "Môžu sa boty v chate deliť o heslá?",
+      "path": "servery/chat.md",
       "kind": "paraphrase",
       "answer": "nesmú v chate zverejňovať heslá"
     }

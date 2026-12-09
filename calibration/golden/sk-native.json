@@ -4,87 +4,87 @@
   "questions": [
     {
       "id": "skn-01",
-      "q": "assay-wiki projekt umiestnenie repozitár korodexios-core aktualizácia na novú verziu",
-      "path": "projekty/assay-wiki-umiestnenie.md",
+      "q": "receptár projekt umiestnenie repozitár kuchar-core aktualizácia na novú verziu",
+      "path": "projekty/receptar-umiestnenie.md",
       "kind": "sentence",
-      "answer": "~/assay-wiki"
+      "answer": "~/receptar"
     },
     {
       "id": "skn-02",
-      "q": "Kde sa nachádza repozitár projektu assay-wiki na serveri?",
-      "path": "projekty/assay-wiki-umiestnenie.md",
+      "q": "Kde sa nachádza repozitár projektu receptár na serveri?",
+      "path": "projekty/receptar-umiestnenie.md",
       "kind": "sentence",
-      "answer": "~/assay-wiki"
+      "answer": "~/receptar"
     },
     {
       "id": "skn-03",
-      "q": "Ako aktualizujem korodexios-core na novšiu verziu?",
-      "path": "projekty/assay-wiki-umiestnenie.md",
+      "q": "Ako aktualizujem kuchar-core na novšiu verziu?",
+      "path": "projekty/receptar-umiestnenie.md",
       "kind": "sentence",
       "answer": "uv lock"
     },
     {
       "id": "skn-04",
       "q": "Odkiaľ sa sťahuje jadro, z GitHubu alebo z kontajnera?",
-      "path": "projekty/assay-wiki-umiestnenie.md",
+      "path": "projekty/receptar-umiestnenie.md",
       "kind": "sentence",
       "answer": "Jadro sa sťahuje vždy z GitHubu"
     },
     {
       "id": "skn-05",
-      "q": "Ako zistím stav služby assay-wiki?",
-      "path": "projekty/assay-wiki-umiestnenie.md",
+      "q": "Ako zistím stav služby receptár?",
+      "path": "projekty/receptar-umiestnenie.md",
       "kind": "sentence",
-      "answer": "systemctl --user status assay-wiki"
+      "answer": "systemctl --user status receptar"
     },
     {
       "id": "skn-06",
-      "q": "Koľko stojí rozšírený balík workflow pre ComfyUI s podporou?",
-      "path": "projekty/comfyui-balicky.md",
+      "q": "Koľko stojí rozšírený darčekový balíček medu so sviečkou?",
+      "path": "projekty/medovy-obchod.md",
       "kind": "sentence",
-      "answer": "rozšírený s podporou 19 eur"
+      "answer": "rozšírený so sviečkou z vosku 19 eur"
     },
     {
       "id": "skn-07",
-      "q": "Čo musí obsahovať každý balík pre ComfyUI?",
-      "path": "projekty/comfyui-balicky.md",
+      "q": "Čo musí obsahovať každý balíček medu?",
+      "path": "projekty/medovy-obchod.md",
       "kind": "sentence",
-      "answer": "zoznam modelov"
+      "answer": "zoznam kvetov"
     },
     {
       "id": "skn-08",
-      "q": "Aký mesačný príjem chceme dosiahnuť z balíkov?",
-      "path": "projekty/comfyui-balicky.md",
+      "q": "Koľko balíčkov medu chceme predať za mesiac?",
+      "path": "projekty/medovy-obchod.md",
       "kind": "sentence",
-      "answer": "mesačný príjem sto eur"
+      "answer": "predať dvadsať balíčkov"
     },
     {
       "id": "skn-09",
-      "q": "V akom priečinku je nový lab na lokálne modely?",
-      "path": "projekty/local-model-lab.md",
+      "q": "V akom priečinku je nový firmvér meteostanice?",
+      "path": "projekty/meteostanica.md",
       "kind": "sentence",
-      "answer": "~/local-model-lab-dev"
+      "answer": "~/meteo-firmver"
     },
     {
       "id": "skn-10",
-      "q": "S akým kontextovým oknom sa majú robiť merania modelov?",
-      "path": "projekty/local-model-lab.md",
+      "q": "V akom intervale sa majú robiť merania počasia?",
+      "path": "projekty/meteostanica.md",
       "kind": "sentence",
-      "answer": "256 tisíc tokenov"
+      "answer": "v intervale desať minút"
     },
     {
       "id": "skn-11",
-      "q": "Kto pridáva pravidlá do firewallu v labe?",
-      "path": "projekty/local-model-lab.md",
+      "q": "Kto pridáva pravidlá do firewallu pre meteostanicu?",
+      "path": "projekty/meteostanica.md",
       "kind": "sentence",
-      "answer": "Pravidlá firewallu pridáva používateľ ručne"
+      "answer": "Pravidlá firewallu pridáva správca ručne"
     },
     {
       "id": "skn-12",
-      "q": "Prečo spadol GPU server v decembri?",
+      "q": "Prečo spadol GPU server v marci?",
       "path": "servery/gpu-server.md",
       "kind": "sentence",
-      "answer": "prehriatie napájacieho zdroja"
+      "answer": "upchatý prachový filter"
     },
     {
       "id": "skn-13",
@@ -98,7 +98,7 @@
       "q": "Ako dlho môže trvať záťažový test na serveri?",
       "path": "servery/gpu-server.md",
       "kind": "sentence",
-      "answer": "najviac desať minút"
+      "answer": "najviac pätnásť minút"
     },
     {
       "id": "skn-15",
@@ -123,24 +123,24 @@
     },
     {
       "id": "skn-18",
-      "q": "Čo urobiť, keď agent stratí svoj token do chatu?",
-      "path": "servery/buzz.md",
+      "q": "Čo urobiť, keď bot stratí svoj token do chatu?",
+      "path": "servery/chat.md",
       "kind": "sentence",
       "answer": "starý zneplatní a vydá sa nový"
     },
     {
       "id": "skn-19",
-      "q": "Na akej adrese beží chat pre agentov?",
-      "path": "servery/buzz.md",
+      "q": "Na akej adrese beží chat klubu?",
+      "path": "servery/chat.md",
       "kind": "sentence",
-      "answer": "Adresa je chat.example.org"
+      "answer": "Adresa je\nchat.example.org"
     },
     {
       "id": "skn-20",
       "q": "Ktorú číslicu verzie mám zvýšiť pri oprave chyby?",
       "path": "postupy/vydanie-verzie.md",
       "kind": "sentence",
-      "answer": "len v poslednej číslici"
+      "answer": "zvyšuje posledná číslica"
     },
     {
       "id": "skn-21",
@@ -154,7 +154,7 @@
       "q": "Kde je uložený token na vydania?",
       "path": "postupy/vydanie-verzie.md",
       "kind": "sentence",
-      "answer": "~/.config/release/token"
+      "answer": "~/.config/vydania/token"
     },
     {
       "id": "skn-23",
@@ -172,17 +172,17 @@
     },
     {
       "id": "skn-25",
-      "q": "Ako spustím tím agentov?",
-      "path": "postupy/tim-agentov.md",
+      "q": "Ako spustím rozdelenie textov pre prekladový tím?",
+      "path": "postupy/prekladovy-tim.md",
       "kind": "sentence",
-      "answer": "~/tim/spusti.sh"
+      "answer": "~/preklad/start.sh"
     },
     {
       "id": "skn-26",
-      "q": "Kto overuje výsledok práce pracovníkov v tíme?",
-      "path": "postupy/tim-agentov.md",
+      "q": "Kto overuje výsledok práce prekladateľov v tíme?",
+      "path": "postupy/prekladovy-tim.md",
       "kind": "sentence",
-      "answer": "Kontrolór potom nezávisle overí"
+      "answer": "Korektor potom nezávisle overí"
     },
     {
       "id": "skn-27",
@@ -270,10 +270,10 @@
     },
     {
       "id": "skn-39",
-      "q": "comfyui ceny",
-      "path": "projekty/comfyui-balicky.md",
+      "q": "med ceny",
+      "path": "projekty/medovy-obchod.md",
       "kind": "keyword",
-      "answer": "Základný balík stojí 9 eur"
+      "answer": "Základný balíček stojí 9 eur"
     },
     {
       "id": "skn-40",
@@ -284,10 +284,10 @@
     },
     {
       "id": "skn-41",
-      "q": "assay-wiki",
-      "path": "projekty/assay-wiki-umiestnenie.md",
+      "q": "receptár",
+      "path": "projekty/receptar-umiestnenie.md",
       "kind": "keyword",
-      "answer": "~/assay-wiki"
+      "answer": "~/receptar"
     },
     {
       "id": "skn-42",

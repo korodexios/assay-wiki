@@ -1,16 +1,17 @@
 ---
-title: AI server GPU server
-tags: [server, gpu, inferencia]
+title: GPU server
+tags: [gpu, server, teploty]
 ---
-# AI server GPU server
+# GPU server
 
-GPU server je hlavný server na inferenciu s dvoma grafickými kartami. Beží na ňom llama server a
-vkladací model pre vyhľadávanie.
+GPU server je hlavný stroj na renderovanie videa s dvoma grafickými kartami. Beží na ňom aj model na
+prepis reči do textu.
 
-## Výpadok v decembri
+## Výpadok v marci
 
-Piateho decembra server spadol pri dlhom záťažovom teste. Príčinou bolo prehriatie napájacieho
-zdroja. Odvtedy sa záťaž spúšťa len na výslovný pokyn a test trvá najviac desať minút.
+Dvanásteho marca server spadol pri dlhom záťažovom teste renderovania. Príčinou bol upchatý prachový filter, ktorý
+zastavil chladenie. Odvtedy sa dlhá záťaž spúšťa len so zapnutým sledovaním teplôt a test trvá
+najviac pätnásť minút.
 
 ## Teploty
 

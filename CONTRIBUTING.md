@@ -33,6 +33,10 @@ make check          # ruff, mypy --strict, pytest: green before and after
    config key or route, or (while 0.x) anything that breaks a downstream project. The
    maintainer sets the version when releasing.
 
+Examples, fixtures and calibration notes are made up: never a real person's machines,
+networks, projects, plans or numbers. `tests/test_no_private_names.py` stops the owner's
+host names, private projects, networks and any personal e-mail address from being committed.
+
 Modules never import each other, and verdicts stay deterministic: no model or network
 call decides anything. Nothing from `var/`, `data/`, `raw/`, `wiki/`, `.env`,
 `kdx.local.*`, tokens or personal notes belongs in a commit.

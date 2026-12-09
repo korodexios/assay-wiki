@@ -260,10 +260,10 @@ def review(vault: Path, threshold: float = THRESHOLD) -> dict[str, Any]:
 SUBJECTS: Final[tuple[str, ...]] = (
     "korodexios-core",
     "assay-wiki",
-    "kdx-sonus",
-    "local-model-lab",
-    "comfyui balíky",
-    "buzz chat",
+    "receptár",
+    "meteostanica",
+    "predaj medu",
+    "chat klubu",
     "gpu server",
     "proxmox záloha",
     "opnsense pravidlá",
@@ -309,7 +309,7 @@ def synthetic(vault: Path, count: int, seed: int) -> set[frozenset[str]]:
     rng = random.Random(seed)
     truth: dict[tuple[str, int], list[str]] = {}
     now = time.time() - 86_400 * 30
-    agents = ("claude-pxx", "hermes", "dsh")
+    agents = ("claude", "hermes", "dsh")
     for number in range(count):
         agent = rng.choice(agents)
         # A third of the notes revisit a subject this agent already wrote about.

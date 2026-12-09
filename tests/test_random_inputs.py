@@ -356,7 +356,7 @@ def test_an_agents_words_cannot_rewrite_its_own_header() -> None:
     for _ in range(5000):
         title = "".join(rng.choice(("Title ", rng.choice(attacks), "ä", "x")) for _ in range(4))
         body = "".join(rng.choice(("words ", rng.choice(attacks), NL, "---")) for _ in range(6))
-        agent = rng.choice(("scout-1", "claude-pxx", "a"))
+        agent = rng.choice(("scout-1", "scout-2", "a"))
         text = rt.submission_text(agent, title, body, "note")
         parts = rt.submission_parts(text)
         assert parts is not None, text

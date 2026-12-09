@@ -27,13 +27,13 @@ def _paths(chassis: Any, query: str) -> list[str]:
 @pytest.mark.parametrize(
     ("query", "path"),
     [
-        ("Aký mesačný príjem chceme dosiahnuť z balíkov?", "projekty/comfyui-balicky.md"),
-        ("Čo urobiť, keď agent stratí svoj token do chatu?", "servery/buzz.md"),
-        ("Na akej adrese beží chat pre agentov?", "servery/buzz.md"),
+        ("Koľko balíčkov medu chceme predať za mesiac?", "projekty/medovy-obchod.md"),
+        ("Čo urobiť, keď bot stratí svoj token do chatu?", "servery/chat.md"),
+        ("Na akej adrese beží chat klubu?", "servery/chat.md"),
         ("Ktorú číslicu verzie mám zvýšiť pri oprave chyby?", "postupy/vydanie-verzie.md"),
         (
-            "assay-wiki projekt umiestnenie repozitár korodexios-core aktualizácia na novú verziu",
-            "projekty/assay-wiki-umiestnenie.md",
+            "receptár projekt umiestnenie repozitár kuchar-core aktualizácia na novú verziu",
+            "projekty/receptar-umiestnenie.md",
         ),
     ],
 )
