@@ -128,7 +128,7 @@ class LearningModule(Module):
         "verified replay fixtures, held in Review, and activated only through a distinct "
         "guarded step that can never widen authority."
     )
-    version = "0.2.2"
+    version = "0.2.3"
 
     def __init__(self) -> None:
         super().__init__()

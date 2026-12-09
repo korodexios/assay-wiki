@@ -4,7 +4,7 @@ core:
   name: assay-wiki
   project:
     name: assay-wiki
-    version: 0.2.2
+    version: 0.2.3
     contract_dir: contracts
   log:
     level: INFO

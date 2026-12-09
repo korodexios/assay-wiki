@@ -1,7 +1,7 @@
 [module]
 name = "txn"
 description = "Phase-checkpointed allowlisted transactions, terminal receipts, and compensating undo."
-version = "0.2.2"
+version = "0.2.3"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 80

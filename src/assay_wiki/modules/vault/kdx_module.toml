@@ -1,7 +1,7 @@
 [module]
 name = "vault"
 description = "Owns the layer contract: the fixed raw/review/wiki roots, creation roots, and state roles."
-version = "0.2.2"
+version = "0.2.3"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 8

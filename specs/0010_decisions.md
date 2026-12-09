@@ -101,4 +101,9 @@ Before a decision is recorded as `decided`, the current state is re-checked:
 - D-10: bundle drift after the case opened → `DECISION_STALE`, exit 40.
 - D-11: a decision on a closed case → `CASE_NOT_OPEN`, exit 20, nothing written.
 - D-12: an absent actor is recorded as `unknown`; no authorship is inferred.
+- D-13: a recorded decision, and a decision that marks its case stale, leave the derived
+  views in `data/projections/` current: the review module asks the projections layer to
+  rebuild, as trust and the notebook do. Before 2026-12-09 every decision left catalog,
+  counts, index and review stale until `kdx index rebuild`. A refused decision writes no
+  view (`tests/test_decision_projections.py`).
 

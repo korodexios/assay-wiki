@@ -135,6 +135,8 @@ def test_the_sweep_asserts_zero_calls(chassis: Any) -> None:
 def test_the_sweep_never_authors_knowledge_on_its_own(chassis: Any, vault: Path) -> None:
     chain = decided(chassis, vault)
     module_of(chassis, "review").force_state(chain["case"].case_id, "open")
+    # The decision already built the views (spec 0010, D-13); the sweep must not touch them.
+    before = module_of(chassis, "projections").stored()
     sweep(chassis).sweep()
     assert not (vault / "wiki/inbox/chassis.md").exists()
-    assert not (vault / "data/projections/index.md").exists()
+    assert module_of(chassis, "projections").stored() == before

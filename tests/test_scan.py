@@ -11,7 +11,7 @@ from assay_wiki.domain.sources import SourceIdentity, file_hash_of
 from assay_wiki.modules.scan.module import _scan_command, layout_fingerprint
 from tests.conftest import module_of, request_for
 
-STAMPS = {"kit": "0.2.2", "schema": "1", "protocol": "1", "policy": "1"}
+STAMPS = {"kit": "0.2.3", "schema": "1", "protocol": "1", "policy": "1"}
 
 
 def record(locator: str, body: str, *, source_id: str = "src-0000000000000001") -> SourceIdentity:

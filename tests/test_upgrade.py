@@ -66,7 +66,7 @@ def state(vault: Path, version: str) -> None:
                 "vault_version": version,
                 "kit_identity": "assay-wiki",
                 "stamps": {
-                    "kit": "0.2.2",
+                    "kit": "0.2.3",
                     "schema": "1",
                     "protocol": "1",
                     "policy": "1",

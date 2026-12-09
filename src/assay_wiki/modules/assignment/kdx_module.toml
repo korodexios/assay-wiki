@@ -1,7 +1,7 @@
 [module]
 name = "assignment"
 description = "The frozen bounded work contract: assigned sources, read paths, actions, limits, staleness by hash."
-version = "0.2.2"
+version = "0.2.3"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 50

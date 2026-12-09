@@ -218,6 +218,12 @@ def test_diagnostics_separate_absent_views_from_tampered_ones(chassis: Any, vaul
     from korodexios_core import DiagnosticSeverity
 
     applied(chassis, vault)
+    # The decision on the way already built the views (spec 0010, D-13): take them away to
+    # see how a vault with none reports.
+    views = projections(chassis)
+    for place in (views.folder(), views.activity_folder()):
+        for view in place.iterdir():
+            view.unlink()
     absent = {(c.name, c.severity) for c in projections(chassis).diagnostics()}
     assert ("projection-stale", DiagnosticSeverity.INFO) in absent
     projections(chassis).rebuild()

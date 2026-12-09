@@ -270,7 +270,7 @@ class TriageModule(Module):
         "Cluster and rank the review backlog, hold "
         + "exceptions individually, and clear batches behind a plan id."
     )
-    version = "0.2.2"
+    version = "0.2.3"
 
     def __init__(self) -> None:
         super().__init__()

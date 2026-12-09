@@ -105,7 +105,7 @@ class RetirementModule(Module):
         "payload under the published retention class, undo by compensation, and gate "
         "hard deletion as an explicit destructive act."
     )
-    version = "0.2.2"
+    version = "0.2.3"
 
     def __init__(self) -> None:
         super().__init__()

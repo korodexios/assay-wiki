@@ -100,7 +100,7 @@ class ReviewModule(Module):
         "Content-addressed deduplicated review "
         + "cases, typed decisions on exact revisions, apply-time revalidation."
     )
-    version = "0.2.2"
+    version = "0.2.3"
 
     def __init__(self) -> None:
         super().__init__()
@@ -674,6 +674,9 @@ class ReviewModule(Module):
         case_folder = self.folder()
         if case_folder is not None and self._schema is not None:
             save_case(case_folder, updated, self._schema)
+            # A decision moves the case, and the review queue view is built from cases: the
+            # derived views catch up now, not at the next 'kdx index rebuild' (D-13).
+            self._rebuild_views()
         return updated
 
     def _same_decision(
@@ -715,6 +718,13 @@ class ReviewModule(Module):
         folder = self.folder()
         if folder is not None and self._schema is not None:
             save_case(folder, with_state(case, STATE_STALE), self._schema)
+            self._rebuild_views()
+
+    def _rebuild_views(self) -> None:
+        """Ask the projections layer to catch up; review never writes a derived view itself."""
+        projections = module_instance(self._context, "projections")
+        if projections is not None:
+            projections.rebuild()
 
     def _revalidate(self, case: Case) -> Revalidation:
         """Re-check the frozen base against live state."""
