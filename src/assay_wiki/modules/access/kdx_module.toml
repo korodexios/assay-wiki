@@ -1,7 +1,7 @@
 [module]
 name = "access"
 description = "Intent-scoped access: registered collections, authority modes, protections, fail-closed ownership."
-version = "0.2.3"
+version = "0.2.4"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 16

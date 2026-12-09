@@ -3,6 +3,15 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.2.4] - 2026-12-09
+
+### Fixed
+
+- Agents wrote a new notebook note for every step, correction and add-on of the same subject,
+  so one notebook grew to 254 notes of stale and contradicting states. `kdx kb guide` (and
+  `kb_guide` over MCP) now asks for one living note per topic, rewritten and replaced with
+  `supersedes`, notes referred to by title, and no secrets in notes (spec 0042, N-13).
+
 ## [0.2.3] - 2026-12-09
 
 ### Fixed

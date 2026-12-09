@@ -1,7 +1,7 @@
 [module]
 name = "gui"
 description = "Obsidian-style browser console over the control plane: notes, review, trust, settings."
-version = "0.2.3"
+version = "0.2.4"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 180

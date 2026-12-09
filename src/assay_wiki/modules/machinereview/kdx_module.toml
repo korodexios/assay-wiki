@@ -1,7 +1,7 @@
 [module]
 name = "machinereview"
 description = "Machine review of Review cases, capped at the Silver ceiling."
-version = "0.2.3"
+version = "0.2.4"
 entrypoint = "module.MODULE"
 priority = 170
 depends_on = ["vault", "reasons", "selfcheck", "review", "txn", "receipts", "trust", "policy"]

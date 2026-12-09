@@ -203,6 +203,12 @@ def test_the_guide_names_the_notebook(chassis: Any) -> None:
     assert "notebook" in guide.data["text"] and "promote" in guide.data["text"]
 
 
+def test_the_guide_asks_for_one_living_note_per_topic(chassis: Any) -> None:
+    text = retrieval(chassis).guide().data["text"]
+    for phrase in ("one living note per topic", "supersedes PATH", "by title", "token"):
+        assert phrase in text
+
+
 def test_submission_parts_round_trip() -> None:
     origin = "raw/notebook/a/x.md"
     text = rt.submission_text("a", "Title", "Body line.", "note", promoted_from=origin)

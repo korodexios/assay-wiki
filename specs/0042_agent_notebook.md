@@ -80,6 +80,14 @@ The resulting order for a lookup is the one a careful person uses:
   rebuild`, so `kdx doctor` and `kdx_health` always showed `projection-stale` on a vault agents
   write to. A registered note now asks the projections layer to rebuild, as trust does after a
   tier change; a refused note writes no view (`tests/test_notebook_projections.py`).
+- **N-13 The guide teaches living notes (2026-12-09).** Agents wrote a new note for every step,
+  correction and add-on of the same subject: one vault held 254 notes of one agent, mostly
+  stale states and notes that contradicted each other, before they were merged by hand into
+  about twenty. `kb guide` (and `GET /api/v1/kb/guide`) now tells an agent to keep one living
+  note per topic: find the topic first, rewrite the note that covers it and write it again
+  with `supersedes PATH` (N-11), retire the notes merged into it, refer to notes by title
+  because paths change, and keep secrets out of notes
+  (`tests/test_notebook.py::test_the_guide_asks_for_one_living_note_per_topic`).
 
 ## Commands and routes
 

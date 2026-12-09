@@ -468,7 +468,7 @@ system verifies against itself; editing a file there without `make pin` blocks w
 | Official documentation as corpora: import, refresh, attestation, search first (specs 0027, 0037) | done |
 | Bundles, Obsidian compatibility, a persistent index cache, the browser window (specs 0038 to 0041, 0045) | done |
 | Agents over MCP with viewer/contributor roles, and who writes proposals: agents or the model-free robot (specs 0046, 0047) | done |
-| The system as a whole: 34 modules, 64 pinned contract files, 544 reason codes, 996 tests, 48 specs (numbers: `make stats`) | done |
+| The system as a whole: 34 modules, 64 pinned contract files, 544 reason codes, 997 tests, 48 specs (numbers: `make stats`) | done |
 
 The architecture is described above and, capability by capability, in `specs/`;
 `VERIFICATION.md` maps every acceptance scenario to its tests.
@@ -539,6 +539,13 @@ append notebook hits, each marked `lane: notebook`, `tier: bronze`, `origin: ai`
 append-only: an edited or deleted note is drift, and the gate reports it as work. When a note
 proves right, `kb promote` hands it in as an ordinary submission with `promoted_from`, and from
 there a person (or the machine reviewer, at most silver) decides.
+
+**One living note per topic.** A notebook fills up fast when every step, correction and add-on
+becomes its own note, and search then returns old states next to new ones. Keep one note per
+topic that says what holds now: find the topic first, rewrite the note that covers it and write
+it again with `--supersedes PATH`, retire the notes merged into it, and refer to other notes by
+title, because a note's path changes with every replacement. `kdx kb guide` says the same to
+every agent.
 
 Over HTTP the same functions answer a **viewer** token: `GET /api/v1/kb/find?q=...`,
 `/read?path=&section=`, `/map`, `/related?path=`, `/context?q=&tokens=`, `/guide` (header `X-Kdx-Token`). `POST /api/v1/kb/submit`

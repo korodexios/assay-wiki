@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "assay-wiki"
-version = "0.2.3"
+version = "0.2.4"
 description = "assay-wiki: a local-first knowledge gate — capture to review to knowledge, with receipts."
 readme = "README.md"
 license = "MIT"

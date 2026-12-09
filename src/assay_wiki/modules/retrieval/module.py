@@ -141,7 +141,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.2.3"
+    version = "0.2.4"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}
@@ -867,6 +867,14 @@ class RetrievalModule(Module):
                 "a person decides whether it becomes knowledge. promote PATH submits a note",
                 "from your notebook the same way once it proves right. Nothing expires;",
                 "retire PATH --reason takes a wrong note out (kept as a tombstone).",
+                "",
+                "Keep one living note per topic, saying what holds now. Before note, find the",
+                "topic; if a note of yours covers it, read it, rewrite its body with the current",
+                "state and write it again with supersedes PATH (the old one is retired). Retire",
+                "the notes you merged into it, with the living note's title as the reason.",
+                "Paths change on every replacement, so refer to other notes by title.",
+                "No progress notes, add-ons or separate corrections: fix the living note.",
+                "Never put a token, password or key in a note; name the file that holds it.",
                 "",
                 "After submit or promote, a proposal turns it into a Review case (spec 0047):",
                 "assign issue freezes the work, assign current shows its sources and limits;",

@@ -1,7 +1,7 @@
 [module]
 name = "preflight"
 description = "The change gate: the deterministic no_work / work_required / blocked verdict and its band."
-version = "0.2.3"
+version = "0.2.4"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 40
