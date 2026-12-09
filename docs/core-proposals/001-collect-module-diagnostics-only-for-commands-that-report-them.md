@@ -1,7 +1,7 @@
 # 001 - Collect module diagnostics only for commands that report them
 
 Status: proposed     Date: 2026-12-09     Raised in: assay-wiki
-Issue: (not sent)
+Issue: https://github.com/korodexios/korodexios-core/issues/3
 
 A project does not edit the core. When the core is wrong or missing something, the
 agent writes this note and carries on with a workaround that names it:
