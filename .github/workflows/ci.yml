@@ -31,6 +31,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.11", "3.13"]
+        # Free macOS runners queue for a long time: macOS checks 3.13 only.
+        exclude:
+          - os: macos-latest
+            python: "3.11"
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v7
