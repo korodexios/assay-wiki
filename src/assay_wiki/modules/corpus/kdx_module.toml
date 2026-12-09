@@ -1,11 +1,11 @@
 [module]
 name = "corpus"
 description = "Refresh external documentation through declared versioned adapters, with fail-closed output validation."
-version = "0.2.1"
+version = "0.2.2"
 entrypoint = "module.MODULE"
 priority = 180
 depends_on = ["vault", "reasons", "selfcheck", "identity", "review", "trust"]
-requires_core = "==0.10.0"
+requires_core = "==0.10.2"
 
 [metadata]
 author = "assay-wiki"

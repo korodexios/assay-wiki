@@ -125,7 +125,7 @@ class ProjectionsModule(Module):
         "Rebuildable derived views: index note, "
         + "catalog, counts, review queue, activity log, and the knowledge lint."
     )
-    version = "0.2.1"
+    version = "0.2.2"
 
     def __init__(self) -> None:
         super().__init__()

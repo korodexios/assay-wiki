@@ -141,7 +141,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.2.1"
+    version = "0.2.2"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}

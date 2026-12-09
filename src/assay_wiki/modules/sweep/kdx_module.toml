@@ -1,12 +1,12 @@
 [module]
 name = "sweep"
 description = "Model-free completion sweep: finish authorized decisions, report held cases as action required."
-version = "0.2.1"
+version = "0.2.2"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 120
 depends_on = ["projections", "receipts", "txn", "review", "recovery", "selfcheck", "vault"]
-requires_core = "==0.10.0"
+requires_core = "==0.10.2"
 
 [metadata]
 tags = ["sweep", "completion", "determinism"]

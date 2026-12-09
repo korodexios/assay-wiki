@@ -1,12 +1,12 @@
 [module]
 name = "layout"
 description = "Layout check and repair behind a plan id: role folders, markers, adoption, manual knowledge layers."
-version = "0.2.1"
+version = "0.2.2"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 140
 depends_on = ["vault", "reasons", "selfcheck"]
-requires_core = "==0.10.0"
+requires_core = "==0.10.2"
 
 [metadata]
 tags = ["layout", "repair", "plan-id", "infrastructure"]

@@ -3,6 +3,20 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.2.2] - 2026-12-09
+
+Built on korodexios-core 0.10.2 (was 0.10.0); bug fixes only, no change for MCP clients.
+
+### Fixed
+
+- The daemon no longer shows module diagnostics frozen at their first read: `kdx doctor` and
+  `kdx_health` see a module's current checks within 30 seconds, and at once after a lifecycle
+  step or a config reload (core 0.10.2).
+- A module whose diagnostics break while read no longer breaks `kdx doctor`, `kdx status` or
+  `kdx_health`, and a slow check no longer holds a lock that could hang the process (core 0.10.1).
+- MCP takes a command's outcome codes from the module that runs it, so a shadowed command of
+  the same name cannot turn a failure into a result (core 0.10.1).
+
 ## [0.2.1] - 2026-12-09
 
 ### Fixed

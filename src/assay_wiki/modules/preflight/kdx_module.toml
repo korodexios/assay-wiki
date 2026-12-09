@@ -1,12 +1,12 @@
 [module]
 name = "preflight"
 description = "The change gate: the deterministic no_work / work_required / blocked verdict and its band."
-version = "0.2.1"
+version = "0.2.2"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 40
 depends_on = ["scan", "selfcheck", "identity"]
-requires_core = "==0.10.0"
+requires_core = "==0.10.2"
 
 [metadata]
 tags = ["verdict", "gate", "determinism"]
