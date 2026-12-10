@@ -3,10 +3,10 @@
 The console must not ask a person for a revision, an ETag or a fingerprint. Each case row
 carries them for the row buttons, and the readable view shows what the case is about: the
 notes an agent proposes (title, author, text) or, for other kinds, one sentence. The
-technical record stays one click away in the panel "Technical details".
+technical record follows, folded by the console under "Technical details".
 
-Labels in the answers are plain English: a route does not learn the page's language
-(WORKAROUND(core-proposal 005)). The texts of the panels themselves are translated (locales/).
+Labels in the answers are plain English: a route does not learn the page's language from the
+core. The texts of the panels themselves are translated (locales/).
 """
 
 from __future__ import annotations

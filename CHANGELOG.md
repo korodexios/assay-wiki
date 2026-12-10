@@ -20,8 +20,6 @@ the Review console uses the core's new status words, bubbles, row forms and fold
 - **Details: words first, record folded.** `GET /api/v1/review/read` now also carries the case's
   record (ids, ETag, revision, state, reason, times); the console folds it under "Technical
   details". The inspector folds state, target and reason too.
-- Core proposal 010 (the bubbles and the inspector catch up late after a person acts); proposals
-  004 to 009 say what core 0.11 answered and what is still open.
 
 ### Changed
 
@@ -74,9 +72,6 @@ the Review console uses the core's new status words, bubbles, row forms and fold
 - The console texts of Notes, Review and Trust are plainer and translated into Slovak
   (`src/assay_wiki/locales/sk/assay-wiki.po`, domain `assay-wiki`); the browser or the person's
   Settings choose the language.
-- Six proposals for korodexios-core (docs/core-proposals/004 to 009) for what the console cannot
-  do without the core: buttons that ask for a reason, module words in the page language, forms
-  that hide arguments, counts on side-list entries, prose cells, and a tool the MCP instructions name.
 
 ### Changed
 
@@ -162,8 +157,7 @@ Built on korodexios-core 0.10.2 (was 0.10.0); bug fixes only, no change for MCP 
 
 ## [0.2.0] - 2026-12-09
 
-Built on korodexios-core 0.10.0 (was 0.9.24). Raised from this project as core issues #3-#5
-(`docs/core-proposals/001-003`).
+Built on korodexios-core 0.10.0 (was 0.9.24). Raised from this project as core issues #3-#5.
 
 ### Changed
 

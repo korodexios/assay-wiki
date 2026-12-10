@@ -23,17 +23,17 @@ as an operator and as an admin. Ordered by how much each problem stopped ordinar
 | 2 | Approving did not put the notes in the wiki: a second command (`kdx apply DECISION_ID`, or the sweep) was needed, and the console offered neither. | C-1 |
 | 3 | A case's details were technical only (etag, issue_fingerprint, last_change_hash, reason_code); the text of the proposed notes was nowhere in the console, and the list named only the first target path. | C-2, C-3 |
 | 4 | Agent submissions waiting for a proposal (the gate's `work_required`) were invisible, with no button to file them. | C-5 |
-| 5 | The waiting count showed only on the Review icon; Home had no card for it. | C-4 (rest: core 007) |
-| 6 | Notes → Problems and System → Diagnostics told a person to type terminal commands (`kdx review list, then kdx decide CASE_ID --action approve`). | C-6 (link: core 008) |
+| 5 | The waiting count showed only on the Review icon; Home had no card for it. | C-4 (rest: korodexios-core) |
+| 6 | Notes → Problems and System → Diagnostics told a person to type terminal commands (`kdx review list, then kdx decide CASE_ID --action approve`). | C-6 (link: korodexios-core) |
 | 7 | The panel "Case" opened without a selection showed a red "no such case" error. | C-3 |
 | 8 | The case list showed internal words: `rc-…` ids, `proposal_apply`, `Rev`, file paths. | C-2 |
 | 9 | Texts were English and technical ("a typed decision on an exact revision", "ETag", "attestation", "Case upkeep"); areas had no one-line purpose in Help. | C-7 |
-| 10 | Every form shows all flags with their terminal names, including `--json`; Search shows ten. | core 006 |
-| 11 | Trust → Attest is a two-step terminal form (preview, then `--apply PLAN`). | moved under "Advanced"; core 006 |
-| 12 | A button cannot ask for a reason, and stays on rows where it cannot act. | core 004 |
-| 13 | Chip values and route answers stay English in a Slovak page. | core 005 |
-| 14 | Clicking a row shows every field in the inspector, ETag included; prose needs the `code` cell. | core 008 |
-| 15 | The Home module table and the "0 errors · 2 warnings" card are for administrators. | core 007 |
+| 10 | Every form shows all flags with their terminal names, including `--json`; Search shows ten. | korodexios-core |
+| 11 | Trust → Attest is a two-step terminal form (preview, then `--apply PLAN`). | moved under "Advanced"; korodexios-core |
+| 12 | A button cannot ask for a reason, and stays on rows where it cannot act. | korodexios-core |
+| 13 | Chip values and route answers stay English in a Slovak page. | korodexios-core |
+| 14 | Clicking a row shows every field in the inspector, ETag included; prose needs the `code` cell. | korodexios-core |
+| 15 | The Home module table and the "0 errors · 2 warnings" card are for administrators. | korodexios-core |
 | 16 | A case that went stale (every release changes the contract bundle) could never be answered again: `review sync` skipped a proposal that had any case. | C-8 |
 | 17 | A second agent note filed while the first still waited in Review merged into the first case (same first target) and reached no person. | spec 0047 P-8 |
 | 18 | Sign-in needs a token or a one-minute terminal link. | outside this spec (owner's decision pending) |
@@ -73,7 +73,7 @@ as an operator and as an admin. Ordered by how much each problem stopped ordinar
 - **C-7 Texts for a person, in their language.** The `[ui]` tables of Notes, Review and Trust name
   the domain `assay-wiki`; catalogues are `src/assay_wiki/locales/<locale>/assay-wiki.po` (Slovak
   first). Every visible text of those tables must have a Slovak translation (a test fails otherwise).
-  Route answers are plain English until the core passes the page's language to a route (core 005).
+  Route answers are plain English until the core passes the page's language to a route.
 - **C-8 A stale case can be answered again.** Staleness is recomputed (spec 0009): the list shows an
   open case whose base moved (a new contract bundle after an upgrade, a changed work contract) as
   "out of date" in red. `kdx review sync` (Refresh the list) marks such cases stale and re-detects
@@ -84,14 +84,9 @@ as an operator and as an admin. Ordered by how much each problem stopped ordinar
 
 ## What stays with the core
 
-The project does not work around the core (AGENTS.md). Each gap is a proposal in
-`docs/core-proposals/`: 004 row actions that ask for a reason and show only where they apply, 005 module
-words in the page language, 006 forms that hide or label arguments, 007 counts on side-list entries and
-card tones by threshold, 008 prose cells, an inspector without technical keys and a cell that opens a
-panel, 009 the MCP instructions name a tool a contributor agent does not see, 010 the
-console after a person acts (bubbles and inspector catch up late). Core 0.11 answered 007 (side-list
-counts) and parts of 004 (a row form asks for the reason) and 008 (technical fields fold); each
-proposal says what is still open.
+The project does not work around the core (AGENTS.md): what the console cannot do without
+korodexios-core (row buttons only where they apply, module words in the page language, form
+arguments a person should not see, card colours by threshold) waits for the core.
 
 ## Verification
 
