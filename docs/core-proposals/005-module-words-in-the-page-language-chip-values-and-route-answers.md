@@ -26,5 +26,8 @@ An optional field on IpcRequest or one exported helper; the shell sends `?locale
 ## Workaround until then
 assay-wiki answers its routes in plain English and translates only the `[ui]` texts (src/assay_wiki/modules/review/console.py).
 
+## Status after korodexios-core 0.11.1 (2026-12-10)
+Still open, and one more place: the form a row action opens (`form = true`) shows each argument's help in English although the module's domain has it in Slovak (assay-wiki Review -> Reject: "Why, in your own words (a rejection needs it)."). The status chip still reads `waits for you`; the inspector and the Details still show English keys (`What`, `From`, `what`, `who`).
+
 ## Implementation offered
 none

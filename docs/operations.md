@@ -138,19 +138,25 @@ give every agent its own user and token (`kdx users add NAME --role contributor`
 ```bash
 uv run kdx ui --shell                 # opens /ui/shell.html on the running daemon
 uv run kdx ui --shell --no-browser    # prints a sign-in link instead; it works once, within 60 s
+uv run kdx users passwd NAME          # give a person a password: they sign in with name and password
 ```
+
+People sign in with their name and a password (korodexios-core 0.11); an admin sets it once with
+`kdx users passwd NAME` or on Settings → Users, and each person changes their own in Settings.
+Tokens stay for agents. Upgrading to core 0.11 signs everyone out once.
 
 The console is the korodexios-core shell over the control plane (spec 0045): Notes, Review,
 Trust and AI agents, plus Commands, Activity, System, Settings and Help. Every action is a
 `kdx` command with the same envelope as the CLI.
 
-**Answering Review without a terminal** (spec 0048). A count on the Review icon and two Home
-cards say what waits: cases for your decision and agent notes not yet filed. Review lists each
+**Answering Review without a terminal** (spec 0048). Bubbles on the Review icon and on its two
+side-list entries, and two Home cards, say what waits: cases for your decision (orange; red when
+a case is out of date) and agent notes not yet filed. Review lists each
 case in words (what, the proposed text, who sent it, its status) with three buttons: **Approve**
-writes the notes into the wiki at once (`kdx review approve`), **Reject** writes nothing
-(`kdx review reject`, "Reject with a reason" adds why), **Later** puts it off. The buttons carry
+writes the notes into the wiki at once (`kdx review approve`), **Reject** opens a small form under
+the list where you write why, then writes nothing (`kdx review reject --note`), **Later** puts it off. The buttons carry
 the case's revision and ETag themselves; a row that changed meanwhile is refused, never applied.
-**Details** shows every proposed note in full; the record with its hashes is under Advanced →
+**Details** shows every proposed note in full; the record with its hashes is folded under
 Technical details. **Tidy up** files the waiting agent notes for Review (`kdx proposals robot`)
 and refreshes the list (`kdx review sync`): after an upgrade an open case reads "out of date",
 and Refresh opens it again as a new case you can answer.

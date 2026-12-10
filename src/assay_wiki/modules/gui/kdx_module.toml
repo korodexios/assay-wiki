@@ -1,12 +1,12 @@
 [module]
 name = "gui"
 description = "Obsidian-style browser console over the control plane: notes, review, trust, settings."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 180
 depends_on = ["vault", "selfcheck", "retrieval"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 author = "assay-wiki"

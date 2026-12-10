@@ -3,6 +3,55 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.4.0] - 2026-12-10
+
+Built on korodexios-core 0.11.1. People sign in to the console with a name and a password, and
+the Review console uses the core's new status words, bubbles, row forms and folded details.
+
+### Added
+
+- **Reject asks why.** Reject on a case row opens a small form under the list with the case filled
+  in; the person writes the reason. `kdx review reject` refuses an empty `--note` (exit 20), so a
+  rejection always tells the agent why.
+- **Bubbles where the work is.** `GET /api/v1/review/counts?of=cases|submissions` answers a count
+  per core state (`waiting`, `error`). The side-list entries "Waiting for your decision" and "Agent
+  notes not yet filed" carry a bubble, and the Review icon adds them up. The status column maps its
+  words to the core states, so the table's View menu can colour and sort rows by what waits.
+- **Details: words first, record folded.** `GET /api/v1/review/read` now also carries the case's
+  record (ids, ETag, revision, state, reason, times); the console folds it under "Technical
+  details". The inspector folds state, target and reason too.
+- Core proposal 010 (the bubbles and the inspector catch up late after a person acts); proposals
+  004 to 009 say what core 0.11 answered and what is still open.
+
+### Changed
+
+- **Breaking:** korodexios-core 0.10.2 -> 0.11.1. Everyone signed in to the console is signed out
+  once (the core signs sessions with new keys). Give people a password with
+  `kdx users passwd NAME`; tokens stay for agents.
+- **Breaking:** `GET /api/v1/review/count` is replaced by `GET /api/v1/review/counts`, which answers
+  `{"waiting": n, "error": n}` instead of `count`, `cases` and `submissions`. Migration: read
+  `?of=cases` for cases and `?of=submissions` for agent notes not yet filed.
+- **Breaking:** `GET /api/v1/review/tree` and `GET /api/v1/review/case` are gone, with the side-list
+  tree of cases and the "Technical details" panel under Advanced; the bubbles and the folded
+  details replace them. `GET /api/v1/review/cases` no longer reads `?id=`.
+- **Breaking:** the "Reject with a reason" panel is gone; Reject on the row asks for the reason.
+- Trust chips use the core states: gold `ok` (green), silver `done` (grey), bronze `warning`.
+- Slovak texts of the console speak to the person formally (vy), as the core does since 0.11.
+
+### Fixed
+
+- Triage (`kdx triage queue`, doctor `triage_exceptions`) and the problem list counted a stale case
+  that a newer case had already replaced, so `kdx doctor` warned after every upgrade until a person
+  decided the case. One rule (`domain/cases.replaced_ids`) now leaves such history out of Review,
+  the sweep, triage and the problem list. The "went stale" problem now says to press Refresh the
+  list (`kdx review sync`), not Approve or Reject.
+- A note an agent handed in to a running daemon (over MCP or `kdx --remote kb submit`) was not
+  seen: the gate (`kdx preflight`), **File them for Review**, `kdx assign current` and the intake of
+  an agent's proposal judged the world by the scan the daemon took at start, so the note waited
+  until someone ran `kdx scan` or restarted the daemon, and while an earlier note waited in Review
+  the robot answered "already answered". They now take a fresh scan (spec 0047 P-9).
+- A note filed for Review left "Agent notes not yet filed" only after up to 30 s; now at once.
+
 ## [0.3.0] - 2026-12-09
 
 ### Added

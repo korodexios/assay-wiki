@@ -1,7 +1,10 @@
 # Translation of the assay-wiki domain into sk.
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"Language: sk
+"
+"Content-Type: text/plain; charset=UTF-8
+"
 
 #: renderer
 msgid "(empty)"
@@ -141,7 +144,7 @@ msgstr ""
 
 #: modules/retrieval/kdx_module.toml
 msgid "Click a note to read it. Pick a folder on the left to narrow the list; use Search for words."
-msgstr "Klikni na poznámku a prečítaj si ju. Priečinok vľavo zúži zoznam; slová hľadaj v Hľadaní."
+msgstr "Kliknite na poznámku a prečítajte si ju. Priečinok vľavo zúži zoznam; slová hľadajte v Hľadaní."
 
 #: modules/triage/module.py
 msgid "Cluster the open cases and name the batch plan id."
@@ -213,7 +216,7 @@ msgstr "Každá poznámka s úrovňou dôvery a pôvodom."
 
 #: modules/retrieval/kdx_module.toml
 msgid "Everything the wiki knows: read notes, search them, and see what needs a person."
-msgstr "Všetko, čo wiki vie: čítaj poznámky, hľadaj v nich a pozri, čo potrebuje človeka."
+msgstr "Všetko, čo wiki vie: čítajte poznámky, hľadajte v nich a pozrite, čo potrebuje človeka."
 
 #: modules/corpus/module.py
 msgid "Fetch declared corpora with the operator command, diff, apply."
@@ -225,7 +228,7 @@ msgstr "Súbor"
 
 #: modules/review/kdx_module.toml
 msgid "File the waiting agent notes for Review, or check every case again (an out-of-date case is renewed)."
-msgstr "Podaj čakajúce poznámky agentov na posúdenie alebo znova skontroluj všetky prípady (zastaraný prípad sa obnoví)."
+msgstr "Podajte čakajúce poznámky agentov na posúdenie alebo znova skontrolujte všetky prípady (zastaraný prípad sa obnoví)."
 
 #: modules/review/kdx_module.toml
 msgid "File them for Review"
@@ -385,15 +388,11 @@ msgstr "Poznámky"
 
 #: modules/review/kdx_module.toml
 msgid "Notes agents handed in that are not in Review yet. Press 'File them for Review' to see them here as a case."
-msgstr "Poznámky, ktoré agenti odovzdali a ešte nie sú v Posúdení. Stlač „Podať na posúdenie“ a objavia sa tu ako prípad."
+msgstr "Poznámky, ktoré agenti odovzdali a ešte nie sú v Posúdení. Stlačte „Podať na posúdenie“ a objavia sa tu ako prípad."
 
 #: modules/trust/kdx_module.toml
 msgid "Notes by trust"
 msgstr "Poznámky podľa dôvery"
-
-#: modules/review/kdx_module.toml
-msgid "Nothing waits for you."
-msgstr "Nič na teba nečaká."
 
 #: modules/triage/module.py
 msgid "One note carried into every decision in the batch."
@@ -419,10 +418,6 @@ msgstr "Pôvod"
 msgid "Pack chosen parts of the vault into one file, and unpack chosen parts."
 msgstr ""
 
-#: modules/review/kdx_module.toml
-msgid "Pick the case and write why. The agent can read the reason."
-msgstr "Vyber prípad a napíš prečo. Agent si dôvod prečíta."
-
 #: modules/retrieval/module.py
 msgid "Plan (or with --apply do) embedding the notes that have no vector."
 msgstr ""
@@ -433,7 +428,7 @@ msgstr ""
 
 #: modules/retrieval/kdx_module.toml
 msgid "Prepare new notes for search by meaning (needs a search model set up)."
-msgstr "Priprav nové poznámky na hľadanie podľa významu (potrebuje nastavený model)."
+msgstr "Pripravte nové poznámky na hľadanie podľa významu (potrebuje nastavený model)."
 
 #: modules/language/module.py
 msgid "Preview a canonical-language migration and open its case."
@@ -608,8 +603,8 @@ msgid "Read the transaction journals and their health."
 msgstr ""
 
 #: modules/review/kdx_module.toml
-msgid "Read what is proposed, then press Approve (the notes go into the wiki) or Reject. Details shows the whole text."
-msgstr "Prečítaj si návrh a stlač Schváliť (poznámky sa zapíšu do wiki) alebo Zamietnuť. Podrobnosti ukážu celý text."
+msgid "Read what is proposed, then press Approve (the notes go into the wiki) or Reject and say why. Details shows the whole text."
+msgstr "Prečítajte si návrh a stlačte Schváliť (poznámky sa zapíšu do wiki) alebo Zamietnuť a napíšte prečo. Podrobnosti ukážu celý text."
 
 #: modules/projections/module.py
 msgid "Rebuild or check the derived views; they are never edited by hand."
@@ -650,10 +645,6 @@ msgstr "Zamietnuť"
 #: modules/learning/module.py
 msgid "Reject a candidate on its own Review case."
 msgstr ""
-
-#: modules/review/kdx_module.toml
-msgid "Reject with a reason"
-msgstr "Zamietnuť s dôvodom"
 
 #: modules/humanio/module.py
 msgid "Release one surface's hold on a case."
@@ -773,7 +764,7 @@ msgstr ""
 
 #: modules/trust/kdx_module.toml
 msgid "Run it once without --apply to see the plan, then again with --apply and the plan id it printed."
-msgstr "Spusti najprv bez --apply a uvidíš plán, potom znova s --apply a číslom plánu, ktoré vypísal."
+msgstr "Spustite najprv bez --apply a uvidíte plán, potom znova s --apply a číslom plánu, ktoré vypísal."
 
 #: modules/preflight/module.py
 msgid "Run the change gate: no_work, work_required, or blocked."
@@ -891,17 +882,13 @@ msgstr ""
 msgid "Take one typed decision on an exact case revision."
 msgstr ""
 
-#: modules/review/kdx_module.toml
-msgid "Technical details"
-msgstr "Technické podrobnosti"
-
 #: modules/review/module.py
 msgid "The ETag this decision was made against."
 msgstr ""
 
 #: modules/review/module.py
 msgid "The ETag you saw (the console fills it in)."
-msgstr "ETag, ktorý si videl (konzola ho doplní sama)."
+msgstr "ETag, ktorý ste videli (konzola ho doplní sama)."
 
 #: modules/txn/module.py
 msgid "The accepted proposal to promote."
@@ -1027,17 +1014,13 @@ msgstr ""
 msgid "The receipt id to show."
 msgstr ""
 
-#: modules/review/kdx_module.toml
-msgid "The record of the case chosen on the left: what a typed decision (kdx decide) quotes."
-msgstr "Záznam prípadu vybraného vľavo: údaje, ktoré cituje rozhodnutie v termináli (kdx decide)."
-
 #: modules/review/module.py
 msgid "The review lifecycle: cases, staleness, and the queue."
 msgstr ""
 
 #: modules/review/module.py
 msgid "The revision you saw (the console fills it in)."
-msgstr "Revízia, ktorú si videl (konzola ju doplní sama)."
+msgstr "Revízia, ktorú ste videli (konzola ju doplní sama)."
 
 #: modules/learning/module.py
 msgid "The slow learning loop: guidance rebuilt from reviewed decisions, held in Review, and activated only through a distinct guarded step."
@@ -1097,7 +1080,7 @@ msgstr ""
 
 #: modules/retrieval/kdx_module.toml
 msgid "Type words from the note, or a question, into 'query' and press Run."
-msgstr "Do poľa „query“ napíš slová z poznámky alebo otázku a stlač Spustiť."
+msgstr "Do poľa „query“ napíšte slová z poznámky alebo otázku a stlačte Spustiť."
 
 #: modules/vault/module.py
 msgid "Vault layout: the fixed capture, review, and knowledge layers."
@@ -1116,12 +1099,8 @@ msgid "Vouch for notes"
 msgstr "Ručiť za poznámky"
 
 #: modules/review/kdx_module.toml
-msgid "Waiting for you"
-msgstr "Čaká na teba"
-
-#: modules/review/kdx_module.toml
 msgid "Waiting for your decision"
-msgstr "Čaká na tvoje rozhodnutie"
+msgstr "Čaká na vaše rozhodnutie"
 
 #: modules/review/kdx_module.toml
 msgid "What"
@@ -1153,7 +1132,7 @@ msgstr "Čo urobiť"
 
 #: modules/review/kdx_module.toml
 msgid "What waits for your decision: read what the agents propose, then approve or reject it."
-msgstr "Čo čaká na tvoje rozhodnutie: prečítaj si, čo navrhujú agenti, a schváľ alebo zamietni to."
+msgstr "Čo čaká na vaše rozhodnutie: prečítajte si, čo navrhujú agenti, a potom to schváľte alebo zamietnite."
 
 #: modules/layout/module.py
 msgid "Where the note should live, vault-relative."
@@ -1162,6 +1141,10 @@ msgstr ""
 #: modules/humanio/module.py
 msgid "Which surface holds which case, and which locks went stale."
 msgstr ""
+
+#: modules/review/module.py
+msgid "Who answers, in a terminal; the console takes it from your sign-in."
+msgstr "Kto odpovedá (v termináli); konzola to vezme z vášho prihlásenia."
 
 #: modules/importer/module.py
 msgid "Who asked for the import; recorded, never inferred."
@@ -1204,8 +1187,8 @@ msgid "Why, in the human's words."
 msgstr ""
 
 #: modules/review/module.py
-msgid "Why, in your own words."
-msgstr "Prečo, vlastnými slovami."
+msgid "Why, in your own words (a rejection needs it)."
+msgstr "Prečo, vlastnými slovami (pri zamietnutí je povinné)."
 
 #: modules/layout/module.py
 msgid "With --scan and --actor: split all of them, vouched notes included."
@@ -1653,10 +1636,6 @@ msgstr ""
 
 #: presentation.py
 msgid "verdict"
-msgstr ""
-
-#: modules/review/kdx_module.toml
-msgid "what"
 msgstr ""
 
 #: modules/memory/module.py

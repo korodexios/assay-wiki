@@ -40,12 +40,12 @@ def test_every_declaration_is_accepted_whole() -> None:
     assert manifest["issues"] == []
     assert [entry["module"] for entry in manifest["modules"]] == list(names)
     entries = {entry["module"]: entry for entry in manifest["modules"]}
-    assert entries["review"]["badge"] == "/api/v1/review/count"
+    assert "badge" not in entries["review"] and "sections" not in entries["review"]
     assert [s["id"] for s in entries["retrieval"]["sections"]] == ["folders"]
-    assert [s["id"] for s in entries["review"]["sections"]] == ["cases"]
     notes = next(p for p in entries["retrieval"]["panels"] if p["id"] == "notes")
     assert "{node}" in notes["source"]
-    assert any(p["id"] == "case" for p in entries["review"]["panels"])
+    # the case's technical record folds into its details (core 0.11), no panel of its own
+    assert not any(p["id"] in {"case", "reject"} for p in entries["review"]["panels"])
 
 
 def test_the_folder_tree_opens_one_level_at_a_time(chassis: Any, vault: Path) -> None:
@@ -78,12 +78,8 @@ def test_the_note_table_lists_rows_the_console_can_open(chassis: Any, vault: Pat
 
 def test_review_and_trust_answer_for_an_empty_system(chassis: Any, vault: Path) -> None:
     review = module_of(chassis, "review")
-    assert get(review, "/api/v1/review/count") == (
-        200,
-        {"count": 0, "cases": 0, "submissions": 0},
-    )
+    assert get(review, "/api/v1/review/counts") == (200, {"waiting": 0, "error": 0})
     assert get(review, "/api/v1/review/cases")[1]["cases"] == []
-    assert get(review, "/api/v1/review/tree")[1] == {"nodes": []}
     assert get(review, "/api/v1/review/read", id="nope")[0] == 404
     note(vault, "wiki/a.md", "Alpha")
     trust = module_of(chassis, "trust")

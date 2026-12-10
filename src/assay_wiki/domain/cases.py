@@ -479,6 +479,22 @@ def next_occurrence(cases: Sequence[Case], issue_fingerprint: str) -> int:
     return (max(seen) + 1) if seen else 1
 
 
+def replaced_ids(cases: Sequence[Any]) -> set[str]:
+    """Stale cases a newer occurrence of the same issue took over (spec 0009 re-detect).
+
+    They stay as history but wait for nobody: Review, triage, the sweep and the problem list
+    all leave them out (spec 0048 C-8).
+    """
+    latest: dict[str, int] = {}
+    for item in cases:
+        latest[item.issue_fingerprint] = max(latest.get(item.issue_fingerprint, 0), item.occurrence)
+    return {
+        item.case_id
+        for item in cases
+        if item.state == STATE_STALE and item.occurrence < latest[item.issue_fingerprint]
+    }
+
+
 __all__ = [
     "CASE_SCHEMA",
     "DECISION_SCHEMA",
@@ -510,6 +526,7 @@ __all__ = [
     "merge_evidence",
     "next_occurrence",
     "open_case",
+    "replaced_ids",
     "save_case",
     "with_state",
 ]

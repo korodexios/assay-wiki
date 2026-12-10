@@ -1,12 +1,12 @@
 [module]
 name = "review"
 description = "Content-addressed deduplicated review cases, typed decisions on exact revisions, apply-time revalidation."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 70
 depends_on = ["proposal", "assignment", "scan", "identity", "selfcheck", "vault"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 tags = ["review", "decision", "human-judgment"]
@@ -20,64 +20,51 @@ icon = "task"
 order = 20
 i18n = "assay-wiki"
 help = "What waits for your decision: read what the agents propose, then approve or reject it."
-badge = "/api/v1/review/count"
 
 [[ui.cards]]
 id = "waiting"
 label = "Waiting for your decision"
-source = "/api/v1/review/count"
-path = "cases"
+source = "/api/v1/review/counts?of=cases"
+path = "waiting"
 kind = "number"
-tones = { "0" = "muted" }
+states = { "0" = "done" }
 opens = "cases"
 
 [[ui.cards]]
 id = "submissions"
 label = "Agent notes not yet filed"
-source = "/api/v1/review/submissions"
-path = "count"
+source = "/api/v1/review/counts?of=submissions"
+path = "waiting"
 kind = "number"
-tones = { "0" = "muted" }
+states = { "0" = "done" }
 opens = "submissions"
-
-# WORKAROUND(core-proposal 007): no count beside a side-list entry, so waiting work is a node.
-[[ui.sections]]
-id = "cases"
-title = "Waiting for you"
-tree = "/api/v1/review/tree"
-empty = "Nothing waits for you."
 
 [[ui.panels]]
 id = "cases"
 type = "table"
 title = "Waiting for your decision"
-help = "Read what is proposed, then press Approve (the notes go into the wiki) or Reject. Details shows the whole text."
-source = "/api/v1/review/cases?id={node}"
+help = "Read what is proposed, then press Approve (the notes go into the wiki) or Reject and say why. Details shows the whole text."
+terminal = "kdx review list"
+source = "/api/v1/review/cases"
 path = "cases"
 refresh = 15
 refresh_on = ["review.", "txn."]
-detail = { source = "/api/v1/review/read?id={case_id}", path = "case" }
+counts = "/api/v1/review/counts?of=cases"
+technical = ["state", "target", "reason"]
+status = { column = "status", map = { "waits for you" = "waiting", "out of date" = "error", "approved, not written yet" = "running", "done" = "done", "closed" = "done", "replaced by a newer case" = "done" }, since = "opened_at" }
+detail = { source = "/api/v1/review/read?id={case_id}", path = "case", technical = ["kind", "target", "reason_code", "issue_fingerprint", "occurrence", "state", "opened_at", "updated_at", "evidence", "operations"] }
 columns = [
   { key = "what", label = "What" },
   { key = "text", label = "Proposed text", kind = "code" },
   { key = "who", label = "From" },
-  { key = "status", label = "Status", kind = "chip", tones = { "waits for you" = "warn", "out of date" = "bad", "approved, not written yet" = "busy", "done" = "muted", "closed" = "muted", "replaced by a newer case" = "muted" } },
+  { key = "status", label = "Status", kind = "chip" },
   { key = "opened_at", label = "Since", kind = "time" },
 ]
 actions = [
   { id = "approve", label = "Approve", command = "review approve", args = { case_id = "{case_id}", revision = "{revision}", etag = "{etag}" }, confirm = true },
-  { id = "reject", label = "Reject", command = "review reject", args = { case_id = "{case_id}", revision = "{revision}", etag = "{etag}" }, danger = true },
+  { id = "reject", label = "Reject", command = "review reject", args = { case_id = "{case_id}", revision = "{revision}", etag = "{etag}" }, form = true, danger = true },
   { id = "defer", label = "Later", command = "review defer", args = { case_id = "{case_id}", revision = "{revision}", etag = "{etag}" } },
 ]
-
-# WORKAROUND(core-proposal 004): a row button cannot ask for a reason, so this form does.
-[[ui.panels]]
-id = "reject"
-type = "form"
-title = "Reject with a reason"
-help = "Pick the case and write why. The agent can read the reason."
-command = "review reject"
-fields = { case_id = { choices_from = "/api/v1/review/cases", path = "cases", value = "case_id", label = "what" }, note = { kind = "textarea", rows = 3 } }
 
 [[ui.panels]]
 id = "submissions"
@@ -87,6 +74,7 @@ help = "Notes agents handed in that are not in Review yet. Press 'File them for 
 source = "/api/v1/review/submissions"
 path = "submissions"
 refresh = 60
+counts = "/api/v1/review/counts?of=submissions"
 columns = [
   { key = "agent", label = "Agent" },
   { key = "file", label = "File" },
@@ -101,12 +89,3 @@ buttons = [
   { id = "file", label = "File them for Review", command = "proposals robot", confirm = true },
   { id = "sync", label = "Refresh the list", command = "review sync" },
 ]
-
-[[ui.panels]]
-id = "case"
-type = "keyvalue"
-title = "Technical details"
-heading = "Advanced"
-help = "The record of the case chosen on the left: what a typed decision (kdx decide) quotes."
-source = "/api/v1/review/case?id={node}"
-path = "case"

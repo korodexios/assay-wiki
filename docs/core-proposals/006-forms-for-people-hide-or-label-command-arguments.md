@@ -26,5 +26,8 @@ Two optional field keys; backward compatible.
 ## Workaround until then
 assay-wiki leaves the forms as they are and puts the common answers on row buttons instead (Approve/Reject/Later), so a person rarely needs a form.
 
+## Status after korodexios-core 0.11.1 (2026-12-10)
+Still open, and more visible now: the form a row action opens (`form = true`) folds the row's own arguments under "Technical details", which is right, but draws every other argument with its flag as the label: Reject shows `--note`, `--actor` and `--json`. A person needs only "Why". `[ui.panels.fields]` still knows only `kind`, `choices_from` and `rows`, and a row action has no `fields` at all.
+
 ## Implementation offered
 none

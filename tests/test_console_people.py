@@ -67,6 +67,8 @@ def test_the_review_list_has_buttons_that_carry_revision_and_etag() -> None:
     cases = next(panel for panel in review["panels"] if panel["id"] == "cases")
     actions = {action["id"]: action for action in cases["actions"]}
     assert set(actions) == {"approve", "reject", "defer"}
+    # Reject opens the command's form with the row filled in: the person writes only why
+    assert actions["reject"]["form"] is True and "form" not in actions["approve"]
     for action in actions.values():
         assert action["command"] == f"review {action['id']}"
         assert action["args"] == {
@@ -74,8 +76,10 @@ def test_the_review_list_has_buttons_that_carry_revision_and_etag() -> None:
             "revision": "{revision}",
             "etag": "{etag}",
         }
-    assert actions["approve"]["confirm"] is True and actions["reject"]["danger"] is True
+    assert actions["approve"]["confirm"] is True
     assert cases["detail"]["source"] == "/api/v1/review/read?id={case_id}"
+    assert cases["status"]["column"] == "status" and cases["counts"].startswith("/api/v1/")
+    assert set(cases["status"]["map"].values()) <= {"waiting", "error", "running", "done"}
     shown = {column["key"] for column in cases["columns"]}
     assert shown.isdisjoint({"case_id", "etag", "revision", "kind", "reason"})
     assert not any(
@@ -101,21 +105,28 @@ def test_a_case_row_and_its_details_read_as_words(chassis: Any, vault: Path) -> 
     assert view["What"] == "New notes for the wiki" and view["From"] == "claude"
     assert "Water the greenhouse every second day." in view["Note 1: Greenhouse"]
     assert "no AI read it" in view["Before you decide"]
-    assert not any(HASH.search(str(value)) for value in view.values())
+    readable = {key: value for key, value in view.items() if key[:1].isupper()}
+    assert not any(HASH.search(str(value)) for value in readable.values())
+    assert list(view).index("etag") > list(view).index("Where it goes"), "words come first"
+    assert view["etag"] == case.etag and view["case_id"] == case.case_id
     assert get(review, "/api/v1/review/read", id="rc-nope")[0] == 404
-    assert "etag" in get(review, "/api/v1/review/case", id=case.case_id)[1]["case"]
 
 
-def test_the_side_list_narrows_the_list_to_one_case(chassis: Any, vault: Path) -> None:
+def test_the_bubbles_count_what_needs_a_person(chassis: Any, vault: Path) -> None:
+    """C-4 on core 0.11: a count per state, orange for a waiting case, none once it is done."""
     case = filed_case(chassis)
     review = module_of(chassis, "review")
-    (node,) = get(review, "/api/v1/review/tree")[1]["nodes"]
-    assert node["opens"] == "cases" and node["tone"] == "warn" and node["meta"] == "waits for you"
-    assert node["label"] == "1 note: Pump"
-    narrowed = get(review, "/api/v1/review/cases", id=case.case_id)[1]["cases"]
-    assert [row["case_id"] for row in narrowed] == [case.case_id]
-    everything = get(review, "/api/v1/review/cases", id="")[1]["cases"]
-    assert len(everything) == 1
+    assert get(review, "/api/v1/review/counts", of="cases")[1] == {"waiting": 1, "error": 0}
+    assert answer(chassis, "approve", case) == 0
+    assert get(review, "/api/v1/review/counts")[1] == {"waiting": 0, "error": 0}
+
+
+def test_a_rejection_needs_a_reason(chassis: Any, vault: Path) -> None:
+    """C-1: the form Reject opens asks why; without a reason nothing is decided."""
+    case = filed_case(chassis)
+    assert answer(chassis, "reject", case) == 20
+    assert answer(chassis, "reject", case, note="   ") == 20
+    assert module_of(chassis, "review").case(case.case_id).state == "open"
 
 
 def test_approve_decides_and_writes_the_note_in_one_step(chassis: Any, vault: Path) -> None:
@@ -126,7 +137,7 @@ def test_approve_decides_and_writes_the_note_in_one_step(chassis: Any, vault: Pa
     assert review.case(case.case_id).state == "applied"
     written = list((vault / "wiki" / "inbox" / "claude").glob("*.md"))
     assert len(written) == 1 and "The pump starts on a float." in written[0].read_text("utf-8")
-    assert get(review, "/api/v1/review/count")[1]["cases"] == 0
+    assert get(review, "/api/v1/review/counts", of="cases")[1]["waiting"] == 0
 
 
 def test_reject_records_the_reason_and_writes_nothing(chassis: Any, vault: Path) -> None:
@@ -154,14 +165,14 @@ def test_waiting_agent_notes_are_seen_until_they_are_filed(chassis: Any, vault: 
     review._submissions_cache = None
     rows = get(review, "/api/v1/review/submissions")[1]
     assert rows["count"] == 1 and rows["submissions"][0]["agent"] == "scout"
-    assert get(review, "/api/v1/review/count")[1] == {"count": 1, "cases": 0, "submissions": 1}
-    (node,) = get(review, "/api/v1/review/tree")[1]["nodes"]
-    assert node["id"] == "submissions" and node["opens"] == "submissions"
+    assert get(review, "/api/v1/review/counts")[1] == {"waiting": 1, "error": 0}
+    assert get(review, "/api/v1/review/counts", of="cases")[1]["waiting"] == 0
     module_of(chassis, "preflight").verdict()
     module_of(chassis, "proposal").robot_pass(trigger="manual")
-    review._submissions_cache = None
+    # no cache reset: a filed note leaves the list at once, the scan is not walked again
     assert get(review, "/api/v1/review/submissions")[1]["count"] == 0
-    assert get(review, "/api/v1/review/count")[1] == {"count": 1, "cases": 1, "submissions": 0}
+    assert get(review, "/api/v1/review/counts", of="submissions")[1]["waiting"] == 0
+    assert get(review, "/api/v1/review/counts", of="cases")[1]["waiting"] == 1
 
 
 def test_every_console_text_has_a_slovak_translation() -> None:
@@ -207,9 +218,14 @@ def test_after_an_upgrade_the_case_can_still_be_answered(
     assert new.base.bundle_fingerprint == "9" * 64
     rows = {row["case_id"]: row for row in get(review, "/api/v1/review/cases")[1]["cases"]}
     assert rows[old.case_id]["status"] == "replaced by a newer case"
-    assert get(review, "/api/v1/review/count")[1]["cases"] == 1
+    assert get(review, "/api/v1/review/counts")[1] == {"waiting": 1, "error": 0}
     assert _sync_command(request_for(chassis, as_json=False)) == 10  # nothing more to do
     assert module_of(chassis, "sweep").plan().stale == 0, "the replaced case is history"
+    queued = module_of(chassis, "triage").queue().data.get("exceptions", [])
+    assert old.case_id not in {item["case_id"] for item in queued}, "triage leaves it out too"
+    listed = {item["problem"] for item in module_of(chassis, "retrieval").problems().data["items"]}
+    assert "a decision is waiting for a human" in listed
+    assert "a case went stale and must be reopened" not in listed, "the problem list too"
     assert answer(chassis, "approve", new) == 0
     assert list((vault / "wiki" / "inbox" / "claude").glob("*.md"))
 
@@ -226,5 +242,4 @@ def test_a_case_outdated_by_an_upgrade_reads_stale_before_any_button(
     assert row["status"] == "out of date" and review.case(case.case_id).state == "open"
     view = get(review, "/api/v1/review/read", id=case.case_id)[1]["case"]
     assert view["Status"] == "out of date" and "Refresh the list" in view["What to do"]
-    (node,) = get(review, "/api/v1/review/tree")[1]["nodes"]
-    assert node["tone"] == "bad"
+    assert get(review, "/api/v1/review/counts")[1] == {"waiting": 0, "error": 1}

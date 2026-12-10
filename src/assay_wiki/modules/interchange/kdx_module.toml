@@ -1,11 +1,11 @@
 [module]
 name = "interchange"
 description = "Interchange: export-only knowledge and provenance bundles written outside the vault behind a zero-write preview and its exact plan id, plus a redacted support document."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 priority = 250
 depends_on = ["vault", "reasons", "selfcheck", "layout", "trust", "identity", "review", "txn", "receipts"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 author = "assay-wiki"

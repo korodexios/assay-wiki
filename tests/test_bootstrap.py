@@ -20,14 +20,14 @@ from tests.conftest import REPO_ROOT, module_of
 def test_project_identity_is_assay_wiki(chassis: Any) -> None:
     identity = project_identity(chassis.config, REPO_ROOT)
     assert identity.name == PROJECT_NAME == "assay-wiki"
-    assert identity.version == "0.3.0"
+    assert identity.version == "0.4.0"
     assert identity.contract_dir == str(REPO_ROOT / "contracts")
 
 
 def test_chassis_version_is_pinned_exactly() -> None:
     assert korodexios_core.__version__ == CHASSIS_VERSION
     pyproject = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert "korodexios-core==0.10.2" in pyproject
+    assert "korodexios-core==0.11.1" in pyproject
     assert "korodexios-core>=" not in pyproject
 
 

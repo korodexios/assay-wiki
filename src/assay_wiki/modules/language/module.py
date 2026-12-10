@@ -131,7 +131,7 @@ class LanguageModule(Module):
         "Canonical-language posture, model-attributed translation projections, a glossary that "
         "keeps terminology consistent, and a language switch as a reviewed migration."
     )
-    version = "0.3.0"
+    version = "0.4.0"
 
     def __init__(self) -> None:
         super().__init__()

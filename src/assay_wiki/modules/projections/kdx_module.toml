@@ -1,12 +1,12 @@
 [module]
 name = "projections"
 description = "Rebuildable derived views: index note, catalog, counts, review queue, activity log, and the knowledge lint."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 110
 depends_on = ["receipts", "txn", "review", "scan", "identity", "selfcheck", "vault"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 tags = ["projection", "index", "activity", "lint"]

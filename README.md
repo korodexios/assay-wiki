@@ -62,13 +62,14 @@ Run it as a service and open the console in the browser:
 
 ```bash
 uv run kdx run               # the daemon (control plane on 127.0.0.1)
+uv run kdx users add YOU --role operator --password   # you sign in with a name and a password
 uv run kdx ui --shell        # notes, review and trust in the browser
 ```
 
 In the console a person answers Review with buttons: read the proposed text, press **Approve**
-(the notes go into the wiki) or **Reject**. The count on Review says when something waits.
+(the notes go into the wiki) or **Reject** and say why. A bubble on Review says when something waits.
 
-![Review: a case waits for a decision with Approve, Reject and Later; one is done](docs/images/console-review.png)
+![Review: three cases wait for a decision with Approve, Reject and Later; one is done](docs/images/console-review.png)
 
 The screenshots come from a demo vault with made-up notes.
 

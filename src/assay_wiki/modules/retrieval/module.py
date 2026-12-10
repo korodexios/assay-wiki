@@ -54,6 +54,7 @@ from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.domain import retrieval as rt
 from assay_wiki.domain import vectors as vt
 from assay_wiki.domain.actors import bound_user
+from assay_wiki.domain.cases import replaced_ids
 from assay_wiki.domain.fsio import atomic_write_text
 from assay_wiki.domain.ids import is_safe_id
 from assay_wiki.domain.jsonio import loads as json_loads
@@ -142,7 +143,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.3.0"
+    version = "0.4.0"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}
@@ -527,7 +528,7 @@ class RetrievalModule(Module):
                     "id": self._tree_id(note.path),
                     "label": _tree_label(note),
                     "meta": tier,
-                    "tone": _TIER_TONES.get(tier, ""),
+                    "state": _TIER_STATES.get(tier, ""),
                     "opens": "notes",
                 }
             )
@@ -790,19 +791,31 @@ class RetrievalModule(Module):
         review = module_instance(self._context, "review")
         if review is not None:
             cases = review.cases()
-            for state, problem in (
-                ("open", "a decision is waiting for a human"),
-                ("stale", "a case went stale and must be reopened"),
+            gone = replaced_ids(cases)  # history: a newer case took over (spec 0048 C-8)
+            for state, problem, do in (
+                (
+                    "open",
+                    "a decision is waiting for a human",
+                    "open Review in the console and press Approve or Reject "
+                    "(terminal: kdx review list)",
+                ),
+                (
+                    "stale",
+                    "a case went stale and must be reopened",
+                    "open Review in the console and press 'Refresh the list' "
+                    "(terminal: kdx review sync)",
+                ),
             ):
-                count = sum(1 for case in cases if case.state == state)
+                count = sum(
+                    1 for case in cases if case.state == state and case.case_id not in gone
+                )
                 if count:
                     items.append(
                         {
                             "problem": problem,
                             "where": "review",
                             "count": count,
-                            "do": "open Review in the console and press Approve or Reject "
-                            "(terminal: kdx review list)",
+                            "do": do,
                         }
                     )
         # Reported for information only: a corpus is a read-only copy (spec 0037 R-17).
@@ -2296,7 +2309,7 @@ def _int(value: Any) -> int:
 
 
 _TREE_ID = re.compile(r"[A-Za-z0-9_.:/\-]{1,96}")
-_TIER_TONES = {"gold": "ok", "silver": "muted", "bronze": "warn"}
+_TIER_STATES = {"gold": "ok", "silver": "done", "bronze": "warning"}
 
 
 def _tree_label(note: rt.ParsedNote) -> str:

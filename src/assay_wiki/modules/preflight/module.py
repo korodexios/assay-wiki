@@ -60,7 +60,7 @@ class PreflightModule(Module):
 
     name = "preflight"
     description = "The deterministic verdict: no_work, work_required, or blocked, with its band."
-    version = "0.3.0"
+    version = "0.4.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -152,9 +152,15 @@ class PreflightModule(Module):
         return tuple(found)
 
     def verdict(self, ledger: CallLedger | None = None) -> Verdict:
-        """Compute the gate's answer. Nothing is written and nothing is cached."""
+        """Compute the gate's answer on a fresh scan. Nothing is written and nothing is cached.
+
+        A long-running daemon must see a note handed in after it started (spec 0047 P-9), so
+        the gate never answers from the scan the daemon took at start.
+        """
         calls = ledger if ledger is not None else CallLedger()
-        report: ScanReport | None = scan_report(self.context)
+        scan = module_instance(self.context, "scan")
+        fresh = getattr(scan, "rescan", None)
+        report: ScanReport | None = fresh() if callable(fresh) else scan_report(self.context)
         calls.note_scan()
         found = self.blockers()
         if found:

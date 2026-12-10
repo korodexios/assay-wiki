@@ -1,11 +1,11 @@
 [module]
 name = "retirement"
 description = "Retire a knowledge note into a tombstone, undo by compensation, and gate hard deletion as destructive."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 priority = 190
 depends_on = ["vault", "reasons", "selfcheck", "review", "proposal", "txn", "receipts", "trust", "projections", "layout"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 author = "assay-wiki"

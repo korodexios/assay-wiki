@@ -26,5 +26,8 @@ Optional keys; backward compatible.
 ## Workaround until then
 assay-wiki shows waiting work as a node with a warn tone at the top of its side-list tree (`/api/v1/review/tree`) and as a Home card without the orange tone.
 
+## Status after korodexios-core 0.11.1 (2026-12-10)
+Mostly answered: a panel's `counts` route puts a bubble beside its side-list entry and the area adds them up (assay-wiki 0.4.0 removed its tree workaround and the area `badge`). Still open: a card's `states` match exact values only, so "Waiting for your decision" is grey at 0 but not orange at 1, 2, 3; and the Problems card does not name what or where.
+
 ## Implementation offered
 none

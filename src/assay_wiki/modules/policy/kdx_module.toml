@@ -1,12 +1,12 @@
 [module]
 name = "policy"
 description = "Published policy: numeric limits, retention classes, promotion-mode switch; scope exceeded routes to Review."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 15
 depends_on = ["vault", "reasons", "selfcheck"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 tags = ["policy", "limits", "retention"]

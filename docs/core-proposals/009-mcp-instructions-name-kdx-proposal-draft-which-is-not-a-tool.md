@@ -1,4 +1,4 @@
-# 009 - MCP instructions name kdx_proposal_draft, which is not a tool
+# 009 - MCP instructions name kdx_proposal_draft, which an agent's role does not see
 
 Status: proposed     Date: 2026-12-09     Raised in: assay-wiki
 Issue: (not sent)
@@ -25,6 +25,9 @@ One MCP tool or one sentence of the instructions.
 
 ## Workaround until then
 Agents with a shell use `kdx proposal new`; agents over MCP only cannot raise a core proposal.
+
+## Status after korodexios-core 0.11.1 (2026-12-10)
+Correction: the tool exists (core 0.9.23 on, `modules/mcp_server/module.py`), but `McpTool.role` defaults to `operator` and the tool sets no role, so a contributor agent never sees it while the server's instructions tell every agent to call it. Proposed now: give `kdx_proposal_draft` `role="contributor"` (it only writes a local file the owner reviews), or name it in the instructions only for a caller who sees it.
 
 ## Implementation offered
 none

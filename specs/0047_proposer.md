@@ -67,6 +67,13 @@ would have answered within it. Nothing pings agents, nothing is polled outside t
   first target. When nothing new is left, the robot files nothing (`answered`). Found by the
   console audit (spec 0048): a second note filed while the first waited vanished into the first
   case and reached no person.
+- **P-9 The live world is a fresh scan.** The gate (`preflight`) and the work contract's live
+  fingerprints (`assignment.fingerprints`, which staleness, "already answered", `assign current` and
+  the intake of an agent's proposal read) take a scan themselves, never the scan a daemon took at
+  start. A note an agent hands in over MCP to a running daemon is seen by the next gate, robot pass
+  ("File them for Review") or contract without a `kdx scan` in between, also while an earlier note
+  still waits in Review, and a proposal against a contract whose world moved meanwhile is refused
+  as stale. Found by the console audit on core 0.11 (spec 0048).
 - **P-6 Honest status.** `kdx proposals proposer` shows the mode, the wait, the open contract, its
   age, whether the robot may file it and when: `PROPOSER_WAITING` (an agent still has time),
   `PROPOSER_NOT_ELIGIBLE`, `PROPOSER_READY`, `PROPOSER_IDLE` (no open work, or mode `agents`).

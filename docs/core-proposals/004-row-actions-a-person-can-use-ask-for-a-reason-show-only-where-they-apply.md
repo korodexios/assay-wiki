@@ -29,5 +29,8 @@ Two new optional keys in a `[ui]` row action; renderers that do not know them ke
 ## Workaround until then
 assay-wiki keeps the Reject button without a reason and adds the form panel "Reject with a reason"; buttons on finished rows answer with a refusal. src/assay_wiki/modules/review/kdx_module.toml, WORKAROUND(core-proposal 004).
 
+## Status after korodexios-core 0.11.1 (2026-12-10)
+Half answered. A row action with `form = true` opens the command's form with the row filled in, so Reject now asks why (assay-wiki 0.4.0 uses it; the extra "Reject with a reason" panel is gone, and `kdx review reject` refuses an empty reason). Still open: `when` - Approve, Reject and Later are drawn on applied and closed cases too (verified in a browser on a demo vault); pressing them only answers CASE_NOT_OPEN.
+
 ## Implementation offered
 none

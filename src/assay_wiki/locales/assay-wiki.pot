@@ -392,10 +392,6 @@ msgstr ""
 msgid "Notes by trust"
 msgstr ""
 
-#: modules/review/kdx_module.toml
-msgid "Nothing waits for you."
-msgstr ""
-
 #: modules/triage/module.py
 msgid "One note carried into every decision in the batch."
 msgstr ""
@@ -418,10 +414,6 @@ msgstr ""
 
 #: modules/bundle/module.py
 msgid "Pack chosen parts of the vault into one file, and unpack chosen parts."
-msgstr ""
-
-#: modules/review/kdx_module.toml
-msgid "Pick the case and write why. The agent can read the reason."
 msgstr ""
 
 #: modules/retrieval/module.py
@@ -609,7 +601,7 @@ msgid "Read the transaction journals and their health."
 msgstr ""
 
 #: modules/review/kdx_module.toml
-msgid "Read what is proposed, then press Approve (the notes go into the wiki) or Reject. Details shows the whole text."
+msgid "Read what is proposed, then press Approve (the notes go into the wiki) or Reject and say why. Details shows the whole text."
 msgstr ""
 
 #: modules/projections/module.py
@@ -650,10 +642,6 @@ msgstr ""
 
 #: modules/learning/module.py
 msgid "Reject a candidate on its own Review case."
-msgstr ""
-
-#: modules/review/kdx_module.toml
-msgid "Reject with a reason"
 msgstr ""
 
 #: modules/humanio/module.py
@@ -892,10 +880,6 @@ msgstr ""
 msgid "Take one typed decision on an exact case revision."
 msgstr ""
 
-#: modules/review/kdx_module.toml
-msgid "Technical details"
-msgstr ""
-
 #: modules/review/module.py
 msgid "The ETag this decision was made against."
 msgstr ""
@@ -1028,10 +1012,6 @@ msgstr ""
 msgid "The receipt id to show."
 msgstr ""
 
-#: modules/review/kdx_module.toml
-msgid "The record of the case chosen on the left: what a typed decision (kdx decide) quotes."
-msgstr ""
-
 #: modules/review/module.py
 msgid "The review lifecycle: cases, staleness, and the queue."
 msgstr ""
@@ -1117,10 +1097,6 @@ msgid "Vouch for notes"
 msgstr ""
 
 #: modules/review/kdx_module.toml
-msgid "Waiting for you"
-msgstr ""
-
-#: modules/review/kdx_module.toml
 msgid "Waiting for your decision"
 msgstr ""
 
@@ -1164,6 +1140,10 @@ msgstr ""
 msgid "Which surface holds which case, and which locks went stale."
 msgstr ""
 
+#: modules/review/module.py
+msgid "Who answers, in a terminal; the console takes it from your sign-in."
+msgstr ""
+
 #: modules/importer/module.py
 msgid "Who asked for the import; recorded, never inferred."
 msgstr ""
@@ -1205,7 +1185,7 @@ msgid "Why, in the human's words."
 msgstr ""
 
 #: modules/review/module.py
-msgid "Why, in your own words."
+msgid "Why, in your own words (a rejection needs it)."
 msgstr ""
 
 #: modules/layout/module.py
@@ -1654,10 +1634,6 @@ msgstr ""
 
 #: presentation.py
 msgid "verdict"
-msgstr ""
-
-#: modules/review/kdx_module.toml
-msgid "what"
 msgstr ""
 
 #: modules/memory/module.py

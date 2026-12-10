@@ -1,12 +1,12 @@
 [module]
 name = "trust"
 description = "Trust tiers as hash-bound metadata: Bronze by default, Silver by review, Gold only by attestation."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 150
 depends_on = ["vault", "reasons", "selfcheck", "txn", "receipts", "review", "projections"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 tags = ["trust", "tier", "attestation", "provenance"]
@@ -38,7 +38,7 @@ source = "/api/v1/trust/notes"
 path = "notes"
 columns = [
   { key = "path", label = "Note" },
-  { key = "tier", label = "Trust", kind = "chip", tones = { gold = "ok", silver = "muted", bronze = "warn" } },
+  { key = "tier", label = "Trust", kind = "chip", states = { gold = "ok", silver = "done", bronze = "warning" } },
   { key = "state", label = "State" },
   { key = "origin", label = "Origin" },
   { key = "sources", label = "Sources" },

@@ -1,12 +1,12 @@
 [module]
 name = "recovery"
 description = "Crash recovery over the transaction journals: finish or compensate, never guess."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 95
 depends_on = ["txn", "preflight", "selfcheck", "vault"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 tags = ["recovery", "crash", "journal"]

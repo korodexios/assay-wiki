@@ -27,7 +27,7 @@ from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain import triage as tri
 from assay_wiki.domain.actors import acting_user
-from assay_wiki.domain.cases import actions_for
+from assay_wiki.domain.cases import actions_for, replaced_ids
 from assay_wiki.domain.reasons import Outcome
 from assay_wiki.domain.services import (
     contract_dir_of,
@@ -270,7 +270,7 @@ class TriageModule(Module):
         "Cluster and rank the review backlog, hold "
         + "exceptions individually, and clear batches behind a plan id."
     )
-    version = "0.3.0"
+    version = "0.4.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -317,7 +317,11 @@ class TriageModule(Module):
         review = self._review()
         if review is None:
             return ()
-        return tuple(case for case in review.cases() if case.state in ("open", "stale"))
+        cases = review.cases()
+        gone = replaced_ids(cases)  # a replaced stale case is history (spec 0048 C-8)
+        return tuple(
+            case for case in cases if case.state in ("open", "stale") and case.case_id not in gone
+        )
 
     def _target_flags(self, target: str) -> tuple[bool, bool]:
         """Say whether a target is attested knowledge or protected from automatic revision."""

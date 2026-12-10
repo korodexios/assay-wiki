@@ -58,6 +58,7 @@ from assay_wiki.domain.scan import ScanReport
 from assay_wiki.domain.services import (
     bundle_report,
     contract_dir_of,
+    module_instance,
     reason_registry,
     scan_report,
     source_records,
@@ -82,7 +83,7 @@ class AssignmentModule(Module):
 
     name = "assignment"
     description = "The frozen bounded work contract: scope, limits, and staleness by hash."
-    version = "0.3.0"
+    version = "0.4.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -208,9 +209,14 @@ class AssignmentModule(Module):
             or assignment.bundle_fingerprint != bundle
         )
 
-    def fingerprints(self) -> tuple[str, str, str] | None:
-        """Return the live scan, editorial, and bundle fingerprints."""
-        report = scan_report(self.context)
+    def fingerprints(self, report: ScanReport | None = None) -> tuple[str, str, str] | None:
+        """Return the live scan, editorial, and bundle fingerprints.
+
+        Live means a fresh scan unless *report* is one just taken (spec 0047 P-9): a daemon
+        runs for days, and the scan it took at start does not know the notes handed in since.
+        """
+        if report is None:
+            report = self._fresh_scan()
         bundle = bundle_report(self.context)
         if report is None or bundle is None or not bundle.ok:
             return None
@@ -219,6 +225,11 @@ class AssignmentModule(Module):
         except AssignmentViolation:
             return None
         return report.fingerprint, editorial_fingerprint_of(editorial), bundle.fingerprint
+
+    def _fresh_scan(self) -> ScanReport | None:
+        scan = module_instance(self.context, "scan")
+        fresh = getattr(scan, "rescan", None)
+        return fresh() if callable(fresh) else scan_report(self.context)
 
     def issue(self) -> tuple[str, Assignment | None]:
         """Freeze the next contract, or report why there is nothing to freeze."""
@@ -229,8 +240,8 @@ class AssignmentModule(Module):
             return "blocked", None
         if verdict.state == STATE_NO_WORK:
             return "no_work", None
-        report = scan_report(self.context)
-        live = self.fingerprints()
+        report = scan_report(self.context)  # the one the verdict just took
+        live = self.fingerprints(report)
         if report is None or live is None:
             return "blocked", None
         scan, editorial_hash, bundle_hash = live

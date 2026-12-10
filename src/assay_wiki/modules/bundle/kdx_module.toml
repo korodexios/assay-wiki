@@ -1,11 +1,11 @@
 [module]
 name = "bundle"
 description = "Pack chosen corpora and folders with the records they rest on into one file, and unpack chosen parts into another vault by plan, without overwriting."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 priority = 175
 depends_on = ["vault", "reasons", "selfcheck", "layout", "identity", "trust", "corpus"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 author = "assay-wiki"

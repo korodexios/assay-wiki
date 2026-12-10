@@ -268,3 +268,25 @@ def test_a_note_waiting_in_review_is_not_filed_again_with_the_next(
     assert all(len(case.evidence) == 1 for case in open_cases), "nothing merged"
     again, repeat = module.robot_pass(trigger="manual")
     assert repeat is None and again.get("answered") is True
+
+
+def test_a_running_daemon_files_a_note_handed_in_after_it_started(
+    chassis: Any, vault: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The gate and the robot scan afresh (spec 0047 P-9): a note an agent hands in to a
+    long-running daemon is filed by the next robot pass, with no `kdx scan` in between, also
+    while an earlier note still waits in Review."""
+    module = proposal(chassis, pr.MODE_ROBOT, monkeypatch)
+    module_of(chassis, "scan").rescan()  # the daemon's last scan, taken before the notes came
+    submit(chassis, "Shed key", "The shed key hangs in the kitchen.")
+    _status, result = module.robot_pass(trigger="manual")
+    assert result is not None and result.kind == KIND_ACCEPTED, "the robot saw the first note"
+    second = submit(chassis, "Bicycle pump", "The bicycle pump is in the shed.")
+    _status, result = module.robot_pass(trigger="manual")
+    assert result is not None and result.kind == KIND_ACCEPTED, "the robot saw the second note"
+    assert result.typed is not None
+    assert [op.target for op in result.typed.operations] == [
+        "wiki/inbox/claude/" + Path(second).name
+    ]
+    _again, repeat = module.robot_pass(trigger="manual")
+    assert repeat is None, "filed once"

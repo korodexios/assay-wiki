@@ -31,7 +31,6 @@ from korodexios_core import (
     IpcRoute,
     Module,
 )
-from korodexios_core.kernel.ui_tree import page_nodes
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
@@ -111,7 +110,7 @@ class ReviewModule(Module):
         "Content-addressed deduplicated review "
         + "cases, typed decisions on exact revisions, apply-time revalidation."
     )
-    version = "0.3.0"
+    version = "0.4.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -121,7 +120,7 @@ class ReviewModule(Module):
         self._actions: Mapping[str, Any] = {}
         self._human_fields: tuple[str, ...] = ()
         self._max_open = 200
-        self._submissions_cache: tuple[float, tuple[dict[str, str], ...]] | None = None
+        self._submissions_cache: tuple[float, tuple[str, ...]] | None = None
 
     def init(self, context: CoreContext) -> None:
         """Load the pinned schemas and the review contract."""
@@ -925,28 +924,16 @@ class ReviewModule(Module):
                 summary="every case as a row: what, from whom, status, and its revision and ETag",
             ),
             IpcRoute(
-                path="/api/v1/review/case",
-                handler=self._route_case,
-                module=self.name,
-                summary="one case's technical record (ETag, hashes, counts): ?id=",
-            ),
-            IpcRoute(
                 path="/api/v1/review/read",
                 handler=self._route_read,
                 module=self.name,
-                summary="one case in plain words, with the text of the proposed notes: ?id=",
+                summary="one case in plain words and the proposed text, then its record: ?id=",
             ),
             IpcRoute(
-                path="/api/v1/review/count",
-                handler=self._route_count,
+                path="/api/v1/review/counts",
+                handler=self._route_counts,
                 module=self.name,
-                summary="how many cases wait for a human",
-            ),
-            IpcRoute(
-                path="/api/v1/review/tree",
-                handler=self._route_tree,
-                module=self.name,
-                summary="cases as tree nodes, open ones first (console side list)",
+                summary="what needs a person, per state: ?of=cases|submissions (default both)",
             ),
             IpcRoute(
                 path="/api/v1/review/submissions",
@@ -973,11 +960,7 @@ class ReviewModule(Module):
             console.row(item, proposals.get(item.base.proposal_id), shown[item.case_id])
             for item in cases
         ]
-        chosen = str(request.argument("id", "") or "")
-        picked = [row for row in rows if row["case_id"] == chosen]
-        # a node from the side list narrows the list to its case; anything else shows them all
-        listed = picked or rows
-        return 200, {"cases": listed, "count": len(rows), "open": console.waiting_count(cases)}
+        return 200, {"cases": rows, "count": len(rows), "open": console.waiting_count(cases)}
 
     def _shown_states(self, cases: Sequence[Case]) -> dict[str, str]:
         """The state a person sees: an open case whose base moved already reads as stale.
@@ -994,16 +977,6 @@ class ReviewModule(Module):
             shown[item.case_id] = state
         return shown
 
-    def _route_case(self, request: IpcRequest) -> Any:
-        found = self.case(str(request.argument("id", "")))
-        if found is None:
-            return 200, {"case": {"": "Pick a case in the list."}}
-        record = found.as_record()
-        flat = {key: value for key, value in record.items() if not isinstance(value, dict | list)}
-        flat["evidence"] = len(found.evidence)
-        flat["operations"] = len(found.base.operations)
-        return 200, {"case": flat}
-
     def _route_read(self, request: IpcRequest) -> Any:
         found = self.case(str(request.argument("id", "")))
         if found is None:
@@ -1012,40 +985,27 @@ class ReviewModule(Module):
         registry = reason_registry(self._context)
         why = detail_or_plain(registry, found.reason_code).message if found.reason_code else ""
         state = self._shown_states(self.cases()).get(found.case_id, found.state)
-        return 200, {"case": console.readable(found, proposal, why, state)}
+        view = console.readable(found, proposal, why, state)
+        # the record a typed decision quotes follows, folded under "Technical details" (C-3)
+        record = found.as_record()
+        view.update(
+            {key: value for key, value in record.items() if not isinstance(value, dict | list)}
+        )
+        view["evidence"] = len(found.evidence)
+        view["operations"] = len(found.base.operations)
+        return 200, {"case": view}
 
-    def _route_count(self, request: IpcRequest) -> Any:
-        cases = console.waiting_count(self.cases())
-        submissions = len(self.waiting_submissions())
-        return 200, {"count": cases + submissions, "cases": cases, "submissions": submissions}
-
-    def _route_tree(self, request: IpcRequest) -> Any:
-        proposals = self._proposals()
-        cases = self.cases()
-        shown = self._shown_states(cases)
-        items = [
-            {
-                "id": item.case_id,
-                "label": console.summary(item, proposals.get(item.base.proposal_id))[:80],
-                "meta": console.STATE_WORDS.get(shown[item.case_id], shown[item.case_id]),
-                "tone": console.STATE_TONES.get(shown[item.case_id], ""),
-                "opens": "cases",
-            }
-            for item in console.by_attention(cases)
-        ]
-        waiting = len(self.waiting_submissions())
-        if waiting:
-            items.insert(
-                0,
-                {
-                    "id": "submissions",
-                    "label": f"Agent notes not yet filed: {waiting}",
-                    "meta": "waits for you",
-                    "tone": "warn",
-                    "opens": "submissions",
-                },
-            )
-        return 200, page_nodes(items, after=str(request.argument("after", "")))
+    def _route_counts(self, request: IpcRequest) -> Any:
+        """``{state: n}`` for the console's bubbles (core 0.11): cases waiting are ``waiting``,
+        an out-of-date case nobody replaced yet is ``error``, unfiled agent notes ``waiting``."""
+        of = str(request.argument("of", "") or "")
+        counts: dict[str, int] = {"waiting": 0, "error": 0}
+        if of in ("", "cases"):
+            for state, number in console.counts(self._shown_states(self.cases())).items():
+                counts[state] = counts.get(state, 0) + number
+        if of in ("", "submissions"):
+            counts["waiting"] += len(self.waiting_submissions())
+        return 200, counts
 
     def _route_submissions(self, request: IpcRequest) -> Any:
         rows = self.waiting_submissions()
@@ -1054,33 +1014,46 @@ class ReviewModule(Module):
     def waiting_submissions(self) -> list[dict[str, str]]:
         """Agent submissions in raw/agents/ that no proposal has filed yet (spec 0048 C-5).
 
-        A fresh scan at most every SUBMISSIONS_TTL seconds: the panel and the Home card read
-        this, and an unchanged vault must not be walked on every refresh.
+        Only the scan is kept for SUBMISSIONS_TTL seconds (an unchanged vault must not be
+        walked on every refresh); which of them a proposal covers is read every time, so a
+        note filed for Review leaves this list at once.
         """
         now = time.monotonic()
         cached = self._submissions_cache
         if cached is not None and now - cached[0] < SUBMISSIONS_TTL:
-            return list(cached[1])
+            found = cached[1]
+        else:
+            found = self._agent_locators()
+            self._submissions_cache = (now, found)
+        covered = {
+            str(item.get("candidate", ""))
+            for proposal in self._proposals().values()
+            for item in proposal.coverage
+            if item.get("disposition") == "page"
+        }
         rows: list[dict[str, str]] = []
+        for locator in found:
+            if locator in covered:
+                continue
+            parts = PurePosixPath(locator).parts
+            rows.append({"agent": parts[1], "file": parts[-1], "path": locator})
+        return rows
+
+    def _agent_locators(self) -> tuple[str, ...]:
+        """New or changed captures under agents/ by a fresh scan, sorted."""
         scan = module_instance(self._context, "scan")
         report = None
         if scan is not None:
             with contextlib.suppress(*RECORD_ERRORS):
                 report = scan.rescan()
-        if report is not None:
-            # a submission a proposal already covers waits in a case, not here
-            covered = {
-                str(item.get("candidate", ""))
-                for proposal in self._proposals().values()
-                for item in proposal.coverage
-                if item.get("disposition") == "page"
-            }
-            for locator in sorted({*report.new_locators, *report.drifted_locators} - covered):
-                parts = PurePosixPath(locator).parts
-                if len(parts) >= 3 and parts[0] == "agents":
-                    rows.append({"agent": parts[1], "file": parts[-1], "path": locator})
-        self._submissions_cache = (now, tuple(rows))
-        return rows
+        if report is None:
+            return ()
+        return tuple(
+            locator
+            for locator in sorted({*report.new_locators, *report.drifted_locators})
+            if len(PurePosixPath(locator).parts) >= 3
+            and PurePosixPath(locator).parts[0] == "agents"
+        )
 
     def health(self) -> dict[str, Any]:
         """Report the review lifecycle for the control plane."""
@@ -1439,7 +1412,13 @@ def _settle_commands() -> tuple[CliCommand, ...]:
                     default="",
                     help="The ETag you saw (the console fills it in).",
                 ),
-                CliArgument(("--note",), dest="note", default="", help="Why, in your own words."),
+                CliArgument(
+                    ("--note",),
+                    dest="note",
+                    default="",
+                    required=action == "reject",
+                    help="Why, in your own words (a rejection needs it).",
+                ),
                 CliArgument(
                     ("--actor",),
                     dest="actor",
@@ -1482,13 +1461,23 @@ def _settle_command(request: CliRequest, action: str) -> int:
             ("DECISION_MALFORMED",),
             {"problem": "--revision must be a number"},
         )
+    note = str(request.option("note", "") or "").strip()
+    if action == "reject" and not note:
+        # the agent learns from the reason; a bare "no" teaches it nothing (spec 0048 C-1)
+        return _outcome(
+            request,
+            "malformed",
+            int(ExitBand.VALIDATION_FAILED),
+            ("DECISION_MALFORMED",),
+            {"problem": "a rejection needs a reason: write it in --note"},
+        )
     result = module.decide(
         str(request.option("case_id", "")),
         action=action,
         revision=revision,
         etag=str(request.option("etag", "") or "") or None,
         actor=acting_user(request, ""),
-        note=str(request.option("note", "") or ""),
+        note=note,
     )
     data: dict[str, Any] = {"action": action}
     if result.case is not None:

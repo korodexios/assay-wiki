@@ -1,12 +1,12 @@
 [module]
 name = "txn"
 description = "Phase-checkpointed allowlisted transactions, terminal receipts, and compensating undo."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 80
 depends_on = ["review", "proposal", "assignment", "selfcheck", "vault"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 tags = ["transaction", "receipt", "undo"]

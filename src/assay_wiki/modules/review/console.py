@@ -15,7 +15,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from pathlib import PurePosixPath
 from typing import Any
 
-from assay_wiki.domain.cases import Case
+from assay_wiki.domain.cases import Case, replaced_ids
 
 KIND_WORDS: Mapping[str, str] = {
     "proposal_apply": "New notes for the wiki",
@@ -47,15 +47,26 @@ STATE_WORDS: Mapping[str, str] = {
 }
 """What each case state means to a person; the console shows these, never the bare state."""
 
-STATE_TONES: Mapping[str, str] = {
-    "open": "warn",
-    "stale": "bad",
-    "decided": "busy",
-    "applied": "muted",
-    "closed": "muted",
-    "replaced": "muted",
+STATES: Mapping[str, str] = {
+    "open": "waiting",
+    "stale": "error",
+    "decided": "running",
+    "applied": "done",
+    "closed": "done",
+    "replaced": "done",
 }
-"""Orange waits for a person, red is out of date or broken, grey is finished."""
+"""The core's six words (0.11): orange waits for a person, red is out of date, grey is done."""
+
+
+def counts(shown: Mapping[str, str]) -> dict[str, int]:
+    """How many cases need a person, per core state; *shown* maps case ids to shown states."""
+    found: dict[str, int] = {}
+    for state in shown.values():
+        word = STATES.get(state, "")
+        if state in NEEDS_A_PERSON and word:
+            found[word] = found.get(word, 0) + 1
+    return found
+
 
 ATTENTION: Mapping[str, int] = {
     "open": 0,
@@ -80,19 +91,8 @@ def kind_words(kind: str) -> str:
 
 
 def replaced(cases: Iterable[Case]) -> set[str]:
-    """Stale cases a newer occurrence of the same issue took over (spec 0009 re-detect).
-
-    They stay as history but no longer wait for anyone.
-    """
-    listed = tuple(cases)
-    latest: dict[str, int] = {}
-    for item in listed:
-        latest[item.issue_fingerprint] = max(latest.get(item.issue_fingerprint, 0), item.occurrence)
-    return {
-        item.case_id
-        for item in listed
-        if item.state == "stale" and item.occurrence < latest[item.issue_fingerprint]
-    }
+    """Stale cases a newer occurrence of the same issue took over; history, nobody's work."""
+    return replaced_ids(tuple(cases))
 
 
 def shown_state(case: Case, gone: set[str]) -> str:

@@ -1,11 +1,11 @@
 [module]
 name = "retrieval"
 description = "Find, read and map the knowledge layer without a model or a write, and give agents one place to submit what they learn."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 priority = 165
 depends_on = ["vault", "reasons", "selfcheck", "access", "identity", "layout", "trust"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 author = "assay-wiki"
@@ -36,7 +36,7 @@ detail = { source = "/api/v1/kb/read?path={path}", path = "data" }
 columns = [
   { key = "path", label = "Note" },
   { key = "title", label = "Title" },
-  { key = "tier", label = "Trust", kind = "chip", tones = { gold = "ok", silver = "muted", bronze = "warn" } },
+  { key = "tier", label = "Trust", kind = "chip", states = { gold = "ok", silver = "done", bronze = "warning" } },
   { key = "tags", label = "Tags" },
 ]
 

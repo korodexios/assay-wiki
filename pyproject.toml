@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "assay-wiki"
-version = "0.3.0"
+version = "0.4.0"
 description = "assay-wiki: a local-first knowledge gate — capture to review to knowledge, with receipts."
 readme = "README.md"
 license = "MIT"
@@ -25,8 +25,8 @@ classifiers = [
 dependencies = [
   # Pinned to the exact chassis version this project was built and tested against:
   # a project must never run on an untested chassis. [tool.uv.sources] resolves it
-  # from the chassis repository's v0.10.2 tag on GitHub; uv.lock fixes the exact commit.
-  "korodexios-core==0.10.2",
+  # from the chassis repository's v0.11.1 tag on GitHub; uv.lock fixes the exact commit.
+  "korodexios-core==0.11.1",
 ]
 
 [project.urls]
@@ -47,7 +47,7 @@ dev = [
 assay-wiki = "assay_wiki.cli:main"
 
 [tool.uv.sources]
-korodexios-core = { git = "https://github.com/korodexios/korodexios-core.git", tag = "v0.10.2" }
+korodexios-core = { git = "https://github.com/korodexios/korodexios-core.git", tag = "v0.11.1" }
 
 [tool.hatch.build.targets.sdist]
 # The vault's own state (audit log, sources, notes, documentation copies) is never packaged.

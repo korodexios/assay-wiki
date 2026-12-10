@@ -1,12 +1,12 @@
 [module]
 name = "scan"
 description = "Deterministic capture-layer scan: content fingerprint, classified changes, and scope bounds."
-version = "0.3.0"
+version = "0.4.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 30
 depends_on = ["vault", "identity"]
-requires_core = "==0.10.2"
+requires_core = "==0.11.1"
 
 [metadata]
 tags = ["scan", "fingerprint", "determinism"]

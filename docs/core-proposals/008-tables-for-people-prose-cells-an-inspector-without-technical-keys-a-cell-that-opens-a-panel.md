@@ -26,5 +26,8 @@ New cell kinds and one optional table key; backward compatible.
 ## Workaround until then
 assay-wiki uses `code` for the proposed text and writes "open Review in the console" in words.
 
+## Status after korodexios-core 0.11.1 (2026-12-10)
+Partly answered: `technical` and the built-in patterns fold ids, ETags and revisions under "Technical details" in the Details and the inspector (assay-wiki 0.4.0 shows a case's words first and its record folded, the separate "Technical details" panel is gone). Still open: the inspector names fields by their keys (`what`, `who`, `opened_at`), not by the column labels; a prose cell kind (the proposed text is still a `code` box); a cell that opens another panel.
+
 ## Implementation offered
 none
