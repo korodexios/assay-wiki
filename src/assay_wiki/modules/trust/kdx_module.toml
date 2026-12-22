@@ -1,12 +1,12 @@
 [module]
 name = "trust"
 description = "Trust tiers as hash-bound metadata: Bronze by default, Silver by review, Gold only by attestation."
-version = "0.4.0"
+version = "0.5.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 150
 depends_on = ["vault", "reasons", "selfcheck", "txn", "receipts", "review", "projections"]
-requires_core = "==0.11.1"
+requires_core = "==0.17.0"
 
 [metadata]
 tags = ["trust", "tier", "attestation", "provenance"]

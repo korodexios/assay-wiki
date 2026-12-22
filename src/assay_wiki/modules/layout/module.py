@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliArgument,
     CliCommand,
     CliRequest,
@@ -561,7 +561,7 @@ class LayoutModule(Module):
         "Layout check and repair behind a plan id: "
         + "role folders, markers, adoption, manual knowledge layers."
     )
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

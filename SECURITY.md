@@ -11,9 +11,9 @@ test is ideal). This is a one-person project: expect a first answer within a wee
 confirmed problem is fixed in a PATCH release and named in `CHANGELOG.md`; you are
 credited there unless you ask not to be.
 
-A problem in the chassis itself (`korodexios_core`: the control plane, tokens, sessions,
+A problem in the chassis itself (`kdx_core`: the control plane, tokens, sessions,
 the vault for secrets, backups) belongs to
-[korodexios-core](https://github.com/korodexios/korodexios-core); report it there the
+[kdx-core](https://github.com/korodexios/kdx-core); report it there the
 same way.
 
 ## Supported versions

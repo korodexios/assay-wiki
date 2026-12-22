@@ -38,7 +38,7 @@ def test_frontmatter_with_crlf_or_at_the_very_end_is_recognised() -> None:
 def test_a_callout_keeps_its_words(chassis: Any) -> None:
     """C2-14: the callout marker is decoration, so losing its word is not lost content."""
     text = "# Title" + NL + NL + "> [!warning] Careful here" + NL
-    assert cp.content_lost(decl(chassis, "korodexios-docs"), [candidate("a.md", text)])[0] == ""
+    assert cp.content_lost(decl(chassis, "kdx-docs"), [candidate("a.md", text)])[0] == ""
 
 
 def test_ordinary_links_are_not_broken(chassis: Any) -> None:
@@ -51,7 +51,7 @@ def test_ordinary_links_are_not_broken(chassis: Any) -> None:
         + NL
     )
     found = cp.broken_links(
-        decl(chassis, "korodexios-docs"), [candidate("a.md", text), candidate("b.md", "# B" + NL)]
+        decl(chassis, "kdx-docs"), [candidate("a.md", text), candidate("b.md", "# B" + NL)]
     )
     assert found == ("", "")
 
@@ -59,7 +59,7 @@ def test_ordinary_links_are_not_broken(chassis: Any) -> None:
 def test_links_to_other_kinds_of_file_are_not_the_corpus_claim(chassis: Any) -> None:
     """A dead link to upstream source code is ignored, a dead link to a document is not."""
     text = "# T" + NL + NL + "[c](common/parser.h) [h](../frontend/page.html) [d](gone.md)" + NL
-    found = cp.broken_links(decl(chassis, "korodexios-docs"), [candidate("a.md", text)])
+    found = cp.broken_links(decl(chassis, "kdx-docs"), [candidate("a.md", text)])
     assert found == ("a.md", "gone.md")
 
 
@@ -70,7 +70,7 @@ def test_a_site_link_without_the_extension_names_the_page(chassis: Any) -> None:
         candidate("guide.md", "# G" + NL),
         candidate("docs/one.md", "# 1" + NL),
     ]
-    found = cp.broken_links(decl(chassis, "korodexios-docs"), pages)
+    found = cp.broken_links(decl(chassis, "kdx-docs"), pages)
     assert found == ("a.md", "./nowhere")
 
 
@@ -80,7 +80,7 @@ def test_code_that_looks_like_a_link_is_not_a_link(chassis: Any) -> None:
         "# T" + NL + NL + FENCE + "cpp" + NL + "run([&](builder & p) {});" + NL + FENCE + NL + NL
         + "Use `[&](cb & p)` here." + NL
     )
-    found = cp.broken_links(decl(chassis, "korodexios-docs"), [candidate("a.md", text)])
+    found = cp.broken_links(decl(chassis, "kdx-docs"), [candidate("a.md", text)])
     assert found == ("", "")
 
 

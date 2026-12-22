@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import ClassVar
 
-from korodexios_core import KorodexiosError
+from kdx_core import KdxError
 
 from .contract.exitbands import ExitBand
 
 
-class AssayError(KorodexiosError):
+class AssayError(KdxError):
     """Base for expected assay-wiki failures; never renders a Python traceback."""
 
     exit_code: ClassVar[int] = int(ExitBand.VALIDATION_FAILED)

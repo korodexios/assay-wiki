@@ -11,7 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliArgument,
     CliCommand,
     CliRequest,
@@ -122,7 +122,7 @@ class ReasonsModule(Module):
 
     name = "reasons"
     description = "Loads, validates, and serves the fixed severity-stamped reason-code registry."
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

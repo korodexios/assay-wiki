@@ -11,7 +11,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliArgument,
     CliCommand,
     CliRequest,
@@ -270,7 +270,7 @@ class TriageModule(Module):
         "Cluster and rank the review backlog, hold "
         + "exceptions individually, and clear batches behind a plan id."
     )
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

@@ -11,7 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliArgument,
     CliCommand,
     CliRequest,
@@ -66,7 +66,7 @@ class VaultModule(Module):
         "Owns the layer contract: the fixed raw/review/wiki roots, creation roots, "
         "and the durable/disposable state roles."
     )
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

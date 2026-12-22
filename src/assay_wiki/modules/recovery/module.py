@@ -12,7 +12,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliCommand,
     CliRequest,
     CliSurface,
@@ -99,7 +99,7 @@ class RecoveryModule(Module):
 
     name = "recovery"
     description = "Crash recovery over the transaction journals: finish or compensate, never guess."
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any, Final
 
-from korodexios_core.jsonio import loads as core_loads
+from kdx_core.jsonio import loads as core_loads
 
 EMITTED_CODES: Final[tuple[str, ...]] = ()
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from korodexios_core.kernel.contracts import sha256_file
+from kdx_core.kernel.contracts import sha256_file
 
 from assay_wiki.contract.validate import load_schema, type_name, validate_payload
 from assay_wiki.errors import ContractViolation

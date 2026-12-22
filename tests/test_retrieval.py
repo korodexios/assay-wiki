@@ -322,7 +322,7 @@ def test_the_commands_answer_in_the_envelope(chassis: Any, vault: Path, capsys: 
 
 
 def test_the_http_routes_return_the_same_answers(chassis: Any, vault: Path) -> None:
-    from korodexios_core import IpcRequest
+    from kdx_core import IpcRequest
 
     seed(vault)
     module = retrieval(chassis)
@@ -380,7 +380,7 @@ EMBEDDER = doc(
 
 
 def hybrid_chassis(vault: Path, script: Path) -> Any:
-    from korodexios_core import Chassis, ChassisOptions
+    from kdx_core import Chassis, ChassisOptions
 
     from tests.conftest import REPO_ROOT
 
@@ -469,7 +469,7 @@ def _call(
 
 def test_roles_over_the_wire_viewer_reads_contributor_submits(vault: Path) -> None:
     """A real control plane: a viewer reads, a contributor also submits, neither runs commands."""
-    from korodexios_core import Chassis, ChassisOptions
+    from kdx_core import Chassis, ChassisOptions
 
     from tests.conftest import REPO_ROOT
 

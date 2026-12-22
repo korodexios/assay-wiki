@@ -73,7 +73,7 @@ def test_four_thousand_dimension_vectors_stay_in_small_files(tmp_path: Path) -> 
 
 
 def chassis_with(vault: Path, script: Path, **extra: Any) -> Any:
-    from korodexios_core import Chassis, ChassisOptions
+    from kdx_core import Chassis, ChassisOptions
 
     from tests.conftest import REPO_ROOT
 

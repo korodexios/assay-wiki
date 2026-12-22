@@ -8,9 +8,9 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import IpcRequest
-from korodexios_core.kernel.po import parse_po
-from korodexios_core.kernel.ui_manifest import build_manifest
+from kdx_core import IpcRequest
+from kdx_core.kernel.po import parse_po
+from kdx_core.kernel.ui_manifest import build_manifest
 
 from assay_wiki.domain.decisions import load_decisions
 from assay_wiki.modules.review.module import _settle_command, _sync_command

@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import Chassis, ChassisOptions
+from kdx_core import Chassis, ChassisOptions
 
 from assay_wiki.modules.bundle.module import (
     _contents_command,

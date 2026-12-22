@@ -22,7 +22,7 @@ def steps() -> list[tuple[str, list[str]]]:
         ("ruff", [PY, "-m", "ruff", "check", "src", "tests", "tools"]),
         ("mypy", [PY, "-m", "mypy"]),
         ("pytest", [PY, "-m", "pytest", "-q"]),
-        ("contracts", [PY, "-m", "korodexios_core", "contracts", "check"]),
+        ("contracts", [PY, "-m", "kdx_core", "contracts", "check"]),
     ]
     node = shutil.which("node")
     if node is not None:

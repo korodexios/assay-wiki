@@ -346,7 +346,7 @@ def build_vault(root: Path, sets: Sequence[dict[str, Any]], count: int, seed: in
 
 
 def boot(vault: Path) -> Any:
-    from korodexios_core import Chassis, ChassisOptions
+    from kdx_core import Chassis, ChassisOptions
 
     instance = Chassis.create(
         ChassisOptions(

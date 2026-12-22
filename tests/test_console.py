@@ -6,8 +6,8 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import IpcRequest
-from korodexios_core.kernel.ui_manifest import build_manifest
+from kdx_core import IpcRequest
+from kdx_core.kernel.ui_manifest import build_manifest
 
 from tests.conftest import module_of
 

@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from korodexios_core import Chassis, ChassisOptions
+from kdx_core import Chassis, ChassisOptions
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 LAYERS = ("raw", "review", "wiki")
@@ -90,7 +90,7 @@ def with_suppressed_errors(action: Any) -> None:
 
 def request_for(chassis: Chassis, **options: Any) -> Any:
     """Build a CliRequest the way the chassis would, for a handler-level test."""
-    from korodexios_core.kernel.cli_contract import CliRequest
+    from kdx_core.kernel.cli_contract import CliRequest
 
     return CliRequest(
         context=chassis.context,

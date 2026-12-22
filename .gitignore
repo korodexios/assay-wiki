@@ -14,7 +14,6 @@ var/
 .env
 .env.local
 kdx.local.*
-korodexios.local.*
 # disposable runtime state inside the vault
 data/staging/
 data/backups/

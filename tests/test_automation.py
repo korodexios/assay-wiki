@@ -10,7 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import Chassis, ChassisOptions
+from kdx_core import Chassis, ChassisOptions
 
 from assay_wiki.domain.automation import (
     TriggerSpec,

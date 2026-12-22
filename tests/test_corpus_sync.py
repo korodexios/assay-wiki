@@ -12,7 +12,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import Chassis, ChassisOptions
+from kdx_core import Chassis, ChassisOptions
 from tools import docs_fetch
 
 from tests.conftest import REPO_ROOT, module_of, request_for

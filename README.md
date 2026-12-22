@@ -21,7 +21,7 @@ an undo. Notes stay plain Markdown in one folder, so Obsidian or any editor can 
   (reviewed, or decided by a machine), **gold** (vouched for by a person). Editing a note after
   it was vouched for makes its tier stale and opens Review again.
 - **Plain files, no server farm.** Python standard library plus the
-  [korodexios-core](https://github.com/korodexios/korodexios-core) chassis: no database and no
+  [kdx-core](https://github.com/korodexios/kdx-core) chassis: no database and no
   network calls. Copy the folder to another machine and it works.
 
 ## How it works
@@ -43,7 +43,7 @@ Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/). Runs on Linux, Windo
 
 ```bash
 git clone https://github.com/korodexios/assay-wiki.git && cd assay-wiki
-uv sync --extra dev          # also fetches the pinned korodexios-core chassis
+uv sync --extra dev          # also fetches the pinned kdx-core chassis
 uv run kdx vault init        # creates raw/ (capture), review/ and wiki/ (knowledge)
 uv run kdx doctor            # everything should be green
 ```
@@ -108,4 +108,4 @@ never in a public issue. `SECURITY.md` names what counts and how to run assay-wi
 
 ## License
 
-MIT, see `LICENSE`. The korodexios-core chassis it builds on is a separate project, also MIT.
+MIT, see `LICENSE`. The kdx-core chassis it builds on is a separate project, also MIT.

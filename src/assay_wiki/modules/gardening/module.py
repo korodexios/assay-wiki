@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliArgument,
     CliCommand,
     CliRequest,
@@ -113,7 +113,7 @@ class GardeningModule(Module):
         "Gardening: explicit delta-driven link work that enters Review as independently "
         "decidable children, with declared lineage, mandatory sources, and protected synthesis."
     )
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

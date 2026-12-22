@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliArgument,
     CliCommand,
     CliRequest,
@@ -63,7 +63,7 @@ class PolicyModule(Module):
         "Published policy: numeric limits, "
         + "retention classes, promotion-mode switch; scope exceeded routes to Review."
     )
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

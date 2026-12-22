@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
-import korodexios_core
+import kdx_core
 import pytest
-from korodexios_core import check_contract, project_identity
+from kdx_core import check_contract, project_identity
 
 from assay_wiki import cli
 from assay_wiki.version import CHASSIS_VERSION, PROJECT_NAME
@@ -20,24 +20,24 @@ from tests.conftest import REPO_ROOT, module_of
 def test_project_identity_is_assay_wiki(chassis: Any) -> None:
     identity = project_identity(chassis.config, REPO_ROOT)
     assert identity.name == PROJECT_NAME == "assay-wiki"
-    assert identity.version == "0.4.0"
+    assert identity.version == "0.5.0"
     assert identity.contract_dir == str(REPO_ROOT / "contracts")
 
 
 def test_chassis_version_is_pinned_exactly() -> None:
-    assert korodexios_core.__version__ == CHASSIS_VERSION
+    assert kdx_core.__version__ == CHASSIS_VERSION
     pyproject = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert "korodexios-core==0.11.1" in pyproject
-    assert "korodexios-core>=" not in pyproject
+    assert "kdx-core==0.17.0" in pyproject
+    assert "kdx-core>=" not in pyproject
 
 
 def test_every_manifest_pins_the_exact_chassis_version() -> None:
     """A-6: one chassis version, named exactly, in every place the chassis is gated."""
     pyproject = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    declared = re.search(r'"korodexios-core==([^"]+)"', pyproject)
+    declared = re.search(r'"kdx-core==([^"]+)"', pyproject)
     assert declared is not None, "pyproject.toml must pin the chassis exactly"
     pinned = declared.group(1)
-    assert pinned == CHASSIS_VERSION == korodexios_core.__version__
+    assert pinned == CHASSIS_VERSION == kdx_core.__version__
 
     manifests = sorted((REPO_ROOT / "src" / "assay_wiki" / "modules").glob("*/kdx_module.toml"))
     assert len(manifests) >= 30, "the whole battery is checked, not a sample"

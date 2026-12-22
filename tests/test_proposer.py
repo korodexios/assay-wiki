@@ -9,8 +9,8 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from korodexios_core import Caller
-from korodexios_core.kernel.cli_contract import CliRequest
+from kdx_core import Caller
+from kdx_core.kernel.cli_contract import CliRequest
 
 from assay_wiki.domain import proposer as pr
 from assay_wiki.domain.assignment import proposals_dir_for

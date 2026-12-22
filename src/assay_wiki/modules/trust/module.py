@@ -17,7 +17,7 @@ from fnmatch import fnmatch
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliArgument,
     CliCommand,
     CliRequest,
@@ -384,7 +384,7 @@ class TrustModule(Module):
         "Trust tiers as hash-bound metadata: Bronze "
         + "by default, Silver by review, Gold only by attestation."
     )
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

@@ -117,7 +117,7 @@ or the automation layer.
 ## Platforms and running as a server
 
 assay-wiki runs unchanged on Windows, Linux and macOS (Python 3.11+, stdlib plus the chassis).
-Everything platform-specific lives in the chassis: atomic LF-only writes (`korodexios_core.fsio`),
+Everything platform-specific lives in the chassis: atomic LF-only writes (`kdx_core.fsio`),
 safe record ids that are also valid on Windows (`paths.id_path`), OS-level advisory locks that a
 crashed process releases at once, and path handling through `pathlib` only. CI runs on all three.
 
@@ -141,11 +141,11 @@ uv run kdx ui --shell --no-browser    # prints a sign-in link instead; it works 
 uv run kdx users passwd NAME          # give a person a password: they sign in with name and password
 ```
 
-People sign in with their name and a password (korodexios-core 0.11); an admin sets it once with
+People sign in with their name and a password (core 0.11 or newer); an admin sets it once with
 `kdx users passwd NAME` or on Settings → Users, and each person changes their own in Settings.
-Tokens stay for agents. Upgrading to core 0.11 signs everyone out once.
+Tokens stay for agents.
 
-The console is the korodexios-core shell over the control plane (spec 0045): Notes, Review,
+The console is the kdx-core shell over the control plane (spec 0045): Notes, Review,
 Trust and AI agents, plus Commands, Activity, System, Settings and Help. Every action is a
 `kdx` command with the same envelope as the CLI.
 

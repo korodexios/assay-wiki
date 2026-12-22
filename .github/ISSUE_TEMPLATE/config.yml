@@ -3,6 +3,6 @@ contact_links:
   - name: Report a security problem privately
     url: https://github.com/korodexios/assay-wiki/security/advisories/new
     about: Never in a public issue. See SECURITY.md.
-  - name: A gap in the chassis (korodexios-core)
-    url: https://github.com/korodexios/korodexios-core/issues
-    about: Problems and proposals for korodexios_core belong there.
+  - name: A gap in the chassis (kdx-core)
+    url: https://github.com/korodexios/kdx-core/issues
+    about: Problems and proposals for kdx_core belong there.

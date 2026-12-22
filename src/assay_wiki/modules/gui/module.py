@@ -22,7 +22,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliArgument,
     CliCommand,
     CliRequest,
@@ -34,7 +34,7 @@ from korodexios_core import (
     IpcStaticMount,
     Module,
 )
-from korodexios_core.kernel.ipc import DISCOVERY_NAME
+from kdx_core.kernel.ipc import DISCOVERY_NAME
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES
 from assay_wiki.domain.fsio import LockHeld, atomic_write_text, exclusive_lock
@@ -74,7 +74,7 @@ class GuiModule(Module):
 
     name = "gui"
     description = "Obsidian-style browser console over the control plane."
-    version = "0.4.0"
+    version = "0.5.0"
 
     def static_dirs(self) -> tuple[IpcStaticMount, ...]:
         """Serve the page's files; they hold no secret, so they need no token."""

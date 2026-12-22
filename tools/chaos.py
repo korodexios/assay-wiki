@@ -13,7 +13,7 @@ import tempfile
 from collections.abc import Callable
 from pathlib import Path
 
-from korodexios_core import Chassis, ChassisOptions
+from kdx_core import Chassis, ChassisOptions
 
 ROOT = Path(__file__).resolve().parent.parent
 NL = chr(10)

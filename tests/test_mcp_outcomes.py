@@ -7,8 +7,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-from korodexios_core.kernel.cli_contract import CliCommand
-from korodexios_core.kernel.mcp import ToolResult, command_tools
+from kdx_core.kernel.cli_contract import CliCommand
+from kdx_core.kernel.mcp import ToolResult, command_tools
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 

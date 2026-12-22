@@ -10,9 +10,9 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
-from korodexios_core import CliArgument
-from korodexios_core.cli.render import dump_json, print_key_values, write_line, write_status
-from korodexios_core.constants import TAG_ERROR, TAG_NOTE, TAG_OK
+from kdx_core import CliArgument
+from kdx_core.cli.render import dump_json, print_key_values, write_line, write_status
+from kdx_core.constants import TAG_ERROR, TAG_NOTE, TAG_OK
 
 from .contract.exitbands import band_meaning, band_range_name
 from .domain.reasons import Outcome, ReasonDetail, ReasonRegistry, detail_for

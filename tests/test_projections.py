@@ -215,7 +215,7 @@ def test_status_on_a_fresh_vault_reports_no_projections(chassis: Any, vault: Pat
 
 
 def test_diagnostics_separate_absent_views_from_tampered_ones(chassis: Any, vault: Path) -> None:
-    from korodexios_core import DiagnosticSeverity
+    from kdx_core import DiagnosticSeverity
 
     applied(chassis, vault)
     # The decision on the way already built the views (spec 0010, D-13): take them away to

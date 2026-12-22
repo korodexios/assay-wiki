@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final
 
-from korodexios_core.kernel.contracts import ContractRow, verify_contracts
+from kdx_core.kernel.contracts import ContractRow, verify_contracts
 
 from assay_wiki.domain.jsonio import loads as json_loads
 
@@ -239,10 +239,10 @@ def stamp_violations(kit: KitStamps) -> tuple[str, ...]:
 
 
 def _installed_chassis() -> str:
-    """The version of korodexios-core actually installed, or empty when it cannot be read."""
+    """The version of kdx-core actually installed, or empty when it cannot be read."""
     from importlib import metadata
 
     try:
-        return metadata.version("korodexios-core")
+        return metadata.version("kdx-core")
     except metadata.PackageNotFoundError:
         return ""

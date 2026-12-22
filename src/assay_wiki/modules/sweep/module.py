@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliCommand,
     CliRequest,
     CliSurface,
@@ -104,7 +104,7 @@ class SweepModule(Module):
         "Model-free completion sweep: finish "
         + "authorized decisions, report held cases as action required."
     )
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

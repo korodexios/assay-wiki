@@ -223,7 +223,7 @@ def build_vault(corpus: Path, root: Path, level: str = "none") -> Path:
 
 
 def boot(vault: Path, setting: Setting, args: argparse.Namespace) -> Any:
-    from korodexios_core import Chassis, ChassisOptions
+    from kdx_core import Chassis, ChassisOptions
 
     overrides: dict[str, Any] = {
         "core.ipc.enabled": False,

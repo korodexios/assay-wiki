@@ -3,6 +3,35 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.5.0] - 2026-12-22
+
+Built on kdx-core 0.17.0, the new name of korodexios-core. Nothing in the vault changes: notes,
+sources, cases, accounts, sessions and settings stay as they are.
+
+### Changed
+
+- **Breaking:** the chassis is `kdx-core` (`import kdx_core`, `KdxError`), up from
+  korodexios-core 0.11.1. Only the `kdx` command is left, only `kdx.yml`, `kdx.local.*` and
+  `KDX_*` are read, and the service is called `kdx-assay-wiki`.
+- **Breaking:** the documentation adapter `korodexios-docs` is now `kdx-docs`. Migration: pass
+  `--adapter kdx-docs` where a script names it. A registered corpus keeps the recorded name until
+  its next refresh that changes something.
+- From the core: tables become cards on a phone and a tablet, forms are headed by words, a required
+  field left empty is named, and `kdx doctor` warns when accounts below admin can read a console
+  the network reaches (`core.ui.console_role`; the default lets them, as before).
+- From the core: the MCP tool `kdx_proposal_draft` is offered to contributors and writes outside the
+  project. Point `core.proposals.dir` at a folder inside the project to have every draft refused.
+
+### Migration
+
+1. With the old version still installed: `kdx service uninstall`.
+2. `git pull`, `uv pip uninstall korodexios-core`, then `uv sync --extra dev`. In the other order the
+   uninstall takes the new `kdx` command with it.
+3. Rename `KORODEXIOS_*` variables to `KDX_*` and `korodexios.local.*` to `kdx.local.*` if you have
+   any; nothing warns about them.
+4. `kdx service install`, `kdx review sync` (an open case is opened again as a new one),
+   `kdx index rebuild`, `kdx doctor`.
+
 ## [0.4.0] - 2026-12-10
 
 Built on korodexios-core 0.11.1. People sign in to the console with a name and a password, and

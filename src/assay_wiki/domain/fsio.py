@@ -16,9 +16,9 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Final
 
-from korodexios_core.fsio import atomic_write_bytes as core_bytes
-from korodexios_core.fsio import atomic_write_text as core_text
-from korodexios_core.kernel.instance_lock import lock_descriptor, unlock_descriptor
+from kdx_core.fsio import atomic_write_bytes as core_bytes
+from kdx_core.fsio import atomic_write_text as core_text
+from kdx_core.kernel.instance_lock import lock_descriptor, unlock_descriptor
 
 EMITTED_CODES: Final[tuple[str, ...]] = ()
 

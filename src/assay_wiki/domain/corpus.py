@@ -236,7 +236,7 @@ TRANSFORMATIONS: Mapping[str, Any] = {
 }
 
 DECLARED: Mapping[str, tuple[str, tuple[str, ...]]] = {
-    "korodexios-docs": ("1", ("normalize_heading_spacing", "unwrap_callouts")),
+    "kdx-docs": ("1", ("normalize_heading_spacing", "unwrap_callouts")),
     "obsidian-vault": ("1", ("strip_frontmatter", "wikilinks_to_links")),
     "plain-markdown": ("1", ("normalize_heading_spacing",)),
 }

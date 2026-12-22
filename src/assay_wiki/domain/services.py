@@ -10,7 +10,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from korodexios_core.kernel.context import CoreContext
+from kdx_core.kernel.context import CoreContext
 
 from ..contract.bundle import BundleReport
 from ..errors import AssayError

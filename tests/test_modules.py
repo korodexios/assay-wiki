@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from korodexios_core import DiagnosticSeverity
+from kdx_core import DiagnosticSeverity
 
 from assay_wiki.domain.services import bundle_report, reason_registry, vault_layout
 from tests.conftest import LAYERS, module_of, request_for

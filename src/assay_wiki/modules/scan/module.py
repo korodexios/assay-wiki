@@ -11,7 +11,7 @@ import hashlib
 import json
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliCommand,
     CliRequest,
     CliSurface,
@@ -58,7 +58,7 @@ class ScanModule(Module):
 
     name = "scan"
     description = "Deterministic capture-layer scan: fingerprint, changes, and scope bounds."
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

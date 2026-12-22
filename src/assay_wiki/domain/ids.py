@@ -12,8 +12,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Final
 
-from korodexios_core.paths import id_path as core_id_path
-from korodexios_core.paths import is_safe_id as core_is_safe_id
+from kdx_core.paths import id_path as core_id_path
+from kdx_core.paths import is_safe_id as core_is_safe_id
 
 EMITTED_CODES: Final[tuple[str, ...]] = ()
 

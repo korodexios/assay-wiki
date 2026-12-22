@@ -181,7 +181,7 @@ def test_a_real_change_is_classified_and_shown(chassis: Any, vault: Path) -> Non
     docs_corpus(folder)
     first = corpus(chassis).refresh(str(folder), corpus="chassis-docs")
     assert first.kind == "planned"
-    assert first.data["type"] == "korodexios-docs"
+    assert first.data["type"] == "kdx-docs"
     assert first.data["adapter_version"] == "1"
     applied = corpus(chassis).apply(first.plan_id, actor="alex")
     assert applied.kind == "applied"
@@ -245,7 +245,7 @@ def test_apply_supersedes_the_previous_capture_by_identity(chassis: Any, vault: 
         == old["corpora/chassis-docs/cli.md"].source_id
     )
     record = next(item for item in corpus(chassis).corpora() if item["name"] == "chassis-docs")
-    assert record["adapter"] == "korodexios-docs"
+    assert record["adapter"] == "kdx-docs"
     assert record["adapter_version"] == "1"
     assert record["classification"]["score"] >= 2
 
@@ -371,7 +371,7 @@ def test_an_ambiguous_corpus_is_held_with_both_scores(chassis: Any, vault: Path)
     assert held.kind == "held"
     assert held.codes[0] == "CORPUS_TYPE_AMBIGUOUS"
     scores = {str(row["adapter"]): int(row["value"]) for row in held.data["signals"]}
-    assert scores["korodexios-docs"] == scores["plain-markdown"]
+    assert scores["kdx-docs"] == scores["plain-markdown"]
     assert (
         _corpus_refresh_command(request_for(chassis, source=str(folder), corpus_name="mixed")) == 31
     )
@@ -383,7 +383,7 @@ def test_a_drifted_adapter_declaration_refuses_the_refresh(chassis: Any, vault: 
     module = corpus(chassis)
     saved = module.rules()
     widened = [
-        dataclasses.replace(adapter, version="2") if adapter.type == "korodexios-docs" else adapter
+        dataclasses.replace(adapter, version="2") if adapter.type == "kdx-docs" else adapter
         for adapter in saved.adapters
     ]
     module.set_rules(dataclasses.replace(saved, adapters=tuple(widened)))
@@ -616,7 +616,7 @@ def test_a_refresh_leaves_no_uncaptured_file(chassis: Any, vault: Path) -> None:
 def test_the_declared_adapters_are_readable(chassis: Any, vault: Path) -> None:
     declared = corpus(chassis).adapters()
     assert [item["type"] for item in declared] == [
-        "korodexios-docs",
+        "kdx-docs",
         "obsidian-vault",
         "plain-markdown",
     ]

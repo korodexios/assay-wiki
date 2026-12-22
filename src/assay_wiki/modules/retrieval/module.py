@@ -32,7 +32,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliArgument,
     CliCommand,
     CliRequest,
@@ -47,8 +47,8 @@ from korodexios_core import (
     IpcRoute,
     Module,
 )
-from korodexios_core.exceptions import LockTimeoutError
-from korodexios_core.kernel.ui_tree import page_nodes
+from kdx_core.exceptions import LockTimeoutError
+from kdx_core.kernel.ui_tree import page_nodes
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.domain import retrieval as rt
@@ -143,7 +143,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}

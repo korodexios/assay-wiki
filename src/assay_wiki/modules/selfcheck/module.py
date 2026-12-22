@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliArgument,
     CliCommand,
     CliRequest,
@@ -22,7 +22,7 @@ from korodexios_core import (
     DiagnosticSeverity,
     Module,
 )
-from korodexios_core.kernel.contracts import ContractRow
+from kdx_core.kernel.contracts import ContractRow
 
 from assay_wiki.contract.bundle import (
     BundleFinding,
@@ -46,7 +46,7 @@ class SelfCheckModule(Module):
 
     name = "selfcheck"
     description = "Declares and verifies the hash-pinned contract bundle and the version stamps."
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

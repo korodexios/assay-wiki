@@ -5,13 +5,13 @@ changes are the easiest to accept.
 
 ## Before you start
 
-- **A bug:** open an issue with both versions (the two `version` lines of `kdx doctor`: korodexios-core and assay-wiki), what you ran and what
+- **A bug:** open an issue with both versions (the two `version` lines of `kdx doctor`: kdx-core and assay-wiki), what you ran and what
   happened. A security problem goes through the private report in `SECURITY.md`, never
   an issue.
 - **A feature:** open an issue first and describe the problem, so we agree on the shape
   before code is written.
-- **A gap in the chassis** (`korodexios_core`): it belongs in
-  [korodexios-core](https://github.com/korodexios/korodexios-core). Write it down with
+- **A gap in the chassis** (`kdx_core`): it belongs in
+  [kdx-core](https://github.com/korodexios/kdx-core). Write it down with
   `kdx proposal new "..."` and see that project's `CONTRIBUTING.md`.
 
 ## Making a change

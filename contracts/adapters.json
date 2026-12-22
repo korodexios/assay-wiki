@@ -19,7 +19,7 @@
         "normalize_heading_spacing",
         "unwrap_callouts"
       ],
-      "type": "korodexios-docs",
+      "type": "kdx-docs",
       "version": "1"
     },
     {

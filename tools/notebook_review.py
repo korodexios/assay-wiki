@@ -258,7 +258,7 @@ def review(vault: Path, threshold: float = THRESHOLD) -> dict[str, Any]:
 # ---------------------------------------------------------------------------- synthetic vault
 
 SUBJECTS: Final[tuple[str, ...]] = (
-    "korodexios-core",
+    "kdx-core",
     "assay-wiki",
     "receptár",
     "meteostanica",

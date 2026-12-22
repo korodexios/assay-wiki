@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections.abc import Callable, Sequence
 from typing import Any
 
-from korodexios_core import (
+from kdx_core import (
     CliCommand,
     CliRequest,
     CliSurface,
@@ -60,7 +60,7 @@ class PreflightModule(Module):
 
     name = "preflight"
     description = "The deterministic verdict: no_work, work_required, or blocked, with its band."
-    version = "0.4.0"
+    version = "0.5.0"
 
     def __init__(self) -> None:
         super().__init__()

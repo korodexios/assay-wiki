@@ -10,7 +10,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from korodexios_core import Chassis, ChassisOptions
+from kdx_core import Chassis, ChassisOptions
 
 from assay_wiki.domain.cases import CaseBase, Evidence
 from assay_wiki.modules.learning.module import (

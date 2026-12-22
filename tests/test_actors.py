@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-from korodexios_core import Caller
+from kdx_core import Caller
 
 from assay_wiki.domain.actors import acting_user, bound_user
 from tests.conftest import REPO_ROOT
@@ -55,7 +55,7 @@ def _rpc(base: str, token: str, body: dict[str, Any]) -> tuple[int, Any]:
 
 
 def test_over_rpc_a_named_operator_cannot_act_as_somebody_else(vault: Path) -> None:
-    from korodexios_core import Chassis, ChassisOptions
+    from kdx_core import Chassis, ChassisOptions
 
     note = vault / "wiki" / "inbox" / "one.md"
     note.parent.mkdir(parents=True, exist_ok=True)

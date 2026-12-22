@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 import yaml  # type: ignore[import-untyped]
-from korodexios_core import IpcRequest
+from kdx_core import IpcRequest
 
 from tests.conftest import module_of
 
@@ -18,7 +18,7 @@ STATIC = Path(__file__).resolve().parents[1] / "src" / "assay_wiki" / "modules" 
 @pytest.fixture()
 def chassis(vault: Path) -> Iterator[Any]:
     """The legacy console is off in kdx.yml; its own tests switch it on."""
-    from korodexios_core import Chassis, ChassisOptions
+    from kdx_core import Chassis, ChassisOptions
 
     from tests.conftest import REPO_ROOT
 

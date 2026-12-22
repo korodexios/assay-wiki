@@ -10,7 +10,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from korodexios_core.cli.entry import main as chassis_main
+from kdx_core.cli.entry import main as chassis_main
 
 
 def project_root() -> Path:

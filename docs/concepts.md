@@ -7,7 +7,7 @@ calibrated evidence-anchored proposals, holds everything ambiguous for typed hum
 decisions on exact revisions, applies through phase-checkpointed allowlisted transactions,
 and proves everything with receipts, hash-bound verification, and compensating undo.
 
-Built on the **korodexios-core** chassis (`korodexios_core`, `kdx`, `kdx.yml`, `KDX_*`),
+Built on the **kdx-core** chassis (`kdx_core`, `kdx`, `kdx.yml`, `KDX_*`),
 pinned to the exact tested version. Stdlib plus the chassis: no database, no network, no
 editor dependency. The whole system is one plain folder of human-readable text plus hidden
 operational state.
