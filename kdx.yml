@@ -4,7 +4,7 @@ core:
   name: assay-wiki
   project:
     name: assay-wiki
-    version: 0.6.1
+    version: 0.7.0
     contract_dir: contracts
   log:
     level: INFO
@@ -26,6 +26,8 @@ core:
     # (spec 0045). Once the shell has been used for a while, delete src/assay_wiki/modules/gui,
     # tests/test_gui.py and specs/0041_gui.md; nothing else depends on them.
     disabled: [heartbeat, system_info, backup_engine, job_queue, webhooks, realtime, metrics, wiki, gui]
+  ui:
+    home: /app/                 # where / leads: the desk, the page people use (spec 0049)
   lifecycle:
     tick_interval: 1.0
     stop_timeout: 5.0

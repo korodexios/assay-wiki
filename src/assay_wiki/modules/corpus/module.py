@@ -115,7 +115,7 @@ class CorpusModule(Module):
         "deterministic classification, fail-closed output validation, and a "
         "classified content-versus-formatting diff behind a plan id."
     )
-    version = "0.6.1"
+    version = "0.7.0"
 
     def __init__(self) -> None:
         super().__init__()

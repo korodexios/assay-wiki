@@ -48,7 +48,8 @@ system verifies against itself; editing a file there without `make pin` blocks w
 | Bundles, Obsidian compatibility, a persistent index cache, the browser window (specs 0038 to 0041, 0045) | done |
 | Agents over MCP with viewer/contributor roles, and who writes proposals: agents or the model-free robot (specs 0046, 0047) | done |
 | The console for a person: Review answered with buttons, proposed notes in words, counts where work waits, Slovak texts (spec 0048) | done |
-| The system as a whole: 34 modules, 64 pinned contract files, 544 reason codes, 1050 tests, 49 specs (numbers: `make stats`) | done |
+| The desk: one page to read every note, search, and answer Review with the whole text (spec 0049) | done |
+| The system as a whole: 35 modules, 64 pinned contract files, 544 reason codes, 1063 tests, 50 specs (numbers: `make stats`) | done |
 
 The architecture is described in [concepts.md](concepts.md) and, capability by capability, in `specs/`;
 `VERIFICATION.md` maps every acceptance scenario to its tests.

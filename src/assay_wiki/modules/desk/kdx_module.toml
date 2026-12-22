@@ -1,0 +1,47 @@
+[module]
+name = "desk"
+description = "The page people use: what waits for them, every note to read, and Review with the whole text."
+version = "0.7.0"
+entrypoint = "module.MODULE"
+priority = 210
+depends_on = ["retrieval", "review", "proposal", "trust", "vault"]
+requires_core = "==0.19.0"
+
+[metadata]
+author = "assay-wiki"
+spec = "specs/0049_desk.md"
+
+# The console shows the page over its whole main area; people who only use the wiki open /app/.
+[ui]
+title = "Wiki"
+icon = "document"
+order = 5
+i18n = "assay-wiki"
+help = "Everything the wiki knows and everything that waits for your decision, on one page."
+
+[[ui.cards]]
+id = "waiting"
+label = "Waiting for your decision"
+source = "/api/v1/review/counts?of=cases"
+path = "waiting"
+kind = "number"
+states = { "0" = "done" }
+opens = "page"
+
+[[ui.cards]]
+id = "submissions"
+label = "Agent notes not yet filed"
+source = "/api/v1/review/counts?of=submissions"
+path = "waiting"
+kind = "number"
+states = { "0" = "done" }
+opens = "page"
+
+[[ui.panels]]
+id = "page"
+type = "embed"
+title = "Wiki"
+help = "The same page as /app/: overview, notes and Review."
+src = "/app/"
+height = "fill"
+counts = "/api/v1/review/counts?of=cases"

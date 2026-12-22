@@ -58,7 +58,7 @@ class ScanModule(Module):
 
     name = "scan"
     description = "Deterministic capture-layer scan: fingerprint, changes, and scope bounds."
-    version = "0.6.1"
+    version = "0.7.0"
 
     def __init__(self) -> None:
         super().__init__()

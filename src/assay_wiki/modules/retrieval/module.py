@@ -163,7 +163,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.6.1"
+    version = "0.7.0"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}
@@ -590,6 +590,42 @@ class RetrievalModule(Module):
             for path, tier in zip(shown, tiers, strict=True)
         ]
         return KbResult("listed", ("RETR_MAPPED",), {"total": len(wanted), "notes": rows})
+
+    def shelf(self) -> list[dict[str, Any]]:
+        """Every note of the agents' notebooks a reader may see, for the desk (spec 0049)."""
+        rules, layout = self._rules, vault_layout(self._context)
+        if rules is None or layout is None:
+            return []
+        index = self._index("raw")
+        rows = []
+        for path, note in index.notes.items():
+            if not rt.in_notebook(path, rules.notebook_folder, ""):
+                continue
+            stamp = self._parsed.get(path)
+            rows.append(
+                {
+                    "path": path,
+                    "title": note.title,
+                    "summary": note.summary,
+                    "agent": path[len(rules.notebook_folder) + 1 :].split("/")[0],
+                    "tags": list(note.tags),
+                    "changed": stamp[0][0] / 1e9 if stamp is not None else 0.0,
+                }
+            )
+        return rows
+
+    def shelves(self) -> list[dict[str, Any]]:
+        """The folders of the wiki with the number of notes below each, for the desk."""
+        rules = self._rules
+        if rules is None:
+            return []
+        counts: dict[str, int] = {}
+        for path in self._index(rules.default_layer).notes:
+            parts = path.split("/")[:-1]
+            depth = 3 if len(parts) > 2 and parts[1] == "corpora" else 2
+            folder = "/".join(parts[:depth])
+            counts[folder] = counts.get(folder, 0) + 1
+        return [{"path": path, "notes": count} for path, count in sorted(counts.items())]
 
     def map(self, *, layer: str = "", depth: int = 3, under: str = "") -> KbResult:
         """The whole layer on one screen: folders, titles, one-line summaries, tiers."""

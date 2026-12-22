@@ -1,7 +1,7 @@
 [module]
 name = "retrieval"
 description = "Find, read and map the knowledge layer without a model or a write, and give agents one place to submit what they learn."
-version = "0.6.1"
+version = "0.7.0"
 entrypoint = "module.MODULE"
 priority = 165
 depends_on = ["vault", "reasons", "selfcheck", "access", "identity", "layout", "trust"]
@@ -11,75 +11,18 @@ requires_core = "==0.19.0"
 author = "assay-wiki"
 spec = "specs/0037_retrieval.md"
 
-# The console (spec 0045): one area "Notes" in the chassis shell (`kdx ui --shell`).
+# The console: reading and searching is the desk (spec 0049); here is only what search runs on.
 [ui]
-title = "Notes"
-icon = "document"
-order = 10
+title = "Search models"
+icon = "search"
+order = 40
 i18n = "assay-wiki"
-help = "Everything the wiki knows: read notes, search them, and see what needs a person."
-
-[[ui.sections]]
-id = "folders"
-title = "Folders"
-tree = "/api/v1/kb/tree"
-empty = "No notes yet."
-
-[[ui.panels]]
-id = "notes"
-type = "table"
-title = "Notes"
-help = "Click a note to read it. Pick a folder on the left to narrow the list; use Search for words."
-source = "/api/v1/kb/list?under={node}"
-path = "data.notes"
-detail = { source = "/api/v1/kb/read?path={path}", path = "data" }
-columns = [
-  { key = "path", label = "Note" },
-  { key = "title", label = "Title" },
-  { key = "tier", label = "Trust", kind = "chip", states = { gold = "ok", silver = "done", bronze = "warning" } },
-  { key = "tags", label = "Tags" },
-]
-
-[[ui.panels]]
-id = "find"
-type = "form"
-title = "Search"
-help = "Type words from the note, or a question, into 'query' and press Run."
-command = "kb find"
-
-[[ui.panels]]
-id = "health"
-type = "table"
-title = "Problems"
-help = "What about the notes needs a person, and where to do it."
-source = "/api/v1/kb/health"
-path = "data.items"
-refresh = 60
-columns = [
-  { key = "problem", label = "Problem" },
-  { key = "count", label = "Count" },
-  { key = "do", label = "What to do" },
-]
-
-[[ui.panels]]
-id = "docs"
-type = "table"
-title = "Documentation"
-help = "The official documentation the wiki keeps, with its version and trust."
-source = "/api/v1/kb/docs"
-path = "data.corpora"
-columns = [
-  { key = "name", label = "Name" },
-  { key = "version", label = "Version" },
-  { key = "notes", label = "Notes" },
-  { key = "tier", label = "Trust" },
-]
+help = "What search by meaning runs on, and preparing new notes for it."
 
 [[ui.panels]]
 id = "embedder"
 type = "keyvalue"
 title = "Search model"
-dock = "bottom"
 source = "/api/v1/kb/models"
 path = "data.embedder"
 refresh = 30
@@ -88,7 +31,6 @@ refresh = 30
 id = "reranker"
 type = "keyvalue"
 title = "Ranking model"
-dock = "bottom"
 source = "/api/v1/kb/models"
 path = "data.reranker"
 refresh = 30
@@ -97,7 +39,6 @@ refresh = 30
 id = "models"
 type = "actions"
 title = "Search models"
-heading = "Advanced"
 help = "Prepare new notes for search by meaning (needs a search model set up)."
 buttons = [
   { id = "embed", label = "Embed new notes", command = "kb embed", confirm = true },

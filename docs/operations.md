@@ -133,35 +133,30 @@ give every agent its own user and token (`kdx users add NAME --role contributor`
 `kdx run --once` and the exit bands (`10` nothing to do, `11` work required, `12` blocked,
 `30`/`31` waiting on a human). Review decisions stay with a person on every platform.
 
-## The console in the browser: `kdx ui --shell`
+## In the browser
+
+Open the daemon's address (`/` leads to the desk at `/app/`) and sign in with a name and a password.
 
 ```bash
-uv run kdx ui --shell                 # opens /ui/shell.html on the running daemon
-uv run kdx ui --shell --no-browser    # prints a sign-in link instead; it works once, within 60 s
-uv run kdx users passwd NAME          # give a person a password: they sign in with name and password
+uv run kdx users passwd NAME          # give a person a password
+uv run kdx ui --no-browser            # prints a sign-in link instead; it works once, within 60 s
 ```
 
-People sign in with their name and a password (core 0.11 or newer); an admin sets it once with
-`kdx users passwd NAME` or on Settings → Users, and each person changes their own in Settings.
-Tokens stay for agents.
+**The desk** (spec 0049) is the page people use:
 
-The console is the kdx-core shell over the control plane (spec 0045): Notes, Review,
-Trust and AI agents, plus Commands, Activity, System, Settings and Help. Every action is a
-`kdx` command with the same envelope as the CLI.
+- **Overview** says whether anything waits for you, what the agents wrote last and what the wiki keeps.
+- **Notes** lists the agents' notes, what was approved into the wiki, and the documentation, with room to
+  read. The field at the top searches all of it (key `/`).
+- **Review** shows a proposal whole and says when one of its notes is out of date. **Approve** writes the
+  notes into the wiki after one more question (`kdx review approve`), **Reject** asks why and writes nothing
+  (`kdx review reject --note`), **Later** puts it off. *Answered* keeps every answer with its reason. After an
+  upgrade a waiting proposal has to be renewed first; the button is where the answers would be
+  (`kdx review sync`). Deciding needs the role operator or admin; others can read.
 
-**Answering Review without a terminal** (spec 0048). Bubbles on the Review icon and on its two
-side-list entries, and two Home cards, say what waits: cases for your decision (orange; red when
-a case is out of date) and agent notes not yet filed. Review lists each
-case in words (what, the proposed text, who sent it, its status) with three buttons: **Approve**
-writes the notes into the wiki at once (`kdx review approve`), **Reject** opens a small form under
-the list where you write why, then writes nothing (`kdx review reject --note`), **Later** puts it off. The buttons carry
-the case's revision and ETag themselves; a row that changed meanwhile is refused, never applied.
-**Details** shows every proposed note in full; the record with its hashes is folded under
-Technical details. **Tidy up** files the waiting agent notes for Review (`kdx proposals robot`)
-and refreshes the list (`kdx review sync`): after an upgrade an open case reads "out of date",
-and Refresh opens it again as a new case you can answer.
+**The console** (`/ui/`) is for running the system: the desk again, Trust, the search models, agents, users,
+commands, activity, logs and settings. `core.ui.console_role: admin` closes it to everyone else; the desk
+and the agents' tools keep working for them.
 
-The panels speak Slovak when the browser or your Settings choose it
-(`src/assay_wiki/locales/sk/assay-wiki.po`); a text with no translation stays English.
+Both speak English and Slovak, as the browser or your Settings say.
 
 [Back to the README](../README.md)

@@ -223,7 +223,7 @@ class ImporterModule(Module):
         "Import an existing vault as captured "
         + "material: identity reconciliation, drift supersession, plan-id consent."
     )
-    version = "0.6.1"
+    version = "0.7.0"
 
     def __init__(self) -> None:
         super().__init__()

@@ -18,7 +18,7 @@ from assay_wiki.texts import DOMAIN, LOCALES
 from tests.conftest import module_of, request_for
 
 MODULES = Path(__file__).resolve().parents[1] / "src" / "assay_wiki" / "modules"
-CONSOLE_MODULES = ("retrieval", "review", "trust")
+CONSOLE_MODULES = ("retrieval", "desk", "trust")
 HASH = re.compile(r"\b[0-9a-f]{32,}\b")
 VISIBLE_KEYS = ("title", "help", "label", "empty", "heading", "text")
 
@@ -59,33 +59,15 @@ def answer(chassis: Any, action: str, case: Any, **options: Any) -> int:
     return _settle_command(request_for(chassis, **values), action)
 
 
-def test_the_review_list_has_buttons_that_carry_revision_and_etag() -> None:
-    """C-1: Approve, Reject and Later on every row; the person never types a revision."""
+def test_the_console_counts_what_waits_on_the_desk() -> None:
+    """C-4: the desk's icon and two Home cards say when something waits (spec 0049 D-1)."""
     manifest = build_manifest([(name, declaration(name)) for name in CONSOLE_MODULES])
     assert manifest["issues"] == []
-    review = next(entry for entry in manifest["modules"] if entry["module"] == "review")
-    cases = next(panel for panel in review["panels"] if panel["id"] == "cases")
-    actions = {action["id"]: action for action in cases["actions"]}
-    assert set(actions) == {"approve", "reject", "defer"}
-    # Reject opens the command's form with the row filled in: the person writes only why
-    assert actions["reject"]["form"] is True and "form" not in actions["approve"]
-    for action in actions.values():
-        assert action["command"] == f"review {action['id']}"
-        assert action["args"] == {
-            "case_id": "{case_id}",
-            "revision": "{revision}",
-            "etag": "{etag}",
-        }
-    assert actions["approve"]["confirm"] is True
-    assert cases["detail"]["source"] == "/api/v1/review/read?id={case_id}"
-    assert cases["status"]["column"] == "status" and cases["counts"].startswith("/api/v1/")
-    assert set(cases["status"]["map"].values()) <= {"waiting", "error", "running", "done"}
-    shown = {column["key"] for column in cases["columns"]}
-    assert shown.isdisjoint({"case_id", "etag", "revision", "kind", "reason"})
-    assert not any(
-        panel["type"] == "form" and panel["command"] == "decide" for panel in review["panels"]
-    )
-    assert {card["id"] for card in review["cards"]} == {"waiting", "submissions"}
+    desk = next(entry for entry in manifest["modules"] if entry["module"] == "desk")
+    (page,) = desk["panels"]
+    assert (page["type"], page["src"], page["height"]) == ("embed", "/app/", "fill")
+    assert page["counts"] == "/api/v1/review/counts?of=cases"
+    assert {card["id"] for card in desk["cards"]} == {"waiting", "submissions"}
 
 
 def test_a_case_row_and_its_details_read_as_words(chassis: Any, vault: Path) -> None:

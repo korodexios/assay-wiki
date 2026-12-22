@@ -121,9 +121,15 @@ def proposals_by_id(proposals: Iterable[Any]) -> dict[str, Any]:
     return {str(item.proposal_id): item for item in proposals}
 
 
-def _title(operation: Any) -> str:
+def note_title(operation: Any) -> str:
+    """Return a proposed note's title, else its file name."""
     title = str(getattr(operation, "title", "") or "").strip()
     return title or PurePosixPath(str(operation.target)).stem
+
+
+def titles(proposal: Any) -> list[str]:
+    """Return the titles of every note a proposal would write."""
+    return [note_title(item) for item in getattr(proposal, "operations", ()) or ()]
 
 
 def authors(proposal: Any) -> str:
@@ -144,7 +150,7 @@ def summary(case: Case, proposal: Any) -> str:
     operations = tuple(getattr(proposal, "operations", ()) or ())
     if not operations:
         return f"{kind_words(case.kind)}: {case.target}" if case.target else kind_words(case.kind)
-    titles = [_title(item) for item in operations]
+    titles = [note_title(item) for item in operations]
     shown = ", ".join(titles[:MAX_TITLES])
     more = f" and {len(titles) - MAX_TITLES} more" if len(titles) > MAX_TITLES else ""
     count = "1 note" if len(titles) == 1 else f"{len(titles)} notes"
@@ -161,7 +167,7 @@ def preview(case: Case, proposal: Any) -> str:
     operations = tuple(getattr(proposal, "operations", ()) or ())
     if not operations:
         return kind_words(case.kind)
-    return "\n\n".join(_clip(str(item.body or "") or _title(item)) for item in operations)
+    return "\n\n".join(_clip(str(item.body or "") or note_title(item)) for item in operations)
 
 
 def row(case: Case, proposal: Any, state: str = "") -> dict[str, Any]:
@@ -203,7 +209,7 @@ def readable(case: Case, proposal: Any, why: str = "", state: str = "") -> dict[
     operations = tuple(getattr(proposal, "operations", ()) or ())
     for number, operation in enumerate(operations, start=1):
         verb = "" if operation.action in CREATE_ACTIONS else " (changes an existing note)"
-        view[f"Note {number}: {_title(operation)}{verb}"] = str(operation.body or "").strip()
+        view[f"Note {number}: {note_title(operation)}{verb}"] = str(operation.body or "").strip()
     if not operations:
         if why:
             view["Why"] = why

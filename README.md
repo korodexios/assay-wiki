@@ -7,7 +7,7 @@ Agents search your notes and hand in what they found. Every change to durable kn
 Review for a person's decision on the exact revision they saw, and is applied with a receipt and
 an undo. Notes stay plain Markdown in one folder, so Obsidian or any editor can open them.
 
-![The console: notes with their trust tiers](docs/images/console-notes.png)
+![Reading a note on the desk](docs/images/desk-notes.png)
 
 ## Why
 
@@ -58,18 +58,18 @@ uv run kdx review approve CASE_ID --actor YOU   # decides and writes wiki/inbox/
 uv run kdx kb find restart   # the new note, tier bronze until you vouch for it
 ```
 
-Run it as a service and open the console in the browser:
+Run it as a service and open it in the browser:
 
 ```bash
 uv run kdx run               # the daemon (control plane on 127.0.0.1)
 uv run kdx users add YOU --role operator --password   # you sign in with a name and a password
-uv run kdx ui --shell        # notes, review and trust in the browser
+uv run kdx status            # prints the address; open it and sign in
 ```
 
-In the console a person answers Review with buttons: read the proposed text, press **Approve**
-(the notes go into the wiki) or **Reject** and say why. A bubble on Review says when something waits.
+The page says when something waits for you. Read the whole proposal, press **Approve** (the notes go
+into the wiki) or **Reject** and say why. It also says when a proposed note is already out of date.
 
-![Review: three cases wait for a decision with Approve, Reject and Later; one is done](docs/images/console-review.png)
+![Review: a proposal with one outdated note, and the buttons to answer it](docs/images/desk-review.png)
 
 The screenshots come from a demo vault with made-up notes.
 

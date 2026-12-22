@@ -1,5 +1,8 @@
 # 0048 — The console for a person: see what waits, read it, answer with a button
 
+> The table and its buttons (C-1 to C-3, C-5) were replaced by the desk in 0.7.0 (spec 0049). The
+> commands, routes, counts and the rules for stale cases described here still hold.
+
 ## Purpose
 
 The chassis shell (spec 0045) showed assay-wiki to someone who already knew the commands. A person

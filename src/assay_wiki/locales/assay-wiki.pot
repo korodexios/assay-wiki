@@ -1747,3 +1747,19 @@ msgstr ""
 #: modules/bundle/module.py
 msgid "your name on a share"
 msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Wiki"
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Everything the wiki knows and everything that waits for your decision, on one page."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "The same page as /app/: overview, notes and Review."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "What search by meaning runs on, and preparing new notes for it."
+msgstr ""

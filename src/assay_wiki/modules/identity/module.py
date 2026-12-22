@@ -75,7 +75,7 @@ class IdentityModule(Module):
         "Source identity: normalized-body hash, stored-file hash, canonical locator, "
         "duplicate detection, and family chains."
     )
-    version = "0.6.1"
+    version = "0.7.0"
 
     def __init__(self) -> None:
         super().__init__()

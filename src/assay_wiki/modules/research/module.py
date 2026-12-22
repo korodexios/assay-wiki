@@ -98,7 +98,7 @@ class ResearchModule(Module):
         "Research intake: a generated report is context, never proof; every claim anchor is "
         "verified verbatim against captured originals, and the package fails closed without them."
     )
-    version = "0.6.1"
+    version = "0.7.0"
 
     def __init__(self) -> None:
         super().__init__()

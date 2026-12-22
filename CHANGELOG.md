@@ -3,6 +3,32 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.7.0] - 2026-12-23
+
+A new page for people. The console showed Review as a table with whole notes squeezed into one column,
+and the notes agents write were not in it at all.
+
+### Added
+
+- The desk at `/app/` (spec 0049), where `/` now leads: an overview of what waits and what is new, every note
+  with room to read, one search over the agents' notes, the wiki and the documentation, and Review with the
+  whole text of a proposal. For a desktop and a phone, light and dark, English and Slovak.
+- A proposal says when one of its notes is out of date: replaced by a newer one of the same author, or
+  withdrawn. It is said before you answer, with a link to the newer note.
+- *Answered* keeps every decision with who took it and why.
+- Read-only routes for the page: `/api/v1/desk/overview`, `notes`, `cases`, `case`.
+
+### Changed
+
+- **Breaking:** the console's Notes and Review areas are gone; the desk replaces them and stands first in the
+  console. Saved favourites and menu changes for the old areas no longer apply. Commands and the existing
+  `/api/v1/kb/*` and `/api/v1/review/*` routes are the same.
+
+### Migration
+
+`git pull`, `uv sync --extra dev`, restart the service, `kdx review sync`, `kdx index rebuild`, `kdx doctor`.
+Then open the daemon's address instead of `/ui/`. To keep `/` as it was: `kdx config set core.ui.home ""`.
+
 ## [0.6.1] - 2026-12-22
 
 The result of an audit of assay-wiki's own code: what an agent's token may do, text written by

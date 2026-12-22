@@ -6,6 +6,9 @@ layout (ribbon, side list, tabs, bottom panel, inspector, splitters, themes, Sys
 So the work of this project is not a second GUI but the **declarations** that put assay-wiki in that window.
 The original design follows as the record of intent; the section below says what was done and what is left.
 
+Since 0.7.0 the Notes and Review areas are one page, the desk (spec 0049); Trust and the search models stay as
+described.
+
 ## What is built here
 
 | Area | Module | Side list (tree) | Panels |

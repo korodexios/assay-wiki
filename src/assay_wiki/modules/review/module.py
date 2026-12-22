@@ -113,7 +113,7 @@ class ReviewModule(Module):
         "Content-addressed deduplicated review "
         + "cases, typed decisions on exact revisions, apply-time revalidation."
     )
-    version = "0.6.1"
+    version = "0.7.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -958,7 +958,8 @@ class ReviewModule(Module):
             ),
         )
 
-    def _proposals(self) -> dict[str, Any]:
+    def proposals(self) -> dict[str, Any]:
+        """The typed proposals by id, read once for one answer."""
         module = module_instance(self._context, "proposal")
         if module is None:
             return {}
@@ -969,20 +970,21 @@ class ReviewModule(Module):
 
     def _route_cases(self, request: IpcRequest) -> Any:
         cases = console.by_attention(self.cases())
-        proposals = self._proposals()
-        shown = self._shown_states(cases)
+        proposals = self.proposals()
+        shown = self.shown_states(cases)
         rows = [
             console.row(item, proposals.get(item.base.proposal_id), shown[item.case_id])
             for item in cases
         ]
         return 200, {"cases": rows, "count": len(rows), "open": console.waiting_count(cases)}
 
-    def _shown_states(self, cases: Sequence[Case]) -> dict[str, str]:
+    def shown_states(self, cases: Sequence[Case] | None = None) -> dict[str, str]:
         """The state a person sees: an open case whose base moved already reads as stale.
 
         Staleness is recomputed (spec 0009), so a case opened before an upgrade shows red with
         "Refresh the list" before anyone presses a button on it.
         """
+        cases = self.cases() if cases is None else cases
         gone = console.replaced(cases)
         shown: dict[str, str] = {}
         for item in cases:
@@ -996,10 +998,10 @@ class ReviewModule(Module):
         found = self.case(str(request.argument("id", "")))
         if found is None:
             return 404, {"error": "This case is gone. Refresh the list."}
-        proposal = self._proposals().get(found.base.proposal_id) if found.base.proposal_id else None
+        proposal = self.proposals().get(found.base.proposal_id) if found.base.proposal_id else None
         registry = reason_registry(self._context)
         why = detail_or_plain(registry, found.reason_code).message if found.reason_code else ""
-        state = self._shown_states(self.cases()).get(found.case_id, found.state)
+        state = self.shown_states().get(found.case_id, found.state)
         view = console.readable(found, proposal, why, state)
         # the record a typed decision quotes follows, folded under "Technical details" (C-3)
         record = found.as_record()
@@ -1016,7 +1018,7 @@ class ReviewModule(Module):
         of = str(request.argument("of", "") or "")
         counts: dict[str, int] = {"waiting": 0, "error": 0}
         if of in ("", "cases"):
-            for state, number in console.counts(self._shown_states(self.cases())).items():
+            for state, number in console.counts(self.shown_states()).items():
                 counts[state] = counts.get(state, 0) + number
         if of in ("", "submissions"):
             counts["waiting"] += len(self.waiting_submissions())
@@ -1042,7 +1044,7 @@ class ReviewModule(Module):
             self._submissions_cache = (now, found)
         covered = {
             str(item.get("candidate", ""))
-            for proposal in self._proposals().values()
+            for proposal in self.proposals().values()
             for item in proposal.coverage
             if item.get("disposition") == "page"
         }
