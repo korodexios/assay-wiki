@@ -241,4 +241,5 @@ def test_two_writers_never_run_a_transaction_at_once(chassis: Any, vault: Path) 
         [operation], subject="test:locked", mode="reviewed", actor="alex"
     )
     assert done.kind == "applied", done.codes
-    assert not lock.exists(), "the lock is released after a normal apply"
+    with exclusive_lock(lock):  # LockHeld here would mean a normal apply kept the lock
+        pass

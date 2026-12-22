@@ -50,7 +50,8 @@ def exclusive_lock(path: Path) -> Iterator[None]:
 
     The lock belongs to the open file, not to the file's existence: a crashed or killed
     writer releases it at once on every platform, so there is no stale-lock timeout to wait
-    out and no takeover race. The file is disposable state, removed on release.
+    out and no takeover race. The file is disposable state, removed on release (it stays
+    on Windows).
     """
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -81,16 +82,13 @@ def exclusive_lock(path: Path) -> Iterator[None]:
         # The file goes while the lock is still held: a writer that opened it before sees that
         # its file is gone and starts again. Removing it after the release let that writer
         # lock the doomed file while a third one locked a new file: two holders at once.
-        # Windows cannot remove an open file, and there nobody else can have it open and
-        # still remove it, so it goes after the close.
+        # Windows cannot remove an open file, and one removed after the close refuses the next
+        # writer until everybody let go of it; there the unlocked file simply stays.
         if os.name != "nt":
             with contextlib.suppress(OSError):
                 target.unlink()
         unlock_descriptor(descriptor)
         os.close(descriptor)
-        if os.name == "nt":
-            with contextlib.suppress(OSError):
-                target.unlink()
 
 
 #: How long a record writer waits for the one before it.
