@@ -7,13 +7,17 @@ own lifecycle (which instance is live, and whether it is enabled) the only autho
 
 from __future__ import annotations
 
+import contextlib
+import functools
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 
 from kdx_core.kernel.context import CoreContext
 
 from ..contract.bundle import BundleReport
 from ..errors import AssayError
+from .fsio import record_writer
 from .layout import VaultLayout
 from .reasons import ReasonRegistry
 from .scan import ScanReport
@@ -55,6 +59,32 @@ def vault_layout(context: CoreContext | None) -> VaultLayout | None:
     """Return the vault layout the vault module owns, or None when it is not registered."""
     value = module_attribute(context, "vault", "layout")
     return value if isinstance(value, VaultLayout) else None
+
+
+_T = TypeVar("_T")
+
+
+def record_lock(context: CoreContext | None) -> contextlib.AbstractContextManager[None]:
+    """Hold the one lock over the vault's durable records; no vault, nothing to guard."""
+    layout = vault_layout(context)
+    if layout is None:
+        return contextlib.nullcontext()
+    return record_writer(layout.root / layout.disposable_dir)
+
+
+def one_writer(method: Callable[..., _T]) -> Callable[..., _T]:
+    """Run a module's method as the only writer of durable records in this vault.
+
+    For methods that read a record, judge it and write it back: without this, two requests
+    answered at once both judge the old record and the later write undoes the earlier one.
+    """
+
+    @functools.wraps(method)
+    def wrapper(self: Any, *args: Any, **kwargs: Any) -> _T:
+        with record_lock(self.context):
+            return method(self, *args, **kwargs)
+
+    return wrapper
 
 
 def reason_registry(context: CoreContext | None) -> ReasonRegistry | None:

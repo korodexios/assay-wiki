@@ -36,7 +36,7 @@ from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain import knowledge as kn
 from assay_wiki.domain import language as lg
-from assay_wiki.domain.actors import acting_user
+from assay_wiki.domain.actors import acting_user, may_read_host_files
 from assay_wiki.domain.cases import CaseBase, Evidence
 from assay_wiki.domain.fsio import atomic_write_bytes, atomic_write_text
 from assay_wiki.domain.ids import NEVER_THERE, id_path
@@ -131,7 +131,7 @@ class LanguageModule(Module):
         "Canonical-language posture, model-attributed translation projections, a glossary that "
         "keeps terminology consistent, and a language switch as a reviewed migration."
     )
-    version = "0.6.0"
+    version = "0.6.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -1110,8 +1110,10 @@ def _language_translate_command(request: CliRequest) -> int:
     where = str(request.option("text_file", ""))
     if where:
         try:
+            if not may_read_host_files(request):
+                raise PermissionError("over rpc and MCP the text goes in --text")
             text = Path(where).read_text(encoding="utf-8")
-        except OSError:
+        except (OSError, ValueError):
             return _outcome(
                 request, "refused", TRANSLATE_CODES["refused"], ("LANG_RECORD_INVALID",), {}
             )
@@ -1170,9 +1172,7 @@ def _language_switch_command(request: CliRequest) -> int:
     module = _module(request)
     if module is None:
         return _missing(request)
-    result = module.switch(
-        str(request.option("to", "")), actor=acting_user(request, DEFAULT_ACTOR)
-    )
+    result = module.switch(str(request.option("to", "")), actor=acting_user(request, DEFAULT_ACTOR))
     return _outcome(request, result.kind, SWITCH_CODES[result.kind], result.codes, result.data)
 
 

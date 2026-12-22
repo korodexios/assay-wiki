@@ -3,6 +3,40 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.6.1] - 2026-12-22
+
+The result of an audit of assay-wiki's own code: what an agent's token may do, text written by
+agents, several requests at once, and speed. Update as soon as you can if agents reach the
+daemon with their own tokens. Nothing in the vault changes.
+
+### Security
+
+- An agent's token could read any file the daemon can. `kb note` and `kb submit` over rpc or MCP
+  took `--file` and read it on the daemon's machine, tokens and keys included, into a note the
+  agent could read back. The file is now refused to every remote caller below admin, and so is
+  `kdx language translate --text-file`. Send the text itself (`--body`, `--text`); a terminal
+  still reads files. To see whether anybody used it: look for `--file` in `data/audit.jsonl`.
+- One note could stop the daemon for everybody. Text such as 64 KB of `[` or `#111...` kept the
+  search for links, tags and headings busy for minutes, and nothing else was answered meanwhile.
+  They are now found in time that only grows with the length of the text (`domain/markup.py`).
+
+### Fixed
+
+- The lock that lets one writer at a time change the vault could have two holders when several
+  waited for it: its file was removed after the lock was released, not before.
+- Requests answered at the same time could undo each other's records. A note, a capture, a
+  proposal, a Review case and a decision are now written one at a time; a note that waits longer
+  than 30 seconds is refused with `BLOCKED_TRANSACTION`. Two agents replacing the same living
+  note no longer leave both copies.
+- `kb read` of a wiki note no longer works out the backlinks of every note first (about 450 ms
+  down to 20 ms with 600 notes); `kb related` does it once until a note changes.
+- A negative `max_chars` or `limit` means the default instead of passing the published bound.
+
+### Migration
+
+`git pull`, `uv sync --extra dev`, restart the service, `kdx review sync`, `kdx index rebuild`,
+`kdx doctor`. A script that sends `--file` with `kdx --remote` sends `--body "$(cat FILE)"`.
+
 ## [0.6.0] - 2026-12-22
 
 Built on kdx-core 0.19.0, whose whole code was reviewed for security, data safety and the console.

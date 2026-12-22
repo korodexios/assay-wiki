@@ -59,6 +59,7 @@ from assay_wiki.domain.services import (
     bundle_report,
     contract_dir_of,
     module_instance,
+    one_writer,
     reason_registry,
     scan_report,
     source_records,
@@ -83,7 +84,7 @@ class AssignmentModule(Module):
 
     name = "assignment"
     description = "The frozen bounded work contract: scope, limits, and staleness by hash."
-    version = "0.6.0"
+    version = "0.6.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -231,6 +232,7 @@ class AssignmentModule(Module):
         fresh = getattr(scan, "rescan", None)
         return fresh() if callable(fresh) else scan_report(self.context)
 
+    @one_writer
     def issue(self) -> tuple[str, Assignment | None]:
         """Freeze the next contract, or report why there is nothing to freeze."""
         verdict: Verdict | None = _verdict(self.context)
@@ -336,6 +338,7 @@ class AssignmentModule(Module):
             )
         return tuple(frozen)
 
+    @one_writer
     def note_submission(self, assignment_id: str, proposal_id: str, outcome: str) -> None:
         """Record one submission and move the contract to submitted when it stuck."""
         folder = self.folder()
@@ -355,6 +358,7 @@ class AssignmentModule(Module):
             self._schema,
         )
 
+    @one_writer
     def note_correction(self, assignment_id: str) -> tuple[int, str]:
         """Count one structural failure; the second one closes the contract."""
         folder = self.folder()

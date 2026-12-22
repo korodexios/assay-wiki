@@ -24,6 +24,7 @@ from assay_wiki.errors import ContractViolation
 from .fsio import sorted_posix
 from .ids import id_path
 from .jsonio import loads as json_loads
+from .markup import whole_link_targets, wiki_links, without_code
 from .shards import read_chunked, write_chunked
 
 NL = chr(10)
@@ -77,9 +78,6 @@ HEADING = re.compile(r"^#{1,6} ", re.M)
 TABLE = re.compile(r"^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*(\|[ \t]*:?-{3,}:?[ \t]*)+\|?[ \t]*$", re.M)
 MAX_FILE_BYTES = 1048576
 IMAGE_EXTENSIONS = frozenset({".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"})
-WIKILINK = re.compile(r"\[\[([^\]|#]+)(?:\|[^\]]+)?\]\]")
-CODE_SPAN = re.compile(r"(`{3,}|~{3,}).*?\1|`[^`\n]*`", re.DOTALL)
-MDLINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 CALLOUT = re.compile(r"^>[ \t]*\[![a-zA-Z-]+\][ \t]*(.*)$", re.M)
 
 
@@ -208,15 +206,16 @@ def wikilinks_to_links(text: str, path: str = "") -> str:
     thing to a markdown reader that the wikilink meant to the vault.
     """
 
-    def replace(match: re.Match[str]) -> str:
-        target = match.group(1).strip()
-        whole = match.group(0)
-        label = target.rsplit("/", 1)[-1]
-        if "|" in whole:
-            label = whole.split("|", 1)[1].rstrip("]")
-        return "[" + label + "](" + relative_link(target + ".md", path) + ")"
-
-    return WIKILINK.sub(replace, text)
+    out: list[str] = []
+    kept = 0
+    for link in wiki_links(text, parts=False):
+        target = link.target.strip()
+        label = target.rsplit("/", 1)[-1] if link.label is None else link.label
+        out.append(text[kept : link.start])
+        out.append("[" + label + "](" + relative_link(target + ".md", path) + ")")
+        kept = link.end
+    out.append(text[kept:])
+    return "".join(out)
 
 
 def relative_link(target: str, path: str) -> str:
@@ -403,7 +402,7 @@ def dead_links(decl: AdapterDeclaration, candidates: Sequence[Candidate]) -> lis
     own = {ext.lower() for ext in decl.extensions}
     for item in candidates:
         output = normalize(decl, item.text, item.path)
-        for target in MDLINK.findall(CODE_SPAN.sub(" ", output)):
+        for target in whole_link_targets(without_code(output)):
             where = target.strip().split(" ", 1)[0].split("#", 1)[0].strip("<>")
             if not where or "://" in where or where.startswith(("/", "mailto:", "tel:")):
                 continue
@@ -448,8 +447,8 @@ def link_report(
     present = {item.path for item in candidates}
     mine: dict[str, set[str]] = {}
     for item in candidates:
-        for match in WIKILINK.finditer(item.text):
-            target = match.group(1).strip()
+        for link in wiki_links(item.text, parts=False):
+            target = link.target.strip()
             alive = target + ".md" in present or target.rsplit("/", 1)[-1] in stems
             if alive:
                 mine.setdefault(item.path, set()).add(relative_link(target + ".md", item.path))

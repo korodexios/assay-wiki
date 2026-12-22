@@ -16,10 +16,11 @@ from dataclasses import dataclass
 from pathlib import PurePosixPath
 from typing import Any, Final
 
+from .markup import heading_of
+
 NL: Final[str] = chr(10)
 DEFAULT_PART_BYTES: Final[int] = 200_000
 MIN_PART_BYTES: Final[int] = 20_000
-_HEADING: Final[re.Pattern[str]] = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t#]*$")
 _FENCE: Final[re.Pattern[str]] = re.compile(r"^\s*(`{3,}|~{3,})")
 _INTERNAL: Final[re.Pattern[str]] = re.compile(r"\]\(#|\[\[#")
 
@@ -92,9 +93,9 @@ def _sections(body: str, level: int) -> list[tuple[str, str]]:
             token = marker.group(1)[0]
             fence = "" if fence == token else (fence or token)
         elif not fence:
-            match = _HEADING.match(line)
-            if match and len(match.group(1)) == level:
-                cuts.append((offset, match.group(2).strip()))
+            heading = heading_of(line)
+            if heading is not None and heading[0] == level:
+                cuts.append((offset, heading[1]))
         offset += len(line) + 1
     if not cuts:
         return [("", body)]
@@ -184,9 +185,9 @@ def _lead_of(body: str, limit: int) -> tuple[str, str]:
             token = marker.group(1)[0]
             fence = "" if fence == token else (fence or token)
         elif not fence:
-            match = _HEADING.match(line)
-            if match:
-                if len(match.group(1)) >= 2:
+            heading = heading_of(line)
+            if heading is not None:
+                if heading[0] >= 2:
                     break
                 headings += 1
         offset += len(line) + 1

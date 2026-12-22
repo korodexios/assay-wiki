@@ -25,6 +25,9 @@ kdx kb retire raw/notebook/scout-1/restart-trick-0123456789.md --agent scout-1 -
 kdx kb note --agent scout-1 --title "Restart trick" --body "..." --supersedes raw/notebook/scout-1/restart-trick-0123456789.md  # the old one is retired
 ```
 
+`--file` works in a terminal on the machine that holds the vault. Over MCP, rpc and
+`kdx --remote` an agent sends the text itself with `--body`.
+
 **The notebook (spec 0042).** `kb note` keeps an agent's working note under
 `raw/notebook/<agent>/` and registers it with origin `ai` in the same call, so the gate stays
 `no_work` and nobody is asked to decide. `kb find` searches the wiki first (official docs, then

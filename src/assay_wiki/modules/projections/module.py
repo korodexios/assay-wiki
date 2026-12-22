@@ -59,7 +59,13 @@ from assay_wiki.domain.receipts import (
     load_receipts,
     receipts_dir_for,
 )
-from assay_wiki.domain.services import bundle_report, contract_dir_of, reason_registry, vault_layout
+from assay_wiki.domain.services import (
+    bundle_report,
+    contract_dir_of,
+    one_writer,
+    reason_registry,
+    vault_layout,
+)
 from assay_wiki.domain.sources import load_records, sources_dir_for
 from assay_wiki.domain.transactions import load_transactions, transactions_dir_for
 from assay_wiki.presentation import detail_or_plain, emit, json_arg
@@ -125,7 +131,7 @@ class ProjectionsModule(Module):
         "Rebuildable derived views: index note, "
         + "catalog, counts, review queue, activity log, and the knowledge lint."
     )
-    version = "0.6.0"
+    version = "0.6.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -442,6 +448,7 @@ class ProjectionsModule(Module):
             },
         )
 
+    @one_writer  # outermost: the reading must start after the writer before this one is done
     @_reads_once
     def rebuild(self) -> ProjectionResult:
         """Recompute every projection, writing only what disagrees with durable truth."""

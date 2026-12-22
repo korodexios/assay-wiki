@@ -61,6 +61,7 @@ from assay_wiki.domain.reasons import Outcome, Severity
 from assay_wiki.domain.services import (
     contract_dir_of,
     module_instance,
+    one_writer,
     reason_registry,
     vault_layout,
 )
@@ -89,7 +90,7 @@ class ProposalModule(Module):
 
     name = "proposal"
     description = "Proposal intake: schema, verbatim anchors, coverage, allowlist, idempotence."
-    version = "0.6.0"
+    version = "0.6.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -192,14 +193,13 @@ class ProposalModule(Module):
             data["state"] = pr.STATE_NOT_ELIGIBLE
             data["not_from_agents"] = sorted({*others, *unreadable})
             return data
-        when = pr.timing(
-            chosen, self._wait_hours(), open_one.issued_at, now or datetime.now(UTC)
-        )
+        when = pr.timing(chosen, self._wait_hours(), open_one.issued_at, now or datetime.now(UTC))
         data["state"] = when.state
         if when.due_at:
             data["robot_at"] = when.due_at
         return data
 
+    @one_writer
     def robot_pass(
         self, *, trigger: str = "scheduler", now: datetime | None = None
     ) -> tuple[dict[str, Any], IntakeResult | None]:
@@ -323,6 +323,7 @@ class ProposalModule(Module):
             return None
         return load_semantic(folder, proposal_id)
 
+    @one_writer
     def submit(self, payload: Mapping[str, Any]) -> IntakeResult:
         """Judge one submission against the frozen contract and write what it earns."""
         if str(payload.get("kind", "")) == MUTATION_KIND:

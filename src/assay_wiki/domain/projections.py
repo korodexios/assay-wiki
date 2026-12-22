@@ -29,6 +29,7 @@ from .cases import (
 from .decisions import load_decisions
 from .fsio import sorted_posix
 from .layout import VaultLayout
+from .markup import loose_link_targets, without_code
 from .receipts import Receipt, broken_receipts, load_receipts
 from .shards import ShardStore
 from .sources import load_records
@@ -63,14 +64,12 @@ EMITTED_CODES: Final[tuple[str, ...]] = (
     "LINT_LINK_BROKEN",
 )
 
-LINK_PATTERN: Final[re.Pattern[str]] = re.compile(r"\[[^\]]*\]\(([^)\s]+)[^)]*\)")
 WIKILINK_PATTERN: Final[re.Pattern[str]] = re.compile(r"\[\[([^\[\]]+)\]\]")
-CODE_PATTERN: Final[re.Pattern[str]] = re.compile(r"(`{3,}|~{3,}).*?\1|`[^`\n]*`", re.DOTALL)
 #: The page a link to a folder opens: its index, else its README (case does not matter).
 LANDING_STEMS: Final[frozenset[str]] = frozenset({"index", "readme"})
 #: What a link may end in and still name a note; anything else is an asset or a code sample.
 NOTE_SUFFIXES: Final[frozenset[str]] = frozenset({"", ".md", ".markdown"})
-HEADING_PATTERN: Final[re.Pattern[str]] = re.compile(r"^#{1,6}\s+(.*\S.*)$", re.MULTILINE)
+HEADING_PATTERN: Final[re.Pattern[str]] = re.compile(r"^#{1,6}\s++(\S.*)$", re.MULTILINE)
 
 
 @dataclass(frozen=True, slots=True)
@@ -324,9 +323,8 @@ def aliases_of(text: str) -> tuple[str, ...]:
 def links_of(text: str) -> tuple[str, ...]:
     """Return the markdown and wikilink targets, in order of first appearance, deduplicated."""
     seen: list[str] = []
-    text = CODE_PATTERN.sub(" ", text)
-    for match in LINK_PATTERN.finditer(text):
-        target = match.group(1).strip()
+    text = without_code(text)
+    for target in loose_link_targets(text):
         if target and target not in seen:
             seen.append(target)
     for match in WIKILINK_PATTERN.finditer(text):

@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import contextlib
 import os
+import threading
+import time
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Final
@@ -76,8 +78,54 @@ def exclusive_lock(path: Path) -> Iterator[None]:
         os.write(descriptor, str(os.getpid()).encode("ascii"))
         yield
     finally:
+        # The file goes while the lock is still held: a writer that opened it before sees that
+        # its file is gone and starts again. Removing it after the release let that writer
+        # lock the doomed file while a third one locked a new file: two holders at once.
+        # Windows cannot remove an open file, and there nobody else can have it open and
+        # still remove it, so it goes after the close.
+        if os.name != "nt":
+            with contextlib.suppress(OSError):
+                target.unlink()
         unlock_descriptor(descriptor)
         os.close(descriptor)
-        # Windows cannot remove an open file, so this comes after the close on every OS.
-        with contextlib.suppress(OSError):
-            target.unlink()
+        if os.name == "nt":
+            with contextlib.suppress(OSError):
+                target.unlink()
+
+
+#: How long a record writer waits for the one before it.
+WRITER_WAIT_SECONDS: Final[float] = 30.0
+_WRITER_POLL_SECONDS: Final[float] = 0.01
+_held = threading.local()
+
+
+@contextlib.contextmanager
+def record_writer(root: Path, *, timeout: float = WRITER_WAIT_SECONDS) -> Iterator[None]:
+    """Be the only writer of durable records below *root* (a disposable folder) for the block.
+
+    The daemon answers several requests at once and a terminal may work beside it, while a
+    record is read, judged and written back in separate steps. One lock serves every such
+    record, so two of them can never wait for each other. A thread that already holds it goes
+    straight on; another one waits, and raises ``LockHeld`` when *timeout* passes.
+    """
+    path = Path(root) / "locks" / "records.lock"
+    mine: set[str] = _held.__dict__.setdefault("paths", set())
+    key = os.path.abspath(path)
+    if key in mine:
+        yield
+        return
+    limit = time.monotonic() + timeout
+    with contextlib.ExitStack() as stack:
+        while True:
+            try:
+                stack.enter_context(exclusive_lock(path))
+                break
+            except LockHeld:
+                if time.monotonic() >= limit:
+                    raise
+                time.sleep(_WRITER_POLL_SECONDS)
+        mine.add(key)
+        try:
+            yield
+        finally:
+            mine.discard(key)

@@ -69,7 +69,7 @@ CONTRACT_PINS: Final[tuple[ContractPin, ...]] = (
     ),
     ContractPin(
         path="kit.json",
-        sha256="36ee581b2b9ae6795ac27e989f381fe3d50f26e045fad3c613b07e867c7165d0",
+        sha256="c32edd3da0244722f3afc871d80711d4f3521bd91210642218d0892a9615c231",
         classification="contract",
         merge_policy="pinned",
     ),

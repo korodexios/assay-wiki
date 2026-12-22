@@ -79,6 +79,7 @@ from assay_wiki.domain.decisions import (
     revalidate,
     save_decision,
 )
+from assay_wiki.domain.fsio import LockHeld
 from assay_wiki.domain.ids import id_path
 from assay_wiki.domain.layout import LAYER_RAW
 from assay_wiki.domain.reasons import Outcome
@@ -87,7 +88,9 @@ from assay_wiki.domain.services import (
     bundle_report,
     contract_dir_of,
     module_instance,
+    one_writer,
     reason_registry,
+    record_lock,
     vault_layout,
 )
 from assay_wiki.domain.sources import ORIGINS, body_hash_of, read_bytes
@@ -110,7 +113,7 @@ class ReviewModule(Module):
         "Content-addressed deduplicated review "
         + "cases, typed decisions on exact revisions, apply-time revalidation."
     )
-    version = "0.6.0"
+    version = "0.6.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -251,6 +254,7 @@ class ReviewModule(Module):
         case, _ = self._open_dedup(kind, target, reason_code, evidence, base, operations)
         return case
 
+    @one_writer
     def _open_dedup(
         self,
         kind: str,
@@ -310,6 +314,7 @@ class ReviewModule(Module):
         save_case(folder, built, schema)
         return built, "CASE_OPENED"
 
+    @one_writer
     def open_for_proposal(self, proposal_id: str) -> Case | None:
         """Open the one case a held typed proposal earns."""
         proposal = module_instance(self._context, "proposal")
@@ -356,6 +361,7 @@ class ReviewModule(Module):
         )
         return self.open(kind, target, reason, evidence, base, operations)
 
+    @one_writer
     def sync(self) -> tuple[int, int, tuple[str, ...]]:
         """Open cases from durable truth; idempotent, and it writes no knowledge."""
         opened = 0
@@ -546,6 +552,7 @@ class ReviewModule(Module):
                 return True
         return False
 
+    @one_writer
     def force_state(self, case_id: str, state: str) -> Case | None:
         """Move one case to a state through the canonical path."""
         case = self.case(case_id)
@@ -616,7 +623,15 @@ class ReviewModule(Module):
 
     # ------------------------------------------------------------- decisions
 
-    def decide(
+    def decide(self, case_id: str, **choice: Any) -> DecisionResult:
+        """Take one typed decision on one exact revision; decisions are taken one at a time."""
+        try:
+            with record_lock(self._context):
+                return self._decide(case_id, **choice)
+        except LockHeld:
+            return DecisionResult("refused", ("BLOCKED_TRANSACTION",))
+
+    def _decide(
         self,
         case_id: str,
         *,
@@ -627,7 +642,7 @@ class ReviewModule(Module):
         actor: str = "",
         note: str = "",
     ) -> DecisionResult:
-        """Take one typed decision on one exact revision."""
+        """The decision itself, taken while no other record is being written."""
         case = self.case(case_id)
         if case is None:
             return DecisionResult("refused", ("DECISION_UNKNOWN_CASE",))

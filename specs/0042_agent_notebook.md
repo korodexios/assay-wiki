@@ -88,6 +88,11 @@ The resulting order for a lookup is the one a careful person uses:
   with `supersedes PATH` (N-11), retire the notes merged into it, refer to notes by title
   because paths change, and keep secrets out of notes
   (`tests/test_notebook.py::test_the_guide_asks_for_one_living_note_per_topic`).
+- **N-14 The text comes with the call (2026-12-22).** `--file` is read by a terminal (or for an
+  admin). Over rpc and MCP it is refused with `RETR_SUBMIT_INVALID` before the path is looked at:
+  the file would be one the daemon can read, and the note would hand it to the agent.
+- **N-15 Notes are written one at a time (2026-12-22).** Requests answered at once wait for each
+  other; after 30 seconds a note is refused with `BLOCKED_TRANSACTION` and can be sent again.
 
 ## Commands and routes
 
@@ -111,6 +116,7 @@ The resulting order for a lookup is the one a careful person uses:
 | RETR_PROMOTED | success | a notebook note was submitted for review |
 | RETR_PROMOTE_INVALID | error | the path is not a note in the caller's notebook |
 | RETR_RETIRED | success | a notebook note was moved to its tombstone and the retirement recorded |
+| BLOCKED_TRANSACTION | warning | another writer held the vault's records for 30 seconds |
 | RETR_RETIRE_INVALID | error | not a live, unchanged note in the caller's notebook, or no reason |
 
 ## Exit bands

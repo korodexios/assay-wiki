@@ -33,6 +33,7 @@ from assay_wiki.domain.reasons import Outcome, Severity
 from assay_wiki.domain.services import (
     contract_dir_of,
     module_instance,
+    one_writer,
     reason_registry,
     vault_layout,
 )
@@ -74,7 +75,7 @@ class IdentityModule(Module):
         "Source identity: normalized-body hash, stored-file hash, canonical locator, "
         "duplicate detection, and family chains."
     )
-    version = "0.6.0"
+    version = "0.6.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -138,6 +139,7 @@ class IdentityModule(Module):
         retired = self.retired_ids()
         return tuple(record for record in self.records() if record.source_id not in retired)
 
+    @one_writer
     def retire(self, locator: str, *, tombstone: Path, actor: str, reason: str) -> dict[str, Any]:
         """Move a registered capture to its tombstone and record why; the record stays.
 
@@ -231,6 +233,7 @@ class IdentityModule(Module):
                 return record
         return None
 
+    @one_writer
     def capture(
         self,
         target: Path,

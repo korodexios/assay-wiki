@@ -23,6 +23,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Final
 
 from .jsonio import loads as json_loads
+from .markup import heading_of, link_targets, tags_of, wiki_links, without_code
 from .shards import ShardStore
 
 RETRIEVAL_CONTRACT: Final[str] = "retrieval.json"
@@ -276,7 +277,6 @@ _TOKEN: Final[re.Pattern[str]] = re.compile(r"[^\W_]+")
 _MARKS: Final[re.Pattern[str]] = re.compile(
     r"[\u0300-\u036f\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f]+"
 )
-_HEADING: Final[re.Pattern[str]] = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t#]*$")
 #: Front matter keys whose values are searchable labels (people write all of these).
 TAG_FIELDS: Final[tuple[str, ...]] = (
     "tags",
@@ -286,16 +286,9 @@ TAG_FIELDS: Final[tuple[str, ...]] = (
     "keywords",
     "aliases",
 )
-_CODE: Final[re.Pattern[str]] = re.compile(r"(`{3,}|~{3,}).*?\1|`[^`\n]*`", re.DOTALL)
-#: An Obsidian inline tag: after whitespace or a line start, letters/digits/_/-// , not only digits.
-_INLINE_TAG: Final[re.Pattern[str]] = re.compile(
-    r"(?:^|(?<=\s))#([^\W\d][\w/-]*|\d+[\w/-]*[^\W\d][\w/-]*)"
-)
 #: Prefix of the lookup keys that hold aliases, so a file name always wins over an alias.
 ALIAS_KEY: Final[str] = "alias:"
 MAX_INLINE_TAGS: Final[int] = 64
-_MD_LINK: Final[re.Pattern[str]] = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-_WIKILINK: Final[re.Pattern[str]] = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
 
 
 @dataclass(frozen=True, slots=True)
@@ -555,12 +548,12 @@ def inline_tags(body: str) -> tuple[str, ...]:
     """The #tags written in the prose of a note, as Obsidian reads them (code does not count)."""
     if not _may_hold_tag(body):
         return ()
-    prose = _CODE.sub(" ", body)
+    prose = without_code(body)
     found: list[str] = []
     for line in prose.split(NL):
-        if _HEADING.match(line):
+        if heading_of(line) is not None:
             continue
-        found.extend(match.group(1).strip("/-") for match in _INLINE_TAG.finditer(line))
+        found.extend(tag.strip("/-") for tag in tags_of(line))
     return tuple(dict.fromkeys(tag for tag in found if tag))[:MAX_INLINE_TAGS]
 
 
@@ -656,9 +649,9 @@ def parse_note(path: str, data: bytes, rules: RetrievalRules) -> ParsedNote:
             continue
         if in_fence:
             continue
-        match = _HEADING.match(line)
-        if match:
-            headings.append((len(match.group(1)), match.group(2).strip(), skipped + offset + 1))
+        heading = heading_of(line)
+        if heading is not None:
+            headings.append((*heading, skipped + offset + 1))
     title = str(fields.get("title") or "")
     if not title:
         first = next((text_ for level, text_, _ in headings if level == 1), "")
@@ -725,6 +718,10 @@ class Index:
     average_length: float = 0.0
     #: Folded body text per note, filled the first time a phrase needs it.
     folded: dict[str, str] = field(default_factory=dict)
+    #: What every note links to, worked out the first time somebody asks for backlinks.
+    outbound: dict[str, list[str]] | None = None
+    #: Note paths by comparable name, what every wiki link resolves through.
+    stems: dict[str, list[str]] | None = None
 
 
 def _bag(note: ParsedNote, rules: RetrievalRules) -> tuple[dict[str, float], float]:
@@ -1151,16 +1148,16 @@ def links_of(
     found: list[str] = []
     stems = by_stem if by_stem is not None else stems_of(known)
     base = posixpath.dirname(note.path)
-    prose = _CODE.sub(" ", note.body)
-    for target in _MD_LINK.findall(prose):
+    prose = without_code(note.body)
+    for target in link_targets(prose):
         clean = target.strip("<>").split("#", 1)[0]
         if not clean or "://" in clean or clean.startswith("mailto:"):
             continue
         resolved = posixpath.normpath(posixpath.join(base, _unquote(clean)))
         if resolved in known and resolved != note.path:
             found.append(resolved)
-    for target in _WIKILINK.findall(prose):
-        chosen = _wiki_target(target.strip(), note.path, stems, known)
+    for link in wiki_links(prose):
+        chosen = _wiki_target(link.target.strip(), note.path, stems, known)
         if chosen:
             found.append(chosen)
     return list(dict.fromkeys(found))
@@ -1209,18 +1206,27 @@ def _unquote(value: str) -> str:
     return unquote(value)
 
 
+def outbound_of(note: ParsedNote, index: Index) -> list[str]:
+    """The notes one note links to. Only backlinks need every other note read."""
+    if index.outbound is not None:
+        return index.outbound[note.path]
+    if index.stems is None:
+        index.stems = stems_of(index.notes)
+    return links_of(note, index.notes, index.stems)
+
+
 def related_to(path: str, index: Index) -> dict[str, list[dict[str, Any]]]:
     """Outbound links, inbound backlinks, and notes that share tags with this one."""
     note = index.notes.get(path)
     if note is None:
         return {"links": [], "backlinks": [], "shared_tags": []}
-    stems = stems_of(index.notes)
-    outbound = links_of(note, index.notes, stems)
-    inbound = sorted(
-        other
-        for other, parsed in index.notes.items()
-        if path in links_of(parsed, index.notes, stems)
-    )
+    if index.outbound is None:
+        stems = index.stems = index.stems or stems_of(index.notes)
+        index.outbound = {
+            other: links_of(parsed, index.notes, stems) for other, parsed in index.notes.items()
+        }
+    outbound = index.outbound[path]
+    inbound = sorted(other for other, targets in index.outbound.items() if path in targets)
     mine = set(note.tags)
     shared: list[dict[str, Any]] = []
     for other, parsed in sorted(index.notes.items()):

@@ -17,6 +17,7 @@ every such hit. Nothing here touches `wiki/`, `review/` or a decision.
 from __future__ import annotations
 
 import contextlib
+import functools
 import hashlib
 import json
 import math
@@ -25,12 +26,13 @@ import re
 import shlex
 import subprocess
 import sys
+import threading
 import time
 from array import array
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar, cast
 
 from kdx_core import (
     CliArgument,
@@ -53,9 +55,9 @@ from kdx_core.kernel.ui_tree import page_nodes
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from assay_wiki.domain import retrieval as rt
 from assay_wiki.domain import vectors as vt
-from assay_wiki.domain.actors import bound_user
+from assay_wiki.domain.actors import bound_user, may_read_host_files
 from assay_wiki.domain.cases import replaced_ids
-from assay_wiki.domain.fsio import atomic_write_text
+from assay_wiki.domain.fsio import LockHeld, atomic_write_text
 from assay_wiki.domain.ids import is_safe_id
 from assay_wiki.domain.jsonio import loads as json_loads
 from assay_wiki.domain.projections import split_inherited
@@ -64,6 +66,7 @@ from assay_wiki.domain.services import (
     contract_dir_of,
     module_instance,
     reason_registry,
+    record_lock,
     vault_layout,
 )
 from assay_wiki.domain.shards import ShardStore
@@ -135,6 +138,23 @@ def _size_of(path: Path) -> int:
         return 0
 
 
+_WRITES = TypeVar("_WRITES", bound=Callable[..., KbResult])
+
+
+def _written_alone(method: _WRITES) -> _WRITES:
+    """Write a note while nobody else writes a record; ``BLOCKED_TRANSACTION`` when that fails."""
+
+    @functools.wraps(method)
+    def wrapper(self: RetrievalModule, *args: Any, **kwargs: Any) -> KbResult:
+        try:
+            with record_lock(self._context):
+                return method(self, *args, **kwargs)
+        except LockHeld:
+            return KbResult("refused", ("BLOCKED_TRANSACTION",))
+
+    return cast(_WRITES, wrapper)
+
+
 class RetrievalModule(Module):
     """Find, read, map and relate the notes; accept agent submissions into the capture layer."""
 
@@ -143,7 +163,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.6.0"
+    version = "0.6.1"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}
@@ -155,6 +175,8 @@ class RetrievalModule(Module):
         self._stores: dict[str, ShardStore] = {}
         self._vstores: dict[str, tuple[int, ShardStore]] = {}
         self._best_piece: dict[str, int] = {}
+        #: The index and its caches belong to one request at a time.
+        self._guard = threading.RLock()
 
     def init(self, context: CoreContext) -> None:
         super().init(context)
@@ -483,7 +505,7 @@ class RetrievalModule(Module):
             "content": content[:limit],
             "truncated": truncated,
             "outline": rt.outline_of(note),
-            "links": [row["path"] for row in rt.related_to(note.path, index)["links"]],
+            "links": rt.outbound_of(note, index),
         }
         return KbResult("read", ("RETR_READ",), data)
 
@@ -806,9 +828,7 @@ class RetrievalModule(Module):
                     "(terminal: kdx review sync)",
                 ),
             ):
-                count = sum(
-                    1 for case in cases if case.state == state and case.case_id not in gone
-                )
+                count = sum(1 for case in cases if case.state == state and case.case_id not in gone)
                 if count:
                     items.append(
                         {
@@ -925,6 +945,7 @@ class RetrievalModule(Module):
 
     # ------------------------------------------------------------------ writing
 
+    @_written_alone
     def submit(
         self,
         agent: str,
@@ -990,6 +1011,7 @@ class RetrievalModule(Module):
         row["pending"] = True
         return KbResult("submitted", ("RETR_SUBMITTED",), row)
 
+    @_written_alone
     def note(
         self,
         agent: str,
@@ -1142,6 +1164,7 @@ class RetrievalModule(Module):
             return 0
         return total
 
+    @_written_alone
     def retire(self, path: str, agent: str, reason: str) -> KbResult:
         """Take a note out of the agent's own notebook: kept as a tombstone, never deleted.
 
@@ -1195,6 +1218,7 @@ class RetrievalModule(Module):
             return clean, None
         return clean, source
 
+    @_written_alone
     def promote(self, path: str, agent: str) -> KbResult:
         """Hand a note from the agent's own notebook in as an ordinary submission."""
         rules = self._rules
@@ -1331,6 +1355,11 @@ class RetrievalModule(Module):
         return parsed
 
     def _index(self, layer: str) -> rt.Index:
+        """The layer's index as it is now; requests answered at once take turns building it."""
+        with self._guard:
+            return self._fresh_index(layer)
+
+    def _fresh_index(self, layer: str) -> rt.Index:
         rules = self._rules
         if rules is None:
             return rt.Index()
@@ -2302,8 +2331,9 @@ def _bind_agent(agent: str, user: str) -> tuple[str, KbResult | None]:
 
 
 def _int(value: Any) -> int:
+    """A count somebody asked for; anything that is not one, a negative too, means the default."""
     try:
-        return int(str(value))
+        return max(int(str(value)), 0)
     except (TypeError, ValueError):
         return 0
 
@@ -2517,7 +2547,9 @@ def _related_command(request: CliRequest) -> int:
 
 def _body_of(request: CliRequest) -> str | None:
     """The note text from --body, or from --file FILE (or - for stdin); None when unreadable."""
-    where = str(request.option("file", ""))
+    where = str(request.option("file", "") or "")
+    if where and not may_read_host_files(request):
+        return None
     if where == "-":
         return sys.stdin.read()
     if where:
@@ -2542,8 +2574,10 @@ def _write_command(request: CliRequest, how: str) -> int:
         return _missing(request)
     body = _body_of(request)
     if body is None:
-        where = str(request.option("file", ""))
-        return _outcome(request, KbResult("refused", ("RETR_SUBMIT_INVALID",), {"file": where}))
+        data = {"file": str(request.option("file", ""))}
+        if not may_read_host_files(request):
+            data["why"] = "over rpc and MCP the text goes in --body; a file is read by a terminal"
+        return _outcome(request, KbResult("refused", ("RETR_SUBMIT_INVALID",), data))
     agent, refused = _command_agent(request)
     if refused is not None:
         return _outcome(request, refused)
@@ -2686,7 +2720,11 @@ def _submit_args() -> tuple[CliArgument, ...]:
         CliArgument(("--title",), dest="title", type="str", required=True, help="a short title"),
         CliArgument(("--body",), dest="body", type="str", default="", help="the note text"),
         CliArgument(
-            ("--file",), dest="file", type="str", default="", help="read the text from FILE or -"
+            ("--file",),
+            dest="file",
+            type="str",
+            default="",
+            help="read the text from FILE or - (in a terminal only)",
         ),
         CliArgument(
             ("--kind",),

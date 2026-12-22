@@ -21,6 +21,17 @@ def bound_user(request: Any) -> str:
     return str(getattr(caller, "name", "") or "")
 
 
+def may_read_host_files(request: Any) -> bool:
+    """Whether this call may name a file to be read on the machine the command runs on.
+
+    A terminal may: it reads what its own user can. A call over rpc or MCP runs inside the
+    daemon, so the file would be one the *daemon* can read (its tokens and keys among them),
+    and the text would come back in a note. Only an admin, who can read those anyway, may.
+    """
+    caller = getattr(request, "caller", None)
+    return caller is None or bool(caller.allows("admin"))
+
+
 def acting_user(request: Any, default: str = "") -> str:
     """The actor of a write: the token's user if named, else the `--actor` option or *default*."""
     user = bound_user(request)

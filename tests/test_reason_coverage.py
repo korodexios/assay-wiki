@@ -73,7 +73,6 @@ UNASSERTED: frozenset[str] = frozenset(
         "INTX_RECORD_INVALID",
         "LANG_CANONICAL_CURRENT",
         "LANG_PLAN_STALE",
-        "LANG_RECORD_INVALID",
         "LANG_SCOPE_EXCEEDED",
         "LANG_SOURCE_FOREIGN",
         "LANG_SWITCH_REPLAYED",
