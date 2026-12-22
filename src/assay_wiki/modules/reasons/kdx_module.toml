@@ -1,12 +1,12 @@
 [module]
 name = "reasons"
 description = "Loads, validates, and serves the fixed severity-stamped reason-code registry."
-version = "0.5.0"
+version = "0.6.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 10
 depends_on = ["vault"]
-requires_core = "==0.17.0"
+requires_core = "==0.19.0"
 
 [metadata]
 tags = ["spine", "contract", "reason-codes"]

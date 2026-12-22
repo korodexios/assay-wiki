@@ -1,12 +1,12 @@
 [module]
 name = "assignment"
 description = "The frozen bounded work contract: assigned sources, read paths, actions, limits, staleness by hash."
-version = "0.5.0"
+version = "0.6.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 50
 depends_on = ["preflight", "scan", "identity", "selfcheck"]
-requires_core = "==0.17.0"
+requires_core = "==0.19.0"
 
 [metadata]
 tags = ["assignment", "scope", "determinism"]

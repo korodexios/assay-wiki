@@ -9,7 +9,7 @@ resolution-markers = [
 
 [[package]]
 name = "assay-wiki"
-version = "0.5.0"
+version = "0.6.0"
 source = { editable = "." }
 dependencies = [
     { name = "kdx-core" },
@@ -27,7 +27,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "hatchling", marker = "extra == 'dev'", specifier = ">=1.24" },
-    { name = "kdx-core", git = "https://github.com/korodexios/kdx-core.git?tag=v0.17.0" },
+    { name = "kdx-core", git = "https://github.com/korodexios/kdx-core.git?tag=v0.19.0" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0" },
@@ -431,8 +431,8 @@ wheels = [
 
 [[package]]
 name = "kdx-core"
-version = "0.17.0"
-source = { git = "https://github.com/korodexios/kdx-core.git?tag=v0.17.0#6a9e98c65d44316d6bd5410500ffdbfe36f12fce" }
+version = "0.19.0"
+source = { git = "https://github.com/korodexios/kdx-core.git?tag=v0.19.0#f1eb704d5207dbdf111291354595edb3fcefdc17" }
 dependencies = [
     { name = "cryptography" },
     { name = "pyyaml" },

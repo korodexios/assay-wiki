@@ -4,7 +4,7 @@ core:
   name: assay-wiki
   project:
     name: assay-wiki
-    version: 0.5.0
+    version: 0.6.0
     contract_dir: contracts
   log:
     level: INFO
@@ -116,6 +116,7 @@ modules:
     enabled: true
     role: contributor           # the highest role `kdx mcp serve` acts with: kb reads and the notebook
     http: true                  # POST /api/v1/mcp; the token's role decides (viewer or contributor)
+    tools_off: [kdx_proposal_draft]   # core proposals are the owner's; an agent here writes only notes
 
   retrieval:
     enabled: true

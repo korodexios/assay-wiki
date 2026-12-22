@@ -384,7 +384,7 @@ class TrustModule(Module):
         "Trust tiers as hash-bound metadata: Bronze "
         + "by default, Silver by review, Gold only by attestation."
     )
-    version = "0.5.0"
+    version = "0.6.0"
 
     def __init__(self) -> None:
         super().__init__()

@@ -3,6 +3,31 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.6.0] - 2026-12-22
+
+Built on kdx-core 0.19.0, whose whole code was reviewed for security, data safety and the console.
+Nothing in the vault changes: notes, sources, cases, accounts and sessions stay as they are.
+
+### Changed
+
+- **Breaking:** kdx-core 0.17.0 -> 0.19.0. `kdx service` refuses `--name` (use `--service`),
+  `kdx doctor --json` ends with `1` when it finds an error, a refusal with `--json` is JSON on
+  stdout, and an option must be written in full.
+- Agents over MCP no longer see `kdx_proposal_draft` (`modules.mcp.tools_off` in `kdx.yml`): a
+  contributor writes notes and submissions, nothing else.
+
+### Security
+
+- From the core: what a replaced token or password opened (sessions, sockets, event feeds) ends with
+  it, signing out leaves nothing in the page, a syntax error in a settings file no longer quotes
+  the line in the log, and `cryptography` starts at 50.
+
+### Migration
+
+`git pull`, `uv sync --extra dev`, restart the service, `kdx review sync` (an open case is opened
+again as a new one), `kdx index rebuild`, `kdx doctor`. A `core.proposals.dir` set only to block
+`kdx_proposal_draft` can go: `kdx config unset core.proposals.dir`.
+
 ## [0.5.0] - 2026-12-22
 
 Built on kdx-core 0.17.0, the new name of korodexios-core. Nothing in the vault changes: notes,

@@ -1,11 +1,11 @@
 [module]
 name = "machinereview"
 description = "Machine review of Review cases, capped at the Silver ceiling."
-version = "0.5.0"
+version = "0.6.0"
 entrypoint = "module.MODULE"
 priority = 170
 depends_on = ["vault", "reasons", "selfcheck", "review", "txn", "receipts", "trust", "policy"]
-requires_core = "==0.17.0"
+requires_core = "==0.19.0"
 
 [metadata]
 author = "assay-wiki"
