@@ -30,6 +30,7 @@ from kdx_core import (
     IpcRequest,
     IpcRoute,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand, for_a_button
@@ -113,7 +114,7 @@ class ReviewModule(Module):
         "Content-addressed deduplicated review "
         + "cases, typed decisions on exact revisions, apply-time revalidation."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -136,9 +137,9 @@ class ReviewModule(Module):
             self._actions, self._human_fields = load_review_actions(root)
         self._max_open = self.config.get_int("max_open_cases", 200)
 
-    def on_config_reload(self, context: CoreContext) -> None:
+    def on_config_reload(self, config: ScopedConfig) -> None:
         """Re-read the numeric backlog bound on reload."""
-        self._max_open = self.config.get_int("max_open_cases", 200)
+        self._max_open = config.get_int("max_open_cases", 200)
 
     def config_schema(self) -> ConfigSchema:
         """Declare the review configuration."""

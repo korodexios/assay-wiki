@@ -26,6 +26,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -123,7 +124,7 @@ class MemoryModule(Module):
         "ignored, or blocked, retention acknowledgements without deletion, and exported "
         "memory re-entering as captured material."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -149,8 +150,8 @@ class MemoryModule(Module):
             self._ack_schema = load_schema(contract_dir, mm.ACK_SCHEMA)
             self._export_schema = load_schema(contract_dir, mm.EXPORT_SCHEMA)
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The two switches this module reads; the bounds live in the contract."""

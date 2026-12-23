@@ -25,6 +25,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -105,7 +106,7 @@ class RetirementModule(Module):
         "payload under the published retention class, undo by compensation, and gate "
         "hard deletion as an explicit destructive act."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -123,8 +124,8 @@ class RetirementModule(Module):
             self._rules = rt.retirement_rules(contract_dir)
             self._schema = load_schema(contract_dir, rt.RETIREMENT_SCHEMA)
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The retirement contract is the declaration; configuration cannot widen it."""

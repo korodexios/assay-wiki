@@ -30,6 +30,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -131,7 +132,7 @@ class LanguageModule(Module):
         "Canonical-language posture, model-attributed translation projections, a glossary that "
         "keeps terminology consistent, and a language switch as a reviewed migration."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -155,8 +156,8 @@ class LanguageModule(Module):
             self._glossary_schema = load_schema(contract_dir, lg.GLOSSARY_SCHEMA)
             self._migration_schema = load_schema(contract_dir, lg.MIGRATION_SCHEMA)
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The one switch this module reads: the vault canonical language."""

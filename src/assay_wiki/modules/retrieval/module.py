@@ -48,6 +48,7 @@ from kdx_core import (
     IpcRequest,
     IpcRoute,
     Module,
+    ScopedConfig,
 )
 from kdx_core.exceptions import LockTimeoutError
 from kdx_core.kernel.ui_tree import page_nodes
@@ -163,7 +164,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}
@@ -190,8 +191,8 @@ class RetrievalModule(Module):
         contract_dir = contract_dir_of(context)
         self._rules = rt.retrieval_rules(contract_dir) if contract_dir is not None else None
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The two switches for the optional embedding step; the bounds live in the contract."""

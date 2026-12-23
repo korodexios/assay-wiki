@@ -24,6 +24,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -121,7 +122,7 @@ class HumanioModule(Module):
         "Human-input contract: guarded review "
         + "notes, allowlisted human fields, surface locking, structural edit capture."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -144,9 +145,9 @@ class HumanioModule(Module):
 
             self._actions = load_review_actions(root)[0]
 
-    def on_config_reload(self, context: CoreContext) -> None:
+    def on_config_reload(self, config: ScopedConfig) -> None:
         """Re-read the contract after a configuration change."""
-        self.init(context)
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The note shape is a pinned contract, not a runtime knob."""

@@ -90,7 +90,7 @@ class ProposalModule(Module):
 
     name = "proposal"
     description = "Proposal intake: schema, verbatim anchors, coverage, allowlist, idempotence."
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()

@@ -25,6 +25,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -80,7 +81,7 @@ class BundleModule(Module):
         "Pack chosen corpora and folders with the records they rest on into one file, and "
         "unpack chosen parts into another vault by plan, without ever overwriting."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -93,8 +94,8 @@ class BundleModule(Module):
         contract_dir = contract_dir_of(context)
         self._rules = bd.bundle_rules(contract_dir) if contract_dir is not None else None
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     # ------------------------------------------------------------------ reading
 

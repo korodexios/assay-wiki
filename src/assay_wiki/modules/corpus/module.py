@@ -27,6 +27,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -115,7 +116,7 @@ class CorpusModule(Module):
         "deterministic classification, fail-closed output validation, and a "
         "classified content-versus-formatting diff behind a plan id."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -136,8 +137,8 @@ class CorpusModule(Module):
             self._corpus_schema = load_schema(contract_dir, cp.CORPUS_SCHEMA)
             self._refresh_schema = load_schema(contract_dir, cp.REFRESH_SCHEMA)
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The adapter declarations are the contract; configuration cannot widen them.

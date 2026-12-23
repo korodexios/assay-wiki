@@ -22,6 +22,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -63,7 +64,7 @@ class PolicyModule(Module):
         "Published policy: numeric limits, "
         + "retention classes, promotion-mode switch; scope exceeded routes to Review."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -80,9 +81,9 @@ class PolicyModule(Module):
         if root is not None:
             self._payload = load_policy(root)
 
-    def on_config_reload(self, context: CoreContext) -> None:
+    def on_config_reload(self, config: ScopedConfig) -> None:
         """Re-read the published policy after a configuration change."""
-        self.init(context)
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """Every published limit can be tightened through configuration."""

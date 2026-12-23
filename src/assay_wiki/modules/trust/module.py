@@ -29,6 +29,7 @@ from kdx_core import (
     IpcRequest,
     IpcRoute,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -384,7 +385,7 @@ class TrustModule(Module):
         "Trust tiers as hash-bound metadata: Bronze "
         + "by default, Silver by review, Gold only by attestation."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -402,8 +403,8 @@ class TrustModule(Module):
             self._rules = tr.trust_rules(contract_dir)
             self._schema = load_schema(contract_dir, "schemas/" + tr.ATTESTATION_SCHEMA)
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The trust posture is the pinned contract; configuration cannot widen it."""

@@ -29,6 +29,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -113,7 +114,7 @@ class GardeningModule(Module):
         "Gardening: explicit delta-driven link work that enters Review as independently "
         "decidable children, with declared lineage, mandatory sources, and protected synthesis."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -131,8 +132,8 @@ class GardeningModule(Module):
             self._rules = gd.gardening_rules(contract_dir)
             self._plan_schema = load_schema(contract_dir, gd.PLAN_SCHEMA)
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The one switch this module reads; every bound lives in the contract."""

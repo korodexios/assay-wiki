@@ -27,6 +27,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -98,7 +99,7 @@ class ResearchModule(Module):
         "Research intake: a generated report is context, never proof; every claim anchor is "
         "verified verbatim against captured originals, and the package fails closed without them."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -119,8 +120,8 @@ class ResearchModule(Module):
             self._intake_schema = load_schema(contract_dir, rs.INTAKE_SCHEMA)
             self._package_schema = load_schema(contract_dir, rs.PACKAGE_SCHEMA)
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The one switch this module reads; every bound lives in the contract."""

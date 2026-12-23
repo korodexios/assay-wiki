@@ -21,6 +21,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -270,7 +271,7 @@ class TriageModule(Module):
         "Cluster and rank the review backlog, hold "
         + "exceptions individually, and clear batches behind a plan id."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -293,8 +294,8 @@ class TriageModule(Module):
             self._actions = tri.load_contract(contract_dir, tri.REVIEW_ACTIONS)
             self._human_fields = tri.load_contract(contract_dir, tri.HUMAN_FIELDS)
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The batch envelope is the pinned contract; configuration cannot widen it."""

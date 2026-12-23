@@ -99,7 +99,7 @@ class RecoveryModule(Module):
 
     name = "recovery"
     description = "Crash recovery over the transaction journals: finish or compensate, never guess."
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()

@@ -3,6 +3,14 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.8.1] - 2026-12-23
+
+### Fixed
+
+- **A running daemon takes a changed setting again.** `kdx reload`, and `kdx config set` against a running
+  daemon, were refused with an `AttributeError` from the module `policy`: 18 modules treated the settings
+  the core hands them as the whole context. Until now a restart was the only way.
+
 ## [0.8.0] - 2026-12-23
 
 The desk is drawn by the console of kdx-core 0.22.0. The page assay-wiki drew itself is gone; its screens

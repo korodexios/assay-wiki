@@ -28,6 +28,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -105,7 +106,7 @@ class AutomationModule(Module):
         "The vault never runs a command by itself; a scheduled task runs the deterministic "
         "spine and mutates no knowledge."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -133,8 +134,8 @@ class AutomationModule(Module):
             self._schedule_schema = load_schema(contract_dir, au.SCHEDULE_SCHEMA)
             self._tick_schema = load_schema(contract_dir, au.TICK_SCHEMA)
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The one switch this module reads; every bound lives in the contract."""

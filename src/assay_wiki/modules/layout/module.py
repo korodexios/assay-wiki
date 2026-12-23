@@ -28,6 +28,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -561,7 +562,7 @@ class LayoutModule(Module):
         "Layout check and repair behind a plan id: "
         + "role folders, markers, adoption, manual knowledge layers."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -579,9 +580,9 @@ class LayoutModule(Module):
             self._contract = load_layout(root)
             self._schema = load_schema(root, REPAIR_SCHEMA)
 
-    def on_config_reload(self, context: CoreContext) -> None:
+    def on_config_reload(self, config: ScopedConfig) -> None:
         """Re-read the contract after a configuration change."""
-        self.init(context)
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The repair scope is a pinned contract; only how big notes are handled is a knob."""

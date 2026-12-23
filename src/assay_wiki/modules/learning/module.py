@@ -29,6 +29,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -128,7 +129,7 @@ class LearningModule(Module):
         "verified replay fixtures, held in Review, and activated only through a distinct "
         "guarded step that can never widen authority."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -149,8 +150,8 @@ class LearningModule(Module):
             self._change_schema = load_schema(contract_dir, lr.CHANGE_SCHEMA)
             self._editorial_schema = load_schema(contract_dir, "schemas/editorial.schema.json")
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The one switch this module reads; every bound lives in the contract."""

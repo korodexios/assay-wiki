@@ -27,6 +27,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -96,7 +97,7 @@ class MachinereviewModule(Module):
 
     name = "machinereview"
     description = "Machine review of Review cases, capped at the Silver ceiling."
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -120,8 +121,8 @@ class MachinereviewModule(Module):
         config = self.config
         self._enabled = bool(config.get_bool("reviewer_enabled", False))
 
-    def on_config_reload(self, context: CoreContext) -> None:
-        self.init(context)
+    def on_config_reload(self, config: ScopedConfig) -> None:
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """Declare the one switch this module reads; the contract carries the rest."""

@@ -20,6 +20,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -62,7 +63,7 @@ class AccessModule(Module):
         "Intent-scoped access: registered "
         + "collections, authority modes, protections, fail-closed ownership."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -77,9 +78,9 @@ class AccessModule(Module):
         if root is not None:
             self._contract = load_access(root)
 
-    def on_config_reload(self, context: CoreContext) -> None:
+    def on_config_reload(self, config: ScopedConfig) -> None:
         """Re-read the registration after a configuration change."""
-        self.init(context)
+        self.init(self.require_context())
 
     def config_schema(self) -> ConfigSchema:
         """The registration lives in the pinned contract, not in configuration."""

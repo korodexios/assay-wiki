@@ -27,6 +27,7 @@ from kdx_core import (
     DiagnosticCheck,
     DiagnosticSeverity,
     Module,
+    ScopedConfig,
 )
 
 from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
@@ -135,7 +136,7 @@ class TxnModule(Module):
     description = (
         "Phase-checkpointed allowlisted transactions, terminal receipts, and compensating undo."
     )
-    version = "0.8.0"
+    version = "0.8.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -161,10 +162,10 @@ class TxnModule(Module):
         self._max_operations = self.config.get_int("max_operations", 20)
         self._promotion = str(self.config.get("promotion_mode", "reviewed"))
 
-    def on_config_reload(self, context: CoreContext) -> None:
+    def on_config_reload(self, config: ScopedConfig) -> None:
         """Re-read the bounds and the promotion switch on reload."""
-        self._max_operations = self.config.get_int("max_operations", 20)
-        self._promotion = str(self.config.get("promotion_mode", "reviewed"))
+        self._max_operations = config.get_int("max_operations", 20)
+        self._promotion = str(config.get("promotion_mode", "reviewed"))
 
     def config_schema(self) -> ConfigSchema:
         """Declare the transaction configuration."""
