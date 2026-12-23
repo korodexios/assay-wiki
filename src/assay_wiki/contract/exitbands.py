@@ -124,3 +124,16 @@ OUTCOME_CODES: Final[dict[int, str]] = {
 Every root command declares them (CliCommand.outcome_codes) and its subcommands inherit
 them. BLOCKED stays an error on purpose: nothing new starts until someone acts.
 """
+
+_SETTLED: Final[frozenset[int]] = frozenset(
+    {int(ExitBand.NO_WORK), int(ExitBand.WORK_REQUIRED), int(ExitBand.QUEUED)}
+)
+
+
+def for_a_button(code: int) -> int:
+    """Return the exit code of a command a person starts with a button (spec 0049 D-2).
+
+    The console calls everything but 0 a failure. "Nothing to do" and "waits in Review" are what
+    the person asked for, so they end with 0; held, blocked and refused stay failures.
+    """
+    return int(ExitBand.DONE) if code in _SETTLED else code

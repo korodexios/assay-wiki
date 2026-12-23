@@ -163,7 +163,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.7.0"
+    version = "0.8.0"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}
@@ -613,6 +613,27 @@ class RetrievalModule(Module):
                 }
             )
         return rows
+
+    def library(self) -> list[dict[str, Any]]:
+        """Every note of the wiki with its trust tier, for the desk's Library (spec 0049)."""
+        rules = self._rules
+        if rules is None:
+            return []
+        notes = self._index(rules.default_layer).notes
+        paths = sorted(notes)
+        return [
+            {"path": path, "title": notes[path].title, "tier": tier}
+            for path, tier in zip(paths, self._tiers_for(paths), strict=True)
+        ]
+
+    def whole(self, path: str) -> dict[str, Any] | None:
+        """One readable note uncut, for a person's screen; None for a path outside the layers."""
+        found = self._find_note(path)
+        if found is None:
+            return None
+        note = found[1]
+        tier = self._tiers_for([note.path])[0]
+        return {"path": note.path, "title": note.title, "body": note.body, "tier": tier}
 
     def shelves(self) -> list[dict[str, Any]]:
         """The folders of the wiki with the number of notes below each, for the desk."""

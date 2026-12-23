@@ -223,7 +223,7 @@ class ImporterModule(Module):
         "Import an existing vault as captured "
         + "material: identity reconciliation, drift supersession, plan-id consent."
     )
-    version = "0.7.0"
+    version = "0.8.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -284,9 +284,7 @@ class ImporterModule(Module):
             )
         folder = Path(source)
         if not source.strip():
-            return ImportPlan(
-                "refused", ("IMPORT_SOURCE_MISSING",), data={"source": source}
-            )
+            return ImportPlan("refused", ("IMPORT_SOURCE_MISSING",), data={"source": source})
         problem = self._source_problem(folder, layout)
         if problem:
             return ImportPlan("refused", (problem,), data={"source": source})
@@ -519,9 +517,7 @@ class ImporterModule(Module):
             )
         writing = [item for item in classified if item["action"] in imp.WRITING_ACTIONS]
         unreadable = [
-            str(item["path"])
-            for item in writing
-            if not _readable_text(folder / str(item["path"]))
+            str(item["path"]) for item in writing if not _readable_text(folder / str(item["path"]))
         ]
         if unreadable:
             # Validate every byte before writing any: a refused import leaves the

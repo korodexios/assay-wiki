@@ -1,23 +1,23 @@
 [module]
 name = "desk"
-description = "The page people use: what waits for them, every note to read, and Review with the whole text."
-version = "0.7.0"
+description = "What people use: what waits for them, Review with the whole text, every note to read, one search."
+version = "0.8.0"
 entrypoint = "module.MODULE"
 priority = 210
 depends_on = ["retrieval", "review", "proposal", "trust", "vault"]
-requires_core = "==0.19.0"
+requires_core = "==0.22.0"
 
 [metadata]
 author = "assay-wiki"
 spec = "specs/0049_desk.md"
 
-# The console shows the page over its whole main area; people who only use the wiki open /app/.
+# Every screen is one the chassis draws; the module sends data only (spec 0049 D-1).
 [ui]
 title = "Wiki"
 icon = "document"
 order = 5
 i18n = "assay-wiki"
-help = "Everything the wiki knows and everything that waits for your decision, on one page."
+help = "Everything the wiki knows and everything that waits for your decision."
 
 [[ui.cards]]
 id = "waiting"
@@ -25,8 +25,8 @@ label = "Waiting for your decision"
 source = "/api/v1/review/counts?of=cases"
 path = "waiting"
 kind = "number"
-states = { "0" = "done" }
-opens = "page"
+states = { ">0" = "waiting", "0" = "done" }
+opens = "review"
 
 [[ui.cards]]
 id = "submissions"
@@ -34,14 +34,138 @@ label = "Agent notes not yet filed"
 source = "/api/v1/review/counts?of=submissions"
 path = "waiting"
 kind = "number"
-states = { "0" = "done" }
-opens = "page"
+states = { ">0" = "waiting", "0" = "done" }
+opens = "review"
 
 [[ui.panels]]
-id = "page"
-type = "embed"
-title = "Wiki"
-help = "The same page as /app/: overview, notes and Review."
-src = "/app/"
-height = "fill"
-counts = "/api/v1/review/counts?of=cases"
+id = "overview"
+type = "overview"
+title = "State of the wiki"
+help = "Whether anything waits for you, what the wiki holds and what happened last."
+source = "/api/v1/desk/overview"
+refresh = 30
+
+[[ui.panels]]
+id = "review"
+type = "reader"
+title = "Review"
+help = "What agents want in the wiki. Read it, then approve or reject it."
+source = "/api/v1/desk/review"
+detail = { source = "/api/v1/desk/case?id={id}" }
+empty = "Nothing to decide"
+counts = "/api/v1/review/counts"
+refresh = 30
+terminal = "kdx review list"
+
+[[ui.panels.actions]]
+id = "file"
+label = "Move to Review"
+command = "proposals collect"
+when = { step = ["file"] }
+done = "Moved. The proposal is in the list."
+
+[[ui.panels.actions]]
+id = "renew"
+label = "Renew"
+command = "review renew"
+when = { step = ["renew"] }
+done = "Renewed. Read it again, then decide."
+
+[[ui.panels.actions]]
+id = "approve"
+label = "Approve"
+command = "review approve"
+args = { case_id = "{id}", revision = "{revision}", etag = "{etag}" }
+when = { step = ["answer"], outdated = ["no"] }
+confirm = true
+ask = "Write it into the wiki?"
+done = "Approved and written into the wiki."
+
+[[ui.panels.actions]]
+id = "defer"
+label = "Later"
+command = "review defer"
+args = { case_id = "{id}", revision = "{revision}", etag = "{etag}" }
+when = { step = ["answer"] }
+done = "Put off. It stays in the list."
+
+# With an outdated note in it, approving is not the coloured button any more (D-5).
+[[ui.panels.actions]]
+id = "approve-outdated"
+label = "Approve anyway"
+command = "review approve"
+args = { case_id = "{id}", revision = "{revision}", etag = "{etag}" }
+when = { step = ["answer"], outdated = ["yes"] }
+confirm = true
+ask = "Write it into the wiki, the outdated text too?"
+done = "Approved and written into the wiki."
+
+[[ui.panels.actions]]
+id = "reject"
+label = "Reject"
+command = "review reject"
+args = { case_id = "{id}", revision = "{revision}", etag = "{etag}" }
+when = { step = ["answer"] }
+danger = true
+form = true
+
+[ui.panels.actions.fields.note]
+kind = "textarea"
+label = "Why not? The agent learns from it."
+
+[ui.panels.actions.fields.actor]
+hidden = true
+
+[[ui.panels]]
+id = "notes"
+type = "reader"
+title = "Notes"
+help = "What the agents wrote down for themselves, newest first."
+source = "/api/v1/desk/notes"
+detail = { source = "/api/v1/desk/page?id={id}" }
+empty = "No notes here yet."
+refresh = 60
+
+[[ui.panels]]
+id = "library"
+type = "pages"
+title = "Library"
+help = "What was approved into the wiki, and the documentation kept in it."
+source = "/api/v1/desk/library"
+detail = { source = "/api/v1/desk/page?id={id}" }
+empty = "Nothing was approved yet."
+terminal = "kdx kb map"
+
+[[ui.panels]]
+id = "find"
+type = "search"
+title = "Search"
+help = "One question for the agents' notes, the wiki and the documentation."
+source = "/api/v1/desk/find"
+detail = { source = "/api/v1/desk/page?id={id}" }
+empty = "Write what you look for"
+terminal = "kdx kb find WORDS"
+
+[[ui.panels]]
+id = "answered"
+type = "reader"
+title = "Answered"
+help = "Every decision, who took it and why."
+source = "/api/v1/desk/answered"
+detail = { source = "/api/v1/desk/case?id={id}" }
+empty = "Nothing was answered yet."
+
+[[ui.panels]]
+id = "problems"
+type = "table"
+title = "Worth a look"
+help = "What the notes themselves need: broken links, empty or unreadable notes, newer documentation."
+source = "/api/v1/desk/problems"
+path = "items"
+terminal = "kdx kb health"
+columns = [
+  { key = "problem", label = "What is wrong", kind = "prose" },
+  { key = "count", label = "How many", kind = "bar" },
+  { key = "where", label = "Where", kind = "prose" },
+  { key = "do", label = "How to fix it (for a terminal)", kind = "code" },
+]

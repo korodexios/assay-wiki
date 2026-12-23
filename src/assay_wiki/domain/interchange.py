@@ -114,10 +114,7 @@ def manifest_for(
         "kind": kind,
         "fingerprint": fingerprint,
         "counts": dict(counts),
-        "notes": [
-            {"path": str(row["path"]), "hash": str(row["hash"])}
-            for row in rows
-        ],
+        "notes": [{"path": str(row["path"]), "hash": str(row["hash"])} for row in rows],
         "stamps": dict(stamps),
     }
 

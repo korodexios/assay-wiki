@@ -219,9 +219,7 @@ def schedule_id_for(name: str, rules: AutomationRules) -> str:
 
 def tick_id_for(schedule_id: str, run_id: str, rules: AutomationRules) -> str:
     """Identify one run by the schedule and the host's idempotency key."""
-    digest = hashlib.sha256(
-        (schedule_id + NL + run_id).encode("utf-8")
-    ).hexdigest()
+    digest = hashlib.sha256((schedule_id + NL + run_id).encode("utf-8")).hexdigest()
     return rules.tick_prefix + digest[:16]
 
 
@@ -235,9 +233,7 @@ def tick_folder_for(root: Path, rules: AutomationRules) -> Path:
     return root / rules.tick_folder
 
 
-def save_schedule(
-    folder: Path, record: Mapping[str, Any], schema: Mapping[str, Any]
-) -> Path:
+def save_schedule(folder: Path, record: Mapping[str, Any], schema: Mapping[str, Any]) -> Path:
     """Write one durable schedule, refusing to write a broken one."""
     problems = validate_payload(dict(record), schema)
     if problems:
@@ -324,17 +320,13 @@ def ticks_for(schedule_id: str, ticks: Sequence[Mapping[str, Any]]) -> tuple[dic
     return tuple(ordered)
 
 
-def latest_tick(
-    schedule_id: str, ticks: Sequence[Mapping[str, Any]]
-) -> Mapping[str, Any] | None:
+def latest_tick(schedule_id: str, ticks: Sequence[Mapping[str, Any]]) -> Mapping[str, Any] | None:
     """The most recent recorded run for one schedule."""
     rows = ticks_for(schedule_id, ticks)
     return rows[-1] if rows else None
 
 
-def runs_on_day(
-    schedule_id: str, ticks: Sequence[Mapping[str, Any]], day: str
-) -> int:
+def runs_on_day(schedule_id: str, ticks: Sequence[Mapping[str, Any]], day: str) -> int:
     """How many runs one schedule reported on one UTC day."""
     return len(
         [
@@ -414,4 +406,3 @@ def overdue_ticks(
 def clock() -> float:
     """The one clock this layer reads."""
     return time.time()
-

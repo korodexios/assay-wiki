@@ -603,9 +603,7 @@ def test_a_refresh_leaves_no_uncaptured_file(chassis: Any, vault: Path) -> None:
     assert "SOURCE_NEW" not in findings
     assert "SOURCE_DUPLICATE" not in findings
 
-    registration = next(
-        item for item in corpus(chassis).corpora() if str(item["name"]) == "beta"
-    )
+    registration = next(item for item in corpus(chassis).corpora() if str(item["name"]) == "beta")
     assert sorted(str(entry["locator"]) for entry in registration["files"]) == [
         "corpora/alpha/cli.md",
         "corpora/alpha/guide.md",

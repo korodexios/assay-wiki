@@ -9,7 +9,7 @@ resolution-markers = [
 
 [[package]]
 name = "assay-wiki"
-version = "0.7.0"
+version = "0.8.0"
 source = { editable = "." }
 dependencies = [
     { name = "kdx-core" },
@@ -27,7 +27,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "hatchling", marker = "extra == 'dev'", specifier = ">=1.24" },
-    { name = "kdx-core", git = "https://github.com/korodexios/kdx-core.git?tag=v0.19.0" },
+    { name = "kdx-core", specifier = "==0.22.0" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0" },
@@ -431,12 +431,16 @@ wheels = [
 
 [[package]]
 name = "kdx-core"
-version = "0.19.0"
-source = { git = "https://github.com/korodexios/kdx-core.git?tag=v0.19.0#f1eb704d5207dbdf111291354595edb3fcefdc17" }
+version = "0.22.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
     { name = "pyyaml" },
     { name = "rich" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/6b/98/c701e417d549f144ea3602f2867dede30abaca488d7bdda06ad2ade12d94/kdx_core-0.22.0.tar.gz", hash = "sha256:d8661be16b1217df0f5f81e92159f61ff8cd736566fde0bede7c1e34aaf14e43", size = 2182843, upload-time = "2026-12-23T15:36:52.943Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e3/f1/b6271f4b435d7e19e18be413984fc5be24b0e667b27229e34dff9c11af66/kdx_core-0.22.0-py3-none-any.whl", hash = "sha256:be4fd195ad97addf961ad9ac0e3f95b81112a55b8908fd8a46504466afd9e9d1", size = 1710211, upload-time = "2026-12-23T15:36:50.629Z" },
 ]
 
 [[package]]

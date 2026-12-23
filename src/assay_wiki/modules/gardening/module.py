@@ -113,7 +113,7 @@ class GardeningModule(Module):
         "Gardening: explicit delta-driven link work that enters Review as independently "
         "decidable children, with declared lineage, mandatory sources, and protected synthesis."
     )
-    version = "0.7.0"
+    version = "0.8.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -143,9 +143,7 @@ class GardeningModule(Module):
                     "max_ops",
                     ConfigKind.INT,
                     0,
-                    description=(
-                        "an extra cap on operations per plan; 0 defers to the contract"
-                    ),
+                    description=("an extra cap on operations per plan; 0 defers to the contract"),
                 ),
             ),
         )
@@ -518,9 +516,7 @@ class GardeningModule(Module):
         if rules is None or layout is None or self._plan_schema is None:
             return ApplyResult("refused", ("CONTRACT_MISSING",), data={"plan_id": plan_id})
         if self.broken():
-            return ApplyResult(
-                "refused", ("GARD_RECORD_INVALID",), data={"plan_id": plan_id}
-            )
+            return ApplyResult("refused", ("GARD_RECORD_INVALID",), data={"plan_id": plan_id})
         plan = self._plan(plan_id)
         if plan is None:
             return ApplyResult("refused", ("GARD_PLAN_UNKNOWN",), data={"plan_id": plan_id})
@@ -636,9 +632,7 @@ class GardeningModule(Module):
         try:
             gd.save_plan(gd.plan_folder_for(layout.root, rules), updated, self._plan_schema)
         except RECORD_ERRORS:
-            return ApplyResult(
-                "refused", ("GARD_RECORD_INVALID",), data={"plan_id": plan_id}
-            )
+            return ApplyResult("refused", ("GARD_RECORD_INVALID",), data={"plan_id": plan_id})
         if stale:
             return ApplyResult(
                 "stale",
@@ -892,8 +886,7 @@ class GardeningModule(Module):
                 DiagnosticCheck(
                     name="garden-findings",
                     message=(
-                        "gardening is holding work for a human: "
-                        + ", ".join(sorted(set(held)))
+                        "gardening is holding work for a human: " + ", ".join(sorted(set(held)))
                     ),
                     severity=DiagnosticSeverity.WARNING,
                     hint="Gardening never repairs a cycle, a lineage, or a synthesis by itself.",
@@ -906,8 +899,7 @@ class GardeningModule(Module):
                 DiagnosticCheck(
                     name="garden-stale",
                     message=(
-                        "garden plans went stale against the knowledge layer: "
-                        + ", ".join(stale)
+                        "garden plans went stale against the knowledge layer: " + ", ".join(stale)
                     ),
                     severity=DiagnosticSeverity.WARNING,
                     hint="Plan again; the delta is recomputed from live notes.",
@@ -1065,9 +1057,7 @@ def _gardening_status_command(request: CliRequest) -> int:
         return _missing(request)
     status = module.status()
     kind = str(status["kind"])
-    return _outcome(
-        request, kind, READ_CODES[kind], tuple(status["codes"]), dict(status["data"])
-    )
+    return _outcome(request, kind, READ_CODES[kind], tuple(status["codes"]), dict(status["data"]))
 
 
 def _gardening_plan_command(request: CliRequest) -> int:
@@ -1115,9 +1105,7 @@ def _gardening_children_command(request: CliRequest) -> int:
         )
     report = module.children(str(request.option("plan_id", "")))
     kind = str(report["kind"])
-    return _outcome(
-        request, kind, READ_CODES[kind], tuple(report["codes"]), dict(report["data"])
-    )
+    return _outcome(request, kind, READ_CODES[kind], tuple(report["codes"]), dict(report["data"]))
 
 
 def _gardening_apply_command(request: CliRequest) -> int:
@@ -1138,9 +1126,7 @@ def _gardening_lineage_command(request: CliRequest) -> int:
         return _missing(request)
     report = module.lineage()
     kind = str(report["kind"])
-    return _outcome(
-        request, kind, READ_CODES[kind], tuple(report["codes"]), dict(report["data"])
-    )
+    return _outcome(request, kind, READ_CODES[kind], tuple(report["codes"]), dict(report["data"]))
 
 
 def _json_args() -> tuple[CliArgument, ...]:

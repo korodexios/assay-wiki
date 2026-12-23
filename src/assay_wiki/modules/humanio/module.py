@@ -121,7 +121,7 @@ class HumanioModule(Module):
         "Human-input contract: guarded review "
         + "notes, allowlisted human fields, surface locking, structural edit capture."
     )
-    version = "0.7.0"
+    version = "0.8.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -240,9 +240,7 @@ class HumanioModule(Module):
             case = self._case(case_id)
             if case is None:
                 if self._case_is_broken(case_id):
-                    return SurfaceResult(
-                        "refused", ("CASE_RECORD_INVALID",), {"case_id": case_id}
-                    )
+                    return SurfaceResult("refused", ("CASE_RECORD_INVALID",), {"case_id": case_id})
                 return SurfaceResult("refused", ("CASE_NOT_FOUND",), {"case_id": case_id})
             cases: tuple[Case, ...] = (case,)
         else:

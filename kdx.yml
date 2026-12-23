@@ -4,7 +4,7 @@ core:
   name: assay-wiki
   project:
     name: assay-wiki
-    version: 0.7.0
+    version: 0.8.0
     contract_dir: contracts
   log:
     level: INFO
@@ -27,7 +27,9 @@ core:
     # tests/test_gui.py and specs/0041_gui.md; nothing else depends on them.
     disabled: [heartbeat, system_info, backup_engine, job_queue, webhooks, realtime, metrics, wiki, gui]
   ui:
-    home: /app/                 # where / leads: the desk, the page people use (spec 0049)
+    home: /ui/                  # where / leads: the console
+    console_home: desk/overview # what Home opens with (spec 0049)
+    frame: one                  # areas on the left, the screens of an area above the content
   lifecycle:
     tick_interval: 1.0
     stop_timeout: 5.0

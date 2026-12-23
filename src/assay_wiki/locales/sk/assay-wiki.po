@@ -1,42 +1,101 @@
 # Translation of the assay-wiki domain into sk.
 msgid ""
 msgstr ""
-"Language: sk
-"
-"Content-Type: text/plain; charset=UTF-8
-"
+"Language: sk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
 #: renderer
 msgid "(empty)"
 msgstr ""
 
+#: modules/desk/screens.py
+msgid "A change of trust"
+msgstr "Zmena dôvery"
+
+#: modules/desk/screens.py
+msgid "A documentation record is damaged"
+msgstr "Záznam o dokumentácii je poškodený"
+
 #: modules/review/module.py
 msgid "A human-editable field as KEY=VALUE (repeatable)."
 msgstr ""
+
+#: modules/desk/screens.py
+msgid "A link leads to a note that does not exist"
+msgstr "Odkaz vedie na poznámku, ktorá neexistuje"
+
+#: modules/desk/screens.py
+msgid "A note cannot be read as text"
+msgstr "Poznámka sa nedá prečítať ako text"
+
+#: modules/desk/screens.py
+msgid "A note is empty"
+msgstr "Poznámka je prázdna"
+
+#: modules/desk/screens.py
+msgid "A note is too long for small models"
+msgstr "Poznámka je príliš dlhá pre malé modely"
 
 #: modules/trust/module.py
 msgid "A note to attest; repeat for more than one."
 msgstr ""
 
+#: modules/desk/screens.py
+msgid "A note to retire"
+msgstr "Poznámka na vyradenie"
+
+#: modules/desk/screens.py
+msgid "A person vouched for it"
+msgstr "Potvrdené človekom"
+
+#: modules/desk/screens.py
+msgid "A proposal the checks held back"
+msgstr "Návrh, ktorý zadržali kontroly"
+
+#: modules/desk/screens.py
+msgid "A question for a person"
+msgstr "Otázka pre človeka"
+
+#: modules/desk/screens.py
+msgid "A source changed after it was captured"
+msgstr "Zdroj sa po uložení zmenil"
+
 #: modules/identity/module.py
 msgid "A source id this capture replaces (repeatable)."
 msgstr ""
+
+#: modules/desk/screens.py
+msgid "A source record is damaged"
+msgstr "Záznam o zdroji je poškodený"
+
+#: modules/desk/screens.py
+msgid "A stored source was edited afterwards"
+msgstr "Uložený zdroj niekto dodatočne upravil"
+
+#: modules/desk/screens.py
+msgid "A text that tries to give orders"
+msgstr "Text, ktorý sa pokúša dávať príkazy"
 
 #: modules/memory/module.py
 msgid "Acknowledge what the host did about one episode."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
+#: modules/trust/kdx_module.toml
 msgid "Advanced"
 msgstr "Pokročilé"
 
-#: modules/review/kdx_module.toml
-msgid "Agent"
-msgstr "Agent"
+#: modules/desk/screens.py
+msgid "Agent notes"
+msgstr "Poznámky agentov"
 
-#: modules/review/kdx_module.toml
+#: modules/desk/kdx_module.toml
 msgid "Agent notes not yet filed"
 msgstr "Poznámky agentov ešte nepodané"
+
+#: modules/desk/screens.py
+msgid "Agents handed these in for the wiki. Move them to read and answer them."
+msgstr "Agenti ich podali do wiki. Po presunutí si ich môžete prečítať a rozhodnúť o nich."
 
 #: modules/access/module.py
 msgid "Answer one intent over one path: allowed, refused, or held."
@@ -49,6 +108,14 @@ msgstr ""
 #: modules/automation/module.py
 msgid "Answer which schedules are due now."
 msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Answered"
+msgstr "Vybavené"
+
+#: modules/desk/screens.py
+msgid "Answered by {who}"
+msgstr "Vybavené (rozhodnutie: {who})"
 
 #: modules/gardening/module.py
 msgid "Apply each decided child through the transaction spine."
@@ -74,9 +141,25 @@ msgstr ""
 msgid "Apply what a human decided, through a phase-checkpointed transaction."
 msgstr ""
 
-#: modules/review/kdx_module.toml
+#: modules/desk/kdx_module.toml
 msgid "Approve"
 msgstr "Schváliť"
+
+#: modules/desk/kdx_module.toml
+msgid "Approve anyway"
+msgstr "Aj tak schváliť"
+
+#: modules/desk/screens.py
+msgid "Approved and written into the wiki."
+msgstr "Schválené a zapísané do wiki."
+
+#: modules/desk/screens.py
+msgid "Approved by {who}"
+msgstr "Schválené (rozhodnutie: {who})"
+
+#: modules/desk/screens.py
+msgid "Approved with changes by {who}"
+msgstr "Schválené so zmenami (rozhodnutie: {who})"
 
 #: modules/access/module.py
 msgid "Ask what the registered collections allow, and why."
@@ -134,6 +217,14 @@ msgstr ""
 msgid "Check the vault layout and repair only kit infrastructure."
 msgstr ""
 
+#: modules/desk/screens.py
+msgid "Checked by a person"
+msgstr "Skontrolované"
+
+#: modules/desk/screens.py
+msgid "Checked in the wiki"
+msgstr "Skontrolované vo wiki"
+
 #: modules/importer/module.py
 msgid "Classify a corpus and return the plan id that binds the apply."
 msgstr ""
@@ -142,9 +233,9 @@ msgstr ""
 msgid "Classify, normalize, validate, and diff a corpus: a zero-write preview."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
-msgid "Click a note to read it. Pick a folder on the left to narrow the list; use Search for words."
-msgstr "Kliknite na poznámku a prečítajte si ju. Priečinok vľavo zúži zoznam; slová hľadajte v Hľadaní."
+#: modules/desk/screens.py
+msgid "Closed without an answer"
+msgstr "Uzavreté bez odpovede"
 
 #: modules/triage/module.py
 msgid "Cluster the open cases and name the batch plan id."
@@ -170,10 +261,6 @@ msgstr ""
 msgid "Compute the delta, or take one explicit operation, and record a plan."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
-msgid "Count"
-msgstr "Počet"
-
 #: modules/vault/module.py
 msgid "Create the missing fixed layer roots. Never moves or merges one."
 msgstr ""
@@ -198,7 +285,7 @@ msgstr ""
 msgid "Declared language of the material, if known."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
+#: modules/desk/screens.py
 msgid "Documentation"
 msgstr "Dokumentácia"
 
@@ -210,29 +297,25 @@ msgstr "Pripraviť nové poznámky"
 msgid "Emit the machine-readable envelope."
 msgstr ""
 
+#: modules/desk/kdx_module.toml
+msgid "Every decision, who took it and why."
+msgstr "Každé rozhodnutie, kto ho urobil a prečo."
+
 #: modules/trust/kdx_module.toml
 msgid "Every note with its trust level and where it came from."
 msgstr "Každá poznámka s úrovňou dôvery a pôvodom."
 
-#: modules/retrieval/kdx_module.toml
-msgid "Everything the wiki knows: read notes, search them, and see what needs a person."
-msgstr "Všetko, čo wiki vie: čítajte poznámky, hľadajte v nich a pozrite, čo potrebuje človeka."
+#: modules/desk/kdx_module.toml
+msgid "Everything the wiki knows and everything that waits for your decision."
+msgstr "Všetko, čo wiki vie, a všetko, čo čaká na vaše rozhodnutie."
 
 #: modules/corpus/module.py
 msgid "Fetch declared corpora with the operator command, diff, apply."
 msgstr ""
 
-#: modules/review/kdx_module.toml
-msgid "File"
-msgstr "Súbor"
-
-#: modules/review/kdx_module.toml
-msgid "File the waiting agent notes for Review, or check every case again (an out-of-date case is renewed)."
-msgstr "Podajte čakajúce poznámky agentov na posúdenie alebo znova skontrolujte všetky prípady (zastaraný prípad sa obnoví)."
-
-#: modules/review/kdx_module.toml
-msgid "File them for Review"
-msgstr "Podať na posúdenie"
+#: modules/desk/screens.py
+msgid "Filed word for word by a robot. No one has checked the text."
+msgstr "Podal to robot slovo za slovom. Text nikto nekontroloval."
 
 #: modules/layout/module.py
 msgid "Find every note over the size limit; split the ones the mode allows."
@@ -250,17 +333,9 @@ msgstr ""
 msgid "Fold the tier block of older notes into the note's own front matter."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
-msgid "Folders"
-msgstr "Priečinky"
-
 #: modules/assignment/module.py
 msgid "Freeze and issue the next work contract."
 msgstr ""
-
-#: modules/review/kdx_module.toml
-msgid "From"
-msgstr "Od koho"
 
 #: modules/gardening/module.py
 msgid "Gardening: explicit delta-driven link work that enters Review as independently decidable children."
@@ -270,13 +345,28 @@ msgstr ""
 msgid "How far each note is trusted: bronze (not checked), silver (checked), gold (a person vouched for it)."
 msgstr "Nakoľko sa poznámke dá veriť: bronzová (neoverená), strieborná (overená), zlatá (ručil za ňu človek)."
 
+#: modules/desk/kdx_module.toml
+msgid "How many"
+msgstr "Koľko"
+
 #: modules/trust/kdx_module.toml
 msgid "How many notes are bronze, silver and gold. Only a person can make a note gold."
 msgstr "Koľko poznámok je bronzových, strieborných a zlatých. Zlatou ju môže urobiť len človek."
 
+#: modules/desk/kdx_module.toml
+msgid "How to fix it (for a terminal)"
+msgstr "Ako to opraviť (v termináli)"
+
 #: modules/retrieval/module.py
 msgid "How to use this knowledge base, in plain words."
 msgstr ""
+
+#: modules/desk/screens.py
+msgid "If you approve, {count} note is written into the wiki."
+msgid_plural "If you approve, all {count} notes are written into the wiki together."
+msgstr[0] "Po schválení sa do wiki zapíše {count} poznámka."
+msgstr[1] "Po schválení sa do wiki zapíšu naraz všetky {count} poznámky."
+msgstr[2] "Po schválení sa do wiki zapíše naraz všetkých {count} poznámok."
 
 #: modules/importer/module.py
 msgid "Import an existing corpus as captured material, reconciled by identity."
@@ -294,13 +384,17 @@ msgstr ""
 msgid "Largest size of one part; the default keeps parts easy for Obsidian."
 msgstr ""
 
-#: modules/review/kdx_module.toml
+#: modules/desk/kdx_module.toml
 msgid "Later"
 msgstr "Neskôr"
 
 #: modules/proposal/module.py
 msgid "Let the model-free robot file the open agent submissions now."
 msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Library"
+msgstr "Knižnica"
 
 #: modules/retrieval/module.py
 msgid "Links, backlinks and notes that share tags with one note."
@@ -362,9 +456,13 @@ msgstr ""
 msgid "Move the note that plan named, through the transaction spine."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
-msgid "Name"
-msgstr "Názov"
+#: modules/desk/kdx_module.toml
+msgid "Move to Review"
+msgstr "Presunúť do Posúdenia"
+
+#: modules/desk/screens.py
+msgid "Moved. The proposal is in the list."
+msgstr "Presunuté. Návrh je v zozname."
 
 #: modules/layout/module.py
 msgid "Name the actions and their plan id; write nothing."
@@ -374,29 +472,53 @@ msgstr ""
 msgid "Name the rule that answered; an explanation grants nothing."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
-msgid "No notes yet."
-msgstr "Zatiaľ žiadne poznámky."
+#: modules/desk/screens.py
+msgid "New notes for the wiki"
+msgstr "Nové poznámky do wiki"
 
-#: modules/retrieval/kdx_module.toml
+#: modules/desk/kdx_module.toml
+msgid "No notes here yet."
+msgstr "Zatiaľ tu nie sú žiadne poznámky."
+
+#: modules/desk/screens.py
+msgid "Not checked by a person"
+msgstr "Nekontrolované človekom"
+
+#: modules/trust/kdx_module.toml
 msgid "Note"
 msgstr "Poznámka"
 
-#: modules/retrieval/kdx_module.toml
+#: modules/desk/kdx_module.toml
 msgid "Notes"
 msgstr "Poznámky"
-
-#: modules/review/kdx_module.toml
-msgid "Notes agents handed in that are not in Review yet. Press 'File them for Review' to see them here as a case."
-msgstr "Poznámky, ktoré agenti odovzdali a ešte nie sú v Posúdení. Stlačte „Podať na posúdenie“ a objavia sa tu ako prípad."
 
 #: modules/trust/kdx_module.toml
 msgid "Notes by trust"
 msgstr "Poznámky podľa dôvery"
 
+#: modules/desk/kdx_module.toml
+msgid "Nothing to decide"
+msgstr "Nie je o čom rozhodovať"
+
+#: modules/desk/screens.py
+msgid "Nothing waits for you"
+msgstr "Nič na vás nečaká"
+
+#: modules/desk/kdx_module.toml
+msgid "Nothing was answered yet."
+msgstr "Zatiaľ nebolo nič vybavené."
+
+#: modules/desk/kdx_module.toml
+msgid "Nothing was approved yet."
+msgstr "Zatiaľ nebolo nič schválené."
+
 #: modules/triage/module.py
 msgid "One note carried into every decision in the batch."
 msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "One question for the agents' notes, the wiki and the documentation."
+msgstr "Jedna otázka pre poznámky agentov, wiki aj dokumentáciu."
 
 #: modules/review/module.py
 msgid "Open cases from durable truth; idempotent."
@@ -413,6 +535,10 @@ msgstr ""
 #: modules/trust/kdx_module.toml
 msgid "Origin"
 msgstr "Pôvod"
+
+#: modules/desk/screens.py
+msgid "Other folders"
+msgstr "Ostatné priečinky"
 
 #: modules/bundle/module.py
 msgid "Pack chosen parts of the vault into one file, and unpack chosen parts."
@@ -478,17 +604,13 @@ msgstr ""
 msgid "Print the registered collections, modes, intents, and protections."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
-msgid "Problem"
-msgstr "Problém"
+#: modules/desk/screens.py
+msgid "Put off by {who}"
+msgstr "Odložené (rozhodnutie: {who})"
 
-#: modules/retrieval/kdx_module.toml
-msgid "Problems"
-msgstr "Problémy"
-
-#: modules/review/kdx_module.toml
-msgid "Proposed text"
-msgstr "Navrhovaný text"
+#: modules/desk/screens.py
+msgid "Put off. It stays in the list."
+msgstr "Odložené. Ostáva v zozname."
 
 #: modules/retirement/module.py
 msgid "Queue one retirement as an ordinary Review case."
@@ -602,9 +724,9 @@ msgstr ""
 msgid "Read the transaction journals and their health."
 msgstr ""
 
-#: modules/review/kdx_module.toml
-msgid "Read what is proposed, then press Approve (the notes go into the wiki) or Reject and say why. Details shows the whole text."
-msgstr "Prečítajte si návrh a stlačte Schváliť (poznámky sa zapíšu do wiki) alebo Zamietnuť a napíšte prečo. Podrobnosti ukážu celý text."
+#: modules/desk/screens.py
+msgid "Reason"
+msgstr "Dôvod"
 
 #: modules/projections/module.py
 msgid "Rebuild or check the derived views; they are never edited by hand."
@@ -630,21 +752,25 @@ msgstr ""
 msgid "Refresh external documentation through declared versioned adapters."
 msgstr ""
 
-#: modules/review/kdx_module.toml
-msgid "Refresh the list"
-msgstr "Obnoviť zoznam"
-
 #: modules/identity/module.py
 msgid "Register a file in the capture layer by identity."
 msgstr ""
 
-#: modules/review/kdx_module.toml
+#: modules/desk/kdx_module.toml
 msgid "Reject"
 msgstr "Zamietnuť"
 
 #: modules/learning/module.py
 msgid "Reject a candidate on its own Review case."
 msgstr ""
+
+#: modules/desk/screens.py
+msgid "Rejected by {who}"
+msgstr "Zamietnuté (rozhodnutie: {who})"
+
+#: modules/desk/screens.py
+msgid "Rejecting is usually right: approving would write the old text too."
+msgstr "Zvyčajne je správne zamietnuť: schválením by sa zapísal aj starý text."
 
 #: modules/humanio/module.py
 msgid "Release one surface's hold on a case."
@@ -657,6 +783,18 @@ msgstr ""
 #: modules/humanio/module.py
 msgid "Render review notes, answer them, and see who holds what."
 msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Renew"
+msgstr "Obnoviť"
+
+#: modules/desk/screens.py
+msgid "Renewed. Read it again, then decide."
+msgstr "Obnovené. Prečítajte si to znova a potom rozhodnite."
+
+#: modules/desk/screens.py
+msgid "Replaced by a newer note"
+msgstr "Nahradila ju novšia"
 
 #: modules/language/module.py
 msgid "Report captured sources whose language differs from canonical."
@@ -754,7 +892,7 @@ msgstr ""
 msgid "Retire one schedule; nothing is deleted."
 msgstr ""
 
-#: modules/review/kdx_module.toml
+#: modules/desk/kdx_module.toml
 msgid "Review"
 msgstr "Posúdenie"
 
@@ -778,9 +916,13 @@ msgstr ""
 msgid "Scan the capture layer deterministically and report the difference."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
+#: modules/desk/kdx_module.toml
 msgid "Search"
-msgstr "Hľadanie"
+msgstr "Hľadať"
+
+#: modules/desk/screens.py
+msgid "Search does not reach every note"
+msgstr "Hľadanie nepokrýva všetky poznámky"
 
 #: modules/retrieval/kdx_module.toml
 msgid "Search model"
@@ -834,10 +976,6 @@ msgstr ""
 msgid "Show what a bundle carries; --verify checks every hash."
 msgstr ""
 
-#: modules/review/kdx_module.toml
-msgid "Since"
-msgstr "Od"
-
 #: modules/identity/module.py
 msgid "Source identity: capture material and inspect how it is known."
 msgstr ""
@@ -850,13 +988,13 @@ msgstr "Zdroje"
 msgid "State"
 msgstr "Stav"
 
+#: modules/desk/kdx_module.toml
+msgid "State of the wiki"
+msgstr "Stav wiki"
+
 #: modules/automation/module.py
 msgid "State the next action for a published exit band."
 msgstr ""
-
-#: modules/review/kdx_module.toml
-msgid "Status"
-msgstr "Stav"
 
 #: modules/retrieval/module.py
 msgid "Submit a note from the agent's notebook for review."
@@ -865,10 +1003,6 @@ msgstr ""
 #: modules/proposal/module.py
 msgid "Submit one semantic proposal against the open work contract."
 msgstr ""
-
-#: modules/retrieval/kdx_module.toml
-msgid "Tags"
-msgstr "Značky"
 
 #: modules/triage/module.py
 msgid "Take at most this many cases, never beyond the published bound."
@@ -893,6 +1027,10 @@ msgstr "ETag, ktorý ste videli (konzola ho doplní sama)."
 #: modules/txn/module.py
 msgid "The accepted proposal to promote."
 msgstr ""
+
+#: modules/desk/screens.py
+msgid "The author's current version"
+msgstr "Autorova aktuálna verzia"
 
 #: modules/retrieval/module.py
 msgid "The best sections for a query within a token budget, citable."
@@ -926,6 +1064,14 @@ msgstr "Prípad."
 msgid "The collection this corpus belongs to; names where its captures live."
 msgstr ""
 
+#: modules/proposal/module.py
+msgid "The console's button: robot, and exit 0 when the notes are filed."
+msgstr ""
+
+#: modules/review/module.py
+msgid "The console's button: sync, and exit 0 when the queue is current."
+msgstr ""
+
 #: modules/assignment/module.py
 msgid "The contract id to show."
 msgstr ""
@@ -937,6 +1083,10 @@ msgstr ""
 #: modules/triage/module.py
 msgid "The decision to take on every case in the batch."
 msgstr ""
+
+#: modules/desk/screens.py
+msgid "The documentation has a newer version nobody has checked"
+msgstr "Dokumentácia má novšiu verziu, ktorú nikto nekontroloval"
 
 #: modules/importer/module.py
 msgid "The exact plan id from a preview."
@@ -982,10 +1132,6 @@ msgstr ""
 msgid "The note whose tier changes, vault-relative."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
-msgid "The official documentation the wiki keeps, with its version and trust."
-msgstr "Oficiálna dokumentácia vo wiki, s verziou a dôverou."
-
 #: modules/humanio/module.py
 msgid "The open cases grouped into the derived review lanes."
 msgstr ""
@@ -1022,6 +1168,10 @@ msgstr ""
 msgid "The revision you saw (the console fills it in)."
 msgstr "Revízia, ktorú ste videli (konzola ju doplní sama)."
 
+#: modules/desk/screens.py
+msgid "The rules changed since this was proposed. Renew it, then decide."
+msgstr "Od podania návrhu sa zmenili pravidlá. Obnovte ho a potom rozhodnite."
+
 #: modules/learning/module.py
 msgid "The slow learning loop: guidance rebuilt from reviewed decisions, held in Review, and activated only through a distinct guarded step."
 msgstr ""
@@ -1054,15 +1204,11 @@ msgstr ""
 msgid "The upgrade to roll back; the newest when unstated."
 msgstr ""
 
-#: modules/review/kdx_module.toml
-msgid "Tidy up"
-msgstr "Upratať"
+#: modules/desk/module.py
+msgid "This is no longer here."
+msgstr "Toto tu už nie je."
 
-#: modules/retrieval/kdx_module.toml
-msgid "Title"
-msgstr "Nadpis"
-
-#: modules/retrieval/kdx_module.toml
+#: modules/trust/kdx_module.toml
 msgid "Trust"
 msgstr "Dôvera"
 
@@ -1078,9 +1224,17 @@ msgstr ""
 msgid "Turn reviewed decisions into one candidate change in Review."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
-msgid "Type words from the note, or a question, into 'query' and press Run."
-msgstr "Do poľa „query“ napíšte slová z poznámky alebo otázku a stlačte Spustiť."
+#: modules/desk/screens.py
+msgid "Two notes cover the same thing"
+msgstr "Dve poznámky hovoria o tom istom"
+
+#: modules/desk/screens.py
+msgid "Two notes disagree"
+msgstr "Dve poznámky si odporujú"
+
+#: modules/desk/screens.py
+msgid "Two notes want the same place"
+msgstr "Dve poznámky chcú to isté miesto"
 
 #: modules/vault/module.py
 msgid "Vault layout: the fixed capture, review, and knowledge layers."
@@ -1090,29 +1244,25 @@ msgstr ""
 msgid "Verify one research package against captured originals, or refuse it."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
-msgid "Version"
-msgstr "Verzia"
-
 #: modules/trust/kdx_module.toml
 msgid "Vouch for notes"
 msgstr "Ručiť za poznámky"
 
-#: modules/review/kdx_module.toml
+#: modules/desk/kdx_module.toml
 msgid "Waiting for your decision"
 msgstr "Čaká na vaše rozhodnutie"
-
-#: modules/review/kdx_module.toml
-msgid "What"
-msgstr "Čo"
 
 #: modules/retrieval/module.py
 msgid "What about the documents needs a human, and how to start the fix."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
-msgid "What about the notes needs a person, and where to do it."
-msgstr "Čo v poznámkach potrebuje človeka a kde to urobiť."
+#: modules/desk/kdx_module.toml
+msgid "What agents want in the wiki. Read it, then approve or reject it."
+msgstr "Čo chcú agenti zapísať do wiki. Prečítajte si to a potom schváľte alebo zamietnite."
+
+#: modules/desk/kdx_module.toml
+msgid "What is wrong"
+msgstr "Čo je zle"
 
 #: modules/trust/module.py
 msgid "What kind of actor changed it."
@@ -1122,21 +1272,41 @@ msgstr ""
 msgid "What kind of actor grants it; a machine caps at Silver."
 msgstr ""
 
+#: modules/retrieval/kdx_module.toml
+msgid "What search by meaning runs on, and preparing new notes for it."
+msgstr "Na čom beží hľadanie podľa významu a príprava nových poznámok preň."
+
+#: modules/desk/kdx_module.toml
+msgid "What the agents wrote down for themselves, newest first."
+msgstr "Čo si agenti zapísali pre seba, najnovšie hore."
+
+#: modules/desk/kdx_module.toml
+msgid "What the notes themselves need: broken links, empty or unreadable notes, newer documentation."
+msgstr "Čo potrebujú samotné poznámky: nefunkčné odkazy, prázdne alebo nečitateľné poznámky, novšia dokumentácia."
+
+#: modules/desk/screens.py
+msgid "What the wiki knows"
+msgstr "Čo wiki vie"
+
 #: modules/bundle/module.py
 msgid "What this vault can pack: each documentation corpus and folder."
 msgstr ""
 
-#: modules/retrieval/kdx_module.toml
-msgid "What to do"
-msgstr "Čo urobiť"
+#: modules/desk/kdx_module.toml
+msgid "What was approved into the wiki, and the documentation kept in it."
+msgstr "Čo bolo schválené do wiki, a dokumentácia, ktorá je v nej uložená."
 
-#: modules/review/kdx_module.toml
-msgid "What waits for your decision: read what the agents propose, then approve or reject it."
-msgstr "Čo čaká na vaše rozhodnutie: prečítajte si, čo navrhujú agenti, a potom to schváľte alebo zamietnite."
+#: modules/desk/kdx_module.toml
+msgid "Where"
+msgstr "Kde"
 
 #: modules/layout/module.py
 msgid "Where the note should live, vault-relative."
 msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Whether anything waits for you, what the wiki holds and what happened last."
+msgstr "Či na vás niečo čaká, čo wiki obsahuje a čo sa stalo naposledy."
 
 #: modules/humanio/module.py
 msgid "Which surface holds which case, and which locks went stale."
@@ -1182,6 +1352,10 @@ msgstr ""
 msgid "Who writes proposals, and whether the robot may file the open work."
 msgstr ""
 
+#: modules/desk/kdx_module.toml
+msgid "Why not? The agent learns from it."
+msgstr "Prečo nie? Agent sa z toho poučí."
+
 #: modules/review/module.py
 msgid "Why, in the human's words."
 msgstr ""
@@ -1190,13 +1364,41 @@ msgstr ""
 msgid "Why, in your own words (a rejection needs it)."
 msgstr "Prečo, vlastnými slovami (pri zamietnutí je povinné)."
 
+#: modules/desk/kdx_module.toml
+msgid "Wiki"
+msgstr "Wiki"
+
+#: modules/desk/screens.py
+msgid "Wiki: general"
+msgstr "Wiki: všeobecné"
+
+#: modules/desk/screens.py
+msgid "Wiki: {folder}"
+msgstr "Wiki: {folder}"
+
 #: modules/layout/module.py
 msgid "With --scan and --actor: split all of them, vouched notes included."
 msgstr ""
 
+#: modules/desk/screens.py
+msgid "Withdrawn by its author"
+msgstr "Autor ju stiahol"
+
+#: modules/desk/kdx_module.toml
+msgid "Worth a look"
+msgstr "Na pozretie"
+
 #: modules/layout/module.py
 msgid "Write exactly the plan a preview printed; without it nothing is written."
 msgstr ""
+
+#: modules/desk/screens.py
+msgid "Write it into the wiki, the outdated text too?"
+msgstr "Zapísať do wiki aj so zastaraným textom?"
+
+#: modules/desk/screens.py
+msgid "Write it into the wiki?"
+msgstr "Zapísať do wiki?"
 
 #: modules/bundle/module.py
 msgid "Write the chosen items and the records they rest on to one zip."
@@ -1205,6 +1407,14 @@ msgstr ""
 #: modules/humanio/module.py
 msgid "Write the note for one case, or for every open case."
 msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Write what you look for"
+msgstr "Napíšte, čo hľadáte"
+
+#: modules/desk/screens.py
+msgid "Written by {who}, not checked by a person"
+msgstr "Autor: {who}, človek to nekontroloval"
 
 #: modules/memory/module.py
 msgid "a JSON payload naming the provider, the items, and any provider error"
@@ -1257,6 +1467,10 @@ msgstr ""
 #: modules/policy/module.py
 msgid "an additional scope pair to check"
 msgstr ""
+
+#: modules/desk/screens.py
+msgid "and {count} more"
+msgstr "a ďalšie: {count}"
 
 #: modules/review/module.py
 msgid "approve | modify | defer | reject | a bounded resolution."
@@ -1391,8 +1605,12 @@ msgid "pack every item"
 msgstr ""
 
 #: modules/retrieval/module.py
-msgid "read the text from FILE or -"
+msgid "read the text from FILE or - (in a terminal only)"
 msgstr ""
+
+#: modules/desk/screens.py
+msgid "read {title} in Notes"
+msgstr "prečítajte si {title} v Poznámkach"
 
 #: modules/access/module.py
 msgid "read, index, model, advise, propose, apply, or create"
@@ -1750,18 +1968,41 @@ msgstr ""
 msgid "your name on a share"
 msgstr ""
 
-#: modules/desk/kdx_module.toml
-msgid "Wiki"
-msgstr "Wiki"
+#: modules/desk/screens.py
+msgid "{count} agent note is not in Review yet"
+msgid_plural "{count} agent notes are not in Review yet"
+msgstr[0] "{count} poznámka agenta ešte nie je v Posúdení"
+msgstr[1] "{count} poznámky agentov ešte nie sú v Posúdení"
+msgstr[2] "{count} poznámok agentov ešte nie je v Posúdení"
 
-#: modules/desk/kdx_module.toml
-msgid "Everything the wiki knows and everything that waits for your decision, on one page."
-msgstr "Všetko, čo wiki vie, a všetko, čo čaká na vaše rozhodnutie, na jednej strane."
+#: modules/desk/screens.py
+msgid "{count} more note: use Search"
+msgid_plural "{count} more notes: use Search"
+msgstr[0] "{count} ďalšia poznámka: použite Hľadať"
+msgstr[1] "{count} ďalšie poznámky: použite Hľadať"
+msgstr[2] "{count} ďalších poznámok: použite Hľadať"
 
-#: modules/desk/kdx_module.toml
-msgid "The same page as /app/: overview, notes and Review."
-msgstr "Tá istá stránka ako /app/: prehľad, poznámky a Posúdenie."
+#: modules/desk/screens.py
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} poznámka"
+msgstr[1] "{count} poznámky"
+msgstr[2] "{count} poznámok"
 
-#: modules/desk/kdx_module.toml
-msgid "What search by meaning runs on, and preparing new notes for it."
-msgstr "Na čom beží hľadanie podľa významu a príprava nových poznámok preň."
+#: modules/desk/screens.py
+msgid "{count} of these notes is out of date."
+msgid_plural "{count} of these notes are out of date."
+msgstr[0] "{count} z týchto poznámok je zastaraná."
+msgstr[1] "{count} z týchto poznámok sú zastarané."
+msgstr[2] "{count} z týchto poznámok je zastaraných."
+
+#: modules/desk/screens.py
+msgid "{count} proposal waits for your decision"
+msgid_plural "{count} proposals wait for your decision"
+msgstr[0] "{count} návrh čaká na vaše rozhodnutie"
+msgstr[1] "{count} návrhy čakajú na vaše rozhodnutie"
+msgstr[2] "{count} návrhov čaká na vaše rozhodnutie"
+
+#: modules/desk/screens.py
+msgid "{who} wrote: {title}"
+msgstr "Nová poznámka (autor: {who}): {title}"

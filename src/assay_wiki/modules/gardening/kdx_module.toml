@@ -1,11 +1,11 @@
 [module]
 name = "gardening"
 description = "Gardening: explicit delta-driven link work that enters Review as independently decidable children, with declared lineage, mandatory sources, and protected synthesis."
-version = "0.7.0"
+version = "0.8.0"
 entrypoint = "module.MODULE"
 priority = 240
 depends_on = ["vault", "reasons", "selfcheck", "layout", "review", "txn", "receipts"]
-requires_core = "==0.19.0"
+requires_core = "==0.22.0"
 
 [metadata]
 author = "assay-wiki"

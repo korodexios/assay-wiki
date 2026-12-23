@@ -3,6 +3,41 @@
 All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.8.0] - 2026-12-23
+
+The desk is drawn by the console of kdx-core 0.22.0. The page assay-wiki drew itself is gone; its screens
+follow your theme, have addresses that Back understands, and look like the rest of the console.
+
+### Added
+
+- **Library**: the wiki and its documentation as pages under their folders, with the path above the text and
+  the previous and next note below it.
+- **State of the wiki**, the first thing on Home: whether anything waits, what the wiki holds and how much of it a
+  person checked, what happened last.
+- **Search** marks the words it found and answers while you type; half a word finds titles.
+- **Worth a look**: broken links, empty or unreadable notes and newer documentation, with the command to fix each.
+- `kdx review renew` and `kdx proposals collect`, the commands behind the buttons *Renew* and *Move to Review*.
+- A long note is shown whole; the page used to stop at 24,000 characters.
+- From the core: `kdx users grant NAME logs` lets an agent read the logs and nothing else, `kdx ui pair` signs a
+  phone in with a QR code, themes change corners, fonts and buttons too, and `modules.updates.source:
+  korodexios/assay-wiki` tells you about a new version (off by default; nothing is asked without it).
+
+### Changed
+
+- kdx-core 0.22.0, now installed from PyPI instead of a git tag.
+- In a proposal of several notes every text is shown as a quote below the wiki's own words, so a text cannot pass
+  for them or hide the next note.
+- **Breaking:** the page `/app/` is gone and `/` leads to the console. Who used `/app/` needs access to the console:
+  with `core.ui.console_role: admin` only an admin has it.
+- **Breaking:** the routes under `/api/v1/desk/` answer in the shape of the console's screens: `review`,
+  `answered`, `case`, `notes`, `library`, `page`, `find`, `problems`, `overview`.
+
+### Migration
+
+`git pull`, `uv sync --extra dev`, restart the service, `kdx review renew`, `kdx index rebuild`, `kdx doctor`. Open
+the daemon's address instead of `/app/`. If people other than an admin use the desk: `kdx config unset
+core.ui.console_role`.
+
 ## [0.7.0] - 2026-12-23
 
 A new page for people. The console showed Review as a table with whole notes squeezed into one column,

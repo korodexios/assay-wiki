@@ -43,13 +43,7 @@ def test_a_callout_keeps_its_words(chassis: Any) -> None:
 
 def test_ordinary_links_are_not_broken(chassis: Any) -> None:
     """C2-14: mail links, titled links and asset images resolve outside the corpus."""
-    text = (
-        "# T"
-        + NL
-        + NL
-        + "[m](mailto:a@b.c) [a](b.md \"Title\") ![i](assets/pic.png)"
-        + NL
-    )
+    text = "# T" + NL + NL + '[m](mailto:a@b.c) [a](b.md "Title") ![i](assets/pic.png)' + NL
     found = cp.broken_links(
         decl(chassis, "kdx-docs"), [candidate("a.md", text), candidate("b.md", "# B" + NL)]
     )
@@ -77,8 +71,19 @@ def test_a_site_link_without_the_extension_names_the_page(chassis: Any) -> None:
 def test_code_that_looks_like_a_link_is_not_a_link(chassis: Any) -> None:
     """A C++ lambda in a fence or a span is code, not a dead link."""
     text = (
-        "# T" + NL + NL + FENCE + "cpp" + NL + "run([&](builder & p) {});" + NL + FENCE + NL + NL
-        + "Use `[&](cb & p)` here." + NL
+        "# T"
+        + NL
+        + NL
+        + FENCE
+        + "cpp"
+        + NL
+        + "run([&](builder & p) {});"
+        + NL
+        + FENCE
+        + NL
+        + NL
+        + "Use `[&](cb & p)` here."
+        + NL
     )
     found = cp.broken_links(decl(chassis, "kdx-docs"), [candidate("a.md", text)])
     assert found == ("", "")

@@ -32,9 +32,7 @@ def test_an_official_apply_makes_every_note_gold_with_a_human_attestation(
     chassis: Any, vault: Path
 ) -> None:
     _folder, plan = planned(chassis, vault)
-    done = corpus(chassis).apply(
-        plan.plan_id, actor="alex", actor_kind="human", official=True
-    )
+    done = corpus(chassis).apply(plan.plan_id, actor="alex", actor_kind="human", official=True)
     assert done.kind == "applied", done.codes
     assert tiers(chassis)[GUIDE] == ("gold", "current")
     assert tiers(chassis)[CLI] == ("gold", "current")

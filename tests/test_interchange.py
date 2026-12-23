@@ -125,9 +125,12 @@ def test_a_preview_names_the_plan_and_writes_nothing(vault: Path, tmp_path: Path
         assert not (tmp_path / "out").exists()
         assert records(vault) == []
         assert wiki_hashes(vault) == before
-        assert _interchange_knowledge_command(
-            request_for(instance, dest=str(tmp_path / "out"), as_json=True)
-        ) == 31
+        assert (
+            _interchange_knowledge_command(
+                request_for(instance, dest=str(tmp_path / "out"), as_json=True)
+            )
+            == 31
+        )
 
 
 def test_the_exact_plan_id_writes_outside_the_vault_and_records_it(
@@ -170,9 +173,12 @@ def test_a_destination_inside_the_vault_is_refused(vault: Path) -> None:
         assert missing.codes == ("INTX_DESTINATION_REQUIRED",)
         assert records(vault) == []
         assert not (vault / "export").exists()
-        assert _interchange_knowledge_command(
-            request_for(instance, dest=str(vault / "export"), as_json=True)
-        ) == 20
+        assert (
+            _interchange_knowledge_command(
+                request_for(instance, dest=str(vault / "export"), as_json=True)
+            )
+            == 20
+        )
 
 
 def test_a_plan_goes_stale_when_the_knowledge_layer_moves(vault: Path, tmp_path: Path) -> None:
@@ -187,9 +193,14 @@ def test_a_plan_goes_stale_when_the_knowledge_layer_moves(vault: Path, tmp_path:
         assert written.codes == ("INTX_STALE",)
         assert not (tmp_path / "out").exists()
         assert records(vault) == []
-        assert _interchange_knowledge_command(
-            request_for(instance, dest=str(tmp_path / "out"), plan_id=preview.plan_id, as_json=True)
-        ) == 40
+        assert (
+            _interchange_knowledge_command(
+                request_for(
+                    instance, dest=str(tmp_path / "out"), plan_id=preview.plan_id, as_json=True
+                )
+            )
+            == 40
+        )
 
 
 def test_presenting_the_plan_again_is_a_replay(vault: Path, tmp_path: Path) -> None:
@@ -208,9 +219,14 @@ def test_presenting_the_plan_again_is_a_replay(vault: Path, tmp_path: Path) -> N
         assert first.data["export_id"] == again.data["export_id"]
         assert (tmp_path / "out" / "knowledge" / "topics" / "alpha.md").read_bytes() == body
         assert len(records(vault)) == 1
-        assert _interchange_knowledge_command(
-            request_for(instance, dest=str(tmp_path / "out"), plan_id=preview.plan_id, as_json=True)
-        ) == 10
+        assert (
+            _interchange_knowledge_command(
+                request_for(
+                    instance, dest=str(tmp_path / "out"), plan_id=preview.plan_id, as_json=True
+                )
+            )
+            == 10
+        )
 
 
 def test_the_provenance_export_carries_the_four_legs_separately(
@@ -231,11 +247,22 @@ def test_the_provenance_export_carries_the_four_legs_separately(
         assert rows["wiki/inbox/gamma.md"]["tier"] == "bronze"
         assert rows["wiki/inbox/gamma.md"]["origin"] == "unknown"
         for row in rows.values():
-            assert set(row) >= {"path", "hash", "tier", "tier_state", "origin", "sources",
-                                "verification", "ledger"}
-        assert _interchange_provenance_command(
-            request_for(instance, dest=str(tmp_path / "prov"), as_json=True)
-        ) == 10
+            assert set(row) >= {
+                "path",
+                "hash",
+                "tier",
+                "tier_state",
+                "origin",
+                "sources",
+                "verification",
+                "ledger",
+            }
+        assert (
+            _interchange_provenance_command(
+                request_for(instance, dest=str(tmp_path / "prov"), as_json=True)
+            )
+            == 10
+        )
 
 
 def test_a_stale_tier_is_exported_as_stale(vault: Path, tmp_path: Path) -> None:
@@ -275,9 +302,12 @@ def test_the_support_document_is_redacted_by_construction(vault: Path, tmp_path:
         assert written.kind == "written"
         on_disk = json.loads((tmp_path / "sup" / "support.json").read_text(encoding="utf-8"))
         assert on_disk["notes_by_tier"] == document["notes_by_tier"]
-        assert _interchange_support_command(
-            request_for(instance, dest=str(tmp_path / "sup"), as_json=True)
-        ) == 10
+        assert (
+            _interchange_support_command(
+                request_for(instance, dest=str(tmp_path / "sup"), as_json=True)
+            )
+            == 10
+        )
 
 
 def test_an_empty_knowledge_layer_exports_nothing(vault: Path, tmp_path: Path) -> None:
@@ -327,7 +357,8 @@ def test_a_broken_export_record_is_a_contract_failure(vault: Path, tmp_path: Pat
         assert _interchange_status_command(request_for(instance, as_json=True)) == 20
         assert _interchange_exports_command(request_for(instance, as_json=True)) == 20
         errors = [
-            check for check in interchange(instance).diagnostics()
+            check
+            for check in interchange(instance).diagnostics()
             if check.severity.value == "error"
         ]
         assert [check.name for check in errors] == ["interchange-records"]

@@ -1,4 +1,4 @@
-"""desk: the page people use, served at /app/ and shown over the whole console."""
+"""desk: what people read and answer; the console draws its screens (spec 0049)."""
 
 from .module import MODULE, DeskModule
 

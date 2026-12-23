@@ -101,8 +101,7 @@ def schedules(vault: Path) -> list[dict[str, Any]]:
     if not folder.is_dir():
         return []
     return [
-        json.loads(path.read_text(encoding="utf-8"))
-        for path in sorted(folder.glob("sc-*.json"))
+        json.loads(path.read_text(encoding="utf-8")) for path in sorted(folder.glob("sc-*.json"))
     ]
 
 
@@ -114,8 +113,7 @@ def ticks(vault: Path) -> list[dict[str, Any]]:
     if not folder.is_dir():
         return []
     return [
-        json.loads(path.read_text(encoding="utf-8"))
-        for path in sorted(folder.glob("tk-*.json"))
+        json.loads(path.read_text(encoding="utf-8")) for path in sorted(folder.glob("tk-*.json"))
     ]
 
 
@@ -142,9 +140,12 @@ def test_declaring_a_schedule_is_durable_and_idempotent(vault: Path) -> None:
         assert clash.kind == "refused"
         assert clash.codes == ("AUTO_NAME_TAKEN",)
         assert len(schedules(vault)) == 1
-        assert _automation_declare_command(
-            request_for(instance, name="weekly", cadence="manual", as_json=True)
-        ) == 0
+        assert (
+            _automation_declare_command(
+                request_for(instance, name="weekly", cadence="manual", as_json=True)
+            )
+            == 0
+        )
         assert len(schedules(vault)) == 2
 
 
@@ -164,9 +165,12 @@ def test_bad_inputs_refuse_with_their_own_code(vault: Path) -> None:
             "AUTO_BAND_UNKNOWN",
         )
         assert schedules(vault) == []
-        assert _automation_declare_command(
-            request_for(instance, name="ok", cadence="hourly", as_json=True)
-        ) == 20
+        assert (
+            _automation_declare_command(
+                request_for(instance, name="ok", cadence="hourly", as_json=True)
+            )
+            == 20
+        )
 
 
 def test_the_next_action_is_answered_only_for_published_bands(vault: Path) -> None:
@@ -264,9 +268,12 @@ def test_the_daily_bound_pauses_instead_of_continuing(vault: Path) -> None:
             if check.severity.value == "warning"
         ]
         assert warnings == ["automation-paused"]
-        assert _automation_report_command(
-            request_for(instance, name="daily", run_id="r5", exit_code=10, as_json=True)
-        ) == 20
+        assert (
+            _automation_report_command(
+                request_for(instance, name="daily", run_id="r5", exit_code=10, as_json=True)
+            )
+            == 20
+        )
 
 
 def test_retiring_keeps_the_record_and_stops_the_work(vault: Path) -> None:
@@ -359,4 +366,3 @@ def test_status_reports_the_automation_posture(vault: Path) -> None:
         assert _automation_status_command(request_for(instance, as_json=True)) == 0
         assert auto(instance).health()["schedules"] == 1
         assert _automation_schedules_command(request_for(instance, as_json=True)) == 0
-

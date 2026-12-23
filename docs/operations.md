@@ -135,27 +135,34 @@ give every agent its own user and token (`kdx users add NAME --role contributor`
 
 ## In the browser
 
-Open the daemon's address (`/` leads to the desk at `/app/`) and sign in with a name and a password.
+Open the daemon's address and sign in with a name and a password.
 
 ```bash
 uv run kdx users passwd NAME          # give a person a password
 uv run kdx ui --no-browser            # prints a sign-in link instead; it works once, within 60 s
 ```
 
-**The desk** (spec 0049) is the page people use:
+**Wiki** (the desk, spec 0049) is the area people use; its screens are the chips above the content:
 
-- **Overview** says whether anything waits for you, what the agents wrote last and what the wiki keeps.
-- **Notes** lists the agents' notes, what was approved into the wiki, and the documentation, with room to
-  read. The field at the top searches all of it (key `/`).
+- **State of the wiki**, also the first thing on Home, says whether anything waits for you, what the wiki holds
+  and what happened last.
 - **Review** shows a proposal whole and says when one of its notes is out of date. **Approve** writes the
   notes into the wiki after one more question (`kdx review approve`), **Reject** asks why and writes nothing
-  (`kdx review reject --note`), **Later** puts it off. *Answered* keeps every answer with its reason. After an
-  upgrade a waiting proposal has to be renewed first; the button is where the answers would be
-  (`kdx review sync`). Deciding needs the role operator or admin; others can read.
+  (`kdx review reject --note`), **Later** puts it off. After an upgrade a waiting proposal has to be renewed
+  first; the button is where the answers would be (`kdx review renew`). Deciding needs the role operator or
+  admin; others can read. **Answered** keeps every answer with who gave it and why.
+- **Notes** lists what the agents wrote for themselves, **Library** what was approved into the wiki and the
+  documentation, by folder. `J` and `K` go through a list.
+- **Search** asks all of it at once. **Worth a look** names broken links and damaged notes with the fix.
 
-**The console** (`/ui/`) is for running the system: the desk again, Trust, the search models, agents, users,
-commands, activity, logs and settings. `core.ui.console_role: admin` closes it to everyone else; the desk
-and the agents' tools keep working for them.
+The other areas run the system: Trust, the search models, agents, users, commands, activity, logs and settings.
+`core.ui.console_role: admin` closes the whole console, the desk too, to everyone else; the agents' tools keep
+working for them.
+
+**An agent that only reads the logs:** `kdx users add WATCHER --role viewer`, then `kdx users grant WATCHER logs`.
+It can change nothing. **A phone:** `kdx ui pair` prints a QR code that signs it in once, within 60 seconds.
+**News of a new version:** set `modules.updates.source: korodexios/assay-wiki` in `kdx.local.yml`; the daemon then
+asks GitHub once a day and installs nothing itself.
 
 Both speak English and Slovak, as the browser or your Settings say.
 

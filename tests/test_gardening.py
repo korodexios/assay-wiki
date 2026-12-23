@@ -68,9 +68,8 @@ def note(vault: Path, rel: str, title: str, text: str, front: str = "") -> Path:
 def linked(text: str, target: str) -> str:
     """A note body that already links another note."""
     stem = target.split(".")[0]
-    return (
-        text + NL + NL + "## Related" + NL + "- [" + stem + "](" + target + ")" + NL
-    )
+    return text + NL + NL + "## Related" + NL + "- [" + stem + "](" + target + ")" + NL
+
 
 def trio(vault: Path) -> None:
     """Four notes that share the topic word core and do not link each other."""
@@ -138,12 +137,16 @@ def test_proposing_opens_one_independently_decidable_child_per_operation(vault: 
         record = plans(vault)[0]
         assert record["state"] == "proposed"
         assert all(str(op["case_id"]).startswith("rc-") for op in record["operations"])
-        assert _gardening_propose_command(
-            request_for(instance, plan_id=planned.plan_id, as_json=True)
-        ) == 10
-        assert _gardening_children_command(
-            request_for(instance, plan_id=planned.plan_id, as_json=True)
-        ) == 31
+        assert (
+            _gardening_propose_command(request_for(instance, plan_id=planned.plan_id, as_json=True))
+            == 10
+        )
+        assert (
+            _gardening_children_command(
+                request_for(instance, plan_id=planned.plan_id, as_json=True)
+            )
+            == 31
+        )
 
 
 def test_applying_a_plan_applies_decided_children_and_holds_the_rest(vault: Path) -> None:
@@ -160,9 +163,12 @@ def test_applying_a_plan_applies_decided_children_and_holds_the_rest(vault: Path
         text = (vault / "wiki/topics/a-core.md").read_text(encoding="utf-8")
         assert "## Related" in text and "](b-core.md)" in text
         assert plans(vault)[0]["state"] == "partial"
-        assert _gardening_apply_command(
-            request_for(instance, plan_id=planned.plan_id, actor="alex", as_json=True)
-        ) == 0
+        assert (
+            _gardening_apply_command(
+                request_for(instance, plan_id=planned.plan_id, actor="alex", as_json=True)
+            )
+            == 0
+        )
 
 
 def test_reapplying_a_decided_child_is_a_replay(vault: Path) -> None:
@@ -192,9 +198,12 @@ def test_a_plan_goes_stale_when_the_knowledge_layer_moves(vault: Path) -> None:
         assert applied.codes == ("GARD_STALE",)
         assert plans(vault)[0]["state"] == "stale"
         assert "## Related" not in (vault / "wiki/topics/a-core.md").read_text(encoding="utf-8")
-        assert _gardening_apply_command(
-            request_for(instance, plan_id=planned.plan_id, actor="alex", as_json=True)
-        ) == 40
+        assert (
+            _gardening_apply_command(
+                request_for(instance, plan_id=planned.plan_id, actor="alex", as_json=True)
+            )
+            == 40
+        )
 
 
 def test_an_existing_link_is_never_proposed_again(vault: Path) -> None:
@@ -212,8 +221,7 @@ def test_an_existing_link_is_never_proposed_again(vault: Path) -> None:
         )
         result = garden(instance).plan()
         pairs = {
-            (str(op["source_note"]), str(op["target_note"]))
-            for op in result.data["operations"]
+            (str(op["source_note"]), str(op["target_note"])) for op in result.data["operations"]
         }
         assert ("wiki/topics/a-core.md", "wiki/topics/b-core.md") not in pairs
         codes = [str(item["code"]) for item in plans(vault)[0]["findings"]]
@@ -298,8 +306,7 @@ def test_empty_synthesis_is_reported_and_human_synthesis_is_protected(vault: Pat
         assert "GARD_EMPTY_SYNTHESIS" in findings
         assert "GARD_SYNTHESIS_PROTECTED" in findings
         pairs = {
-            (str(op["source_note"]), str(op["target_note"]))
-            for op in result.data["operations"]
+            (str(op["source_note"]), str(op["target_note"])) for op in result.data["operations"]
         }
         assert all("b-core.md" not in pair[0] for pair in pairs)
 
@@ -332,16 +339,19 @@ def test_an_operation_must_name_its_source_and_reason(vault: Path) -> None:
         assert outside.kind == "refused"
         assert outside.codes == ("GARD_TARGET_REFUSED",)
         assert plans(vault) == []
-        assert _gardening_plan_command(
-            request_for(
-                instance,
-                source_note="wiki/topics/a-core.md",
-                target_note="wiki/topics/b-core.md",
-                source="",
-                why="",
-                as_json=True,
+        assert (
+            _gardening_plan_command(
+                request_for(
+                    instance,
+                    source_note="wiki/topics/a-core.md",
+                    target_note="wiki/topics/b-core.md",
+                    source="",
+                    why="",
+                    as_json=True,
+                )
             )
-        ) == 20
+            == 20
+        )
 
 
 def test_a_disabled_gardening_layer_does_zero_work(chassis: Any, vault: Path) -> None:
@@ -363,9 +373,12 @@ def test_a_broken_plan_record_is_a_contract_failure(vault: Path) -> None:
         path.write_text(json.dumps(payload), encoding="utf-8")
         assert garden(instance).broken() == (path.name,)
         assert _gardening_status_command(request_for(instance, as_json=True)) == 20
-        assert _gardening_children_command(
-            request_for(instance, plan_id=planned.plan_id, as_json=True)
-        ) == 20
+        assert (
+            _gardening_children_command(
+                request_for(instance, plan_id=planned.plan_id, as_json=True)
+            )
+            == 20
+        )
         errors = [
             check for check in garden(instance).diagnostics() if check.severity.value == "error"
         ]

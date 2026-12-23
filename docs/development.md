@@ -5,7 +5,7 @@
 Spec → tests → code → verify → commit, one capability at a time.
 
 ```bash
-uv sync --extra dev      # resolves the chassis from GitHub as pinned in uv.lock
+uv sync --extra dev      # installs the chassis from PyPI as pinned in uv.lock
 uv run make check     # ruff, mypy --strict, pytest
 uv run make verify    # + kdx config check, kdx contracts check, kdx doctor, kdx run --once
 uv run make pin       # re-pin the contract bundle after editing contracts/
@@ -48,8 +48,8 @@ system verifies against itself; editing a file there without `make pin` blocks w
 | Bundles, Obsidian compatibility, a persistent index cache, the browser window (specs 0038 to 0041, 0045) | done |
 | Agents over MCP with viewer/contributor roles, and who writes proposals: agents or the model-free robot (specs 0046, 0047) | done |
 | The console for a person: Review answered with buttons, proposed notes in words, counts where work waits, Slovak texts (spec 0048) | done |
-| The desk: one page to read every note, search, and answer Review with the whole text (spec 0049) | done |
-| The system as a whole: 35 modules, 64 pinned contract files, 544 reason codes, 1063 tests, 50 specs (numbers: `make stats`) | done |
+| The desk: read every note, search, and answer Review with the whole text, on the console's own screens (spec 0049) | done |
+| The system as a whole: 35 modules, 64 pinned contract files, 544 reason codes, 1068 tests, 50 specs (numbers: `make stats`) | done |
 
 The architecture is described in [concepts.md](concepts.md) and, capability by capability, in `specs/`;
 `VERIFICATION.md` maps every acceptance scenario to its tests.

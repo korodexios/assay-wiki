@@ -32,7 +32,7 @@ from kdx_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand, for_a_button
 from assay_wiki.contract.validate import load_schema
 from assay_wiki.domain.actors import acting_user
 from assay_wiki.domain.assignment import proposals_dir_for
@@ -113,7 +113,7 @@ class ReviewModule(Module):
         "Content-addressed deduplicated review "
         + "cases, typed decisions on exact revisions, apply-time revalidation."
     )
-    version = "0.7.0"
+    version = "0.8.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -1103,6 +1103,13 @@ class ReviewModule(Module):
                         args=json_arg(),
                     ),
                     CliCommand(
+                        name="renew",
+                        help="The console's button: sync, and exit 0 when the queue is current.",
+                        module_name=self.name,
+                        handler=_renew_command,
+                        args=json_arg(),
+                    ),
+                    CliCommand(
                         name="list",
                         help="List the cases.",
                         module_name=self.name,
@@ -1259,6 +1266,11 @@ def _outcome(
         Outcome(verdict=verdict, band=band, details=details, data=dict(data)),
         as_json=bool(request.flag("as_json")),
     )
+
+
+def _renew_command(request: CliRequest) -> int:
+    """Open outdated cases again, for a person who pressed Renew."""
+    return for_a_button(_sync_command(request))
 
 
 def _sync_command(request: CliRequest) -> int:

@@ -105,7 +105,7 @@ class AutomationModule(Module):
         "The vault never runs a command by itself; a scheduled task runs the deterministic "
         "spine and mutates no knowledge."
     )
-    version = "0.7.0"
+    version = "0.8.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -562,11 +562,7 @@ class AutomationModule(Module):
                 ("AUTO_BLOCKED_HOLD",),
                 data={"verdict": state, "due": [], "detail": "blocked beats proceed"},
             )
-        live = [
-            item
-            for item in self._schedules()
-            if str(item["state"]) != au.STATE_RETIRED
-        ]
+        live = [item for item in self._schedules() if str(item["state"]) != au.STATE_RETIRED]
         if not live:
             return AutomationResult("empty", ("AUTO_EMPTY",), data={"verdict": state, "due": []})
         moment = au.clock() if now is None else float(now)
@@ -648,9 +644,7 @@ class AutomationModule(Module):
                 "refused", ("AUTO_BAND_UNKNOWN",), data={"exit_code": int(exit_code)}
             )
         if source not in rules.sources:
-            return AutomationResult(
-                "refused", ("AUTO_RECORD_INVALID",), data={"source": source}
-            )
+            return AutomationResult("refused", ("AUTO_RECORD_INVALID",), data={"source": source})
         if not run_id:
             return AutomationResult("refused", ("AUTO_RECORD_INVALID",), data={"detail": "run_id"})
         schedule_id = str(schedule["schedule_id"])
@@ -862,15 +856,12 @@ class AutomationModule(Module):
                 )
             )
         schedules = list(self._schedules())
-        paused = [
-            str(item["name"]) for item in schedules if str(item["state"]) == au.STATE_PAUSED
-        ]
+        paused = [str(item["name"]) for item in schedules if str(item["state"]) == au.STATE_PAUSED]
         if paused:
             checks.append(
                 DiagnosticCheck(
                     name="automation-paused",
-                    message="automation schedules paused on their run bound: "
-                    + ", ".join(paused),
+                    message="automation schedules paused on their run bound: " + ", ".join(paused),
                     severity=DiagnosticSeverity.WARNING,
                     hint="Re-declare with a deliberate bound, or retire the schedule.",
                     module=self.name,
@@ -1097,9 +1088,7 @@ def _automation_declare_command(request: CliRequest) -> int:
         stop_on=stop_on,
         actor=acting_user(request, DEFAULT_ACTOR),
     )
-    return _outcome(
-        request, result.kind, DECLARE_CODES[result.kind], result.codes, result.data
-    )
+    return _outcome(request, result.kind, DECLARE_CODES[result.kind], result.codes, result.data)
 
 
 def _automation_retire_command(request: CliRequest) -> int:
@@ -1345,4 +1334,3 @@ def _next_args() -> tuple[CliArgument, ...]:
 
 
 MODULE = AutomationModule()
-

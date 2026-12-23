@@ -66,8 +66,8 @@ uv run kdx users add YOU --role operator --password   # you sign in with a name 
 uv run kdx status            # prints the address; open it and sign in
 ```
 
-The page says when something waits for you. Read the whole proposal, press **Approve** (the notes go
-into the wiki) or **Reject** and say why. It also says when a proposed note is already out of date.
+Home says when something waits for you. Read the whole proposal, press **Approve** (the notes go
+into the wiki) or **Reject** and say why. The console also says when a proposed note is already out of date.
 
 ![Review: a proposal with one outdated note, and the buttons to answer it](docs/images/desk-review.png)
 

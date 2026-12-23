@@ -20,7 +20,7 @@ from tests.conftest import module_of, request_for
 MODULES = Path(__file__).resolve().parents[1] / "src" / "assay_wiki" / "modules"
 CONSOLE_MODULES = ("retrieval", "desk", "trust")
 HASH = re.compile(r"\b[0-9a-f]{32,}\b")
-VISIBLE_KEYS = ("title", "help", "label", "empty", "heading", "text")
+VISIBLE_KEYS = ("title", "help", "label", "empty", "heading", "text", "ask", "done")
 
 
 def declaration(name: str) -> Any:
@@ -64,9 +64,8 @@ def test_the_console_counts_what_waits_on_the_desk() -> None:
     manifest = build_manifest([(name, declaration(name)) for name in CONSOLE_MODULES])
     assert manifest["issues"] == []
     desk = next(entry for entry in manifest["modules"] if entry["module"] == "desk")
-    (page,) = desk["panels"]
-    assert (page["type"], page["src"], page["height"]) == ("embed", "/app/", "fill")
-    assert page["counts"] == "/api/v1/review/counts?of=cases"
+    review = next(panel for panel in desk["panels"] if panel["id"] == "review")
+    assert (review["type"], review["counts"]) == ("reader", "/api/v1/review/counts")
     assert {card["id"] for card in desk["cards"]} == {"waiting", "submissions"}
 
 

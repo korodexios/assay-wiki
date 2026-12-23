@@ -73,9 +73,12 @@ def test_automation_numbers_that_are_not_numbers_refuse_cleanly(vault: Path) -> 
             request_for(instance, name="daily", cadence="interval", interval="abc", as_json=True)
         )
         assert declared == 20
-        assert _automation_report_command(
-            request_for(instance, name="daily", run_id="r1", exit_code="abc", as_json=True)
-        ) == 20
+        assert (
+            _automation_report_command(
+                request_for(instance, name="daily", run_id="r1", exit_code="abc", as_json=True)
+            )
+            == 20
+        )
 
 
 def test_an_exit_code_of_zero_is_a_real_exit_code(vault: Path) -> None:
@@ -88,12 +91,18 @@ def test_an_exit_code_of_zero_is_a_real_exit_code(vault: Path) -> None:
     from tests.test_automation import automation_chassis
 
     with automation_chassis(vault) as instance:
-        assert _automation_declare_command(
-            request_for(instance, name="daily", cadence="interval", interval=600, as_json=True)
-        ) == 0
-        assert _automation_report_command(
-            request_for(instance, name="daily", run_id="r0", exit_code=0, as_json=True)
-        ) == 0
+        assert (
+            _automation_declare_command(
+                request_for(instance, name="daily", cadence="interval", interval=600, as_json=True)
+            )
+            == 0
+        )
+        assert (
+            _automation_report_command(
+                request_for(instance, name="daily", run_id="r0", exit_code=0, as_json=True)
+            )
+            == 0
+        )
 
 
 def test_an_activation_without_a_prior_file_records_no_invented_hash(vault: Path) -> None:

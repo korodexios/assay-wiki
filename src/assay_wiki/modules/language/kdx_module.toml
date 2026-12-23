@@ -1,11 +1,11 @@
 [module]
 name = "language"
 description = "Canonical language, model-attributed translation projections, a glossary, and a reviewed language switch."
-version = "0.7.0"
+version = "0.8.0"
 entrypoint = "module.MODULE"
 priority = 200
 depends_on = ["vault", "reasons", "selfcheck", "identity", "review", "layout", "assignment"]
-requires_core = "==0.19.0"
+requires_core = "==0.22.0"
 
 [metadata]
 author = "assay-wiki"

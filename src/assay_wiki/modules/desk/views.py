@@ -1,12 +1,11 @@
-"""What the desk page is told about notes and cases: codes and facts, never sentences.
+"""What the desk knows about cases and notes: facts and codes, no sentences (spec 0049).
 
-The page speaks the reader's language, so a word such as "replaced" travels as a code and the
-page has the sentence for it (spec 0049 D-6).
+``screens`` turns them into what a person reads, in the reader's language.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 from typing import Any
@@ -36,14 +35,10 @@ class Shelf:
         return ""
 
 
-def agents(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    """Return each agent with its number of notes and its latest change, busiest first."""
-    found: dict[str, dict[str, Any]] = {}
-    for row in rows:
-        entry = found.setdefault(row["agent"], {"name": row["agent"], "notes": 0, "latest": 0.0})
-        entry["notes"] += 1
-        entry["latest"] = max(entry["latest"], row["changed"])
-    return sorted(found.values(), key=lambda item: (-item["notes"], item["name"]))
+def agent_of(path: str) -> str:
+    """Return whose notebook *path* is in, or '' for a note of the wiki."""
+    parts = path.split("/")
+    return parts[2] if len(parts) > 3 and parts[:2] == ["raw", "notebook"] else ""
 
 
 def origin_of(text: str) -> str:

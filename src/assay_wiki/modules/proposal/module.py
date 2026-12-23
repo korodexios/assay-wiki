@@ -29,7 +29,7 @@ from kdx_core import (
     Module,
 )
 
-from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
+from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand, for_a_button
 from assay_wiki.contract.validate import load_schema, validate_payload
 from assay_wiki.domain import proposer as pr
 from assay_wiki.domain.assignment import STATE_ISSUED, STATE_SUBMITTED, proposals_dir_for
@@ -90,7 +90,7 @@ class ProposalModule(Module):
 
     name = "proposal"
     description = "Proposal intake: schema, verbatim anchors, coverage, allowlist, idempotence."
-    version = "0.7.0"
+    version = "0.8.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -707,6 +707,13 @@ class ProposalModule(Module):
                         handler=_robot_command,
                         args=json_arg(),
                     ),
+                    CliCommand(
+                        name="collect",
+                        help="The console's button: robot, and exit 0 when the notes are filed.",
+                        module_name=self.name,
+                        handler=_collect_command,
+                        args=json_arg(),
+                    ),
                 ),
             )
         )
@@ -900,6 +907,11 @@ def _proposer_command(request: CliRequest) -> int:
         ),
         as_json=as_json,
     )
+
+
+def _collect_command(request: CliRequest) -> int:
+    """File what agents handed in, for a person who pressed Move to Review."""
+    return for_a_button(_robot_command(request))
 
 
 def _robot_command(request: CliRequest) -> int:

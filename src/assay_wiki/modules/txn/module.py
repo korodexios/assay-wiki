@@ -135,7 +135,7 @@ class TxnModule(Module):
     description = (
         "Phase-checkpointed allowlisted transactions, terminal receipts, and compensating undo."
     )
-    version = "0.7.0"
+    version = "0.8.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -453,9 +453,7 @@ class TxnModule(Module):
             ),
         ], ""
 
-    def _access_verdict(
-        self, action: str, target: str, actor: str, *, derived: bool = True
-    ) -> Any:
+    def _access_verdict(self, action: str, target: str, actor: str, *, derived: bool = True) -> Any:
         """Ask the access model about one planned mutation, or None when absent."""
         access = module_instance(self._context, "access")
         if access is None:

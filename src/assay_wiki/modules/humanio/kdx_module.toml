@@ -1,12 +1,12 @@
 [module]
 name = "humanio"
 description = "Human-input contract: guarded review notes, allowlisted human fields, surface locking, structural edit capture."
-version = "0.7.0"
+version = "0.8.0"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 130
 depends_on = ["vault", "reasons", "selfcheck", "review"]
-requires_core = "==0.19.0"
+requires_core = "==0.22.0"
 
 [metadata]
 tags = ["human-input", "notes", "locking", "lanes"]

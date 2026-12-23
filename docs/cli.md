@@ -23,6 +23,8 @@ that explain it — in tagged lines or with `--json`.
 | `kdx propose FILE\|- [--json]` | submit one semantic proposal: 0 accepted, 30 held, 20 fatal, 40 stale |
 | `kdx proposals show PROPOSAL_ID`, `kdx proposals list [--json]` | read the durable typed proposals |
 | `kdx review sync [--json]` | open cases from durable truth: 31 queued, 10 nothing to review, 12 blocked |
+| `kdx review renew [--json]` | the console's button: `sync`, ending with 0 when the queue is current |
+| `kdx proposals collect [--json]` | the console's button: `robot`, ending with 0 when the agents' notes are filed |
 | `kdx review list [--json]`, `kdx review show CASE_ID [--json]` | read the cases, their evidence, and whether they are stale |
 | `kdx decide CASE_ID --action A [--revision N] [--etag E] [--field K=V] [--actor NAME] [--note TEXT] [--json]` | one typed decision on an exact revision: 0 recorded, 40 stale, 20 refused |
 | `kdx apply DECISION_ID [--json]` | apply what a human decided, through a journal: 0 applied or replayed, 40 stale, 30 held, 20 refused, 12 blocked |

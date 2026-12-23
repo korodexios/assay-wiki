@@ -1,11 +1,11 @@
 [module]
 name = "retrieval"
 description = "Find, read and map the knowledge layer without a model or a write, and give agents one place to submit what they learn."
-version = "0.7.0"
+version = "0.8.0"
 entrypoint = "module.MODULE"
 priority = 165
 depends_on = ["vault", "reasons", "selfcheck", "access", "identity", "layout", "trust"]
-requires_core = "==0.19.0"
+requires_core = "==0.22.0"
 
 [metadata]
 author = "assay-wiki"

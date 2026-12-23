@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "assay-wiki"
-version = "0.7.0"
+version = "0.8.0"
 description = "assay-wiki: a local-first knowledge gate — capture to review to knowledge, with receipts."
 readme = "README.md"
 license = "MIT"
@@ -24,9 +24,9 @@ classifiers = [
 ]
 dependencies = [
   # Pinned to the exact chassis version this project was built and tested against:
-  # a project must never run on an untested chassis. [tool.uv.sources] resolves it
-  # from the chassis repository's v0.19.0 tag on GitHub; uv.lock fixes the exact commit.
-  "kdx-core==0.19.0",
+  # a project must never run on an untested chassis. It comes from PyPI; uv.lock fixes the
+  # exact files by their hashes.
+  "kdx-core==0.22.0",
 ]
 
 [project.urls]
@@ -45,9 +45,6 @@ dev = [
 
 [project.scripts]
 assay-wiki = "assay_wiki.cli:main"
-
-[tool.uv.sources]
-kdx-core = { git = "https://github.com/korodexios/kdx-core.git", tag = "v0.19.0" }
 
 [tool.hatch.build.targets.sdist]
 # The vault's own state (audit log, sources, notes, documentation copies) is never packaged.

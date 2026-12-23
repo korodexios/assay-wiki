@@ -99,7 +99,7 @@ class RecoveryModule(Module):
 
     name = "recovery"
     description = "Crash recovery over the transaction journals: finish or compensate, never guess."
-    version = "0.7.0"
+    version = "0.8.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -149,10 +149,8 @@ class RecoveryModule(Module):
         for item in self.interrupted():
             path = ""
             if layout is not None:
-                journal = (
-                    id_path(layout.root
-                    / layout.durable_dir
-                    / "transactions", item.transaction_id)
+                journal = id_path(
+                    layout.root / layout.durable_dir / "transactions", item.transaction_id
                 )
                 path = journal.relative_to(layout.root).as_posix()
             blockers.append(
