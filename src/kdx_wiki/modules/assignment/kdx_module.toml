@@ -6,7 +6,7 @@ entrypoint = "module.MODULE"
 enabled = true
 priority = 50
 depends_on = ["preflight", "scan", "identity", "selfcheck"]
-requires_core = "==0.22.0"
+requires_core = "==0.23.0"
 
 [metadata]
 tags = ["assignment", "scope", "determinism"]

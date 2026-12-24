@@ -1148,7 +1148,21 @@ def links_of(
     notes share a stem the nearest one wins (same folder, then the shortest path) and a tie is
     left unresolved rather than guessed.
     """
-    found: list[str] = []
+    return list(dict.fromkeys(named_links(note, known, by_stem).values()))
+
+
+def named_links(
+    note: ParsedNote,
+    known: Mapping[str, ParsedNote],
+    by_stem: Mapping[str, list[str]] | None = None,
+    titles: Mapping[str, str] | None = None,
+) -> dict[str, str]:
+    """Each link of a note as it is written, and the note it leads to.
+
+    *titles* (see `titles_of`) also resolves `[[Title]]`: agents name notes by title, because the
+    file name of a notebook note changes with every version.
+    """
+    found: dict[str, str] = {}
     stems = by_stem if by_stem is not None else stems_of(known)
     base = posixpath.dirname(note.path)
     prose = without_code(note.body)
@@ -1158,12 +1172,22 @@ def links_of(
             continue
         resolved = posixpath.normpath(posixpath.join(base, _unquote(clean)))
         if resolved in known and resolved != note.path:
-            found.append(resolved)
+            found[target] = resolved
     for link in wiki_links(prose):
-        chosen = _wiki_target(link.target.strip(), note.path, stems, known)
-        if chosen:
-            found.append(chosen)
-    return list(dict.fromkeys(found))
+        name = link.target.strip()
+        chosen = _wiki_target(name, note.path, stems, known)
+        chosen = chosen or (titles or {}).get(_slug(name), "")
+        if chosen and chosen != note.path:
+            found[name] = chosen
+    return found
+
+
+def titles_of(notes: Iterable[ParsedNote]) -> dict[str, str]:
+    """The path behind each title that only one note has."""
+    seen: dict[str, list[str]] = {}
+    for note in notes:
+        seen.setdefault(_slug(note.title), []).append(note.path)
+    return {title: paths[0] for title, paths in seen.items() if title and len(paths) == 1}
 
 
 def _slug(value: str) -> str:

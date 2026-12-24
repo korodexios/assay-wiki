@@ -212,6 +212,7 @@ class RetrievalModule(Module):
                     "embedder_command",
                     ConfigKind.STR,
                     "",
+                    label="Search by meaning: command",
                     description=(
                         "a local command that reads JSON {model, texts} on stdin and prints "
                         "JSON {vectors}; empty means lexical search only"
@@ -221,12 +222,14 @@ class RetrievalModule(Module):
                     "embedder_model",
                     ConfigKind.STR,
                     "",
+                    label="Search by meaning: model",
                     description="the model name the command is asked for and the cache is keyed by",
                 ),
                 ConfigField(
                     "reranker_command",
                     ConfigKind.STR,
                     "",
+                    label="Second sorting: command",
                     description=(
                         "a local command that reads JSON {model, query, documents} on stdin and "
                         "prints JSON {scores}; empty means no reranking"
@@ -236,18 +239,21 @@ class RetrievalModule(Module):
                     "reranker_model",
                     ConfigKind.STR,
                     "",
+                    label="Second sorting: model",
                     description="the model name the reranker command is asked for",
                 ),
                 ConfigField(
                     "rerank_default",
                     ConfigKind.BOOL,
                     False,
+                    label="Always sort a second time",
                     description="make --semantic also rerank (otherwise --rerank asks for it)",
                 ),
                 ConfigField(
                     "embedder_pieces",
                     ConfigKind.INT,
                     1,
+                    label="Parts of a note the model reads",
                     description=(
                         "how many pieces of a note are embedded (1 = its beginning only); "
                         "the published limit caps it"
@@ -257,30 +263,35 @@ class RetrievalModule(Module):
                     "embedder_piece_chars",
                     ConfigKind.INT,
                     0,
+                    label="Length of one part",
                     description="characters per piece (0 = the published size; only smaller)",
                 ),
                 ConfigField(
                     "embedder_dim_use",
                     ConfigKind.INT,
                     0,
+                    label="Shorten the vectors",
                     description="keep only the first N coordinates of each vector (0 keeps all)",
                 ),
                 ConfigField(
                     "embedder_query_prefix",
                     ConfigKind.STR,
                     "",
+                    label="Text before a question",
                     description="text put in front of the query before it is embedded",
                 ),
                 ConfigField(
                     "embedder_document_prefix",
                     ConfigKind.STR,
                     "",
+                    label="Text before a note",
                     description="text put in front of each note piece before it is embedded",
                 ),
                 ConfigField(
                     "usage_log",
                     ConfigKind.BOOL,
                     True,
+                    label="Remember what is asked and read",
                     description=(
                         "keep which questions were asked and notes read in data/usage "
                         "(this machine only, six months); false keeps nothing"
@@ -668,9 +679,18 @@ class RetrievalModule(Module):
         found = self._find_note(path)
         if found is None:
             return None
-        note = found[1]
+        index, note = found
         tier = self._tiers_for([note.path])[0]
-        return {"path": note.path, "title": note.title, "body": note.body, "tier": tier}
+        rules = self._rules
+        shelves = [self._index(layer).notes.values() for layer in rules.layers] if rules else []
+        titles = rt.titles_of(itertools.chain.from_iterable(shelves))
+        return {
+            "path": note.path,
+            "title": note.title,
+            "body": note.body,
+            "tier": tier,
+            "links": rt.named_links(note, index.notes, index.stems, titles),
+        }
 
     def shelves(self) -> list[dict[str, Any]]:
         """The folders of the wiki with the number of notes below each, for the desk."""
@@ -1016,7 +1036,7 @@ class RetrievalModule(Module):
                 "state and write it again with supersedes PATH (the old one is retired). For a",
                 "small change use edit PATH --old TEXT --new TEXT and send only that. Retire",
                 "the notes you merged into it, with the living note's title as the reason.",
-                "Paths change on every replacement, so refer to other notes by title.",
+                "Paths change on every replacement, so refer to other notes by title: [[Title]].",
                 "No progress notes, add-ons or separate corrections: fix the living note.",
                 "Never put a token, password or key in a note; name the file that holds it.",
                 "",

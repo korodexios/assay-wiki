@@ -43,7 +43,7 @@ there a person (or the machine reviewer, at most silver) decides.
 becomes its own note, and search then returns old states next to new ones. Keep one note per
 topic that says what holds now: find the topic first, rewrite the note that covers it and write
 it again with `--supersedes PATH`, retire the notes merged into it, and refer to other notes by
-title, because a note's path changes with every replacement (reading an old path names the live one in
+title (`[[Title]]`, a person can click it), because a note's path changes with every replacement (reading an old path names the live one in
 `replaced_by`). For a small change `kb edit` sends only the passage that changes. `kdx kb guide` says the same to
 every agent.
 

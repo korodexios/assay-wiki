@@ -35,6 +35,9 @@ Review cases stale; nobody could say which questions stay without an answer.
   and the schema, protocol and policy versions, not `kit.json`, which only names the release.
 - **U-8 A first run is green.** `vault init` also marks the role folders, and `doctor` counts only
   findings that are wrong.
+- **U-9 Links.** In the console a Markdown link or `[[Name]]` opens the note it names: by file, alias or a title
+  only one note has. Any other address stays words.
+- **U-10 Held is not done.** A button whose command can end with HELD has its own sentence for it.
 
 ## Reason codes
 

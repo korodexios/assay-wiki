@@ -5,7 +5,7 @@ version = "0.10.0"
 entrypoint = "module.MODULE"
 priority = 210
 depends_on = ["retrieval", "review", "proposal", "trust", "vault"]
-requires_core = "==0.22.0"
+requires_core = "==0.23.0"
 
 [metadata]
 author = "kdx-wiki"
@@ -62,7 +62,7 @@ id = "file"
 label = "Move to Review"
 command = "proposals collect"
 when = { step = ["file"] }
-done = "Moved. The proposal is in the list."
+done = { SUCCESS = "Moved. The proposal is in the list.", HELD = "Nothing was moved: these notes need a proposal from an agent or a person." }
 
 [[ui.panels.actions]]
 id = "renew"
@@ -79,7 +79,7 @@ args = { case_id = "{id}", revision = "{revision}", etag = "{etag}" }
 when = { step = ["answer"], outdated = ["no"] }
 confirm = true
 ask = "Write it into the wiki?"
-done = "Approved and written into the wiki."
+done = { SUCCESS = "Approved and written into the wiki.", HELD = "Your answer is saved, but nothing was written yet: a rule holds it. Open the case to see why." }
 
 [[ui.panels.actions]]
 id = "defer"
@@ -98,7 +98,7 @@ args = { case_id = "{id}", revision = "{revision}", etag = "{etag}" }
 when = { step = ["answer"], outdated = ["yes"] }
 confirm = true
 ask = "Write it into the wiki, the outdated text too?"
-done = "Approved and written into the wiki."
+done = { SUCCESS = "Approved and written into the wiki.", HELD = "Your answer is saved, but nothing was written yet: a rule holds it. Open the case to see why." }
 
 [[ui.panels.actions]]
 id = "reject"

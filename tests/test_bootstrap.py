@@ -27,7 +27,7 @@ def test_project_identity_is_kdx_wiki(chassis: Any) -> None:
 def test_chassis_version_is_pinned_exactly() -> None:
     assert kdx_core.__version__ == CHASSIS_VERSION
     pyproject = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert "kdx-core==0.22.0" in pyproject
+    assert "kdx-core==0.23.0" in pyproject
     assert "kdx-core>=" not in pyproject
 
 

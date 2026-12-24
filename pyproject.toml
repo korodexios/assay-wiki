@@ -26,7 +26,7 @@ dependencies = [
   # Pinned to the exact chassis version this project was built and tested against:
   # a project must never run on an untested chassis. It comes from PyPI; uv.lock fixes the
   # exact files by their hashes.
-  "kdx-core==0.22.0",
+  "kdx-core==0.23.0",
 ]
 
 [project.urls]

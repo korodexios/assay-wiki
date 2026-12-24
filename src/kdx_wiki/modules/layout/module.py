@@ -603,6 +603,7 @@ class LayoutModule(Module):
                     "split_mode",
                     ConfigKind.STR,
                     "manual",
+                    label="Splitting of long notes",
                     description=(
                         "manual (default): big notes wait for a human; auto: the system splits "
                         "big notes nobody has vouched for (never Silver or Gold ones)"
@@ -612,6 +613,7 @@ class LayoutModule(Module):
                     "split_bytes",
                     ConfigKind.INT,
                     0,
+                    label="A note is long from (bytes)",
                     description="a note over this many bytes is too big; 0 or more than the "
                     "published limit means the published limit",
                 ),

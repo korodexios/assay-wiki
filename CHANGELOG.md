@@ -15,9 +15,13 @@ The result of an audit: seven weeks of daily use by agents, and a first installa
   most, what nobody opens and which notes are too large. The log stays in the vault (`data/usage/`, six
   months); `modules.retrieval.usage_log: false` turns it off.
 - Reading or editing a replaced note names the live one (`replaced_by`).
+- A link in a note opens the other note in the console, `[[Title]]` too.
+- Settings have names, and their names and descriptions are in the reader's language.
 
 ### Changed
 
+- Built on kdx-core 0.23.0 (0.22.0 before).
+- An approval that a rule holds back says so. It is never announced as written.
 - `kb context` also holds the agents' notes, labelled as in `kb find`; it used to answer "empty" for them.
 - Mirrored documentation no longer crowds the wiki's own notes and the agents' notes out of a search. A note
   that answers more of the question than the best documentation page stands before it.

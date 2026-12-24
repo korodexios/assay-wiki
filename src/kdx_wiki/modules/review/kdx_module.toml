@@ -6,7 +6,7 @@ entrypoint = "module.MODULE"
 enabled = true
 priority = 70
 depends_on = ["proposal", "assignment", "scan", "identity", "selfcheck", "vault"]
-requires_core = "==0.22.0"
+requires_core = "==0.23.0"
 
 [metadata]
 tags = ["review", "decision", "human-judgment"]

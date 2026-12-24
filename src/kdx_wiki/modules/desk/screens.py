@@ -79,16 +79,6 @@ PROBLEMS: Mapping[str, str] = {
     "a documentation corpus record is damaged": N_("A documentation record is damaged"),
     "a note is too large for Obsidian and small models": N_("A note is too long for small models"),
 }
-BUTTONS = (
-    N_("Moved. The proposal is in the list."),
-    N_("Renewed. Read it again, then decide."),
-    N_("Write it into the wiki?"),
-    N_("Write it into the wiki, the outdated text too?"),
-    N_("Approved and written into the wiki."),
-    N_("Put off. It stays in the list."),
-)
-"""What the buttons of ``kdx_module.toml`` ask and say; ``kdx locale extract`` 0.22 reads no
-``ask`` and ``done`` of an action, so they are named here for the catalogue."""
 
 
 # ------------------------------------------------------------------ small parts
@@ -176,8 +166,23 @@ def note_text(note: Mapping[str, Any], agent: str, say: Words) -> dict[str, Any]
     title = line(note["title"]) or line(note["path"])
     code = str(note["path"]).replace("`", "")
     return document(
-        f"*{literal(trust)}* · `{code}`\n\n{body_of(str(note['body']), title)}", title=title
+        f"*{literal(trust)}* · `{code}`\n\n{body_of(str(note['body']), title)}",
+        title=title,
+        links=note_links(note.get("links") or {}),
     )
+
+
+def note_links(named: Mapping[str, str]) -> dict[str, str]:
+    """Where each link of a note leads in this console: another note, never outside."""
+    found = {}
+    for name, path in named.items():
+        if len(name) > MAX_TITLE or _BREAKS.sub(" ", name) != name or not name.strip():
+            continue
+        if path.startswith("wiki/"):
+            found[name] = f"desk/library/{key_of(path)}"
+        elif path.startswith("raw/notebook/"):
+            found[name] = f"desk/notes/{key_of(path)}"
+    return dict(list(found.items())[:MAX_LISTED])
 
 
 def library(rows: Sequence[Mapping[str, Any]], say: Words) -> dict[str, Any]:

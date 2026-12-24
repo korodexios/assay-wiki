@@ -133,6 +133,7 @@ class MachinereviewModule(Module):
                     "reviewer_enabled",
                     ConfigKind.BOOL,
                     False,
+                    label="A model may answer Review",
                     description="let a host-invoked decision model answer Review cases",
                 ),
             ),

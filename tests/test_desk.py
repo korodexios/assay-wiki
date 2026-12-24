@@ -15,7 +15,7 @@ from kdx_wiki.contract.exitbands import for_a_button
 from kdx_wiki.modules.desk import screens
 from kdx_wiki.modules.proposal.module import _collect_command
 from kdx_wiki.modules.review.module import _renew_command
-from kdx_wiki.texts import words
+from kdx_wiki.texts import LOCALES, words
 from tests.conftest import REPO_ROOT, module_of, request_for
 from tests.test_console_people import answer
 
@@ -245,6 +245,30 @@ def test_the_buttons_that_renew_and_collect_end_with_success(
     assert _renew_command(request) == 0, "nothing left to renew is fine too"
     assert [for_a_button(code) for code in (0, 10, 11, 31)] == [0, 0, 0, 0]
     assert [for_a_button(code) for code in (1, 12, 20, 30, 40)] == [1, 12, 20, 30, 40]
+
+
+def test_an_answer_that_something_holds_is_not_called_written() -> None:
+    """Core 0.23 ends a held command as done, so each button that can be held says so itself."""
+    text = (REPO_ROOT / "src/kdx_wiki/modules/desk/kdx_module.toml").read_text(encoding="utf-8")
+    review = next(p for p in tomllib.loads(text)["ui"]["panels"] if p["id"] == "review")
+    said = {action["id"]: action.get("done") for action in review["actions"]}
+    for action in ("approve", "approve-outdated", "file"):
+        assert set(said[action]) == {"SUCCESS", "HELD"}
+        assert said[action]["HELD"] in Path(LOCALES / "kdx-wiki.pot").read_text(encoding="utf-8")
+
+
+def test_a_link_in_a_note_opens_the_other_note_and_nothing_else(chassis: Any, vault: Path) -> None:
+    other = module_of(chassis, "retrieval").note("mira", "Pump: how to", "Text.").data["path"]
+    page = vault / "wiki" / "topics" / "well.md"
+    page.parent.mkdir(parents=True, exist_ok=True)
+    page.write_text("# Well\n\nDeep.\n", encoding="utf-8")
+    body = "See [[Pump: how to]], [[Nobody]], [out](https://a.example), [up](../../../data/x.md)."
+    kept = module_of(chassis, "retrieval").note("mira", "Garden", body).data["path"]
+    links = get(chassis, "page", id=kept)[1]["links"]
+    assert links == {"Pump: how to": f"desk/notes/{screens.key_of(other)}"}
+    page.with_name("b.md").write_text("# B\n\n[well](well.md)\n", encoding="utf-8")
+    links = get(chassis, "page", id="wiki/topics/b.md")[1]["links"]
+    assert links == {"well.md": "desk/library/wiki/topics/well.md"}
 
 
 def test_an_answer_stays_readable_with_its_reason(chassis: Any) -> None:

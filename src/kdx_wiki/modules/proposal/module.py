@@ -130,6 +130,7 @@ class ProposalModule(Module):
                     "proposer",
                     ConfigKind.STR,
                     pr.DEFAULT_MODE,
+                    label="Who writes the proposals",
                     description="who writes proposals (spec 0047): agents (default), "
                     "agents_then_robot, or robot",
                 ),
@@ -137,6 +138,7 @@ class ProposalModule(Module):
                     "robot_wait_hours",
                     ConfigKind.INT,
                     pr.DEFAULT_WAIT_HOURS,
+                    label="Hours before the robot files",
                     description="agents_then_robot: hours an agent has to answer a contract "
                     "before the robot files it; 0 = no wait",
                 ),

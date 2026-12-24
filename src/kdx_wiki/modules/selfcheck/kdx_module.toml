@@ -6,7 +6,7 @@ entrypoint = "module.MODULE"
 enabled = true
 priority = 12
 depends_on = ["vault", "reasons"]
-requires_core = "==0.22.0"
+requires_core = "==0.23.0"
 
 [metadata]
 tags = ["spine", "contract", "self-verification"]
