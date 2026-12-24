@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.modules.importer.module import (
+from kdx_wiki.modules.importer.module import (
     _import_apply_command,
     _import_list_command,
     _import_preview_command,

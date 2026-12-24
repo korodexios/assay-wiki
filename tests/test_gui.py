@@ -12,7 +12,7 @@ from kdx_core import IpcRequest
 
 from tests.conftest import module_of
 
-STATIC = Path(__file__).resolve().parents[1] / "src" / "assay_wiki" / "modules" / "gui" / "static"
+STATIC = Path(__file__).resolve().parents[1] / "src" / "kdx_wiki" / "modules" / "gui" / "static"
 
 
 @pytest.fixture()
@@ -63,7 +63,7 @@ def post(module: Any, payload: dict[str, Any]) -> tuple[int, dict[str, Any]]:
 
 def test_the_page_is_served_without_a_token_and_the_settings_write_needs_admin(gui: Any) -> None:
     mounts = gui.static_dirs()
-    assert [m.prefix for m in mounts] == ["/assay"] and mounts[0].auth is False
+    assert [m.prefix for m in mounts] == ["/wiki"] and mounts[0].auth is False
     routes = {route.path: route for route in gui.ipc_routes()}
     assert routes["/api/v1/gui/info"].methods == ("GET",)
     assert routes["/api/v1/gui/settings"].methods == ("POST",)

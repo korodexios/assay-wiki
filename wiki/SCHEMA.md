@@ -1,12 +1,12 @@
 ---
 title: How this wiki works (SCHEMA)
 type: schema
-tags: [schema, assay-wiki]
+tags: [schema, kdx-wiki]
 ---
 
 # How this wiki works
 
-This is an **assay-wiki** knowledge base. An agent that follows the LLM-wiki pattern reads this
+This is a **kdx-wiki** knowledge base. An agent that follows the LLM-wiki pattern reads this
 file first, and the rules here override that pattern's defaults where they differ.
 
 ## The one difference that matters

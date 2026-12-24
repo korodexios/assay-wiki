@@ -7,8 +7,8 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.domain import trust as tr
-from assay_wiki.modules.trust.module import _trust_attest_command, _trust_change_command
+from kdx_wiki.domain import trust as tr
+from kdx_wiki.modules.trust.module import _trust_attest_command, _trust_change_command
 from tests.conftest import module_of, request_for
 from tests.test_machine_review import submit as submit_verdict
 from tests.test_machine_review import verdict_for
@@ -36,7 +36,7 @@ def tier_state(chassis: Any, rel: str = PATH) -> tuple[str, str]:
 
 def open_revise_case(chassis: Any, vault: Path, target: str) -> list[Any]:
     """Drive the spine to one open case whose proposal revises an existing note."""
-    from assay_wiki.domain.transactions import hash_of
+    from kdx_wiki.domain.transactions import hash_of
     from tests.test_proposal import page, payload_for, submit
     from tests.test_triage import SENTENCE
 

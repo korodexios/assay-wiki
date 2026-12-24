@@ -18,12 +18,12 @@ same way.
 
 ## Supported versions
 
-Only the latest release is supported. assay-wiki is 0.x (beta): a fix is not
+Only the latest release is supported. kdx-wiki is 0.x (beta): a fix is not
 back-ported to older versions.
 
 ## What counts
 
-The promises below are the security boundary of assay-wiki; anything that breaks one is
+The promises below are the security boundary of kdx-wiki; anything that breaks one is
 a vulnerability:
 
 - An agent never changes the knowledge layer (`wiki/`) on its own: every change passes a

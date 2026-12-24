@@ -1,0 +1,2008 @@
+# Translation of the kdx-wiki domain into sk.
+msgid ""
+msgstr ""
+"Language: sk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: renderer
+msgid "(empty)"
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "A change of trust"
+msgstr "Zmena dôvery"
+
+#: modules/desk/screens.py
+msgid "A documentation record is damaged"
+msgstr "Záznam o dokumentácii je poškodený"
+
+#: modules/review/module.py
+msgid "A human-editable field as KEY=VALUE (repeatable)."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "A link leads to a note that does not exist"
+msgstr "Odkaz vedie na poznámku, ktorá neexistuje"
+
+#: modules/desk/screens.py
+msgid "A note cannot be read as text"
+msgstr "Poznámka sa nedá prečítať ako text"
+
+#: modules/desk/screens.py
+msgid "A note is empty"
+msgstr "Poznámka je prázdna"
+
+#: modules/desk/screens.py
+msgid "A note is too long for small models"
+msgstr "Poznámka je príliš dlhá pre malé modely"
+
+#: modules/trust/module.py
+msgid "A note to attest; repeat for more than one."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "A note to retire"
+msgstr "Poznámka na vyradenie"
+
+#: modules/desk/screens.py
+msgid "A person vouched for it"
+msgstr "Potvrdené človekom"
+
+#: modules/desk/screens.py
+msgid "A proposal the checks held back"
+msgstr "Návrh, ktorý zadržali kontroly"
+
+#: modules/desk/screens.py
+msgid "A question for a person"
+msgstr "Otázka pre človeka"
+
+#: modules/desk/screens.py
+msgid "A source changed after it was captured"
+msgstr "Zdroj sa po uložení zmenil"
+
+#: modules/identity/module.py
+msgid "A source id this capture replaces (repeatable)."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "A source record is damaged"
+msgstr "Záznam o zdroji je poškodený"
+
+#: modules/desk/screens.py
+msgid "A stored source was edited afterwards"
+msgstr "Uložený zdroj niekto dodatočne upravil"
+
+#: modules/desk/screens.py
+msgid "A text that tries to give orders"
+msgstr "Text, ktorý sa pokúša dávať príkazy"
+
+#: modules/memory/module.py
+msgid "Acknowledge what the host did about one episode."
+msgstr ""
+
+#: modules/trust/kdx_module.toml
+msgid "Advanced"
+msgstr "Pokročilé"
+
+#: modules/desk/screens.py
+msgid "Agent notes"
+msgstr "Poznámky agentov"
+
+#: modules/desk/kdx_module.toml
+msgid "Agent notes not yet filed"
+msgstr "Poznámky agentov ešte nepodané"
+
+#: modules/desk/screens.py
+msgid "Agents handed these in for the wiki. Move them to read and answer them."
+msgstr "Agenti ich podali do wiki. Po presunutí si ich môžete prečítať a rozhodnúť o nich."
+
+#: modules/access/module.py
+msgid "Answer one intent over one path: allowed, refused, or held."
+msgstr ""
+
+#: modules/interchange/module.py
+msgid "Answer or write the redacted support document."
+msgstr ""
+
+#: modules/automation/module.py
+msgid "Answer which schedules are due now."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Answered"
+msgstr "Vybavené"
+
+#: modules/desk/screens.py
+msgid "Answered by {who}"
+msgstr "Vybavené (rozhodnutie: {who})"
+
+#: modules/gardening/module.py
+msgid "Apply each decided child through the transaction spine."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Apply exactly the plan this id previews."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Apply exactly the previewed plan named by this id."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Apply exactly the rollback this id previews."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "Apply exactly this previewed plan; without it, preview only."
+msgstr ""
+
+#: modules/txn/module.py
+msgid "Apply what a human decided, through a phase-checkpointed transaction."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Approve"
+msgstr "Schváliť"
+
+#: modules/desk/kdx_module.toml
+msgid "Approve anyway"
+msgstr "Aj tak schváliť"
+
+#: modules/desk/screens.py
+msgid "Approved and written into the wiki."
+msgstr "Schválené a zapísané do wiki."
+
+#: modules/desk/screens.py
+msgid "Approved by {who}"
+msgstr "Schválené (rozhodnutie: {who})"
+
+#: modules/desk/screens.py
+msgid "Approved with changes by {who}"
+msgstr "Schválené so zmenami (rozhodnutie: {who})"
+
+#: modules/access/module.py
+msgid "Ask what the registered collections allow, and why."
+msgstr ""
+
+#: modules/policy/module.py
+msgid "Ask whether an intended scope stays inside the envelope."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "Attest every knowledge note the layer holds."
+msgstr ""
+
+#: modules/identity/module.py
+msgid "Attested authorship origin; never inferred."
+msgstr ""
+
+#: modules/automation/module.py
+msgid "Automation: host-managed schedules, exit-band triggers, and durable run evidence. The vault never runs a command by itself."
+msgstr ""
+
+#: modules/memory/module.py
+msgid "Bring exported memory knowledge back in as captured material."
+msgstr ""
+
+#: modules/language/module.py
+msgid "Canonical language, derived translations, the glossary, and a reviewed language switch."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "Capture a note from an agent under raw/agents/<agent>/."
+msgstr ""
+
+#: modules/importer/module.py
+msgid "Capture exactly the corpus a preview named."
+msgstr ""
+
+#: modules/humanio/module.py
+msgid "Capture the note's allowlisted fields through the canonical path."
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "Capture what the plan named, superseding the old captures."
+msgstr ""
+
+#: modules/machinereview/module.py
+msgid "Carry a decision model's verdict through the spine."
+msgstr ""
+
+#: modules/projections/module.py
+msgid "Check the knowledge layer for unreadable, empty, and broken-link notes."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Check the vault layout and repair only kit infrastructure."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Checked by a person"
+msgstr "Skontrolované"
+
+#: modules/desk/screens.py
+msgid "Checked in the wiki"
+msgstr "Skontrolované vo wiki"
+
+#: modules/importer/module.py
+msgid "Classify a corpus and return the plan id that binds the apply."
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "Classify, normalize, validate, and diff a corpus: a zero-write preview."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Closed without an answer"
+msgstr "Uzavreté bez odpovede"
+
+#: modules/triage/module.py
+msgid "Cluster the open cases and name the batch plan id."
+msgstr ""
+
+#: modules/triage/module.py
+msgid "Cluster, rank, and clear the review backlog in bounded batches."
+msgstr ""
+
+#: modules/learning/module.py
+msgid "Compensate an activation by restoring the recorded previous bytes."
+msgstr ""
+
+#: modules/txn/module.py
+msgid "Compensate an automatic promotion; never a history rewrite."
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "Compensate one retirement: the exact bytes back at the exact path."
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "Compute the delta, or take one explicit operation, and record a plan."
+msgstr ""
+
+#: modules/vault/module.py
+msgid "Create the missing fixed layer roots. Never moves or merges one."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Cut an oversized note into parts at its headings (plan, then apply)."
+msgstr ""
+
+#: modules/triage/module.py
+msgid "Decide and apply every case in the batch a plan named."
+msgstr ""
+
+#: modules/memory/module.py
+msgid "Declare honestly what the kit holds and what it has called."
+msgstr ""
+
+#: modules/automation/module.py
+msgid "Declare one schedule, idempotently."
+msgstr ""
+
+#: modules/identity/module.py
+msgid "Declared language of the material, if known."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Documentation"
+msgstr "Dokumentácia"
+
+#: modules/retrieval/kdx_module.toml
+msgid "Embed new notes"
+msgstr "Pripraviť nové poznámky"
+
+#: modules/automation/module.py
+msgid "Emit the machine-readable envelope."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Every decision, who took it and why."
+msgstr "Každé rozhodnutie, kto ho urobil a prečo."
+
+#: modules/trust/kdx_module.toml
+msgid "Every note with its trust level and where it came from."
+msgstr "Každá poznámka s úrovňou dôvery a pôvodom."
+
+#: modules/desk/kdx_module.toml
+msgid "Everything the wiki knows and everything that waits for your decision."
+msgstr "Všetko, čo wiki vie, a všetko, čo čaká na vaše rozhodnutie."
+
+#: modules/corpus/module.py
+msgid "Fetch declared corpora with the operator command, diff, apply."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Filed word for word by a robot. No one has checked the text."
+msgstr "Podal to robot slovo za slovom. Text nikto nekontroloval."
+
+#: modules/layout/module.py
+msgid "Find every note over the size limit; split the ones the mode allows."
+msgstr ""
+
+#: modules/sweep/module.py
+msgid "Finish authorized decisions and report what still awaits a human."
+msgstr ""
+
+#: modules/recovery/module.py
+msgid "Finish or compensate every interrupted transaction."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "Fold the tier block of older notes into the note's own front matter."
+msgstr ""
+
+#: modules/assignment/module.py
+msgid "Freeze and issue the next work contract."
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "Gardening: explicit delta-driven link work that enters Review as independently decidable children."
+msgstr ""
+
+#: modules/trust/kdx_module.toml
+msgid "How far each note is trusted: bronze (not checked), silver (checked), gold (a person vouched for it)."
+msgstr "Nakoľko sa poznámke dá veriť: bronzová (neoverená), strieborná (overená), zlatá (ručil za ňu človek)."
+
+#: modules/desk/kdx_module.toml
+msgid "How many"
+msgstr "Koľko"
+
+#: modules/trust/kdx_module.toml
+msgid "How many notes are bronze, silver and gold. Only a person can make a note gold."
+msgstr "Koľko poznámok je bronzových, strieborných a zlatých. Zlatou ju môže urobiť len človek."
+
+#: modules/desk/kdx_module.toml
+msgid "How to fix it (for a terminal)"
+msgstr "Ako to opraviť (v termináli)"
+
+#: modules/retrieval/module.py
+msgid "How to use this knowledge base, in plain words."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "If you approve, {count} note is written into the wiki."
+msgid_plural "If you approve, all {count} notes are written into the wiki together."
+msgstr[0] "Po schválení sa do wiki zapíše {count} poznámka."
+msgstr[1] "Po schválení sa do wiki zapíšu naraz všetky {count} poznámky."
+msgstr[2] "Po schválení sa do wiki zapíše naraz všetkých {count} poznámok."
+
+#: modules/importer/module.py
+msgid "Import an existing corpus as captured material, reconciled by identity."
+msgstr ""
+
+#: modules/interchange/module.py
+msgid "Interchange: export-only knowledge and provenance bundles outside the vault, behind a zero-write preview and its exact plan id."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "Keep a working note in the agent's own notebook (no review)."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Largest size of one part; the default keeps parts easy for Obsidian."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Later"
+msgstr "Neskôr"
+
+#: modules/proposal/module.py
+msgid "Let the model-free robot file the open agent submissions now."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Library"
+msgstr "Knižnica"
+
+#: modules/retrieval/module.py
+msgid "Links, backlinks and notes that share tags with one note."
+msgstr ""
+
+#: modules/research/module.py
+msgid "List one package's claims and whether their anchors verify."
+msgstr ""
+
+#: modules/reasons/module.py
+msgid "List registered codes, optionally filtered by severity."
+msgstr ""
+
+#: modules/review/module.py
+msgid "List the cases."
+msgstr ""
+
+#: modules/learning/module.py
+msgid "List the guidance in force and the change each entry cites."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "List the official documentation held and how to search each."
+msgstr ""
+
+#: modules/receipts/module.py
+msgid "List the receipts, oldest id first."
+msgstr ""
+
+#: modules/identity/module.py
+msgid "List the registered sources."
+msgstr ""
+
+#: modules/txn/module.py
+msgid "List the transaction journals."
+msgstr ""
+
+#: modules/proposal/module.py
+msgid "List the typed proposals."
+msgstr ""
+
+#: modules/assignment/module.py
+msgid "List the work contracts."
+msgstr ""
+
+#: modules/language/module.py
+msgid "List, fix, or release a glossary term."
+msgstr ""
+
+#: modules/importer/module.py
+msgid "Machine form."
+msgstr ""
+
+#: modules/machinereview/module.py
+msgid "Machine review: typed verdicts from a decision model, capped at Silver."
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "Move the note that plan named, through the transaction spine."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Move to Review"
+msgstr "Presunúť do Posúdenia"
+
+#: modules/desk/screens.py
+msgid "Moved. The proposal is in the list."
+msgstr "Presunuté. Návrh je v zozname."
+
+#: modules/layout/module.py
+msgid "Name the actions and their plan id; write nothing."
+msgstr ""
+
+#: modules/access/module.py
+msgid "Name the rule that answered; an explanation grants nothing."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "New notes for the wiki"
+msgstr "Nové poznámky do wiki"
+
+#: modules/desk/kdx_module.toml
+msgid "No notes here yet."
+msgstr "Zatiaľ tu nie sú žiadne poznámky."
+
+#: modules/desk/screens.py
+msgid "Not checked by a person"
+msgstr "Nekontrolované človekom"
+
+#: modules/trust/kdx_module.toml
+msgid "Note"
+msgstr "Poznámka"
+
+#: modules/desk/kdx_module.toml
+msgid "Notes"
+msgstr "Poznámky"
+
+#: modules/trust/kdx_module.toml
+msgid "Notes by trust"
+msgstr "Poznámky podľa dôvery"
+
+#: modules/desk/kdx_module.toml
+msgid "Nothing to decide"
+msgstr "Nie je o čom rozhodovať"
+
+#: modules/desk/screens.py
+msgid "Nothing waits for you"
+msgstr "Nič na vás nečaká"
+
+#: modules/desk/kdx_module.toml
+msgid "Nothing was answered yet."
+msgstr "Zatiaľ nebolo nič vybavené."
+
+#: modules/desk/kdx_module.toml
+msgid "Nothing was approved yet."
+msgstr "Zatiaľ nebolo nič schválené."
+
+#: modules/triage/module.py
+msgid "One note carried into every decision in the batch."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "One question for the agents' notes, the wiki and the documentation."
+msgstr "Jedna otázka pre poznámky agentov, wiki aj dokumentáciu."
+
+#: modules/review/module.py
+msgid "Open cases from durable truth; idempotent."
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "Open one Review case per operation."
+msgstr ""
+
+#: modules/gui/module.py
+msgid "Open the kdx-wiki console (starts the daemon when none is running)."
+msgstr ""
+
+#: modules/trust/kdx_module.toml
+msgid "Origin"
+msgstr "Pôvod"
+
+#: modules/desk/screens.py
+msgid "Other folders"
+msgstr "Ostatné priečinky"
+
+#: modules/bundle/module.py
+msgid "Pack chosen parts of the vault into one file, and unpack chosen parts."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "Plan (or with --apply do) embedding the notes that have no vector."
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "Plan, then with the plan id and a human, add the chosen parts here."
+msgstr ""
+
+#: modules/retrieval/kdx_module.toml
+msgid "Prepare new notes for search by meaning (needs a search model set up)."
+msgstr "Pripravte nové poznámky na hľadanie podľa významu (potrebuje nastavený model)."
+
+#: modules/language/module.py
+msgid "Preview a canonical-language migration and open its case."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Preview a declared edge, or apply it behind its plan id."
+msgstr ""
+
+#: modules/learning/module.py
+msgid "Preview a guarded activation, or apply it with the exact plan id."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Preview a repair plan, or apply it by its exact plan id."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Preview a rollback, or apply it behind its plan id."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "Preview an attestation, then bind exactly that plan id."
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "Preview or run the destructive deletion of retired payloads."
+msgstr ""
+
+#: modules/interchange/module.py
+msgid "Preview or write the knowledge interchange bundle."
+msgstr ""
+
+#: modules/interchange/module.py
+msgid "Preview or write the provenance export."
+msgstr ""
+
+#: modules/gui/module.py
+msgid "Print the console URL instead of opening a browser."
+msgstr ""
+
+#: modules/policy/module.py
+msgid "Print the effective limits, retention classes, and promotion mode."
+msgstr ""
+
+#: modules/access/module.py
+msgid "Print the registered collections, modes, intents, and protections."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Put off by {who}"
+msgstr "Odložené (rozhodnutie: {who})"
+
+#: modules/desk/screens.py
+msgid "Put off. It stays in the list."
+msgstr "Odložené. Ostáva v zozname."
+
+#: modules/retirement/module.py
+msgid "Queue one retirement as an ordinary Review case."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Queue one reviewed move of a knowledge note."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "Raise or lower one note's tier through the transaction spine."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "Rank the notes for a query (lexical, optionally fused with vectors)."
+msgstr ""
+
+#: modules/retrieval/kdx_module.toml
+msgid "Ranking model"
+msgstr "Model na zoradenie"
+
+#: modules/research/module.py
+msgid "Re-check every anchor against the captures as they stand now."
+msgstr ""
+
+#: modules/selfcheck/module.py
+msgid "Re-hash every pinned contract file and report drift."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "Re-open Review for every note whose tier went stale."
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "Read each operation's Review child and its state."
+msgstr ""
+
+#: modules/memory/module.py
+msgid "Read every recalled item and how it was dispositioned."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "Read one note, or one section of it, with its tier and hash."
+msgstr ""
+
+#: modules/triage/module.py
+msgid "Read the bounded queue of cases that need individual attention."
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "Read the declared documentation types and their versions."
+msgstr ""
+
+#: modules/language/module.py
+msgid "Read the derived renderings and their state."
+msgstr ""
+
+#: modules/triage/module.py
+msgid "Read the durable batch ledger."
+msgstr ""
+
+#: modules/learning/module.py
+msgid "Read the durable change ledger with its fixture state."
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "Read the durable corpus registrations."
+msgstr ""
+
+#: modules/interchange/module.py
+msgid "Read the durable export ledger."
+msgstr ""
+
+#: modules/importer/module.py
+msgid "Read the durable import ledger."
+msgstr ""
+
+#: modules/research/module.py
+msgid "Read the durable package ledger."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Read the durable repair records."
+msgstr ""
+
+#: modules/automation/module.py
+msgid "Read the durable schedule ledger."
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "Read the durable tombstone ledger."
+msgstr ""
+
+#: modules/proposal/module.py
+msgid "Read the durable typed proposals."
+msgstr ""
+
+#: modules/machinereview/module.py
+msgid "Read the durable verdict ledger."
+msgstr ""
+
+#: modules/automation/module.py
+msgid "Read the recorded runs, newest first."
+msgstr ""
+
+#: modules/receipts/module.py
+msgid "Read the terminal proof of what the system actually changed."
+msgstr ""
+
+#: modules/txn/module.py
+msgid "Read the transaction journals and their health."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Reason"
+msgstr "Dôvod"
+
+#: modules/projections/module.py
+msgid "Rebuild or check the derived views; they are never edited by hand."
+msgstr ""
+
+#: modules/projections/module.py
+msgid "Recompute every projection from durable records."
+msgstr ""
+
+#: modules/automation/module.py
+msgid "Record one run the host reports it ran."
+msgstr ""
+
+#: modules/language/module.py
+msgid "Record the migration that plan named."
+msgstr ""
+
+#: modules/memory/module.py
+msgid "Record what the host recalled, bounded, with a disposition per item."
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "Refresh external documentation through declared versioned adapters."
+msgstr ""
+
+#: modules/identity/module.py
+msgid "Register a file in the capture layer by identity."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Reject"
+msgstr "Zamietnuť"
+
+#: modules/learning/module.py
+msgid "Reject a candidate on its own Review case."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Rejected by {who}"
+msgstr "Zamietnuté (rozhodnutie: {who})"
+
+#: modules/desk/screens.py
+msgid "Rejecting is usually right: approving would write the old text too."
+msgstr "Zvyčajne je správne zamietnuť: schválením by sa zapísal aj starý text."
+
+#: modules/humanio/module.py
+msgid "Release one surface's hold on a case."
+msgstr ""
+
+#: modules/language/module.py
+msgid "Render one note into another language, recording the model."
+msgstr ""
+
+#: modules/humanio/module.py
+msgid "Render review notes, answer them, and see who holds what."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Renew"
+msgstr "Obnoviť"
+
+#: modules/desk/screens.py
+msgid "Renewed. Read it again, then decide."
+msgstr "Obnovené. Prečítajte si to znova a potom rozhodnite."
+
+#: modules/desk/screens.py
+msgid "Replaced by a newer note"
+msgstr "Nahradila ju novšia"
+
+#: modules/language/module.py
+msgid "Report captured sources whose language differs from canonical."
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "Report declared lineage and what does not resolve."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "Report every knowledge note's tier and provenance."
+msgstr ""
+
+#: modules/humanio/module.py
+msgid "Report how a note stands against its case; writes nothing."
+msgstr ""
+
+#: modules/recovery/module.py
+msgid "Report interrupted journals without touching them."
+msgstr ""
+
+#: modules/automation/module.py
+msgid "Report the automation posture: schedules, runs today, what is due."
+msgstr ""
+
+#: modules/language/module.py
+msgid "Report the canonical language and what the layer holds."
+msgstr ""
+
+#: modules/interchange/module.py
+msgid "Report the export posture and the pinned bounds."
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "Report the garden posture and the pinned bounds."
+msgstr ""
+
+#: modules/learning/module.py
+msgid "Report the guidance in force and the candidates on record."
+msgstr ""
+
+#: modules/selfcheck/module.py
+msgid "Report the kit, schema, protocol, and policy stamps."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Report the knowledge tree without writing anything."
+msgstr ""
+
+#: modules/vault/module.py
+msgid "Report the layer contract, the state roles, and what is missing."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Report the layout without writing anything."
+msgstr ""
+
+#: modules/assignment/module.py
+msgid "Report the open contract, or that it is stale."
+msgstr ""
+
+#: modules/research/module.py
+msgid "Report the packages on record, their states, and the pinned bounds."
+msgstr ""
+
+#: modules/machinereview/module.py
+msgid "Report what the reviewer is and what it may still do."
+msgstr ""
+
+#: modules/research/module.py
+msgid "Research intake: a generated report is context, never proof; anchors are verified against captured originals and the package fails closed without them."
+msgstr ""
+
+#: modules/triage/module.py
+msgid "Restrict the batch to one case type."
+msgstr ""
+
+#: modules/triage/module.py
+msgid "Restrict the batch to one cluster id."
+msgstr ""
+
+#: modules/triage/module.py
+msgid "Restrict the batch to one review lane."
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "Retire a knowledge note into a tombstone, undo by compensation, purge with care."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "Retire a note from the agent's notebook (kept as a tombstone)."
+msgstr ""
+
+#: modules/automation/module.py
+msgid "Retire one schedule; nothing is deleted."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Review"
+msgstr "Posúdenie"
+
+#: modules/trust/module.py
+msgid "Rewrite the notes; without it only list them."
+msgstr ""
+
+#: modules/trust/kdx_module.toml
+msgid "Run it once without --apply to see the plan, then again with --apply and the plan id it printed."
+msgstr "Spustite najprv bez --apply a uvidíte plán, potom znova s --apply a číslom plánu, ktoré vypísal."
+
+#: modules/preflight/module.py
+msgid "Run the change gate: no_work, work_required, or blocked."
+msgstr ""
+
+#: modules/projections/module.py
+msgid "Say whether the projections match durable truth, writing nothing."
+msgstr ""
+
+#: modules/scan/module.py
+msgid "Scan the capture layer deterministically and report the difference."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Search"
+msgstr "Hľadať"
+
+#: modules/desk/screens.py
+msgid "Search does not reach every note"
+msgstr "Hľadanie nepokrýva všetky poznámky"
+
+#: modules/retrieval/kdx_module.toml
+msgid "Search model"
+msgstr "Model na hľadanie"
+
+#: modules/retrieval/kdx_module.toml
+msgid "Search models"
+msgstr "Modely na hľadanie"
+
+#: modules/review/module.py
+msgid "Show one case, its evidence, and its decisions."
+msgstr ""
+
+#: modules/reasons/module.py
+msgid "Show one code: its severity, message, and next action."
+msgstr ""
+
+#: modules/receipts/module.py
+msgid "Show one receipt."
+msgstr ""
+
+#: modules/identity/module.py
+msgid "Show one source record."
+msgstr ""
+
+#: modules/txn/module.py
+msgid "Show one transaction journal."
+msgstr ""
+
+#: modules/proposal/module.py
+msgid "Show one typed proposal."
+msgstr ""
+
+#: modules/assignment/module.py
+msgid "Show one work contract."
+msgstr ""
+
+#: modules/reasons/module.py
+msgid "Show only this severity."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "Show the embedder and the reranker; --probe calls each once."
+msgstr ""
+
+#: modules/policy/module.py
+msgid "Show the published envelope, and ask whether a scope fits inside it."
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "Show what a bundle carries; --verify checks every hash."
+msgstr ""
+
+#: modules/identity/module.py
+msgid "Source identity: capture material and inspect how it is known."
+msgstr ""
+
+#: modules/trust/kdx_module.toml
+msgid "Sources"
+msgstr "Zdroje"
+
+#: modules/trust/kdx_module.toml
+msgid "State"
+msgstr "Stav"
+
+#: modules/desk/kdx_module.toml
+msgid "State of the wiki"
+msgstr "Stav wiki"
+
+#: modules/automation/module.py
+msgid "State the next action for a published exit band."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "Submit a note from the agent's notebook for review."
+msgstr ""
+
+#: modules/proposal/module.py
+msgid "Submit one semantic proposal against the open work contract."
+msgstr ""
+
+#: modules/triage/module.py
+msgid "Take at most this many cases, never beyond the published bound."
+msgstr ""
+
+#: modules/humanio/module.py
+msgid "Take one case for one surface."
+msgstr ""
+
+#: modules/review/module.py
+msgid "Take one typed decision on an exact case revision."
+msgstr ""
+
+#: modules/review/module.py
+msgid "The ETag this decision was made against."
+msgstr ""
+
+#: modules/review/module.py
+msgid "The ETag you saw (the console fills it in)."
+msgstr "ETag, ktorý ste videli (konzola ho doplní sama)."
+
+#: modules/txn/module.py
+msgid "The accepted proposal to promote."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "The author's current version"
+msgstr "Autorova aktuálna verzia"
+
+#: modules/retrieval/module.py
+msgid "The best sections for a query within a token budget, citable."
+msgstr ""
+
+#: modules/txn/module.py
+msgid "The bounded automatic promotion path; always undoable."
+msgstr ""
+
+#: modules/assignment/module.py
+msgid "The bounded work contract the system issues, not the agent."
+msgstr ""
+
+#: modules/review/module.py
+msgid "The case id to show."
+msgstr ""
+
+#: modules/review/module.py
+msgid "The case revision this decision was made against."
+msgstr ""
+
+#: modules/review/module.py
+msgid "The case to decide."
+msgstr ""
+
+#: modules/review/module.py
+msgid "The case."
+msgstr "Prípad."
+
+#: modules/importer/module.py
+msgid "The collection this corpus belongs to; names where its captures live."
+msgstr ""
+
+#: modules/proposal/module.py
+msgid "The console's button: robot, and exit 0 when the notes are filed."
+msgstr ""
+
+#: modules/review/module.py
+msgid "The console's button: sync, and exit 0 when the queue is current."
+msgstr ""
+
+#: modules/assignment/module.py
+msgid "The contract id to show."
+msgstr ""
+
+#: modules/txn/module.py
+msgid "The decision to apply."
+msgstr ""
+
+#: modules/triage/module.py
+msgid "The decision to take on every case in the batch."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "The documentation has a newer version nobody has checked"
+msgstr "Dokumentácia má novšiu verziu, ktorú nikto nekontroloval"
+
+#: modules/importer/module.py
+msgid "The exact plan id from a preview."
+msgstr ""
+
+#: modules/triage/module.py
+msgid "The exact plan id from a triage plan."
+msgstr ""
+
+#: modules/identity/module.py
+msgid "The file to capture, inside the capture layer."
+msgstr ""
+
+#: modules/importer/module.py
+msgid "The folder to import; it is never written to."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "The folder tree with titles and one-line summaries."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "The human who approves the split; required to apply."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "The knowledge base for agents: find, read, map, related, note, submit."
+msgstr ""
+
+#: modules/memory/module.py
+msgid "The memory boundary: honest readiness, bounded recall, retention acks, and exported memory re-entering as captured material."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "The note to move, vault-relative."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "The note to split, vault-relative (not needed with --scan)."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "The note whose tier changes, vault-relative."
+msgstr ""
+
+#: modules/humanio/module.py
+msgid "The open cases grouped into the derived review lanes."
+msgstr ""
+
+#: modules/proposal/module.py
+msgid "The payload as JSON text (what an agent over MCP sends)."
+msgstr ""
+
+#: modules/proposal/module.py
+msgid "The payload file, or '-' to read it from stdin."
+msgstr ""
+
+#: modules/proposal/module.py
+msgid "The proposal id to show."
+msgstr ""
+
+#: modules/reasons/module.py
+msgid "The reason code to show."
+msgstr ""
+
+#: modules/reasons/module.py
+msgid "The reason-code registry: every code the system can name."
+msgstr ""
+
+#: modules/receipts/module.py
+msgid "The receipt id to show."
+msgstr ""
+
+#: modules/review/module.py
+msgid "The review lifecycle: cases, staleness, and the queue."
+msgstr ""
+
+#: modules/review/module.py
+msgid "The revision you saw (the console fills it in)."
+msgstr "Revízia, ktorú ste videli (konzola ju doplní sama)."
+
+#: modules/desk/screens.py
+msgid "The rules changed since this was proposed. Renew it, then decide."
+msgstr "Od podania návrhu sa zmenili pravidlá. Obnovte ho a potom rozhodnite."
+
+#: modules/learning/module.py
+msgid "The slow learning loop: guidance rebuilt from reviewed decisions, held in Review, and activated only through a distinct guarded step."
+msgstr ""
+
+#: modules/identity/module.py
+msgid "The source id to show."
+msgstr ""
+
+#: modules/selfcheck/module.py
+msgid "The system's own contract: the pinned bundle and the version stamps."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "The tier to grant: bronze, silver, or gold."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "The tier to move to: bronze, silver, or gold."
+msgstr ""
+
+#: modules/txn/module.py
+msgid "The transaction id to show."
+msgstr ""
+
+#: modules/txn/module.py
+msgid "The transaction to compensate."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "The upgrade to roll back; the newest when unstated."
+msgstr ""
+
+#: modules/desk/module.py
+msgid "This is no longer here."
+msgstr "Toto tu už nie je."
+
+#: modules/trust/kdx_module.toml
+msgid "Trust"
+msgstr "Dôvera"
+
+#: modules/trust/kdx_module.toml
+msgid "Trust levels"
+msgstr "Úrovne dôvery"
+
+#: modules/trust/module.py
+msgid "Trust tiers: report them, attest a corpus, change one, re-open drift."
+msgstr ""
+
+#: modules/learning/module.py
+msgid "Turn reviewed decisions into one candidate change in Review."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Two notes cover the same thing"
+msgstr "Dve poznámky hovoria o tom istom"
+
+#: modules/desk/screens.py
+msgid "Two notes disagree"
+msgstr "Dve poznámky si odporujú"
+
+#: modules/desk/screens.py
+msgid "Two notes want the same place"
+msgstr "Dve poznámky chcú to isté miesto"
+
+#: modules/vault/module.py
+msgid "Vault layout: the fixed capture, review, and knowledge layers."
+msgstr ""
+
+#: modules/research/module.py
+msgid "Verify one research package against captured originals, or refuse it."
+msgstr ""
+
+#: modules/trust/kdx_module.toml
+msgid "Vouch for notes"
+msgstr "Ručiť za poznámky"
+
+#: modules/desk/kdx_module.toml
+msgid "Waiting for your decision"
+msgstr "Čaká na vaše rozhodnutie"
+
+#: modules/retrieval/module.py
+msgid "What about the documents needs a human, and how to start the fix."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "What agents want in the wiki. Read it, then approve or reject it."
+msgstr "Čo chcú agenti zapísať do wiki. Prečítajte si to a potom schváľte alebo zamietnite."
+
+#: modules/desk/kdx_module.toml
+msgid "What is wrong"
+msgstr "Čo je zle"
+
+#: modules/trust/module.py
+msgid "What kind of actor changed it."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "What kind of actor grants it; a machine caps at Silver."
+msgstr ""
+
+#: modules/retrieval/kdx_module.toml
+msgid "What search by meaning runs on, and preparing new notes for it."
+msgstr "Na čom beží hľadanie podľa významu a príprava nových poznámok preň."
+
+#: modules/desk/kdx_module.toml
+msgid "What the agents wrote down for themselves, newest first."
+msgstr "Čo si agenti zapísali pre seba, najnovšie hore."
+
+#: modules/desk/kdx_module.toml
+msgid "What the notes themselves need: broken links, empty or unreadable notes, newer documentation."
+msgstr "Čo potrebujú samotné poznámky: nefunkčné odkazy, prázdne alebo nečitateľné poznámky, novšia dokumentácia."
+
+#: modules/desk/screens.py
+msgid "What the wiki knows"
+msgstr "Čo wiki vie"
+
+#: modules/bundle/module.py
+msgid "What this vault can pack: each documentation corpus and folder."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "What was approved into the wiki, and the documentation kept in it."
+msgstr "Čo bolo schválené do wiki, a dokumentácia, ktorá je v nej uložená."
+
+#: modules/desk/kdx_module.toml
+msgid "Where"
+msgstr "Kde"
+
+#: modules/layout/module.py
+msgid "Where the note should live, vault-relative."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Whether anything waits for you, what the wiki holds and what happened last."
+msgstr "Či na vás niečo čaká, čo wiki obsahuje a čo sa stalo naposledy."
+
+#: modules/humanio/module.py
+msgid "Which surface holds which case, and which locks went stale."
+msgstr ""
+
+#: modules/review/module.py
+msgid "Who answers, in a terminal; the console takes it from your sign-in."
+msgstr "Kto odpovedá (v termináli); konzola to vezme z vášho prihlásenia."
+
+#: modules/importer/module.py
+msgid "Who asked for the import; recorded, never inferred."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Who asked for the move; recorded as unknown when unstated."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Who asked for the repair; recorded as unknown when unstated."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "Who changed the tier; recorded as unknown when unstated."
+msgstr ""
+
+#: modules/triage/module.py
+msgid "Who cleared the batch; recorded, never inferred."
+msgstr ""
+
+#: modules/layout/module.py
+msgid "Who consented; recorded as unknown when unstated."
+msgstr ""
+
+#: modules/trust/module.py
+msgid "Who grants the tier; Gold needs a named human."
+msgstr ""
+
+#: modules/review/module.py
+msgid "Who took this decision; recorded, never inferred."
+msgstr ""
+
+#: modules/proposal/module.py
+msgid "Who writes proposals, and whether the robot may file the open work."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Why not? The agent learns from it."
+msgstr "Prečo nie? Agent sa z toho poučí."
+
+#: modules/review/module.py
+msgid "Why, in the human's words."
+msgstr ""
+
+#: modules/review/module.py
+msgid "Why, in your own words (a rejection needs it)."
+msgstr "Prečo, vlastnými slovami (pri zamietnutí je povinné)."
+
+#: modules/desk/kdx_module.toml
+msgid "Wiki"
+msgstr "Wiki"
+
+#: modules/desk/screens.py
+msgid "Wiki: general"
+msgstr "Wiki: všeobecné"
+
+#: modules/desk/screens.py
+msgid "Wiki: {folder}"
+msgstr "Wiki: {folder}"
+
+#: modules/layout/module.py
+msgid "With --scan and --actor: split all of them, vouched notes included."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Withdrawn by its author"
+msgstr "Autor ju stiahol"
+
+#: modules/desk/kdx_module.toml
+msgid "Worth a look"
+msgstr "Na pozretie"
+
+#: modules/layout/module.py
+msgid "Write exactly the plan a preview printed; without it nothing is written."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Write it into the wiki, the outdated text too?"
+msgstr "Zapísať do wiki aj so zastaraným textom?"
+
+#: modules/desk/screens.py
+msgid "Write it into the wiki?"
+msgstr "Zapísať do wiki?"
+
+#: modules/bundle/module.py
+msgid "Write the chosen items and the records they rest on to one zip."
+msgstr ""
+
+#: modules/humanio/module.py
+msgid "Write the note for one case, or for every open case."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Write what you look for"
+msgstr "Napíšte, čo hľadáte"
+
+#: modules/desk/screens.py
+msgid "Written by {who}, not checked by a person"
+msgstr "Autor: {who}, človek to nekontroloval"
+
+#: modules/memory/module.py
+msgid "a JSON payload naming the provider, the items, and any provider error"
+msgstr ""
+
+#: modules/access/module.py
+msgid "a classification tag of the object; repeatable"
+msgstr ""
+
+#: modules/language/module.py
+msgid "a file holding the rendered text"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "a heading"
+msgstr ""
+
+#: modules/memory/module.py
+msgid "a memory export envelope validated against the pinned schema"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "a note of yours this one replaces (it is retired, kept as a tombstone)"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "a published exit band that stops this schedule (repeatable)"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "a reason code the run carried (repeatable)"
+msgstr ""
+
+#: modules/research/module.py
+msgid "a research package envelope validated against the pinned schema"
+msgstr ""
+
+#: modules/learning/module.py
+msgid "a reviewed decision this guidance stands on; repeat per decision"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "a short title"
+msgstr ""
+
+#: modules/machinereview/module.py
+msgid "a verdict payload, or a bounded list of them"
+msgstr ""
+
+#: modules/policy/module.py
+msgid "an additional scope pair to check"
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "and {count} more"
+msgstr "a ďalšie: {count}"
+
+#: modules/review/module.py
+msgid "approve | modify | defer | reject | a bounded resolution."
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "at most this many notes"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "auto: fall back to the agents' notebooks; only: the notebooks alone; off"
+msgstr ""
+
+#: modules/access/module.py
+msgid "automation (default) or human"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "call each model once"
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "capture, not just preview"
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "corpus names to sync"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "cut the text"
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "declare this corpus official documentation: a named human makes it Gold"
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "every declared corpus"
+msgstr ""
+
+#: presentation.py
+msgid "exit band"
+msgstr ""
+
+#: modules/learning/module.py
+msgid "explicit consent to write guidance into the editorial contract"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "folder depth shown"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "for a share: review (default), bronze or silver"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "fuse with embedding vectors when an embedder is configured"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "hash every member"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "how many results"
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "human, machine or automation; --official needs human"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "interval, on_change, or manual"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "leave files that already exist with other content, write the rest"
+msgstr ""
+
+#: presentation.py
+msgid "meaning"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "most notes to use"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "must be human to apply"
+msgstr ""
+
+#: renderer
+msgid "no"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "note, finding, question, correction or source"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "only below this path"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "only notes with this tag"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "only the official documentation (mirrored corpora)"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "only this agent's notebook"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "only this documentation"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "only this folder"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "only this trust tier"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "pack every item"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "read the text from FILE or - (in a terminal only)"
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "read {title} in Notes"
+msgstr "prečítajte si {title} v Poznámkach"
+
+#: modules/access/module.py
+msgid "read, index, model, advise, propose, apply, or create"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "really embed (default: a plan)"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "reorder the best hits with the reranker when one is configured"
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "run the purge instead of previewing it"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "send only notes, without their trust tier, under your name"
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "skip the cheap upstream check"
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "state that the payloads will be gone: undo is refused afterwards"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "the agent's id (a named token writes as its own user)"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "the bound on reported runs per UTC day"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "the bundle"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "the bundle file to write (a .zip outside the vault)"
+msgstr ""
+
+#: modules/language/module.py
+msgid "the canonical term"
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "the corpus this refresh belongs to"
+msgstr ""
+
+#: modules/humanio/module.py
+msgid "the decision the fields resolve to"
+msgstr ""
+
+#: modules/interchange/module.py
+msgid "the destination outside the vault"
+msgstr ""
+
+#: modules/memory/module.py
+msgid "the episode from a recorded recall"
+msgstr ""
+
+#: modules/interchange/module.py
+msgid "the exact plan id from the preview; without it nothing is written"
+msgstr ""
+
+#: modules/learning/module.py
+msgid "the exact plan id printed by the zero-write preview"
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "the garden plan to act on"
+msgstr ""
+
+#: modules/learning/module.py
+msgid "the guidance to add, as advice for later runs"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "the host's idempotency key for this run"
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "the human choice of documentation type, when classification was held"
+msgstr ""
+
+#: modules/humanio/module.py
+msgid "the human who typed it; unknown when not stated"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "the interval in seconds, for an interval cadence"
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "the knowledge note that would gain the link"
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "the knowledge note the link points at"
+msgstr ""
+
+#: modules/language/module.py
+msgid "the knowledge note to render"
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "the knowledge note to retire"
+msgstr ""
+
+#: modules/language/module.py
+msgid "the language to make canonical"
+msgstr ""
+
+#: modules/language/module.py
+msgid "the language to render it into"
+msgstr ""
+
+#: modules/learning/module.py
+msgid "the learning change to act on"
+msgstr ""
+
+#: modules/language/module.py
+msgid "the model that produced the rendering"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "the note path"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "the note path, for example wiki/topics/a.md"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "the note text"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "the note, raw/notebook/<agent>/<name>.md"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "the plan id to apply"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "the preflight verdict to compute against; empty reads the last one"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "the published exit band the run ended with"
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "the purge plan to run"
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "the reason the link should exist; mandatory"
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "the refreshed corpus the host placed where the kit can read it"
+msgstr ""
+
+#: modules/language/module.py
+msgid "the rendered text, when it is short"
+msgstr ""
+
+#: modules/research/module.py
+msgid "the research package to act on"
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "the retired note to bring back"
+msgstr ""
+
+#: modules/humanio/module.py
+msgid "the review case to act on"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "the run proved that the knowledge base changed"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "the schedule name"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "the schedule this run belongs to"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "the schedule to retire"
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "the source that justifies the connection; mandatory"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "the spine task this schedule names"
+msgstr ""
+
+#: modules/humanio/module.py
+msgid "the surface rendering; a locked case refuses another surface"
+msgstr ""
+
+#: modules/humanio/module.py
+msgid "the surface speaking; one surface holds a case at a time"
+msgstr ""
+
+#: modules/language/module.py
+msgid "the term to use in one language; repeat per language"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "the token budget"
+msgstr ""
+
+#: modules/access/module.py
+msgid "the vault-relative path the intent targets"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "the verdict name the run answered with, if any"
+msgstr ""
+
+#: modules/language/module.py
+msgid "the version of that model"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "unpack only these items"
+msgstr ""
+
+#: presentation.py
+msgid "verdict"
+msgstr ""
+
+#: modules/memory/module.py
+msgid "what the host did: deleted, retained, or redacted"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "what to look for"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "what to pack: corpus:NAME or path:wiki/FOLDER (see 'bundle list')"
+msgstr ""
+
+#: modules/memory/module.py
+msgid "who acknowledged it"
+msgstr ""
+
+#: modules/language/module.py
+msgid "who asked for the rendering"
+msgstr ""
+
+#: modules/memory/module.py
+msgid "who brought it back in"
+msgstr ""
+
+#: modules/research/module.py
+msgid "who brought the package in"
+msgstr ""
+
+#: modules/learning/module.py
+msgid "who is acting: provenance, never authority"
+msgstr ""
+
+#: modules/gardening/module.py
+msgid "who is applying it"
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "who is applying the refresh"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "who is declaring it"
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "who is deleting"
+msgstr ""
+
+#: modules/interchange/module.py
+msgid "who is exporting"
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "who is restoring it"
+msgstr ""
+
+#: modules/automation/module.py
+msgid "who is retiring it"
+msgstr ""
+
+#: modules/language/module.py
+msgid "who is switching"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "who is unpacking"
+msgstr ""
+
+#: modules/language/module.py
+msgid "who maintains the glossary"
+msgstr ""
+
+#: modules/learning/module.py
+msgid "who proposed it"
+msgstr ""
+
+#: modules/corpus/module.py
+msgid "who ran it"
+msgstr ""
+
+#: modules/language/module.py
+msgid "who ran it: provenance, never authority"
+msgstr ""
+
+#: modules/memory/module.py
+msgid "who ran the recall: provenance, never authority"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "why it goes"
+msgstr ""
+
+#: modules/retirement/module.py
+msgid "why this note stops being current"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "wiki (default) or raw"
+msgstr ""
+
+#: modules/retrieval/module.py
+msgid "wiki or raw"
+msgstr ""
+
+#: renderer
+msgid "yes"
+msgstr ""
+
+#: modules/bundle/module.py
+msgid "your name on a share"
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "{count} agent note is not in Review yet"
+msgid_plural "{count} agent notes are not in Review yet"
+msgstr[0] "{count} poznámka agenta ešte nie je v Posúdení"
+msgstr[1] "{count} poznámky agentov ešte nie sú v Posúdení"
+msgstr[2] "{count} poznámok agentov ešte nie je v Posúdení"
+
+#: modules/desk/screens.py
+msgid "{count} more note: use Search"
+msgid_plural "{count} more notes: use Search"
+msgstr[0] "{count} ďalšia poznámka: použite Hľadať"
+msgstr[1] "{count} ďalšie poznámky: použite Hľadať"
+msgstr[2] "{count} ďalších poznámok: použite Hľadať"
+
+#: modules/desk/screens.py
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} poznámka"
+msgstr[1] "{count} poznámky"
+msgstr[2] "{count} poznámok"
+
+#: modules/desk/screens.py
+msgid "{count} of these notes is out of date."
+msgid_plural "{count} of these notes are out of date."
+msgstr[0] "{count} z týchto poznámok je zastaraná."
+msgstr[1] "{count} z týchto poznámok sú zastarané."
+msgstr[2] "{count} z týchto poznámok je zastaraných."
+
+#: modules/desk/screens.py
+msgid "{count} proposal waits for your decision"
+msgid_plural "{count} proposals wait for your decision"
+msgstr[0] "{count} návrh čaká na vaše rozhodnutie"
+msgstr[1] "{count} návrhy čakajú na vaše rozhodnutie"
+msgstr[2] "{count} návrhov čaká na vaše rozhodnutie"
+
+#: modules/desk/screens.py
+msgid "{who} wrote: {title}"
+msgstr "Nová poznámka (autor: {who}): {title}"

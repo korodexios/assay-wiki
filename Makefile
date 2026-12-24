@@ -1,4 +1,4 @@
-# assay-wiki developer shortcuts (uv-first, venv fallback, same shape as the chassis).
+# kdx-wiki developer shortcuts (uv-first, venv fallback, same shape as the chassis).
 UV := $(shell command -v uv 2>/dev/null)
 VENV_BIN := $(if $(filter Windows_NT,$(OS)),.venv/Scripts/,.venv/bin/)
 RUN ?= $(if $(UV),$(UV) run ,$(VENV_BIN))
@@ -7,7 +7,7 @@ PY ?= $(if $(PYTHON),$(PYTHON),$(RUN)python)
 .PHONY: help check check-all lint typecheck test run doctor contracts config pin stats chaos clean
 
 help:
-	@echo "assay-wiki targets:"
+	@echo "kdx-wiki targets:"
 	@echo "  make check       ruff + mypy --strict + pytest (the CI bar)"
 	@echo "  make check-all   check + contracts check + node --check (local stand-in for CI, any OS/WSL)"
 	@echo "  make verify     check + kdx config check + contracts check + doctor + run --once"
@@ -19,7 +19,7 @@ help:
 	@echo "  make contracts   kdx contracts check"
 
 check: lint typecheck test
-	@echo "assay-wiki: ruff, mypy --strict, pytest all green"
+	@echo "kdx-wiki: ruff, mypy --strict, pytest all green"
 
 lint:
 	$(RUN)ruff check src tests tools

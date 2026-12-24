@@ -11,7 +11,7 @@ from typing import Any
 
 from kdx_core import Chassis, ChassisOptions
 
-from assay_wiki.modules.gardening.module import (
+from kdx_wiki.modules.gardening.module import (
     _gardening_apply_command,
     _gardening_children_command,
     _gardening_lineage_command,
@@ -57,10 +57,10 @@ def review(chassis: Any) -> Any:
 
 
 def note(vault: Path, rel: str, title: str, text: str, front: str = "") -> Path:
-    """Write one knowledge note, with an optional assay front matter block."""
+    """Write one knowledge note, with an optional kdx-wiki front matter block."""
     path = vault / rel
     path.parent.mkdir(parents=True, exist_ok=True)
-    head = "---" + NL + "assay:" + NL + front + "---" + NL if front else ""
+    head = "---" + NL + "kdx-wiki:" + NL + front + "---" + NL if front else ""
     path.write_text(head + "# " + title + NL + NL + text + NL, encoding="utf-8")
     return path
 
@@ -271,8 +271,11 @@ def test_declared_lineage_must_resolve_and_may_not_cycle(vault: Path) -> None:
             "y",
             front="  lineage: wiki/topics/a-core.md" + NL,
         )
+        earlier = {str(item["plan_id"]) for item in plans(vault)}
         result = garden(instance).plan()
-        findings = {str(item["code"]) for item in plans(vault)[0]["findings"]}
+        # Plans are listed by id, a hash, so the new one may come before or after the first.
+        (made,) = [item for item in plans(vault) if str(item["plan_id"]) not in earlier]
+        findings = {str(item["code"]) for item in made["findings"]}
         assert "GARD_CYCLE_HELD" in findings
         assert result.data["operations"] == []
 

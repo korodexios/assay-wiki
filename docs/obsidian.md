@@ -5,7 +5,7 @@ sources that must not be edited and `data/` is the system's state. `wiki/corpora
 thousands of notes; add it to *Settings → Files & Links → Excluded files* (or open a subfolder) so
 the graph stays readable and Obsidian stays fast.
 
-- A note has one front matter. The system's tier label is the `assay:` key at the end of it; leave
+- A note has one front matter. The system's tier label is the `kdx-wiki:` key at the end of it; leave
   it alone. If you edit the body or another property, the tier reads as *stale* and comes back to
   you as a Review case, which is the intended behaviour. Notes labelled by an older version are
   folded with `kdx trust migrate` (preview) and `kdx trust migrate --apply`.

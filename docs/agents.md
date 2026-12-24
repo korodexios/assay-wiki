@@ -65,8 +65,8 @@ token an agent sees the `kb_*` read tools plus `kb_note`, `kb_promote`, `kb_reti
 notebook, and nothing for review decisions, apply, undo or trust; a `viewer` token gets the reads only.
 
 New agent: `kdx users add NAME --role contributor` (or `viewer`), save the token to
-`~/.config/assay-wiki/NAME.token` (mode 0600), then give the client an HTTP entry whose `headersHelper` runs
-`ASSAY_WIKI_TOKEN_FILE=~/.config/assay-wiki/NAME.token python -m assay_wiki.kb_client --headers`, so the entry
+`~/.config/kdx-wiki/NAME.token` (mode 0600), then give the client an HTTP entry whose `headersHelper` runs
+`KB_TOKEN_FILE=~/.config/kdx-wiki/NAME.token python -m kdx_wiki.kb_client --headers`, so the entry
 holds no secret. Never hand an agent `core.ipc.token`: that is the admin `owner`.
 
 **Who turns a submission into a Review case** (spec 0047, `modules.proposal.proposer` in `kdx.yml`):

@@ -11,7 +11,7 @@ from typing import Any
 
 from kdx_core import Caller
 
-from assay_wiki.domain.actors import acting_user, bound_user
+from kdx_wiki.domain.actors import acting_user, bound_user
 from tests.conftest import REPO_ROOT
 
 

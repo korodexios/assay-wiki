@@ -290,7 +290,7 @@ def test_sync_refuses_what_is_undeclared_unsafe_or_failing(vault: Path, tmp_path
 
 
 def test_the_sync_command_syncs_all_and_reports_the_worst(vault: Path, tmp_path: Path) -> None:
-    from assay_wiki.modules.corpus.module import _corpus_sync_command
+    from kdx_wiki.modules.corpus.module import _corpus_sync_command
 
     with Site(pages()) as site:
         manifest = manifest_for(site, tmp_path)

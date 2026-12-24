@@ -7,16 +7,16 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.domain.run import CallLedger
-from assay_wiki.domain.verdict import (
+from kdx_wiki.domain.run import CallLedger
+from kdx_wiki.domain.verdict import (
     STATE_BLOCKED,
     STATE_NO_WORK,
     STATE_WORK_REQUIRED,
     Blocker,
     Verdict,
 )
-from assay_wiki.errors import DeterminismViolation
-from assay_wiki.modules.preflight.module import _preflight_command
+from kdx_wiki.errors import DeterminismViolation
+from kdx_wiki.modules.preflight.module import _preflight_command
 from tests.conftest import module_of, request_for
 
 

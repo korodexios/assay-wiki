@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.domain import projections as pj
+from kdx_wiki.domain import projections as pj
 from tests.conftest import module_of
 
 

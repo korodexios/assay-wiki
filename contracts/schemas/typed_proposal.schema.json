@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "title": "assay-wiki typed proposal",
+  "title": "kdx-wiki typed proposal",
   "type": "object",
   "required": [
     "proposal_id",

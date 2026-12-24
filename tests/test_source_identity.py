@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.domain.sources import (
+from kdx_wiki.domain.sources import (
     SourceIdentity,
     body_hash_of,
     canonical_locator,
@@ -20,8 +20,8 @@ from assay_wiki.domain.sources import (
     record_path,
     source_id_for,
 )
-from assay_wiki.errors import SourceViolation
-from assay_wiki.modules.identity.module import _capture_command, _list_command, _show_command
+from kdx_wiki.errors import SourceViolation
+from kdx_wiki.modules.identity.module import _capture_command, _list_command, _show_command
 from tests.conftest import module_of, request_for
 
 NOTE = "# Chassis notes\n\nThe chassis is read-only.\n"
@@ -106,8 +106,8 @@ def test_a_record_carries_the_stamps_of_the_build_that_wrote_it(tmp_path: Path) 
 
 
 def _schema() -> Any:
-    from assay_wiki.contract.validate import load_schema
-    from assay_wiki.domain.sources import SOURCE_SCHEMA
+    from kdx_wiki.contract.validate import load_schema
+    from kdx_wiki.domain.sources import SOURCE_SCHEMA
 
     return load_schema(Path(__file__).resolve().parents[1] / "contracts", SOURCE_SCHEMA)
 

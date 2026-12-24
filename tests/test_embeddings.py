@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.domain import vectors as vt
-from assay_wiki.domain.shards import SHARD_BYTES_LIMIT, ShardStore, oversized
+from kdx_wiki.domain import vectors as vt
+from kdx_wiki.domain.shards import SHARD_BYTES_LIMIT, ShardStore, oversized
 from tests.conftest import module_of
 from tests.test_retrieval import EMBEDDER, doc, note, seed
 

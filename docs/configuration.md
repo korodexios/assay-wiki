@@ -7,7 +7,7 @@ defaults**. Configuration is read only through the chassis `LayeredConfig` /
 Key project settings in `kdx.yml`:
 
 - `core.project.name/version/contract_dir` — the one identity the chassis reports.
-- `core.modules.extra_paths: [src/assay_wiki/modules]`, `strict_discovery: true`.
+- `core.modules.extra_paths: [src/kdx_wiki/modules]`, `strict_discovery: true`.
 - `core.paths.state_dir: var` (disposable), `core.paths.durable_dir: data` (durable).
 - `modules.vault.*` — the vault root, the three layer folders, creation roots, role folders.
 - `modules.reasons.registry` — the reason-code file inside the contract directory.

@@ -1,4 +1,4 @@
-"""assay-wiki is public: it names none of the owner's machines, private projects or networks.
+"""kdx-wiki is public: it names none of the owner's machines, private projects or networks.
 
 The guarded words are the owner's host and private project names and private network
 prefixes. They are kept as SHA-256 digests, so this file does not spell out what it keeps

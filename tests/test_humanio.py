@@ -6,13 +6,13 @@ import json
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.contract.validate import load_schema, validate_payload
-from assay_wiki.domain.humanio import (
+from kdx_wiki.contract.validate import load_schema, validate_payload
+from kdx_wiki.domain.humanio import (
     EDIT_SCHEMA,
     HUMANIO_CONTRACT,
     machine_fingerprint,
 )
-from assay_wiki.modules.humanio.module import (
+from kdx_wiki.modules.humanio.module import (
     _human_edit_command,
     _human_lanes_command,
     _human_lock_command,
@@ -358,7 +358,7 @@ def test_a_finished_edit_leaves_no_lock_behind(chassis: Any, vault: Path) -> Non
 
 def test_a_corrupt_lock_file_is_not_a_crash(chassis: Any, vault: Path) -> None:
     """H-03: a lock whose revision is not a number reads as no lock."""
-    from assay_wiki.domain.humanio import read_lock
+    from kdx_wiki.domain.humanio import read_lock
 
     folder = vault / "var" / "locks"
     folder.mkdir(parents=True, exist_ok=True)

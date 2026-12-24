@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 from kdx_core import DiagnosticSeverity
 
-from assay_wiki.domain.services import bundle_report, reason_registry, vault_layout
+from kdx_wiki.domain.services import bundle_report, reason_registry, vault_layout
 from tests.conftest import LAYERS, module_of, request_for
 
 
@@ -31,7 +31,7 @@ def test_vault_diagnostics_name_a_missing_root(chassis: Any, tmp_path: Path) -> 
     broken.mkdir()
     for layer in LAYERS[1:]:
         (broken / layer).mkdir()
-    from assay_wiki.domain.layout import VaultLayout
+    from kdx_wiki.domain.layout import VaultLayout
 
     module._layout = VaultLayout(
         root=broken,
@@ -48,16 +48,16 @@ def test_vault_diagnostics_name_a_missing_root(chassis: Any, tmp_path: Path) -> 
 
 
 def test_vault_status_command_reports_intact(chassis: Any) -> None:
-    from assay_wiki.modules.vault.module import _status_command
+    from kdx_wiki.modules.vault.module import _status_command
 
     assert _status_command(request_for(chassis, as_json=True)) == 0
 
 
 def test_vault_init_is_idempotent(chassis: Any, tmp_path: Path) -> None:
-    from assay_wiki.modules.vault.module import _init_command, _status_command
+    from kdx_wiki.modules.vault.module import _init_command, _status_command
 
     module = module_of(chassis, "vault")
-    from assay_wiki.domain.layout import VaultLayout
+    from kdx_wiki.domain.layout import VaultLayout
 
     empty = tmp_path / "fresh"
     empty.mkdir()
@@ -76,10 +76,10 @@ def test_vault_init_is_idempotent(chassis: Any, tmp_path: Path) -> None:
 
 
 def test_vault_init_refuses_a_broken_layout(chassis: Any, tmp_path: Path) -> None:
-    from assay_wiki.modules.vault.module import _init_command
+    from kdx_wiki.modules.vault.module import _init_command
 
     module = module_of(chassis, "vault")
-    from assay_wiki.domain.layout import VaultLayout
+    from kdx_wiki.domain.layout import VaultLayout
 
     root = tmp_path / "nested"
     root.mkdir()
@@ -123,7 +123,7 @@ def test_selfcheck_declares_the_bundle_to_the_chassis(chassis: Any) -> None:
 
 
 def test_selfcheck_stamps_command_agrees(chassis: Any) -> None:
-    from assay_wiki.modules.selfcheck.module import _stamps_command
+    from kdx_wiki.modules.selfcheck.module import _stamps_command
 
     assert _stamps_command(request_for(chassis, as_json=True)) == 0
 

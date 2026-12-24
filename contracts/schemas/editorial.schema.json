@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "title": "assay-wiki editorial contract",
+  "title": "kdx-wiki editorial contract",
   "type": "object",
   "required": [
     "canonical_language",

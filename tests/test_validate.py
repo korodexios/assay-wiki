@@ -7,8 +7,8 @@ from typing import Any
 import pytest
 from kdx_core.kernel.contracts import sha256_file
 
-from assay_wiki.contract.validate import load_schema, type_name, validate_payload
-from assay_wiki.errors import ContractViolation
+from kdx_wiki.contract.validate import load_schema, type_name, validate_payload
+from kdx_wiki.errors import ContractViolation
 
 SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -181,11 +181,11 @@ def test_a_malformed_schema_is_fatal(tmp_path: Any) -> None:
 
 
 def test_the_pinned_source_schema_is_itself_valid_json() -> None:
-    from assay_wiki.domain.sources import SOURCE_SCHEMA
-    from assay_wiki.version import stamps
+    from kdx_wiki.domain.sources import SOURCE_SCHEMA
+    from kdx_wiki.version import stamps
 
     schema = load_schema(_contract_root(), SOURCE_SCHEMA)
-    assert schema["title"] == "assay-wiki source record"
+    assert schema["title"] == "kdx-wiki source record"
     assert stamps()["schema"] == "1"
     assert sha256_file(_contract_root() / SOURCE_SCHEMA)
 

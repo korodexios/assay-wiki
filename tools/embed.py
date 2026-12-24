@@ -17,9 +17,9 @@ It talks to any server with an OpenAI-style embeddings endpoint, which llama.cpp
         embedder_command: "python tools/embed.py"
         embedder_model: "nomic-embed-text"
 
-Where it connects comes from `--url` or `ASSAY_EMBED_URL` (default
+Where it connects comes from `--url` or `KB_EMBED_URL` (default
 `http://127.0.0.1:8080/v1/embeddings`). A key, when the server wants one, comes only from the
-environment variable `ASSAY_EMBED_KEY` and is never printed.
+environment variable `KB_EMBED_KEY` and is never printed.
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ def embed(url: str, model: str, texts: Sequence[str], timeout: float) -> list[li
     if not texts:
         return []
     headers = {"Content-Type": "application/json"}
-    key = os.environ.get("ASSAY_EMBED_KEY", "").strip()
+    key = os.environ.get("KB_EMBED_KEY", "").strip()
     if key:
         headers["Authorization"] = "Bearer " + key
     request = urllib.request.Request(
@@ -81,7 +81,7 @@ def embed(url: str, model: str, texts: Sequence[str], timeout: float) -> list[li
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--url", default=os.environ.get("ASSAY_EMBED_URL", DEFAULT_URL))
+    parser.add_argument("--url", default=os.environ.get("KB_EMBED_URL", DEFAULT_URL))
     parser.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT)
     args = parser.parse_args(argv)
     if not str(args.url).startswith(("http://", "https://")):

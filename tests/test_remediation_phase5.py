@@ -18,7 +18,7 @@ def test_every_module_has_a_state_and_the_chassis_has_a_repr(chassis: Any) -> No
 
 def test_layer_names_reject_absolute_drive_and_dot_paths() -> None:
     """A2-05/A-08: a folder name is a plain relative path, never a drive, stream or dot."""
-    from assay_wiki.domain.layout import normalize_layer_name
+    from kdx_wiki.domain.layout import normalize_layer_name
 
     for bad in ("C:/Windows", "C:foo", "//server/share", ".", "./", "a/./b", "raw:stream", "CON"):
         assert normalize_layer_name(bad) == "", bad
@@ -28,7 +28,7 @@ def test_layer_names_reject_absolute_drive_and_dot_paths() -> None:
 
 def test_state_and_contract_folders_may_not_sit_inside_a_layer() -> None:
     """A2-05: durable records in the capture layer would be scanned as captures."""
-    from assay_wiki.domain.layout import VaultLayout
+    from kdx_wiki.domain.layout import VaultLayout
 
     layout = VaultLayout(
         root=Path("."),
@@ -66,7 +66,7 @@ def test_a_stamp_mismatch_stops_the_work(chassis: Any) -> None:
     selfcheck = module_of(chassis, "selfcheck")
     first = selfcheck.verify()
     assert first is not None and first.ok
-    report = selfcheck.verify(extra_stamp_problems=("kit: code 0.8.1, kit.json 9",))
+    report = selfcheck.verify(extra_stamp_problems=("kit: code 0.9.0, kit.json 9",))
     assert report is not None and not report.ok
     assert any(item.kind == "stamp" for item in report.drifted)
     restored = selfcheck.verify()
@@ -75,7 +75,7 @@ def test_a_stamp_mismatch_stops_the_work(chassis: Any) -> None:
 
 def test_move_paths_are_plain_visible_markdown_names() -> None:
     """B2-06: no hidden or empty segments, no tombstones, no reserved names, `.md` only."""
-    from assay_wiki.domain.knowledge import DEFAULT_RULES, path_is_safe
+    from kdx_wiki.domain.knowledge import DEFAULT_RULES, path_is_safe
 
     rules = dict(DEFAULT_RULES)
     assert path_is_safe("wiki/topics/ok.md", rules)

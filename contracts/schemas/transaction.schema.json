@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "title": "assay-wiki transaction journal",
+  "title": "kdx-wiki transaction journal",
   "type": "object",
   "required": [
     "transaction_id",

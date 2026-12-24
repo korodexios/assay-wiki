@@ -8,7 +8,7 @@
       "bound_hash",
       "origin"
     ],
-    "key": "assay",
+    "key": "kdx-wiki",
     "required": [
       "tier",
       "bound_hash"

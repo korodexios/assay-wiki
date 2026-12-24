@@ -7,8 +7,8 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.contract.validate import load_schema
-from assay_wiki.domain.transactions import TXN_SCHEMA, load_transaction
+from kdx_wiki.contract.validate import load_schema
+from kdx_wiki.domain.transactions import TXN_SCHEMA, load_transaction
 from tests.conftest import module_of
 from tests.test_recovery_undo import (
     SCHEMA_DIR,
@@ -119,8 +119,8 @@ def test_a_receipt_is_never_overwritten(chassis: Any, vault: Path) -> None:
     """A2-07: saving a different receipt under an existing id is refused and changes nothing."""
     import dataclasses
 
-    from assay_wiki.domain.receipts import RECEIPT_SCHEMA, receipts_dir_for, save_receipt
-    from assay_wiki.errors import TransactionViolation
+    from kdx_wiki.domain.receipts import RECEIPT_SCHEMA, receipts_dir_for, save_receipt
+    from kdx_wiki.errors import TransactionViolation
 
     chain = approved(chassis, vault)
     txn(chassis).apply_decision(chain["decision"].decision_id)
@@ -224,7 +224,7 @@ def test_a_target_edited_between_plan_and_write_is_stale_not_overwritten(
 
 def test_two_writers_never_run_a_transaction_at_once(chassis: Any, vault: Path) -> None:
     """R-07/E3: a second apply while the first holds the vault lock is blocked, not interleaved."""
-    from assay_wiki.domain.fsio import exclusive_lock
+    from kdx_wiki.domain.fsio import exclusive_lock
 
     module = txn(chassis)
     layout = module_of(chassis, "vault").layout()

@@ -66,13 +66,13 @@ def cases(vault: Path) -> dict[str, Callable[[Chassis], None]]:
         assert module(instance, "identity").drift() == ()
 
     def traversal_id(instance: Chassis) -> None:
-        from assay_wiki.domain.ids import NEVER_THERE, id_path
+        from kdx_wiki.domain.ids import NEVER_THERE, id_path
 
         resolved = id_path(vault / "data", "../../etc/passwd")
         assert resolved.name == NEVER_THERE and resolved.parent == vault / "data", resolved
 
     def deep_json(instance: Chassis) -> None:
-        from assay_wiki.domain.jsonio import loads
+        from kdx_wiki.domain.jsonio import loads
 
         try:
             loads("[" * 200_000)

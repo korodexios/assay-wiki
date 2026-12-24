@@ -7,8 +7,8 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.domain import retrieval as rt
-from assay_wiki.modules.retrieval.module import _find_command, _note_command, _promote_command
+from kdx_wiki.domain import retrieval as rt
+from kdx_wiki.modules.retrieval.module import _find_command, _note_command, _promote_command
 from tests.conftest import module_of, request_for
 
 NL = chr(10)

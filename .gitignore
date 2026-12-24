@@ -63,7 +63,7 @@ wiki/*
 !wiki/SCHEMA.md
 data/*
 !data/.gitkeep
-!data/.assay-wiki.json
+!data/.kdx-wiki.json
 !data/state.json
 # Instructions for Claude Code sessions on this machine (kept at the root so they load)
 CLAUDE.md

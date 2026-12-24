@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.modules.retrieval.module import _note_command
+from kdx_wiki.modules.retrieval.module import _note_command
 from tests.conftest import module_of, request_for
 
 

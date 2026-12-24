@@ -8,8 +8,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.domain import upgrade as up
-from assay_wiki.modules.layout.module import _layout_rollback_command, _layout_upgrade_command
+from kdx_wiki.domain import upgrade as up
+from kdx_wiki.modules.layout.module import _layout_rollback_command, _layout_upgrade_command
 from tests.conftest import REPO_ROOT, request_for
 
 
@@ -64,9 +64,9 @@ def state(vault: Path, version: str) -> None:
             {
                 "schema_version": "1",
                 "vault_version": version,
-                "kit_identity": "assay-wiki",
+                "kit_identity": "kdx-wiki",
                 "stamps": {
-                    "kit": "0.8.1",
+                    "kit": "0.9.0",
                     "schema": "1",
                     "protocol": "1",
                     "policy": "1",

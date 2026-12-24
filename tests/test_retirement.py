@@ -7,7 +7,7 @@ import hashlib
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.modules.retirement.module import (
+from kdx_wiki.modules.retirement.module import (
     _retirement_apply_command,
     _retirement_list_command,
     _retirement_purge_command,

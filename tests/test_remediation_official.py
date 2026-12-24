@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.modules.corpus.module import _corpus_apply_command
+from kdx_wiki.modules.corpus.module import _corpus_apply_command
 from tests.conftest import module_of, request_for
 from tests.test_corpus import corpus, docs_corpus
 from tests.test_import import outside, write_note

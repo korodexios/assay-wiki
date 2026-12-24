@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from assay_wiki.domain.layout import (
+from kdx_wiki.domain.layout import (
     LAYERS,
     ROLE_CONTRACT,
     ROLE_DISPOSABLE,
@@ -19,7 +19,7 @@ from assay_wiki.domain.layout import (
     VaultLayout,
     normalize_layer_name,
 )
-from assay_wiki.errors import LayoutViolation
+from kdx_wiki.errors import LayoutViolation
 
 
 def layout_for(root: Path, **overrides: object) -> VaultLayout:
@@ -45,7 +45,7 @@ def test_a_fresh_vault_classifies_every_role(vault: Path) -> None:
     assert layout.classify(vault / "data" / "ledger.jsonl").role == ROLE_DURABLE
     assert layout.classify(vault / "var" / "staging").role == ROLE_DISPOSABLE
     assert layout.classify(vault / "contracts" / "kit.json").role == ROLE_CONTRACT
-    assert layout.classify(vault / "src" / "assay_wiki").role == ROLE_INFRASTRUCTURE
+    assert layout.classify(vault / "src" / "kdx_wiki").role == ROLE_INFRASTRUCTURE
     stray = layout.classify(vault / "scratch" / "thing.md")
     assert stray.role == ROLE_UNCLASSIFIED and stray.code == "PATH_UNCLASSIFIED"
     outside = layout.classify(vault.parent / "elsewhere.md")

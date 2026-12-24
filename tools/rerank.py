@@ -15,9 +15,9 @@ router in front of it, vLLM, Jina, Cohere-compatible servers):
         reranker_command: "python tools/rerank.py"
         reranker_model: "Qwen3-Reranker-4B.i1-Q6_K"
 
-Where it connects comes from `--url` or `ASSAY_RERANK_URL` (default
+Where it connects comes from `--url` or `KB_RERANK_URL` (default
 `http://127.0.0.1:8080/v1/rerank`). A key, when the server wants one, comes only from the
-environment variable `ASSAY_RERANK_KEY` and is never printed.
+environment variable `KB_RERANK_KEY` and is never printed.
 """
 
 from __future__ import annotations
@@ -67,7 +67,7 @@ def rerank(
     if not documents:
         return []
     headers = {"Content-Type": "application/json"}
-    key = os.environ.get("ASSAY_RERANK_KEY", "").strip()
+    key = os.environ.get("KB_RERANK_KEY", "").strip()
     if key:
         headers["Authorization"] = "Bearer " + key
     request = urllib.request.Request(
@@ -85,7 +85,7 @@ def rerank(
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--url", default=os.environ.get("ASSAY_RERANK_URL", DEFAULT_URL))
+    parser.add_argument("--url", default=os.environ.get("KB_RERANK_URL", DEFAULT_URL))
     parser.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT)
     args = parser.parse_args(argv)
     if not str(args.url).startswith(("http://", "https://")):

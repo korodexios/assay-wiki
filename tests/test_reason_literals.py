@@ -15,7 +15,7 @@ import re
 
 from tests.conftest import REPO_ROOT
 
-SRC = REPO_ROOT / "src" / "assay_wiki"
+SRC = REPO_ROOT / "src" / "kdx_wiki"
 SHAPE = re.compile(r"[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+")
 
 

@@ -66,6 +66,6 @@
     "operations"
   ],
   "schema_version": "1",
-  "title": "assay-wiki human-initiated mutation",
+  "title": "kdx-wiki human-initiated mutation",
   "type": "object"
 }

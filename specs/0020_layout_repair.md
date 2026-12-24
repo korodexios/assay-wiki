@@ -12,7 +12,7 @@ repaired automatically: moving or merging a fixed layer root is a human decision
 - `contracts/layout.json` — the marker file name, the marker identity each role folder must
   carry, which findings are repairable automatically, the cap on plan actions, and the
   statement that knowledge layers are manual. Part of the pinned bundle.
-- The markers themselves: `<role>/.assay-wiki.json` in the durable and disposable folders.
+- The markers themselves: `<role>/.kdx-wiki.json` in the durable and disposable folders.
 - For an apply: the exact plan id from a preview.
 
 ## Outputs

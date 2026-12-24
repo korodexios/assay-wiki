@@ -12,7 +12,7 @@ from typing import Any
 
 from kdx_core import Chassis, ChassisOptions
 
-from assay_wiki.modules.interchange.module import (
+from kdx_wiki.modules.interchange.module import (
     _interchange_exports_command,
     _interchange_knowledge_command,
     _interchange_provenance_command,

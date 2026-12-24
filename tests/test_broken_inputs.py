@@ -15,8 +15,8 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.domain.cases import CaseBase, Evidence
-from assay_wiki.domain.projections import links_of, title_of
+from kdx_wiki.domain.cases import CaseBase, Evidence
+from kdx_wiki.domain.projections import links_of, title_of
 from tests.conftest import module_of
 
 STALE_HASH = "e" * 64
@@ -259,14 +259,14 @@ def test_a_superseded_capture_stops_owning_its_locator() -> None:
     import hashlib
     import tempfile
 
-    from assay_wiki.domain.scan import scan_capture_layer
-    from assay_wiki.domain.sources import SourceIdentity
+    from kdx_wiki.domain.scan import scan_capture_layer
+    from kdx_wiki.domain.sources import SourceIdentity
 
     with tempfile.TemporaryDirectory() as raw:
         layer = Path(raw)
         (layer / "note.md").write_text("# Captured\n\nNew bytes.\n", encoding="utf-8")
         digest = hashlib.sha256((layer / "note.md").read_bytes()).hexdigest()
-        stamps = {"kit": "0.8.1", "schema": "1", "protocol": "1", "policy": "1"}
+        stamps = {"kit": "0.9.0", "schema": "1", "protocol": "1", "policy": "1"}
         old = SourceIdentity(
             source_id="src-0000000000000001",
             body_hash="b" * 64,
@@ -429,7 +429,7 @@ def test_a_missing_capture_target_is_named_missing(chassis: Any, vault: Path) ->
     """A path that is not there is SOURCE_MISSING, not a generic unreadable error."""
     import pytest
 
-    from assay_wiki.errors import SourceViolation
+    from kdx_wiki.errors import SourceViolation
 
     with pytest.raises(SourceViolation) as caught:
         module_of(chassis, "identity").capture(vault / "raw/never-was.md")

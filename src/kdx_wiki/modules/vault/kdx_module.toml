@@ -1,0 +1,13 @@
+[module]
+name = "vault"
+description = "Owns the layer contract: the fixed raw/review/wiki roots, creation roots, and state roles."
+version = "0.9.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 8
+depends_on = []
+requires_core = "==0.22.0"
+
+[metadata]
+tags = ["spine", "layers", "vault"]
+owner = "kdx-wiki"

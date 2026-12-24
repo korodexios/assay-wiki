@@ -59,7 +59,7 @@ def _decision(identity: str, case_id: str) -> dict[str, Any]:
 
 def test_the_sweep_cap_is_not_spent_on_decisions_that_are_already_applied() -> None:
     """A2-02: 26 applied and 4 decided decisions plan exactly the 4 that still owe work."""
-    from assay_wiki.domain.sweep import plan
+    from kdx_wiki.domain.sweep import plan
 
     cases = [
         {"case_id": f"rc-{n:016x}", "state": "applied" if n < 26 else "decided"} for n in range(30)
@@ -72,7 +72,7 @@ def test_the_sweep_cap_is_not_spent_on_decisions_that_are_already_applied() -> N
 
 def test_open_and_stale_cases_without_a_decision_are_action_required() -> None:
     """A2-03: the sweep reports every case still owed to a human, decision or not."""
-    from assay_wiki.domain.sweep import plan
+    from kdx_wiki.domain.sweep import plan
 
     scheduled = plan(
         [],
@@ -87,7 +87,7 @@ def test_open_and_stale_cases_without_a_decision_are_action_required() -> None:
 
 def test_a_negative_policy_override_never_reaches_the_limits() -> None:
     """A2-04: -3 must not become `targets[:-3]`; the published number stands."""
-    from assay_wiki.domain.policy import effective
+    from kdx_wiki.domain.policy import effective
 
     payload = {"limits": {"max_decisions_per_pass": 25}}
     view = effective(payload, overrides={"max_decisions_per_pass": -3})
@@ -176,7 +176,7 @@ def test_an_attestation_plan_file_must_match_its_plan_id(chassis: Any, vault: Pa
     plan = trust(chassis).attest(["wiki/inbox/one.md"], tier="gold", actor="alex")
     (file,) = [p for p in vault.rglob("*.json") if plan.plan_id in p.name]
     payload = json.loads(file.read_text(encoding="utf-8"))
-    from assay_wiki.domain import trust as tr
+    from kdx_wiki.domain import trust as tr
 
     payload["notes"].append(
         {"path": "wiki/inbox/two.md", "body_hash": tr.body_hash("# Two" + NL + NL + "Second." + NL)}
@@ -250,7 +250,7 @@ def test_a_stale_verdict_can_be_submitted_again(chassis: Any, vault: Path) -> No
     """C2-21: only a verdict that was acted on is a replay; a failed one may be retried."""
     import json
 
-    from assay_wiki.domain import machine as mc
+    from kdx_wiki.domain import machine as mc
     from tests.test_machine_review import submit as submit_verdict
     from tests.test_machine_review import verdict_for
     from tests.test_triage import open_apply_cases
@@ -426,7 +426,7 @@ def test_a_symlink_out_of_the_layer_does_not_enter_the_scan(chassis: Any, vault:
 
 def test_listings_are_ordered_the_same_way_on_every_os(vault: Path) -> None:
     """C2-30: case-sensitive posix order, not whatever the filesystem or OS prefers."""
-    from assay_wiki.domain.fsio import sorted_posix
+    from kdx_wiki.domain.fsio import sorted_posix
 
     folder = vault / "wiki" / "inbox"
     folder.mkdir(parents=True, exist_ok=True)

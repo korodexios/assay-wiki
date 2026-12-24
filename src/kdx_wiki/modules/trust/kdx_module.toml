@@ -1,0 +1,53 @@
+[module]
+name = "trust"
+description = "Trust tiers as hash-bound metadata: Bronze by default, Silver by review, Gold only by attestation."
+version = "0.9.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 150
+depends_on = ["vault", "reasons", "selfcheck", "txn", "receipts", "review", "projections"]
+requires_core = "==0.22.0"
+
+[metadata]
+tags = ["trust", "tier", "attestation", "provenance"]
+owner = "kdx-wiki"
+
+# The console (spec 0045): the area "Trust" in the chassis shell (`kdx ui --shell`).
+[ui]
+title = "Trust"
+icon = "shield"
+order = 30
+i18n = "kdx-wiki"
+help = "How far each note is trusted: bronze (not checked), silver (checked), gold (a person vouched for it)."
+
+[[ui.panels]]
+id = "summary"
+type = "keyvalue"
+title = "Trust levels"
+help = "How many notes are bronze, silver and gold. Only a person can make a note gold."
+source = "/api/v1/trust/summary"
+path = "summary"
+refresh = 30
+
+[[ui.panels]]
+id = "notes"
+type = "table"
+title = "Notes by trust"
+help = "Every note with its trust level and where it came from."
+source = "/api/v1/trust/notes"
+path = "notes"
+columns = [
+  { key = "path", label = "Note" },
+  { key = "tier", label = "Trust", kind = "chip", states = { gold = "ok", silver = "done", bronze = "warning" } },
+  { key = "state", label = "State" },
+  { key = "origin", label = "Origin" },
+  { key = "sources", label = "Sources" },
+]
+
+[[ui.panels]]
+id = "attest"
+type = "form"
+title = "Vouch for notes"
+heading = "Advanced"
+help = "Run it once without --apply to see the plan, then again with --apply and the plan id it printed."
+command = "trust attest"

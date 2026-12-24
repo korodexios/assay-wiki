@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "assay-wiki automation run evidence",
+  "title": "kdx-wiki automation run evidence",
   "type": "object",
   "required": [
     "schema_version",

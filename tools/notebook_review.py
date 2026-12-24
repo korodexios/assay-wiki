@@ -117,7 +117,7 @@ class Note:
 
 def _tokens(text: str) -> list[str]:
     sys.path.insert(0, str(ROOT / "src"))
-    from assay_wiki.domain.retrieval import tokens
+    from kdx_wiki.domain.retrieval import tokens
 
     return tokens(text)
 
@@ -125,7 +125,7 @@ def _tokens(text: str) -> list[str]:
 def read_notes(vault: Path) -> list[Note]:
     """Every note in every agent's notebook, hidden folders (retired notes) skipped."""
     sys.path.insert(0, str(ROOT / "src"))
-    from assay_wiki.domain.retrieval import submission_parts
+    from kdx_wiki.domain.retrieval import submission_parts
 
     folder = vault / NOTEBOOK
     notes: list[Note] = []
@@ -259,7 +259,7 @@ def review(vault: Path, threshold: float = THRESHOLD) -> dict[str, Any]:
 
 SUBJECTS: Final[tuple[str, ...]] = (
     "kdx-core",
-    "assay-wiki",
+    "kdx-wiki",
     "receptár",
     "meteostanica",
     "predaj medu",
@@ -304,7 +304,7 @@ WORDS: Final[tuple[str, ...]] = (
 def synthetic(vault: Path, count: int, seed: int) -> set[frozenset[str]]:
     """Write *count* made-up notebook notes; return the groups that are truly one subject."""
     sys.path.insert(0, str(ROOT / "src"))
-    from assay_wiki.domain.retrieval import submission_name, submission_text
+    from kdx_wiki.domain.retrieval import submission_name, submission_text
 
     rng = random.Random(seed)
     truth: dict[tuple[str, int], list[str]] = {}
@@ -378,7 +378,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("give a vault or --synthetic N")
     quality: dict[str, float] = {}
     if args.synthetic:
-        with tempfile.TemporaryDirectory(prefix="assay-notebook-review-") as temp:
+        with tempfile.TemporaryDirectory(prefix="kdx-wiki-notebook-review-") as temp:
             vault = Path(temp)
             truth = synthetic(vault, args.synthetic, args.seed)
             found = review(vault, args.threshold)

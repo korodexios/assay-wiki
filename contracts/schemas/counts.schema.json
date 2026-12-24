@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "title": "assay-wiki counts projection",
+  "title": "kdx-wiki counts projection",
   "type": "object",
   "required": ["schema_version", "state_fingerprint", "counts"],
   "additionalProperties": false,

@@ -12,8 +12,8 @@ from typing import Any
 
 from kdx_core import Chassis, ChassisOptions
 
-from assay_wiki.domain.cases import CaseBase, Evidence
-from assay_wiki.modules.learning.module import (
+from kdx_wiki.domain.cases import CaseBase, Evidence
+from kdx_wiki.modules.learning.module import (
     _learning_activate_command,
     _learning_changes_command,
     _learning_guidance_command,

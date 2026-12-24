@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.domain.policy import (
+from kdx_wiki.domain.policy import (
     LIMIT_NAMES,
     automatic_promotions,
     effective,
@@ -14,8 +14,8 @@ from assay_wiki.domain.policy import (
     promotion_budget,
     retention_class,
 )
-from assay_wiki.modules.policy.module import _policy_check_command, _policy_show_command
-from assay_wiki.modules.sweep.module import _sweep_command
+from kdx_wiki.modules.policy.module import _policy_check_command, _policy_show_command
+from kdx_wiki.modules.sweep.module import _sweep_command
 from tests.conftest import REPO_ROOT, module_of, request_for
 
 SCHEMA_DIR = REPO_ROOT / "contracts"
@@ -33,7 +33,7 @@ def discovered(name: str) -> Any:
     """Return the module namespace the chassis actually imported and runs."""
     import sys
 
-    return sys.modules[f"assay_wiki.modules.{name}.module"]
+    return sys.modules[f"kdx_wiki.modules.{name}.module"]
 
 
 def policy(chassis: Any) -> Any:

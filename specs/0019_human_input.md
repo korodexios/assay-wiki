@@ -20,7 +20,7 @@ contradicts its case stops safely; a note edited on two surfaces at once never r
 
 ```markdown
 ---
-assay: review-case
+kdx-wiki: review-case
 note_format: 1
 case_id: rc-0f2a...
 kind: proposal_apply

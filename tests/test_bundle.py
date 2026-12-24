@@ -11,7 +11,7 @@ from typing import Any
 
 from kdx_core import Chassis, ChassisOptions
 
-from assay_wiki.modules.bundle.module import (
+from kdx_wiki.modules.bundle.module import (
     _contents_command,
     _list_command,
     _pack_command,
@@ -385,7 +385,7 @@ def test_a_share_leaves_without_tiers_records_or_other_notes(
         assert "files/wiki/topics/cake.md" not in names  # not tagged: not shared
         assert not [name for name in names if name.startswith("files/raw/")]
         guide = archive.read("files/wiki/corpora/chassis-docs/guide.md")
-        assert b"assay:" not in guide and b"tier:" not in guide  # the Gold label stays home
+        assert b"kdx-wiki:" not in guide and b"tier:" not in guide  # the Gold label stays home
     contents = bundle(chassis).contents(str(out), verify=True)
     assert contents.data["kind"] == "share" and contents.data["author"] == "alex"
 
@@ -500,7 +500,7 @@ def test_the_share_options_reach_the_commands(chassis: Any, vault: Path, tmp_pat
 def test_a_corpus_saved_in_chunks_travels_whole(
     chassis: Any, vault: Path, tmp_path: Path, monkeypatch: Any
 ) -> None:
-    from assay_wiki.domain import shards
+    from kdx_wiki.domain import shards
 
     monkeypatch.setattr(shards, "CHUNK_BYTES", 200)
     out = packed(chassis, vault, tmp_path)
@@ -521,7 +521,7 @@ def test_a_corpus_saved_in_chunks_travels_whole(
 def test_a_member_is_named_one_way_only() -> None:
     # The same file must not travel under two names: "wiki/./a.md" and "wiki//a.md" are
     # "wiki/a.md" once joined to the vault.
-    from assay_wiki.domain.bundle import safe_member
+    from kdx_wiki.domain.bundle import safe_member
 
     layers = ("raw", "wiki")
     assert safe_member("wiki/a.md", layers)

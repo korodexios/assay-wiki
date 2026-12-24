@@ -6,9 +6,9 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.contract.exitbands import ExitBand
-from assay_wiki.errors import ContractViolation
-from assay_wiki.modules.selfcheck import module as sc
+from kdx_wiki.contract.exitbands import ExitBand
+from kdx_wiki.errors import ContractViolation
+from kdx_wiki.modules.selfcheck import module as sc
 from tests.conftest import module_of, request_for
 
 

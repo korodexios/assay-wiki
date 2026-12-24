@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.contract.validate import load_schema, validate_payload
-from assay_wiki.domain.cases import (
+from kdx_wiki.contract.validate import load_schema, validate_payload
+from kdx_wiki.domain.cases import (
     CASE_SCHEMA,
     CaseBase,
     Evidence,
@@ -20,9 +20,9 @@ from assay_wiki.domain.cases import (
     load_cases,
     merge_evidence,
 )
-from assay_wiki.domain.cases import broken_cases as broken_case_records
-from assay_wiki.errors import ReviewViolation
-from assay_wiki.modules.review.module import _list_command, _show_command, _sync_command
+from kdx_wiki.domain.cases import broken_cases as broken_case_records
+from kdx_wiki.errors import ReviewViolation
+from kdx_wiki.modules.review.module import _list_command, _show_command, _sync_command
 from tests.conftest import REPO_ROOT, module_of, request_for
 
 SCHEMA_DIR = REPO_ROOT / "contracts"
@@ -32,7 +32,7 @@ def discovered(name: str) -> Any:
     """Return the module namespace the chassis actually imported and runs."""
     import sys
 
-    return sys.modules[f"assay_wiki.modules.{name}.module"]
+    return sys.modules[f"kdx_wiki.modules.{name}.module"]
 
 
 def review(chassis: Any) -> Any:

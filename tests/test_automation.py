@@ -12,13 +12,13 @@ from typing import Any
 
 from kdx_core import Chassis, ChassisOptions
 
-from assay_wiki.domain.automation import (
+from kdx_wiki.domain.automation import (
     TriggerSpec,
     automation_rules,
     schedule_folder_for,
     tick_folder_for,
 )
-from assay_wiki.modules.automation.module import (
+from kdx_wiki.modules.automation.module import (
     _automation_declare_command,
     _automation_due_command,
     _automation_next_command,

@@ -3,7 +3,7 @@
 Status: **built on chassis 0.6.5** (2026-11-07). The window itself is the chassis shell (`kdx ui --shell`,
 `/ui/shell.html`); the chassis added it in 0.6.4 and 0.6.5 after this design was written, using the same
 layout (ribbon, side list, tabs, bottom panel, inspector, splitters, themes, System and Settings areas).
-So the work of this project is not a second GUI but the **declarations** that put assay-wiki in that window.
+So the work of this project is not a second GUI but the **declarations** that put kdx-wiki in that window.
 The original design follows as the record of intent; the section below says what was done and what is left.
 
 Since 0.7.0 the Notes and Review areas are the desk (spec 0049); Trust and the search models stay as
@@ -24,7 +24,7 @@ described.
 - `tests/test_console.py` checks that the manifest accepts every declaration, the tree opens one level at a time
   and the routes answer on an empty system.
 - Checked in a browser on the container: ribbon and areas, notes table and read view, search (hybrid, through the
-  daemon), review and trust panels, models docked at the bottom. `/assay/` (spec 0041) is **switched off** (2026-11-07, `gui` in
+  daemon), review and trust panels, models docked at the bottom. `/wiki/` (spec 0041) is **switched off** (2026-11-07, `gui` in
   `core.modules.disabled`). When the shell has proved itself, delete `modules/gui`, `tests/test_gui.py` and
   `specs/0041_gui.md`; nothing else depends on them. Its tests still run: they switch the module on themselves.
 
@@ -51,7 +51,7 @@ narrow it.
 
 ### Goals
 
-1. One window, one theme, one set of shortcuts. The grey-violet dark theme of `/assay/` is the default.
+1. One window, one theme, one set of shortcuts. The grey-violet dark theme of `/wiki/` is the default.
 2. The chassis' own views (modules, commands, logs, config, events, diagnostics, audit) live inside the same
    shell, under **System**, so nobody opens a second page.
 3. Every area can be resized, collapsed and (on a wide screen) split, and the sizes are remembered per user.

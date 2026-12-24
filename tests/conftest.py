@@ -21,7 +21,7 @@ def _lf_text_writes(monkeypatch: pytest.MonkeyPatch) -> None:
 
     ``Path.write_text`` turns ``\n`` into CRLF on Windows, which changes the bytes that
     are hashed (file hashes, base hashes) and made unrelated tests fail there. Production
-    code never relies on this: it writes through ``assay_wiki.domain.fsio``.
+    code never relies on this: it writes through ``kdx_wiki.domain.fsio``.
     """
     original = Path.write_text
 

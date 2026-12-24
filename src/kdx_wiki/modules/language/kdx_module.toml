@@ -1,0 +1,12 @@
+[module]
+name = "language"
+description = "Canonical language, model-attributed translation projections, a glossary, and a reviewed language switch."
+version = "0.9.0"
+entrypoint = "module.MODULE"
+priority = 200
+depends_on = ["vault", "reasons", "selfcheck", "identity", "review", "layout", "assignment"]
+requires_core = "==0.22.0"
+
+[metadata]
+author = "kdx-wiki"
+spec = "specs/0029_language.md"

@@ -1,0 +1,13 @@
+[module]
+name = "selfcheck"
+description = "Declares and verifies the hash-pinned contract bundle and the version stamps."
+version = "0.9.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 12
+depends_on = ["vault", "reasons"]
+requires_core = "==0.22.0"
+
+[metadata]
+tags = ["spine", "contract", "self-verification"]
+owner = "kdx-wiki"

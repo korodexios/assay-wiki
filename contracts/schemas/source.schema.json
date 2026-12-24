@@ -1,7 +1,7 @@
 {
-  "$schema": "assay-wiki/contract-schema/1",
+  "$schema": "kdx-wiki/contract-schema/1",
   "schema_version": "1",
-  "title": "assay-wiki source record",
+  "title": "kdx-wiki source record",
   "type": "object",
   "required": [
     "source_id",

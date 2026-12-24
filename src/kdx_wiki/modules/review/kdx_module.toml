@@ -1,0 +1,15 @@
+[module]
+name = "review"
+description = "Content-addressed deduplicated review cases, typed decisions on exact revisions, apply-time revalidation."
+version = "0.9.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 70
+depends_on = ["proposal", "assignment", "scan", "identity", "selfcheck", "vault"]
+requires_core = "==0.22.0"
+
+[metadata]
+tags = ["review", "decision", "human-judgment"]
+owner = "kdx-wiki"
+
+# What a person sees of Review is the desk (spec 0049).

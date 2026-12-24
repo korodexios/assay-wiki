@@ -49,6 +49,6 @@
     "stamps"
   ],
   "schema_version": "1",
-  "title": "assay-wiki vault state record",
+  "title": "kdx-wiki vault state record",
   "type": "object"
 }

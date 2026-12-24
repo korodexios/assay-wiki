@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "title": "assay-wiki semantic proposal",
+  "title": "kdx-wiki semantic proposal",
   "type": "object",
   "required": [
     "assignment_id",

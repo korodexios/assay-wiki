@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "title": "assay-wiki work contract",
+  "title": "kdx-wiki work contract",
   "type": "object",
   "required": [
     "assignment_id",

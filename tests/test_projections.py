@@ -8,8 +8,8 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.contract.validate import load_schema
-from assay_wiki.modules.projections.module import (
+from kdx_wiki.contract.validate import load_schema
+from kdx_wiki.modules.projections.module import (
     _index_command,
     _lint_command,
     _status_command,
@@ -269,11 +269,11 @@ def test_one_status_reads_the_vault_once(
     chassis: Any, vault: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """status() used to fingerprint the whole vault five times; once is enough."""
-    import assay_wiki.modules.projections.module as projections_module
+    import kdx_wiki.modules.projections.module as projections_module
 
     (vault / "wiki" / "a.md").write_text("# A\n\nText.\n", encoding="utf-8")
     module = module_of(chassis, "projections")
-    from assay_wiki.domain.projections import state_fingerprint as real
+    from kdx_wiki.domain.projections import state_fingerprint as real
 
     calls: list[int] = []
 

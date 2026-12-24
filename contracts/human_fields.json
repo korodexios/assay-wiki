@@ -35,7 +35,7 @@
   },
   "lock_folder": "var/locks/humanio",
   "machine_fields": [
-    "assay",
+    "kdx-wiki",
     "note_format",
     "case_id",
     "kind",

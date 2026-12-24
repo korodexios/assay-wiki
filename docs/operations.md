@@ -116,7 +116,7 @@ or the automation layer.
 
 ## Platforms and running as a server
 
-assay-wiki runs unchanged on Windows, Linux and macOS (Python 3.11+, stdlib plus the chassis).
+kdx-wiki runs unchanged on Windows, Linux and macOS (Python 3.11+, stdlib plus the chassis).
 Everything platform-specific lives in the chassis: atomic LF-only writes (`kdx_core.fsio`),
 safe record ids that are also valid on Windows (`paths.id_path`), OS-level advisory locks that a
 crashed process releases at once, and path handling through `pathlib` only. CI runs on all three.
@@ -161,7 +161,7 @@ working for them.
 
 **An agent that only reads the logs:** `kdx users add WATCHER --role viewer`, then `kdx users grant WATCHER logs`.
 It can change nothing. **A phone:** `kdx ui pair` prints a QR code that signs it in once, within 60 seconds.
-**News of a new version:** set `modules.updates.source: korodexios/assay-wiki` in `kdx.local.yml`; the daemon then
+**News of a new version:** set `modules.updates.source: korodexios/kdx-wiki` in `kdx.local.yml`; the daemon then
 asks GitHub once a day and installs nothing itself.
 
 Both speak English and Slovak, as the browser or your Settings say.

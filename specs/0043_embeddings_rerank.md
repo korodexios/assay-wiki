@@ -87,7 +87,7 @@ modules:
     reranker_model: "Qwen3-Reranker-4B.i1-Q6_K"
     rerank_default: false
 ```
-Environment of the tools: `ASSAY_EMBED_URL`, `ASSAY_RERANK_URL`, `ASSAY_EMBED_KEY` (never printed).
+Environment of the tools: `KB_EMBED_URL`, `KB_RERANK_URL`, `KB_EMBED_KEY` (never printed).
 
 ## Reason codes
 

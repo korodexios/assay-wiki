@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from assay_wiki.contract.validate import SUPPORTED_KEYWORDS, validate_payload
+from kdx_wiki.contract.validate import SUPPORTED_KEYWORDS, validate_payload
 from tests.conftest import REPO_ROOT
 
 

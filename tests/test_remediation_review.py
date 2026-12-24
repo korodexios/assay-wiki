@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.domain.proposal import with_human_fields
+from kdx_wiki.domain.proposal import with_human_fields
 from tests.conftest import module_of
 from tests.test_recovery_undo import approved, crash_during, recovery
 from tests.test_recovery_undo import txn as txn_of
@@ -30,7 +30,7 @@ def test_recovery_does_not_compensate_a_third_partys_edit(chassis: Any, vault: P
 
 def test_recovery_waits_for_a_live_writer(chassis: Any, vault: Path) -> None:
     """The recovery pass takes the same vault lock as the transaction spine."""
-    from assay_wiki.domain.fsio import exclusive_lock
+    from kdx_wiki.domain.fsio import exclusive_lock
 
     layout = module_of(chassis, "vault").layout()
     assert layout is not None
@@ -58,13 +58,13 @@ def test_targets_that_differ_only_in_case_or_form_are_duplicates(chassis: Any, v
 
 @pytest.mark.parametrize("line", ["Tags: [No-AI-Revision]", "tags: [no-ai-revision] # keep"])
 def test_protected_tags_survive_case_and_comments(line: str) -> None:
-    from assay_wiki.domain.tags import note_tags
+    from kdx_wiki.domain.tags import note_tags
 
     assert "no-ai-revision" in note_tags("---" + NL + line + NL + "---" + NL + "# T" + NL)
 
 
 def test_modify_cannot_turn_a_delete_into_a_write() -> None:
-    from assay_wiki.domain.proposal import Operation
+    from kdx_wiki.domain.proposal import Operation
 
     delete = Operation(
         action="delete_note",
@@ -81,7 +81,7 @@ def test_modify_cannot_turn_a_delete_into_a_write() -> None:
 
 
 def test_a_sweep_refusal_keeps_its_own_codes() -> None:
-    from assay_wiki.domain.sweep import plan
+    from kdx_wiki.domain.sweep import plan
 
     scheduled = plan([], [{"case_id": "rc-0000000000000001", "state": "stale"}])
     assert scheduled.stale == 1 and scheduled.action_required == 1

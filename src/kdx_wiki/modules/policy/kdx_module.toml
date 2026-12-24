@@ -1,0 +1,13 @@
+[module]
+name = "policy"
+description = "Published policy: numeric limits, retention classes, promotion-mode switch; scope exceeded routes to Review."
+version = "0.9.0"
+entrypoint = "module.MODULE"
+enabled = true
+priority = 15
+depends_on = ["vault", "reasons", "selfcheck"]
+requires_core = "==0.22.0"
+
+[metadata]
+tags = ["policy", "limits", "retention"]
+owner = "kdx-wiki"

@@ -3,9 +3,9 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "assay-wiki"
-version = "0.8.1"
-description = "assay-wiki: a local-first knowledge gate — capture to review to knowledge, with receipts."
+name = "kdx-wiki"
+version = "0.9.0"
+description = "kdx-wiki: a local-first knowledge gate — capture to review to knowledge, with receipts."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -30,9 +30,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/korodexios/assay-wiki"
-Repository = "https://github.com/korodexios/assay-wiki"
-Changelog = "https://github.com/korodexios/assay-wiki/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/korodexios/kdx-wiki"
+Repository = "https://github.com/korodexios/kdx-wiki"
+Changelog = "https://github.com/korodexios/kdx-wiki/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [
@@ -44,14 +44,14 @@ dev = [
 ]
 
 [project.scripts]
-assay-wiki = "assay_wiki.cli:main"
+kdx-wiki = "kdx_wiki.cli:main"
 
 [tool.hatch.build.targets.sdist]
 # The vault's own state (audit log, sources, notes, documentation copies) is never packaged.
 exclude = ["/data", "/raw", "/review", "/wiki", "/var"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/assay_wiki"]
+packages = ["src/kdx_wiki"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
@@ -69,7 +69,7 @@ select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF"]
 python_version = "3.11"
 strict = true
 mypy_path = "src"
-files = ["src/assay_wiki", "tests", "tools"]
+files = ["src/kdx_wiki", "tests", "tools"]
 
 [[tool.mypy.overrides]]
 module = ["kdx_core.*"]

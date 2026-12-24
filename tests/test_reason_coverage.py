@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.modules.reasons.module import REACHABLE_CODES
+from kdx_wiki.modules.reasons.module import REACHABLE_CODES
 from tests.conftest import REPO_ROOT
 
 REGISTRY_PATH: Path = REPO_ROOT / "contracts" / "reason_codes.json"

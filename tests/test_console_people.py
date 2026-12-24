@@ -12,12 +12,12 @@ from kdx_core import IpcRequest
 from kdx_core.kernel.po import parse_po
 from kdx_core.kernel.ui_manifest import build_manifest
 
-from assay_wiki.domain.decisions import load_decisions
-from assay_wiki.modules.review.module import _settle_command, _sync_command
-from assay_wiki.texts import DOMAIN, LOCALES
+from kdx_wiki.domain.decisions import load_decisions
+from kdx_wiki.modules.review.module import _settle_command, _sync_command
+from kdx_wiki.texts import DOMAIN, LOCALES
 from tests.conftest import module_of, request_for
 
-MODULES = Path(__file__).resolve().parents[1] / "src" / "assay_wiki" / "modules"
+MODULES = Path(__file__).resolve().parents[1] / "src" / "kdx_wiki" / "modules"
 CONSOLE_MODULES = ("retrieval", "desk", "trust")
 HASH = re.compile(r"\b[0-9a-f]{32,}\b")
 VISIBLE_KEYS = ("title", "help", "label", "empty", "heading", "text", "ask", "done")

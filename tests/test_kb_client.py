@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from assay_wiki import kb_client
+from kdx_wiki import kb_client
 
 seen: list[dict[str, Any]] = []
 
@@ -39,7 +39,7 @@ def _serve(handler: type[BaseHTTPRequestHandler]) -> tuple[HTTPServer, str]:
 def env() -> Iterator[dict[str, str]]:
     seen.clear()
     server, url = _serve(_Handler)
-    yield {"ASSAY_WIKI_URL": url, "ASSAY_WIKI_TOKEN": "good"}
+    yield {"KB_URL": url, "KB_TOKEN": "good"}
     server.shutdown()
 
 
@@ -52,18 +52,18 @@ def test_a_read_sends_the_token_and_the_query(env: dict[str, str]) -> None:
 
 def test_a_refusal_is_an_error_that_never_echoes_the_token(env: dict[str, str]) -> None:
     with pytest.raises(kb_client.KbError) as caught:
-        kb_client.get("guide", {}, {**env, "ASSAY_WIKI_TOKEN": "secret-bad"})
+        kb_client.get("guide", {}, {**env, "KB_TOKEN": "secret-bad"})
     assert "401" in str(caught.value) and "secret-bad" not in str(caught.value)
     with pytest.raises(kb_client.KbError):
-        kb_client.get("guide", {}, {"ASSAY_WIKI_URL": env["ASSAY_WIKI_URL"]})
+        kb_client.get("guide", {}, {"KB_URL": env["KB_URL"]})
 
 
 def test_the_token_can_come_from_a_file(tmp_path: Path, env: dict[str, str]) -> None:
     token_file = tmp_path / "t"
     token_file.write_text("good\n", encoding="utf-8")
-    from_file = {"ASSAY_WIKI_URL": env["ASSAY_WIKI_URL"], "ASSAY_WIKI_TOKEN_FILE": str(token_file)}
+    from_file = {"KB_URL": env["KB_URL"], "KB_TOKEN_FILE": str(token_file)}
     assert json.loads(kb_client.get("guide", {}, from_file)) == {"ok": True}
-    from_file["ASSAY_WIKI_TOKEN_FILE"] = str(tmp_path / "missing")
+    from_file["KB_TOKEN_FILE"] = str(tmp_path / "missing")
     with pytest.raises(kb_client.KbError):
         kb_client.get("guide", {}, from_file)
 
@@ -79,10 +79,7 @@ def test_an_empty_search_is_an_answer_not_an_error() -> None:
 
     server, url = _serve(Empty)
     try:
-        assert (
-            kb_client.get("find", {"q": "x"}, {"ASSAY_WIKI_URL": url, "ASSAY_WIKI_TOKEN": "t"})
-            == body
-        )
+        assert kb_client.get("find", {"q": "x"}, {"KB_URL": url, "KB_TOKEN": "t"}) == body
     finally:
         server.shutdown()
 
@@ -100,7 +97,7 @@ def test_a_redirect_is_never_followed_with_the_token() -> None:
     server, url = _serve(Redirect)
     try:
         with pytest.raises(kb_client.KbError):
-            kb_client.get("guide", {}, {"ASSAY_WIKI_URL": url, "ASSAY_WIKI_TOKEN": "t"})
+            kb_client.get("guide", {}, {"KB_URL": url, "KB_TOKEN": "t"})
         assert hits == ["/api/v1/kb/guide"]
     finally:
         server.shutdown()
@@ -111,10 +108,10 @@ def test_headers_prints_the_token_header_for_a_headers_helper(
 ) -> None:
     token_file = tmp_path / "t"
     token_file.write_text("abc\n", encoding="utf-8")
-    monkeypatch.delenv("ASSAY_WIKI_TOKEN", raising=False)
-    monkeypatch.setenv("ASSAY_WIKI_TOKEN_FILE", str(token_file))
+    monkeypatch.delenv("KB_TOKEN", raising=False)
+    monkeypatch.setenv("KB_TOKEN_FILE", str(token_file))
     assert kb_client.main(["--headers"]) == 0
     assert json.loads(capsys.readouterr().out) == {"X-Kdx-Token": "abc"}
-    monkeypatch.setenv("ASSAY_WIKI_TOKEN_FILE", str(tmp_path / "missing"))
+    monkeypatch.setenv("KB_TOKEN_FILE", str(tmp_path / "missing"))
     assert kb_client.main(["--headers"]) == 1
     assert kb_client.main([]) == 2

@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "title": "assay-wiki review case",
+  "title": "kdx-wiki review case",
   "type": "object",
   "required": [
     "case_id",

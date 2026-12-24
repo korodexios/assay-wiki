@@ -6,7 +6,7 @@ import dataclasses
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.modules.corpus.module import (
+from kdx_wiki.modules.corpus.module import (
     _corpus_adapters_command,
     _corpus_apply_command,
     _corpus_list_command,
@@ -126,7 +126,7 @@ def counts(plan: Any) -> dict[str, int]:
 
 def cite_note(chassis: Any, vault: Path, relative: str, source_ids: tuple[str, ...]) -> None:
     """Write a knowledge note through the spine, citing exactly those source ids."""
-    from assay_wiki.domain.cases import CaseBase, Evidence
+    from kdx_wiki.domain.cases import CaseBase, Evidence
 
     review = module_of(chassis, "review")
     identity = module_of(chassis, "identity")

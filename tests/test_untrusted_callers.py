@@ -15,10 +15,10 @@ import pytest
 from kdx_core import Chassis
 from kdx_core.kernel.cli_contract import CliRequest
 
-from assay_wiki.domain import markup, projections, retrieval
-from assay_wiki.domain.fsio import LockHeld, exclusive_lock, record_writer
-from assay_wiki.modules.language.module import _language_translate_command
-from assay_wiki.modules.retrieval.module import _int, _note_command, _submit_command
+from kdx_wiki.domain import markup, projections, retrieval
+from kdx_wiki.domain.fsio import LockHeld, exclusive_lock, record_writer
+from kdx_wiki.modules.language.module import _language_translate_command
+from kdx_wiki.modules.retrieval.module import _int, _note_command, _submit_command
 from tests.conftest import REPO_ROOT, module_of
 
 SECRET = "invented-owner-key-4711"
@@ -111,7 +111,7 @@ def test_a_translation_text_file_follows_the_same_rule(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     # The module is off by default; the refusal comes before it is asked for anything.
-    monkeypatch.setattr("assay_wiki.modules.language.module._module", lambda _request: object())
+    monkeypatch.setattr("kdx_wiki.modules.language.module._module", lambda _request: object())
     secret = tmp_path / "owner.key"
     secret.write_text(SECRET, encoding="utf-8")
     code = _language_translate_command(
@@ -303,7 +303,7 @@ def test_a_busy_vault_refuses_a_note_instead_of_failing(
     def busy(_context: Any) -> Any:
         raise LockHeld("records.lock is held by another writer")
 
-    monkeypatch.setattr("assay_wiki.modules.retrieval.module.record_lock", busy)
+    monkeypatch.setattr("kdx_wiki.modules.retrieval.module.record_lock", busy)
     result = module_of(chassis, "retrieval").note("scout", "A", "text")
     assert (result.kind, result.codes) == ("refused", ("BLOCKED_TRANSACTION",))
     json.dumps(dict(result.data))

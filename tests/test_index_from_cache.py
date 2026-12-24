@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from assay_wiki.domain import retrieval as rt
-from assay_wiki.domain.shards import ShardStore
+from kdx_wiki.domain import retrieval as rt
+from kdx_wiki.domain.shards import ShardStore
 
 NL = chr(10)
 RULES = rt.retrieval_rules(Path(__file__).resolve().parent.parent / "contracts")

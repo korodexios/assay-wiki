@@ -8,32 +8,32 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.contract.bundle import EMITTED_CODES as BUNDLE_CODES
-from assay_wiki.domain.access import EMITTED_CODES as ACCESS_CODES
-from assay_wiki.domain.assignment import EMITTED_CODES as ASSIGNMENT_CODES
-from assay_wiki.domain.automation import EMITTED_CODES as AUTOMATION_CODES
-from assay_wiki.domain.bundle import EMITTED_CODES as BNDL_CODES
-from assay_wiki.domain.cases import EMITTED_CODES as CASE_CODES
-from assay_wiki.domain.corpus import EMITTED_CODES as CORPUS_CODES
-from assay_wiki.domain.decisions import EMITTED_CODES as DECISION_CODES
-from assay_wiki.domain.gardening import EMITTED_CODES as GARDEN_CODES
-from assay_wiki.domain.humanio import EMITTED_CODES as HUMANIO_CODES
-from assay_wiki.domain.importer import EMITTED_CODES as IMPORT_CODES
-from assay_wiki.domain.interchange import EMITTED_CODES as INTERCHANGE_CODES
-from assay_wiki.domain.knowledge import EMITTED_CODES as KNOWLEDGE_CODES
-from assay_wiki.domain.language import EMITTED_CODES as LANGUAGE_CODES
-from assay_wiki.domain.layout import EMITTED_CODES as LAYOUT_CODES
-from assay_wiki.domain.learning import EMITTED_CODES as LEARNING_CODES
-from assay_wiki.domain.machine import EMITTED_CODES as MACHINE_CODES
-from assay_wiki.domain.memory import EMITTED_CODES as MEMORY_CODES
-from assay_wiki.domain.policy import EMITTED_CODES as POLICY_CODES
-from assay_wiki.domain.projections import EMITTED_CODES as PROJECTION_CODES
-from assay_wiki.domain.proposal import EMITTED_CODES as PROPOSAL_CODES
-from assay_wiki.domain.proposer import EMITTED_CODES as PROPOSER_CODES
-from assay_wiki.domain.reasons import (
+from kdx_wiki.contract.bundle import EMITTED_CODES as BUNDLE_CODES
+from kdx_wiki.domain.access import EMITTED_CODES as ACCESS_CODES
+from kdx_wiki.domain.assignment import EMITTED_CODES as ASSIGNMENT_CODES
+from kdx_wiki.domain.automation import EMITTED_CODES as AUTOMATION_CODES
+from kdx_wiki.domain.bundle import EMITTED_CODES as BNDL_CODES
+from kdx_wiki.domain.cases import EMITTED_CODES as CASE_CODES
+from kdx_wiki.domain.corpus import EMITTED_CODES as CORPUS_CODES
+from kdx_wiki.domain.decisions import EMITTED_CODES as DECISION_CODES
+from kdx_wiki.domain.gardening import EMITTED_CODES as GARDEN_CODES
+from kdx_wiki.domain.humanio import EMITTED_CODES as HUMANIO_CODES
+from kdx_wiki.domain.importer import EMITTED_CODES as IMPORT_CODES
+from kdx_wiki.domain.interchange import EMITTED_CODES as INTERCHANGE_CODES
+from kdx_wiki.domain.knowledge import EMITTED_CODES as KNOWLEDGE_CODES
+from kdx_wiki.domain.language import EMITTED_CODES as LANGUAGE_CODES
+from kdx_wiki.domain.layout import EMITTED_CODES as LAYOUT_CODES
+from kdx_wiki.domain.learning import EMITTED_CODES as LEARNING_CODES
+from kdx_wiki.domain.machine import EMITTED_CODES as MACHINE_CODES
+from kdx_wiki.domain.memory import EMITTED_CODES as MEMORY_CODES
+from kdx_wiki.domain.policy import EMITTED_CODES as POLICY_CODES
+from kdx_wiki.domain.projections import EMITTED_CODES as PROJECTION_CODES
+from kdx_wiki.domain.proposal import EMITTED_CODES as PROPOSAL_CODES
+from kdx_wiki.domain.proposer import EMITTED_CODES as PROPOSER_CODES
+from kdx_wiki.domain.reasons import (
     EMITTED_CODES as REGISTRY_CODES,
 )
-from assay_wiki.domain.reasons import (
+from kdx_wiki.domain.reasons import (
     Outcome,
     ReasonCode,
     ReasonRegistry,
@@ -41,21 +41,21 @@ from assay_wiki.domain.reasons import (
     detail_for,
     load_registry,
 )
-from assay_wiki.domain.receipts import EMITTED_CODES as RECEIPT_CODES
-from assay_wiki.domain.repair import EMITTED_CODES as REPAIR_CODES
-from assay_wiki.domain.research import EMITTED_CODES as RESEARCH_CODES
-from assay_wiki.domain.retirement import EMITTED_CODES as RETIREMENT_CODES
-from assay_wiki.domain.retrieval import EMITTED_CODES as RETRIEVAL_CODES
-from assay_wiki.domain.run import EMITTED_CODES as RUN_CODES
-from assay_wiki.domain.scan import EMITTED_CODES as SCAN_CODES
-from assay_wiki.domain.sources import EMITTED_CODES as SOURCE_CODES
-from assay_wiki.domain.sweep import EMITTED_CODES as SWEEP_CODES
-from assay_wiki.domain.transactions import EMITTED_CODES as TXN_CODES
-from assay_wiki.domain.triage import EMITTED_CODES as TRIAGE_CODES
-from assay_wiki.domain.trust import EMITTED_CODES as TRUST_CODES
-from assay_wiki.domain.upgrade import EMITTED_CODES as UPGRADE_CODES
-from assay_wiki.domain.verdict import EMITTED_CODES as VERDICT_CODES
-from assay_wiki.errors import ContractViolation
+from kdx_wiki.domain.receipts import EMITTED_CODES as RECEIPT_CODES
+from kdx_wiki.domain.repair import EMITTED_CODES as REPAIR_CODES
+from kdx_wiki.domain.research import EMITTED_CODES as RESEARCH_CODES
+from kdx_wiki.domain.retirement import EMITTED_CODES as RETIREMENT_CODES
+from kdx_wiki.domain.retrieval import EMITTED_CODES as RETRIEVAL_CODES
+from kdx_wiki.domain.run import EMITTED_CODES as RUN_CODES
+from kdx_wiki.domain.scan import EMITTED_CODES as SCAN_CODES
+from kdx_wiki.domain.sources import EMITTED_CODES as SOURCE_CODES
+from kdx_wiki.domain.sweep import EMITTED_CODES as SWEEP_CODES
+from kdx_wiki.domain.transactions import EMITTED_CODES as TXN_CODES
+from kdx_wiki.domain.triage import EMITTED_CODES as TRIAGE_CODES
+from kdx_wiki.domain.trust import EMITTED_CODES as TRUST_CODES
+from kdx_wiki.domain.upgrade import EMITTED_CODES as UPGRADE_CODES
+from kdx_wiki.domain.verdict import EMITTED_CODES as VERDICT_CODES
+from kdx_wiki.errors import ContractViolation
 from tests.conftest import REPO_ROOT, request_for
 
 REGISTRY_PATH = REPO_ROOT / "contracts" / "reason_codes.json"
@@ -226,13 +226,13 @@ def test_outcome_without_reasons_reports_info() -> None:
 
 
 def test_reasons_list_command_lists_the_registry(chassis: Any) -> None:
-    from assay_wiki.modules.reasons.module import _list_command
+    from kdx_wiki.modules.reasons.module import _list_command
 
     assert _list_command(request_for(chassis, as_json=True, severity="")) == 0
 
 
 def test_reasons_show_command_names_an_unknown_code(chassis: Any) -> None:
-    from assay_wiki.modules.reasons.module import _show_command
+    from kdx_wiki.modules.reasons.module import _show_command
 
     assert _show_command(request_for(chassis, as_json=True, code="NOT_A_CODE")) == 20
     assert _show_command(request_for(chassis, as_json=True, code="VAULT_OK")) == 0

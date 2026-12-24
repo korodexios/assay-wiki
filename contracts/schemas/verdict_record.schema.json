@@ -162,6 +162,6 @@
     "stamps"
   ],
   "schema_version": "1",
-  "title": "assay-wiki machine verdict record",
+  "title": "kdx-wiki machine verdict record",
   "type": "object"
 }

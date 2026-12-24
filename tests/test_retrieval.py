@@ -9,8 +9,8 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.domain import retrieval as rt
-from assay_wiki.modules.retrieval.module import (
+from kdx_wiki.domain import retrieval as rt
+from kdx_wiki.modules.retrieval.module import (
     _find_command,
     _map_command,
     _read_command,
@@ -562,7 +562,7 @@ def test_the_guide_describes_the_base_in_plain_words(chassis: Any, vault: Path) 
     assert "kinds" in guide.data and "note" in guide.data["kinds"]
     for word in ("map", "find", "context", "read", "related", "submit", "gold"):
         assert word in guide.data["text"]
-    from assay_wiki.modules.retrieval.module import _context_command, _guide_command
+    from kdx_wiki.modules.retrieval.module import _context_command, _guide_command
 
     assert _guide_command(request_for(chassis, as_json=True)) == 0
     assert _context_command(request_for(chassis, query=["chassis"], as_json=True)) == 0
@@ -599,7 +599,7 @@ def test_a_query_that_only_meets_filler_words_finds_nothing(chassis: Any, vault:
 
 
 def test_a_large_map_shrinks_to_folders_and_zooms_in_with_under(chassis: Any, vault: Path) -> None:
-    from assay_wiki.domain import retrieval as rt
+    from kdx_wiki.domain import retrieval as rt
 
     for index in range(rt.MAP_NOTES + 5):
         note(vault, f"wiki/big/part-{index % 3}/n{index}.md", doc(f"# N{index}", "", "x"))
@@ -617,7 +617,7 @@ def test_a_large_map_shrinks_to_folders_and_zooms_in_with_under(chassis: Any, va
 def test_a_labelled_note_keeps_the_authors_own_title_and_tags(chassis: Any, vault: Path) -> None:
     text = doc(
         "---",
-        "assay:",
+        "kdx-wiki:",
         "  tier: gold",
         "  bound_hash: " + "a" * 64,
         "---",

@@ -7,9 +7,9 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.domain import projections as pj
-from assay_wiki.domain.services import vault_layout
-from assay_wiki.domain.shards import SHARD_BYTES_LIMIT, ShardStore, oversized
+from kdx_wiki.domain import projections as pj
+from kdx_wiki.domain.services import vault_layout
+from kdx_wiki.domain.shards import SHARD_BYTES_LIMIT, ShardStore, oversized
 from tests.conftest import module_of
 from tests.test_retrieval import doc, note, retrieval
 
@@ -128,7 +128,7 @@ def test_unreadable_notes_come_from_the_same_walk(chassis: Any, vault: Path) -> 
 def test_a_big_catalog_is_split_into_parts_under_the_limit(chassis: Any, vault: Path) -> None:
     import json
 
-    from assay_wiki.contract.validate import validate_payload
+    from kdx_wiki.contract.validate import validate_payload
 
     notes = [
         {
@@ -154,7 +154,7 @@ def test_a_big_catalog_is_split_into_parts_under_the_limit(chassis: Any, vault: 
 
 
 def test_a_big_corpus_plan_is_saved_in_chunks_and_read_back_whole(tmp_path: Path) -> None:
-    from assay_wiki.domain import corpus as cp
+    from kdx_wiki.domain import corpus as cp
 
     rows = [{"path": f"wiki/n{n}.md", "text": "word " * 2000} for n in range(300)]
     plan = {"plan_id": "p" * 64, "corpus": "docs", "rows": rows}
@@ -171,7 +171,7 @@ def test_a_big_corpus_plan_is_saved_in_chunks_and_read_back_whole(tmp_path: Path
 def test_a_crash_while_a_chunked_record_is_rewritten_leaves_the_old_record_whole(
     tmp_path: Path, monkeypatch: Any
 ) -> None:
-    from assay_wiki.domain import fsio, shards
+    from kdx_wiki.domain import fsio, shards
 
     path = tmp_path / "cp-0000000000000000.json"
     old = {"name": "docs", "files": [{"path": f"a{n}", "text": "x" * 500} for n in range(2000)]}
@@ -199,7 +199,7 @@ def test_a_crash_while_a_chunked_record_is_rewritten_leaves_the_old_record_whole
 def test_a_damaged_chunk_is_a_broken_record_and_health_names_it(
     chassis: Any, vault: Path, monkeypatch: Any
 ) -> None:
-    from assay_wiki.domain import shards
+    from kdx_wiki.domain import shards
     from tests.test_retrieval_docs import official
 
     monkeypatch.setattr(shards, "CHUNK_BYTES", 200)
@@ -217,7 +217,7 @@ def test_a_damaged_chunk_is_a_broken_record_and_health_names_it(
 def test_a_record_chunked_before_generations_still_reads(tmp_path: Path) -> None:
     import json
 
-    from assay_wiki.domain import shards
+    from kdx_wiki.domain import shards
 
     path = tmp_path / "cp-0000000000000000.json"
     (tmp_path / "cp-0000000000000000.d").mkdir()

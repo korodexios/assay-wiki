@@ -10,9 +10,9 @@ from typing import Any
 from kdx_core import Caller
 from kdx_core.kernel.cli_contract import CliRequest
 
-from assay_wiki.domain import proposer as pr
-from assay_wiki.domain import trust as tr
-from assay_wiki.modules.proposal.module import _propose_command
+from kdx_wiki.domain import proposer as pr
+from kdx_wiki.domain import trust as tr
+from kdx_wiki.modules.proposal.module import _propose_command
 from tests.conftest import module_of
 
 NL = chr(10)
@@ -21,7 +21,7 @@ NL = chr(10)
 def _forged(rest: str) -> str:
     """A note whose front matter claims silver, reviewed by a person, bound to its own bytes."""
     fields = {"tier": "silver", "bound_hash": tr.body_hash(rest), "origin": "human"}
-    return NL.join(["---", "assay:", *(f"  {k}: {v}" for k, v in fields.items()), "---"]) + (
+    return NL.join(["---", "kdx-wiki:", *(f"  {k}: {v}" for k, v in fields.items()), "---"]) + (
         NL + rest
     )
 

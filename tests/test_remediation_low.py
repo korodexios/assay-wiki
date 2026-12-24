@@ -13,7 +13,7 @@ NL = chr(10)
 
 def test_a_null_error_is_not_a_provider_failure(vault: Path) -> None:
     """D2-21: `"error": null` in a payload must not become the text "None"."""
-    from assay_wiki.modules.memory.module import _memory_recall_command
+    from kdx_wiki.modules.memory.module import _memory_recall_command
     from tests.conftest import request_for
 
     with memory_chassis(vault) as instance:
@@ -61,7 +61,7 @@ def test_a_broken_record_does_not_let_a_recall_id_repeat(vault: Path) -> None:
 
 def test_automation_numbers_that_are_not_numbers_refuse_cleanly(vault: Path) -> None:
     """D2-28: `--interval abc` and `--exit-code abc` are refusals, never a traceback."""
-    from assay_wiki.modules.automation.module import (
+    from kdx_wiki.modules.automation.module import (
         _automation_declare_command,
         _automation_report_command,
     )
@@ -83,7 +83,7 @@ def test_automation_numbers_that_are_not_numbers_refuse_cleanly(vault: Path) -> 
 
 def test_an_exit_code_of_zero_is_a_real_exit_code(vault: Path) -> None:
     """D2-28: `exit_code or -1` turned the success band 0 into an unknown band."""
-    from assay_wiki.modules.automation.module import (
+    from kdx_wiki.modules.automation.module import (
         _automation_declare_command,
         _automation_report_command,
     )
@@ -120,7 +120,7 @@ def test_an_activation_without_a_prior_file_records_no_invented_hash(vault: Path
 
 def test_a_glossary_term_is_a_whole_word_in_any_script() -> None:
     """D2-30: an accented letter next to the term is still part of the word."""
-    from assay_wiki.domain.language import term_present
+    from kdx_wiki.domain.language import term_present
 
     assert not term_present("Häuschen. Hausärzte", "Haus")
     assert not term_present("příhodný", "hod")
@@ -130,7 +130,7 @@ def test_a_glossary_term_is_a_whole_word_in_any_script() -> None:
 
 def test_the_redaction_backstop_sees_windows_paths_and_exact_keys() -> None:
     """D2-24: a Windows root is caught in its escaped form; a key like `context_only` is fine."""
-    from assay_wiki.domain.interchange import redaction_problems
+    from kdx_wiki.domain.interchange import redaction_problems
 
     root = "C:" + chr(92) + "Users" + chr(92) + "Alex" + chr(92) + "vault"
     leaking = {"note": "see " + root + chr(92) + "wiki"}
@@ -142,7 +142,7 @@ def test_the_redaction_backstop_sees_windows_paths_and_exact_keys() -> None:
 
 def test_a_memory_file_that_was_never_captured_is_not_called_a_duplicate(vault: Path) -> None:
     """D2-22: the file is on disk but no source record names it, so the import is real."""
-    from assay_wiki.domain.memory import export_slug
+    from kdx_wiki.domain.memory import export_slug
 
     with memory_chassis(vault) as instance:
         body = "# Left over" + NL + NL + "A body that was written but never captured." + NL
@@ -173,7 +173,7 @@ def test_interchange_records_the_actor_and_names_an_unknown_kind(
 
 def test_a_destination_that_contains_the_vault_is_refused(vault: Path) -> None:
     """D2-25: the vault's parent is not "outside"; a manifest would land beside the vault."""
-    from assay_wiki.domain.interchange import DEST_INSIDE, destination_problem
+    from kdx_wiki.domain.interchange import DEST_INSIDE, destination_problem
 
     assert destination_problem(str(vault.parent), vault) == DEST_INSIDE
     assert destination_problem(str(vault / "x"), vault) == DEST_INSIDE
@@ -182,7 +182,7 @@ def test_a_destination_that_contains_the_vault_is_refused(vault: Path) -> None:
 
 def test_a_clock_that_stepped_back_does_not_starve_a_schedule() -> None:
     """D2-27: a last run "in the future" means the clock moved; the schedule is due again."""
-    from assay_wiki.domain import automation as au
+    from kdx_wiki.domain import automation as au
 
     schedule = {"state": "active", "cadence": "interval", "interval_seconds": 600, "stop_on": []}
     last = {"recorded_at": 10_000_000, "exit_code": 10}
@@ -192,7 +192,7 @@ def test_a_clock_that_stepped_back_does_not_starve_a_schedule() -> None:
 
 def test_run_order_follows_the_recorded_sequence_not_the_second() -> None:
     """D2-27: three runs in one second, ids in random order, still sort by sequence."""
-    from assay_wiki.domain import automation as au
+    from kdx_wiki.domain import automation as au
 
     ticks = [
         {"tick_id": "t-c", "schedule_id": "s", "recorded_at": 5, "sequence": 2},
@@ -205,7 +205,7 @@ def test_run_order_follows_the_recorded_sequence_not_the_second() -> None:
 
 def test_gardening_text_mutations_respect_headings_links_and_scripts() -> None:
     """D2-29: whole-line headings, encoded links, same-name files elsewhere, Unicode words."""
-    from assay_wiki.domain.gardening import link_present, title_words, with_link
+    from kdx_wiki.domain.gardening import link_present, title_words, with_link
 
     heading = "## Related"
     text = "# A" + NL + NL + "## Related reading" + NL + "- [x](x.md)" + NL
@@ -256,7 +256,7 @@ def test_empty_language_state_and_unknown_learning_change_have_their_own_codes(
 
 def test_a_second_report_waits_for_the_first(vault: Path) -> None:
     """D2-27: two reports at once cannot both pass the daily bound."""
-    from assay_wiki.domain.fsio import exclusive_lock
+    from kdx_wiki.domain.fsio import exclusive_lock
     from tests.conftest import module_of
     from tests.test_automation import auto, automation_chassis
 

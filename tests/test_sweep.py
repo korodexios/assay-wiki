@@ -5,16 +5,16 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.contract.validate import load_schema
-from assay_wiki.domain.run import CallLedger
-from assay_wiki.domain.transactions import (
+from kdx_wiki.contract.validate import load_schema
+from kdx_wiki.domain.run import CallLedger
+from kdx_wiki.domain.transactions import (
     TXN_SCHEMA,
     interrupted,
     load_transactions,
     transactions_dir_for,
 )
-from assay_wiki.errors import DeterminismViolation
-from assay_wiki.modules.sweep.module import _sweep_command
+from kdx_wiki.errors import DeterminismViolation
+from kdx_wiki.modules.sweep.module import _sweep_command
 from tests.conftest import REPO_ROOT, module_of, request_for
 
 SCHEMA_DIR = REPO_ROOT / "contracts"

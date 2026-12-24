@@ -34,7 +34,7 @@ ROOT: Final[Path] = Path(__file__).resolve().parents[1]
 BASELINE: Final[Path] = ROOT / "tools" / "perf_baseline.json"
 QUESTIONS: Final[tuple[str, ...]] = (
     "Ako obnovím jeden súbor zo zálohy restic?",
-    "Kde sa nachádza repozitár projektu assay-wiki na serveri?",
+    "Kde sa nachádza repozitár projektu kdx-wiki na serveri?",
     "How do I replace a failed disk in the pool?",
     "proxmox disk",
     "restic",
@@ -67,12 +67,12 @@ def reference_job(texts: Sequence[str]) -> int:
 def measure(notes: int, seed: int, rounds: int) -> dict[str, Any]:
     sys.path.insert(0, str(ROOT / "tools"))
     sys.path.insert(0, str(ROOT / "src"))
-    from assay_wiki.domain.services import module_instance
+    from kdx_wiki.domain.services import module_instance
 
     search_eval: Any = importlib.import_module("search_eval")
 
     sets = search_eval.load_sets(sorted(search_eval.GOLDEN.glob("*.json")))
-    with tempfile.TemporaryDirectory(prefix="assay-perf-guard-") as temp:
+    with tempfile.TemporaryDirectory(prefix="kdx-wiki-perf-guard-") as temp:
         vault = search_eval.build_vault(Path(temp), sets, notes, seed)
         texts = [path.read_text(encoding="utf-8") for path in sorted(vault.rglob("*.md"))]
         instance = search_eval.boot(vault)

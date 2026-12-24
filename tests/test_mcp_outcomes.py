@@ -10,16 +10,16 @@ from typing import Any
 from kdx_core.kernel.cli_contract import CliCommand
 from kdx_core.kernel.mcp import ToolResult, command_tools
 
-from assay_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
+from kdx_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
-def assay_roots(chassis: Any) -> list[CliCommand]:
+def wiki_roots(chassis: Any) -> list[CliCommand]:
     captured: list[CliCommand] = []
     surface = SimpleNamespace(add_command=captured.append)
     for record in chassis.registry:
-        if type(record.module).__module__.startswith("assay_wiki."):
+        if type(record.module).__module__.startswith("kdx_wiki."):
             record.module.register_cli(surface)
     return captured
 
@@ -33,7 +33,7 @@ def test_the_outcome_codes_are_the_published_non_failures() -> None:
 
 
 def test_every_root_command_declares_the_outcome_codes(chassis: Any) -> None:
-    roots = assay_roots(chassis)
+    roots = wiki_roots(chassis)
     assert len(roots) >= 30  # the modules this test chassis loads
     missing = [root.name for root in roots if dict(root.outcome_codes) != OUTCOME_CODES]
     assert missing == []
@@ -44,7 +44,7 @@ def test_mcp_reports_held_as_a_result_and_a_failure_as_an_error(chassis: Any) ->
         code = int(ExitBand.HELD) if path == "kb health" else int(ExitBand.VALIDATION_FAILED)
         return ("out", {"command": path, "exit_code": code, "output": "out"}, True)
 
-    tools = {tool.name: tool for tool in command_tools(assay_roots(chassis), run)}
+    tools = {tool.name: tool for tool in command_tools(wiki_roots(chassis), run)}
     health = tools["kb_health"]
     assert "30 HELD" in health.description
     _, structured, is_error = health.call({})
@@ -54,7 +54,7 @@ def test_mcp_reports_held_as_a_result_and_a_failure_as_an_error(chassis: Any) ->
 
 
 def test_no_module_registers_a_root_command_without_them() -> None:
-    sources = sorted((REPO_ROOT / "src/assay_wiki/modules").glob("*/module.py"))
+    sources = sorted((REPO_ROOT / "src/kdx_wiki/modules").glob("*/module.py"))
     roots = [source.read_text("utf-8").count("add_command(") for source in sources]
     declared = [
         source.read_text("utf-8").count("outcome_codes=OUTCOME_CODES") for source in sources

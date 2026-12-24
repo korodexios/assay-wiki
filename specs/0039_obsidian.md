@@ -6,16 +6,16 @@ in the properties, and it slows down and then fails on very large files.
 
 ## Decisions
 
-1. **One front matter (option A).** The tier block is the `assay:` key *inside the author's own
+1. **One front matter (option A).** The tier block is the `kdx-wiki:` key *inside the author's own
    front matter*, last among the properties. Earlier versions wrote a front matter of their own
    above the author's; that layout is still read, and `kdx trust migrate [--apply]` folds it.
-2. **The bound hash is unchanged.** It covers the note with only the `assay:` key removed (the
+2. **The bound hash is unchanged.** It covers the note with only the `kdx-wiki:` key removed (the
    "rest"). For a note labelled by an earlier version the rest is byte-identical, so every tier,
    state and attestation reads exactly as before the migration. Editing the author's properties or
-   the body makes the tier stale, as before; reformatting the `assay:` key does not.
+   the body makes the tier stale, as before; reformatting the `kdx-wiki:` key does not.
 3. **Reading is tolerant.** Quotes around values, any indentation, any key position, CRLF. A block
    that cannot be trusted (unknown key, bad hash, duplicate) is still named `TRUST_FRONT_MATTER_INVALID`,
-   never guessed. A note that only starts with `---` and has no `assay:` key has no block.
+   never guessed. A note that only starts with `---` and has no `kdx-wiki:` key has no block.
 4. **Inline `#tag`** in the prose count as tags (after whitespace, not in code, headings, URLs,
    entities or pure numbers). **`aliases`** are link targets: `[[Alias]]` resolves to the note that
    declares it, but a file called like the alias always wins, and a tie is left unresolved.
@@ -42,7 +42,7 @@ No new codes: the split reuses `LAYOUT_PLAN_PREVIEWED`, `LAYOUT_PLAN_STALE`, `LA
 
 ## Not verified here
 
-Obsidian itself was never run. Open: how the Properties panel shows a nested `assay` key, and whether
+Obsidian itself was never run. Open: how the Properties panel shows a nested `kdx-wiki` key, and whether
 Obsidian rewrites it when another property is edited.
 
 ## Big notes: manual by default, automatic on request (added)

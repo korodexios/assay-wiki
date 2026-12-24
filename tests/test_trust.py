@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.modules.trust.module import (
+from kdx_wiki.modules.trust.module import (
     _trust_attest_command,
     _trust_change_command,
     _trust_check_command,
@@ -251,7 +251,7 @@ def test_an_attestation_leaves_the_derived_views_honest(chassis: Any, vault: Pat
 
 def test_an_attestation_follows_a_reviewed_move(chassis: Any, vault: Path) -> None:
     """T-9: the grant names the note, not the folder, so a reviewed move does not orphan it."""
-    from assay_wiki.domain import trust as tr
+    from kdx_wiki.domain import trust as tr
     from tests.test_decisions import decide
 
     text = "# Chassis" + NL + NL + "Read-only and centrally maintained." + NL
@@ -342,7 +342,7 @@ def test_a_malformed_block_is_named_not_guessed(chassis: Any, vault: Path) -> No
         "wiki/inbox/broken.md",
         "---"
         + NL
-        + "assay:"
+        + "kdx-wiki:"
         + NL
         + "  tier: gold"
         + NL

@@ -5,18 +5,18 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.contract.validate import load_schema
-from assay_wiki.domain.receipts import RECEIPT_SCHEMA, load_receipts
-from assay_wiki.domain.receipts import receipts_dir_for as receipts_dir
-from assay_wiki.domain.transactions import (
+from kdx_wiki.contract.validate import load_schema
+from kdx_wiki.domain.receipts import RECEIPT_SCHEMA, load_receipts
+from kdx_wiki.domain.receipts import receipts_dir_for as receipts_dir
+from kdx_wiki.domain.transactions import (
     TXN_SCHEMA,
     interrupted,
     load_transaction,
     load_transactions,
     transactions_dir_for,
 )
-from assay_wiki.modules.recovery.module import _recover_command, _report_command
-from assay_wiki.modules.txn.module import _undo_command
+from kdx_wiki.modules.recovery.module import _recover_command, _report_command
+from kdx_wiki.modules.txn.module import _undo_command
 from tests.conftest import REPO_ROOT, module_of, request_for
 
 SCHEMA_DIR = REPO_ROOT / "contracts"

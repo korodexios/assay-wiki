@@ -1,11 +1,11 @@
-# Contributing to assay-wiki
+# Contributing to kdx-wiki
 
-Thank you for looking. assay-wiki is a one-person project in 0.x (beta); small, focused
+Thank you for looking. kdx-wiki is a one-person project in 0.x (beta); small, focused
 changes are the easiest to accept.
 
 ## Before you start
 
-- **A bug:** open an issue with both versions (the two `version` lines of `kdx doctor`: kdx-core and assay-wiki), what you ran and what
+- **A bug:** open an issue with both versions (the two `version` lines of `kdx doctor`: kdx-core and kdx-wiki), what you ran and what
   happened. A security problem goes through the private report in `SECURITY.md`, never
   an issue.
 - **A feature:** open an issue first and describe the problem, so we agree on the shape
@@ -17,7 +17,7 @@ changes are the easiest to accept.
 ## Making a change
 
 ```bash
-git clone https://github.com/korodexios/assay-wiki && cd assay-wiki
+git clone https://github.com/korodexios/kdx-wiki && cd kdx-wiki
 uv sync --extra dev
 make check          # ruff, mypy --strict, pytest: green before and after
 ```

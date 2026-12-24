@@ -5,8 +5,8 @@ per note, reranker) work best on your own models. Spec: `specs/0043_embeddings_r
 `specs/0044_calibration.md`.
 
 ```bash
-export ASSAY_EMBED_URL=http://HOST:PORT/v1/embeddings ASSAY_RERANK_URL=http://HOST:PORT/v1/rerank
-export ASSAY_EMBED_MODEL=your-embedding-model ASSAY_RERANK_MODEL=your-reranker
+export KB_EMBED_URL=http://HOST:PORT/v1/embeddings KB_RERANK_URL=http://HOST:PORT/v1/rerank
+export KB_EMBED_MODEL=your-embedding-model KB_RERANK_MODEL=your-reranker
 uv run python tools/calibrate.py --language en          # the default set
 uv run python tools/calibrate.py --language sk --matrix quick
 ```

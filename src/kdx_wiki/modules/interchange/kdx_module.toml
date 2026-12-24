@@ -1,0 +1,12 @@
+[module]
+name = "interchange"
+description = "Interchange: export-only knowledge and provenance bundles written outside the vault behind a zero-write preview and its exact plan id, plus a redacted support document."
+version = "0.9.0"
+entrypoint = "module.MODULE"
+priority = 250
+depends_on = ["vault", "reasons", "selfcheck", "layout", "trust", "identity", "review", "txn", "receipts"]
+requires_core = "==0.22.0"
+
+[metadata]
+author = "kdx-wiki"
+spec = "specs/0034_interchange.md"

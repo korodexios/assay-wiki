@@ -124,6 +124,6 @@
     "stamps"
   ],
   "schema_version": "1",
-  "title": "assay-wiki import record",
+  "title": "kdx-wiki import record",
   "type": "object"
 }

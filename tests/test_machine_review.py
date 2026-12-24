@@ -9,8 +9,8 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.domain.cases import CaseBase, Evidence
-from assay_wiki.modules.machinereview.module import (
+from kdx_wiki.domain.cases import CaseBase, Evidence
+from kdx_wiki.modules.machinereview.module import (
     _machine_posture_command,
     _machine_review_command,
     _machine_verdicts_command,

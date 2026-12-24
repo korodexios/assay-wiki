@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "title": "assay-wiki knowledge catalog projection",
+  "title": "kdx-wiki knowledge catalog projection",
   "type": "object",
   "required": ["schema_version", "state_fingerprint", "notes"],
   "additionalProperties": false,

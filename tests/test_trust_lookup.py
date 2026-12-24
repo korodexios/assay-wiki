@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.modules.trust.module import DIRECT_LOOKUP_PATHS
+from kdx_wiki.modules.trust.module import DIRECT_LOOKUP_PATHS
 from tests.conftest import module_of
 
 

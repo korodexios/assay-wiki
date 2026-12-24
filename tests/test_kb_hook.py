@@ -7,7 +7,7 @@ import json
 
 import pytest
 
-from assay_wiki import kb_client, kb_hook
+from kdx_wiki import kb_client, kb_hook
 
 
 def test_terms_keep_the_longest_distinct_words() -> None:

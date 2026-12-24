@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security problem privately
-    url: https://github.com/korodexios/assay-wiki/security/advisories/new
+    url: https://github.com/korodexios/kdx-wiki/security/advisories/new
     about: Never in a public issue. See SECURITY.md.
   - name: A gap in the chassis (kdx-core)
     url: https://github.com/korodexios/kdx-core/issues

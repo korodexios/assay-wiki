@@ -11,7 +11,7 @@ from typing import Any
 
 from kdx_core import Chassis, ChassisOptions
 
-from assay_wiki.modules.language.module import (
+from kdx_wiki.modules.language.module import (
     _language_apply_command,
     _language_glossary_command,
     _language_projections_command,

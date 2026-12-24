@@ -5,7 +5,7 @@
 
 ## Purpose
 
-The chassis shell (spec 0045) showed assay-wiki to someone who already knew the commands. A person
+The chassis shell (spec 0045) showed kdx-wiki to someone who already knew the commands. A person
 without a terminal or a manual could not answer Review: the list had no buttons, a case's details
 were hashes, and deciding meant filling in `kdx decide` by hand (case id, revision, ETag, actor).
 
@@ -74,7 +74,7 @@ as an operator and as an admin. Ordered by how much each problem stopped ordinar
   Approve or Reject, the "went stale" problem to press Refresh the list, each with the terminal
   command in brackets.
 - **C-7 Texts for a person, in their language.** The `[ui]` tables of Notes, Review and Trust name
-  the domain `assay-wiki`; catalogues are `src/assay_wiki/locales/<locale>/assay-wiki.po` (Slovak
+  the domain `kdx-wiki`; catalogues are `src/kdx_wiki/locales/<locale>/kdx-wiki.po` (Slovak
   first). Every visible text of those tables must have a Slovak translation (a test fails otherwise).
   Route answers are plain English until the core passes the page's language to a route.
 - **C-8 A stale case can be answered again.** Staleness is recomputed (spec 0009): the list shows an
@@ -99,7 +99,7 @@ old row refused, waiting agent notes until they are filed, a Slovak text for eve
 an upgrade that makes the case stale and Refresh opening it again) and
 `tests/test_console.py`. In a browser, on an invented demo vault: a person signed in as an operator saw
 the count on Review, clicked it (1), read the proposed text in the list, pressed Approve (2) and
-confirmed (3); both notes were in `wiki/inbox/`. On core 0.11.1 (assay-wiki 0.4.0) the same person
+confirmed (3); both notes were in `wiki/inbox/`. On core 0.11.1 (kdx-wiki 0.4.0) the same person
 signed in with a name and a password, saw the bubbles on Review and its two entries, approved one case
 in three clicks, filed a waiting note with Tidy up and rejected it with a reason typed into the form
 Reject opened; the decision recorded the person and the reason.

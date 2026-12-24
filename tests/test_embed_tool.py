@@ -82,7 +82,7 @@ def test_vectors_come_back_in_the_order_of_the_texts(
 def test_the_key_comes_only_from_the_environment(
     server: str, monkeypatch: Any, capsys: Any
 ) -> None:
-    monkeypatch.setenv("ASSAY_EMBED_KEY", "secret-123")
+    monkeypatch.setenv("KB_EMBED_KEY", "secret-123")
     assert run(["--url", server], {"model": "m", "texts": ["x"]}, monkeypatch, capsys) == 0
     assert _Handler.seen_auth == "Bearer secret-123"
     assert "secret-123" not in capsys.readouterr().out

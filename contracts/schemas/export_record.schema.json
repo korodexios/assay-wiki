@@ -132,6 +132,6 @@
     "stamps"
   ],
   "schema_version": "1",
-  "title": "assay-wiki interchange export record",
+  "title": "kdx-wiki interchange export record",
   "type": "object"
 }

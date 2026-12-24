@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from assay_wiki.domain.cases import CaseBase, Evidence
+from kdx_wiki.domain.cases import CaseBase, Evidence
 from tests.conftest import module_of
 
 

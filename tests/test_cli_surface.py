@@ -9,7 +9,7 @@ EXPECTED = ("apply", "promote", "undo", "journal", "decide", "import", "triage",
 
 
 def test_every_module_command_registers() -> None:
-    code = "from assay_wiki.cli import main; raise SystemExit(main(['--help']))"
+    code = "from kdx_wiki.cli import main; raise SystemExit(main(['--help']))"
     done = subprocess.run(
         [sys.executable, "-I", "-c", code],
         capture_output=True,

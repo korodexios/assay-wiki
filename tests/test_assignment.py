@@ -8,8 +8,8 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.contract.validate import load_schema, validate_payload
-from assay_wiki.domain.assignment import (
+from kdx_wiki.contract.validate import load_schema, validate_payload
+from kdx_wiki.domain.assignment import (
     ASSIGNMENT_SCHEMA,
     DEFAULT_EDITORIAL,
     STATE_ISSUED,
@@ -23,11 +23,11 @@ from assay_wiki.domain.assignment import (
     load_assignment,
     save_assignment,
 )
-from assay_wiki.domain.assignment import (
+from kdx_wiki.domain.assignment import (
     assignments_dir_for as assignments_dir,
 )
-from assay_wiki.errors import AssignmentViolation
-from assay_wiki.modules.assignment.module import (
+from kdx_wiki.errors import AssignmentViolation
+from kdx_wiki.modules.assignment.module import (
     _current_command,
     _issue_command,
     _list_command,
@@ -42,7 +42,7 @@ def discovered(name: str) -> Any:
     """Return the module namespace the chassis actually imported and runs."""
     import sys
 
-    return sys.modules[f"assay_wiki.modules.{name}.module"]
+    return sys.modules[f"kdx_wiki.modules.{name}.module"]
 
 
 def gate(chassis: Any) -> Any:
@@ -279,10 +279,10 @@ def test_a_record_that_breaks_the_schema_is_refused_on_write(chassis: Any, vault
 
 
 def test_a_missing_allowlist_is_an_error(chassis: Any, vault: Path, monkeypatch: Any) -> None:
-    from assay_wiki.domain.assignment import load_allowlist
+    from kdx_wiki.domain.assignment import load_allowlist
 
     monkeypatch.setattr(
-        "assay_wiki.modules.assignment.module.contract_dir_of", lambda context: vault / "contracts"
+        "kdx_wiki.modules.assignment.module.contract_dir_of", lambda context: vault / "contracts"
     )
     with pytest.raises(AssignmentViolation) as raised:
         load_allowlist(vault / "contracts")

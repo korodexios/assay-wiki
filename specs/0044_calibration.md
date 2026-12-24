@@ -1,6 +1,6 @@
 # 0044 — Calibration: the kit finds out what to set, a person confirms it (stage 3 built)
 
-Extends 0043. Goal: someone who installs assay-wiki against their own model server should not have
+Extends 0043. Goal: someone who installs kdx-wiki against their own model server should not have
 to know dimensions, prefixes, batch sizes or whether their server can hold two models. The kit
 measures, shows a plan and writes `kdx.local.yml` only when told to. Idea taken from
 `local-rag-system` (`rag model setup --probe`, golden set, one variable at a time, plan before apply).
@@ -12,7 +12,7 @@ measures, shows a plan and writes `kdx.local.yml` only when told to. Idea taken 
   as the console settings (`kdx.local.yml`, never widening a published limit). Search never
   calibrates by itself.
 - **C-2 Discover, then ask only what cannot be measured.**
-  1. The endpoint comes from `--url` / `ASSAY_*_URL` or one question. The model list is read from
+  1. The endpoint comes from `--url` / `KB_*_URL` or one question. The model list is read from
      `/v1/models`; a router is recognised by `/props` (`role: router`, `max_instances`).
   2. Models are proposed by name and capability (`--embeddings`/`embedding` in the args, `rerank` in
      the name) and confirmed by the person; `--yes` takes the proposal.

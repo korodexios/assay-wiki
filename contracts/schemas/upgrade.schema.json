@@ -132,6 +132,6 @@
     "stamps"
   ],
   "schema_version": "1",
-  "title": "assay-wiki upgrade record",
+  "title": "kdx-wiki upgrade record",
   "type": "object"
 }

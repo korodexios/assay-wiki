@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.contract.exitbands import (
+from kdx_wiki.contract.exitbands import (
     BAND_MEANINGS,
     BAND_RANGES,
     ExitBand,

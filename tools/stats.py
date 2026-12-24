@@ -50,7 +50,7 @@ def main() -> int:
         + count(ROOT / "contracts" / "schemas", "*.json"),
         "schemas": count(ROOT / "contracts" / "schemas", "*.json"),
         "reason_codes": len(codes),
-        "modules": count(ROOT / "src" / "assay_wiki" / "modules", "*/kdx_module.toml"),
+        "modules": count(ROOT / "src" / "kdx_wiki" / "modules", "*/kdx_module.toml"),
         "test_files": len(tests),
         "test_functions": functions,
         "tests_collected": collected_tests(),

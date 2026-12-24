@@ -163,7 +163,9 @@ def page_list(manifest: dict[str, Any]) -> list[tuple[str, str]]:
 
 
 def _open(url: str, method: str) -> tuple[bytes, dict[str, str]]:
-    request = urllib.request.Request(url, method=method, headers={"User-Agent": "assay-docs-fetch"})
+    request = urllib.request.Request(
+        url, method=method, headers={"User-Agent": "kdx-wiki-docs-fetch"}
+    )
     with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
         headers = {key.lower(): value for key, value in response.headers.items()}
         return (response.read() if method == "GET" else b""), headers

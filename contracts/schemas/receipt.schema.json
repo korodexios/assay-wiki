@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "title": "assay-wiki receipt",
+  "title": "kdx-wiki receipt",
   "type": "object",
   "required": [
     "receipt_id",

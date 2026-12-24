@@ -6,7 +6,7 @@ import hashlib
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.modules.layout.module import (
+from kdx_wiki.modules.layout.module import (
     _layout_notes_command,
     _layout_reorganize_command,
 )

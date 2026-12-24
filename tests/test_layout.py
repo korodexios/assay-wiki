@@ -7,9 +7,9 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.contract.validate import load_schema, validate_payload
-from assay_wiki.domain.repair import REPAIR_SCHEMA
-from assay_wiki.modules.layout.module import _layout_check_command, _layout_repair_command
+from kdx_wiki.contract.validate import load_schema, validate_payload
+from kdx_wiki.domain.repair import REPAIR_SCHEMA
+from kdx_wiki.modules.layout.module import _layout_check_command, _layout_repair_command
 from tests.conftest import REPO_ROOT, module_of, request_for
 
 SCHEMA_DIR = REPO_ROOT / "contracts"
@@ -22,7 +22,7 @@ def layout(chassis: Any) -> Any:
 
 def marker(vault: Path, folder: str) -> Path:
     """The marker file that uniquely identifies one role folder."""
-    return vault / folder / ".assay-wiki.json"
+    return vault / folder / ".kdx-wiki.json"
 
 
 def make_markers(vault: Path) -> None:
@@ -30,7 +30,7 @@ def make_markers(vault: Path) -> None:
     for folder, role in (("data", "durable"), ("var", "disposable")):
         (vault / folder).mkdir(parents=True, exist_ok=True)
         marker(vault, folder).write_text(
-            json.dumps({"role": role, "kit_identity": "assay-wiki"}) + chr(10),
+            json.dumps({"role": role, "kit_identity": "kdx-wiki"}) + chr(10),
             encoding="utf-8",
         )
 
@@ -111,7 +111,7 @@ def test_a_uniquely_identified_candidate_is_adopted(chassis: Any, vault: Path) -
     assert plan.paths == ("store",)
     applied = layout(chassis).apply(plan.plan_id, actor="alex")
     assert applied.kind == "repaired"
-    assert (vault / "data" / ".assay-wiki.json").is_file()
+    assert (vault / "data" / ".kdx-wiki.json").is_file()
     assert not (vault / "store").exists()
     assert layout(chassis).check().kind == "intact"
 

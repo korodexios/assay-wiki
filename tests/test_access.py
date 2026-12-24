@@ -6,7 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.domain.access import (
+from kdx_wiki.domain.access import (
     ACTOR_HUMAN,
     AccessContract,
     ambiguous_prefixes,
@@ -14,7 +14,7 @@ from assay_wiki.domain.access import (
     load_access,
     owner,
 )
-from assay_wiki.modules.access.module import (
+from kdx_wiki.modules.access.module import (
     _access_check_command,
     _access_explain_command,
     _access_list_command,

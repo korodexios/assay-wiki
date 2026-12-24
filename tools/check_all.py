@@ -41,7 +41,7 @@ def main() -> int:
     if failed:
         print("FAILED: " + ", ".join(failed))
         return 1
-    print("assay-wiki: every check is green")
+    print("kdx-wiki: every check is green")
     return 0
 
 

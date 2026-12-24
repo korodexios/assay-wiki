@@ -1,7 +1,7 @@
 {
   "candidate_scan_depth": 2,
   "candidate_scan_max_entries": 400,
-  "kit_identity": "assay-wiki",
+  "kit_identity": "kdx-wiki",
   "knowledge": {
     "layer": "wiki",
     "max_depth": 6,
@@ -17,14 +17,14 @@
   "manual": [
     "knowledge_layer"
   ],
-  "marker_file": ".assay-wiki.json",
+  "marker_file": ".kdx-wiki.json",
   "markers": {
     "disposable": {
-      "kit_identity": "assay-wiki",
+      "kit_identity": "kdx-wiki",
       "role": "disposable"
     },
     "durable": {
-      "kit_identity": "assay-wiki",
+      "kit_identity": "kdx-wiki",
       "role": "durable"
     }
   },

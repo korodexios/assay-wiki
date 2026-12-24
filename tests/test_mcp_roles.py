@@ -11,8 +11,8 @@ from kdx_core.kernel.cli_contract import CliCommand, CliRequest
 from kdx_core.kernel.mcp import ToolResult, command_tools
 from kdx_core.kernel.users import role_allows
 
-from assay_wiki.domain.actors import NAMED_USER
-from assay_wiki.modules.retrieval.module import _note_command
+from kdx_wiki.domain.actors import NAMED_USER
+from kdx_wiki.modules.retrieval.module import _note_command
 from tests.conftest import module_of
 
 READS = {"find", "context", "docs", "health", "guide", "read", "map", "related"}

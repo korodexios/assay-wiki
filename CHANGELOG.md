@@ -1,7 +1,33 @@
 # Changelog
 
-All notable changes to assay-wiki. The numbered specs in `specs/` are the detailed record;
+All notable changes to kdx-wiki (assay-wiki until 0.8.1). The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
+
+## [0.9.0] - 2026-12-24
+
+assay-wiki is now **kdx-wiki**. The rename is complete and keeps no old names; notes, users, tokens,
+records and settings stay as they are.
+
+### Changed (breaking)
+
+- The package `assay_wiki` is `kdx_wiki`, the distribution and its command `assay-wiki` are `kdx-wiki`, the
+  repository is `korodexios/kdx-wiki`, and the log is `var/log/kdx-wiki.log`.
+- The vault markers are `.kdx-wiki.json` (they were `.assay-wiki.json`), and `kit_identity` is `kdx-wiki`.
+- The trust block in a note's front matter is `kdx-wiki:` (it was `assay:`).
+- The helpers read `KB_URL`, `KB_TOKEN` and `KB_TOKEN_FILE` (they were `ASSAY_WIKI_*`), and the tools read
+  `KB_EMBED_*` and `KB_RERANK_*` (they were `ASSAY_EMBED_*` and `ASSAY_RERANK_*`). The prefix is not `KDX_`,
+  because the core reads every `KDX_*` variable as configuration.
+- The older console, off by default, answers at `/wiki` (it was `/assay`).
+
+### For an existing vault
+
+1. Stop the service and copy the whole folder. With the old version, `kdx service uninstall`.
+2. Update the code. Git renames `data/.assay-wiki.json` and updates `data/state.json`; for a vault outside the
+   repository do both by hand. In `var/`, delete `.assay-wiki.json`; `kdx layout repair` writes the new marker.
+3. If any note carries an `assay:` block (`grep -rl '^assay:' wiki`), rename the key to `kdx-wiki:`.
+4. If the folder is renamed, make `.venv` again and correct the absolute paths and `core.ipc.allowed_hosts` in
+   `kdx.local.yml`. With a `kdx.local.vault`, run `kdx secrets rekey`.
+5. `kdx service install`, then `kdx review renew`, `kdx index rebuild` and `kdx doctor`.
 
 ## [0.8.1] - 2026-12-23
 

@@ -87,7 +87,7 @@ def test_an_id_is_never_a_path(chassis: Any, vault: Path) -> None:
 
 
 def test_safe_id_path_accepts_real_ids_and_refuses_the_rest() -> None:
-    from assay_wiki.domain.ids import id_path, is_safe_id
+    from kdx_wiki.domain.ids import id_path, is_safe_id
 
     folder = Path("some") / "folder"
     for good in ("rc-0123456789abcdef", "a" * 64, "tx-1", "0001-up-abc", "snake_name"):
@@ -251,12 +251,12 @@ def test_an_untagged_note_is_still_revised(chassis: Any, vault: Path) -> None:
 
 
 def test_note_tags_reads_the_front_matter_forms() -> None:
-    from assay_wiki.domain.tags import note_tags
+    from kdx_wiki.domain.tags import note_tags
 
     assert note_tags("---\ntags: [a, b]\n---\nx") == ("a", "b")
     assert note_tags("---\ntags: a, b\n---\nx") == ("a", "b")
     assert note_tags("---\ntags:\n  - a\n  - 'b'\n---\nx") == ("a", "b")
-    assert note_tags("---\nassay:\n  synthesis: human\n---\nx") == ("human-synthesis",)
+    assert note_tags("---\nkdx-wiki:\n  synthesis: human\n---\nx") == ("human-synthesis",)
     assert note_tags("no front matter\ntags: [a]") == ()
     assert note_tags("---\ntitle: t\n---\ntags: [a]") == ()
 
@@ -267,7 +267,7 @@ def test_deeply_nested_json_is_a_refusal_not_a_crash(
     """P-04: 200 kB of [[[[ must produce a JSON envelope and a validation band."""
     import json
 
-    from assay_wiki.modules.proposal.module import _propose_command
+    from kdx_wiki.modules.proposal.module import _propose_command
     from tests.conftest import request_for
 
     deep = tmp_path / "deep.json"
@@ -279,7 +279,7 @@ def test_deeply_nested_json_is_a_refusal_not_a_crash(
 
 
 def test_the_validator_reports_depth_instead_of_overflowing() -> None:
-    from assay_wiki.contract.validate import validate_payload
+    from kdx_wiki.contract.validate import validate_payload
 
     nested: dict[str, Any] = {}
     cursor = nested

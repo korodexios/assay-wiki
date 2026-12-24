@@ -12,15 +12,15 @@ import kdx_core
 import pytest
 from kdx_core import check_contract, project_identity
 
-from assay_wiki import cli
-from assay_wiki.version import CHASSIS_VERSION, PROJECT_NAME
+from kdx_wiki import cli
+from kdx_wiki.version import CHASSIS_VERSION, PROJECT_NAME
 from tests.conftest import REPO_ROOT, module_of
 
 
-def test_project_identity_is_assay_wiki(chassis: Any) -> None:
+def test_project_identity_is_kdx_wiki(chassis: Any) -> None:
     identity = project_identity(chassis.config, REPO_ROOT)
-    assert identity.name == PROJECT_NAME == "assay-wiki"
-    assert identity.version == "0.8.1"
+    assert identity.name == PROJECT_NAME == "kdx-wiki"
+    assert identity.version == "0.9.0"
     assert identity.contract_dir == str(REPO_ROOT / "contracts")
 
 
@@ -39,7 +39,7 @@ def test_every_manifest_pins_the_exact_chassis_version() -> None:
     pinned = declared.group(1)
     assert pinned == CHASSIS_VERSION == kdx_core.__version__
 
-    manifests = sorted((REPO_ROOT / "src" / "assay_wiki" / "modules").glob("*/kdx_module.toml"))
+    manifests = sorted((REPO_ROOT / "src" / "kdx_wiki" / "modules").glob("*/kdx_module.toml"))
     assert len(manifests) >= 30, "the whole battery is checked, not a sample"
     for manifest in manifests:
         gate = re.search(r'requires_core = "([^"]*)"', manifest.read_text(encoding="utf-8"))
@@ -61,7 +61,7 @@ def test_every_module_satisfies_the_contract(chassis: Any) -> None:
 
 
 def test_manifests_declare_the_required_fields() -> None:
-    modules_dir = REPO_ROOT / "src" / "assay_wiki" / "modules"
+    modules_dir = REPO_ROOT / "src" / "kdx_wiki" / "modules"
     candidates = [
         path for path in modules_dir.iterdir() if path.is_dir() and not path.name.startswith("_")
     ]
@@ -86,7 +86,7 @@ def test_cli_finds_the_project_root() -> None:
 
 def test_run_once_exits_cleanly() -> None:
     result = subprocess.run(
-        [sys.executable, "-m", "assay_wiki.cli", "run", "--once", "--no-instance-lock"],
+        [sys.executable, "-m", "kdx_wiki.cli", "run", "--once", "--no-instance-lock"],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,

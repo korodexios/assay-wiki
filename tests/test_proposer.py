@@ -12,10 +12,10 @@ import pytest
 from kdx_core import Caller
 from kdx_core.kernel.cli_contract import CliRequest
 
-from assay_wiki.domain import proposer as pr
-from assay_wiki.domain.assignment import proposals_dir_for
-from assay_wiki.domain.proposal import KIND_ACCEPTED
-from assay_wiki.modules.proposal.module import _propose_command
+from kdx_wiki.domain import proposer as pr
+from kdx_wiki.domain.assignment import proposals_dir_for
+from kdx_wiki.domain.proposal import KIND_ACCEPTED
+from kdx_wiki.modules.proposal.module import _propose_command
 from tests.conftest import module_of
 
 NL = chr(10)
@@ -186,7 +186,7 @@ def test_the_commands_name_every_proposer_state(
     chassis: Any, vault: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """P-6: each state has its published code; the robot command files and says so."""
-    from assay_wiki.modules.proposal.module import _proposer_command, _robot_command
+    from kdx_wiki.modules.proposal.module import _proposer_command, _robot_command
     from tests.conftest import request_for
 
     def run(command: Any) -> tuple[int, str]:

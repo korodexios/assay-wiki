@@ -1,4 +1,4 @@
-"""Spec 0045 — the chassis shell shows assay-wiki: declarations hold, trees and tables answer."""
+"""Spec 0045 — the chassis shell shows kdx-wiki: declarations hold, trees and tables answer."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from kdx_core.kernel.ui_manifest import build_manifest
 
 from tests.conftest import module_of
 
-MODULES = Path(__file__).resolve().parents[1] / "src" / "assay_wiki" / "modules"
+MODULES = Path(__file__).resolve().parents[1] / "src" / "kdx_wiki" / "modules"
 NL = chr(10)
 
 

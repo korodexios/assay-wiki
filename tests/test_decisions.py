@@ -6,18 +6,18 @@ import json
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.contract.validate import load_schema, validate_payload
-from assay_wiki.domain.cases import CaseBase, Evidence
-from assay_wiki.domain.decisions import DECISION_SCHEMA, load_decisions
-from assay_wiki.domain.decisions import decisions_dir_for as decisions_dir
-from assay_wiki.modules.review.module import _decide_command
+from kdx_wiki.contract.validate import load_schema, validate_payload
+from kdx_wiki.domain.cases import CaseBase, Evidence
+from kdx_wiki.domain.decisions import DECISION_SCHEMA, load_decisions
+from kdx_wiki.domain.decisions import decisions_dir_for as decisions_dir
+from kdx_wiki.modules.review.module import _decide_command
 from tests.conftest import REPO_ROOT, module_of, request_for
 
 
 def discovered(name: str) -> Any:
     import sys
 
-    return sys.modules[f"assay_wiki.modules.{name}.module"]
+    return sys.modules[f"kdx_wiki.modules.{name}.module"]
 
 
 SCHEMA_DIR = REPO_ROOT / "contracts"

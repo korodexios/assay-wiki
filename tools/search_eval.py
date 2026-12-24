@@ -547,9 +547,9 @@ def compare(before: dict[str, Any], after: dict[str, Any], verbose: bool = False
 def run(
     sets: Sequence[dict[str, Any]], count: int, seed: int, top: int, context_tokens: int = 0
 ) -> dict[str, Any]:
-    from assay_wiki.domain.services import module_instance
+    from kdx_wiki.domain.services import module_instance
 
-    with tempfile.TemporaryDirectory(prefix="assay-search-eval-") as temp:
+    with tempfile.TemporaryDirectory(prefix="kdx-wiki-search-eval-") as temp:
         vault = build_vault(Path(temp), sets, count, seed)
         instance = boot(vault)
         try:

@@ -11,7 +11,7 @@ from typing import Any
 
 from kdx_core import Chassis, ChassisOptions
 
-from assay_wiki.modules.memory.module import (
+from kdx_wiki.modules.memory.module import (
     _memory_ack_command,
     _memory_episodes_command,
     _memory_import_command,

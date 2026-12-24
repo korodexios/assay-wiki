@@ -1,29 +1,29 @@
-# assay-wiki configuration (the config layer; CLI args and KDX_* environment win).
+# kdx-wiki configuration (the config layer; CLI args and KDX_* environment win).
 # Precedence: CLI > environment (KDX_*) > kdx.local.yml > this file > built-in defaults.
 core:
-  name: assay-wiki
+  name: kdx-wiki
   project:
-    name: assay-wiki
-    version: 0.8.1
+    name: kdx-wiki
+    version: 0.9.0
     contract_dir: contracts
   log:
     level: INFO
     dir: var/log
-    file: assay-wiki.log
+    file: kdx-wiki.log
     file_enabled: true
     json: false
   modules:
     autodiscover: true
     extra_paths:
-      - src/assay_wiki/modules
+      - src/kdx_wiki/modules
     strict_discovery: true      # one broken module refuses the boot: no silent half-boots
-    # 0.5+ built-ins assay-wiki does not use stay off (zero work, no SQLite queue, no outbound
+    # 0.5+ built-ins kdx-wiki does not use stay off (zero work, no SQLite queue, no outbound
     # webhooks, and the chassis project wiki would be confused with the knowledge layer).
     # mcp is on (chassis 0.8.1, proposal 17): a tool needs the same role as the command on rpc,
     # so a viewer/contributor agent sees only the kb reads and notebook writes, never decide,
     # apply or trust attest. modules.mcp.role caps what `kdx mcp serve` acts with.
-    # gui is the older console at /assay (spec 0041). The chassis shell at /ui/shell.html replaced it
-    # (spec 0045). Once the shell has been used for a while, delete src/assay_wiki/modules/gui,
+    # gui is the older console at /wiki (spec 0041). The chassis shell at /ui/shell.html replaced it
+    # (spec 0045). Once the shell has been used for a while, delete src/kdx_wiki/modules/gui,
     # tests/test_gui.py and specs/0041_gui.md; nothing else depends on them.
     disabled: [heartbeat, system_info, backup_engine, job_queue, webhooks, realtime, metrics, wiki, gui]
   ui:
@@ -114,7 +114,7 @@ modules:
     enabled: false
 
   gui:
-    enabled: true               # browser console at /assay on the control plane (kdx gui)
+    enabled: true               # browser console at /wiki on the control plane (kdx gui)
 
   mcp:
     enabled: true

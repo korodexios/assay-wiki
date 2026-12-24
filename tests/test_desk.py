@@ -11,11 +11,11 @@ from kdx_core import IpcRequest
 from kdx_core.kernel.ui_manifest import build_manifest
 from kdx_core.kernel.ui_reader import MAX_ITEMS, MAX_KEY
 
-from assay_wiki.contract.exitbands import for_a_button
-from assay_wiki.modules.desk import screens
-from assay_wiki.modules.proposal.module import _collect_command
-from assay_wiki.modules.review.module import _renew_command
-from assay_wiki.texts import words
+from kdx_wiki.contract.exitbands import for_a_button
+from kdx_wiki.modules.desk import screens
+from kdx_wiki.modules.proposal.module import _collect_command
+from kdx_wiki.modules.review.module import _renew_command
+from kdx_wiki.texts import words
 from tests.conftest import REPO_ROOT, module_of, request_for
 from tests.test_console_people import answer
 
@@ -201,7 +201,7 @@ def test_a_title_of_any_shape_is_one_line() -> None:
 def test_an_outdated_proposal_does_not_offer_approve_as_the_main_answer() -> None:
     """D-5: the coloured button is the first one that is not dangerous and fits the row."""
     ui = tomllib.loads(
-        (REPO_ROOT / "src/assay_wiki/modules/desk/kdx_module.toml").read_text(encoding="utf-8")
+        (REPO_ROOT / "src/kdx_wiki/modules/desk/kdx_module.toml").read_text(encoding="utf-8")
     )["ui"]
     review = next(panel for panel in ui["panels"] if panel["id"] == "review")
 
@@ -290,7 +290,7 @@ def test_the_answers_come_in_the_readers_language(chassis: Any) -> None:
 
 
 def test_the_console_draws_every_screen_and_no_second_copy_of_it() -> None:
-    modules = REPO_ROOT / "src" / "assay_wiki" / "modules"
+    modules = REPO_ROOT / "src" / "kdx_wiki" / "modules"
     declared = {
         path.parent.name: tomllib.loads(path.read_text(encoding="utf-8")).get("ui")
         for path in modules.glob("*/kdx_module.toml")

@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.domain.cases import CaseBase, Evidence
-from assay_wiki.modules.triage.module import (
+from kdx_wiki.domain.cases import CaseBase, Evidence
+from kdx_wiki.modules.triage.module import (
     _triage_apply_command,
     _triage_batches_command,
     _triage_plan_command,

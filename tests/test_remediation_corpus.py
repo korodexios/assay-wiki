@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.domain import corpus as cp
+from kdx_wiki.domain import corpus as cp
 from tests.conftest import module_of
 from tests.test_corpus import docs_corpus
 from tests.test_import import outside
@@ -136,7 +136,7 @@ def test_an_oversize_import_file_is_never_read(chassis: Any, vault: Path, monkey
     """IM-01: size is checked before the bytes are loaded."""
     from pathlib import Path as P
 
-    from assay_wiki.domain import importer as imp
+    from kdx_wiki.domain import importer as imp
     from tests.test_import import write_note
 
     folder = outside(vault, "big-src")

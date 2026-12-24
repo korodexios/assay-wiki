@@ -1,5 +1,5 @@
 name: Feature
-description: A capability assay-wiki should have.
+description: A capability kdx-wiki should have.
 labels: ["enhancement"]
 body:
   - type: textarea

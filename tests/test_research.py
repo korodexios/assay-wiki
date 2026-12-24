@@ -11,7 +11,7 @@ from typing import Any
 
 from kdx_core import Chassis, ChassisOptions
 
-from assay_wiki.modules.research.module import (
+from kdx_wiki.modules.research.module import (
     _research_claims_command,
     _research_packages_command,
     _research_status_command,

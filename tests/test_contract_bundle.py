@@ -8,15 +8,15 @@ from typing import Any
 
 import pytest
 
-from assay_wiki.contract.bundle import (
+from kdx_wiki.contract.bundle import (
     ContractPin,
     contract_root,
     read_kit,
     stamp_violations,
     verify_bundle,
 )
-from assay_wiki.contract.pins import CONTRACT_PINS
-from assay_wiki.errors import ContractViolation
+from kdx_wiki.contract.pins import CONTRACT_PINS
+from kdx_wiki.errors import ContractViolation
 from tests.conftest import REPO_ROOT, module_of, request_for
 
 
@@ -70,7 +70,7 @@ def test_an_empty_pin_set_cannot_verify_itself(tmp_path: Path) -> None:
 def test_the_kit_stamps_agree_with_the_code() -> None:
     kit = read_kit(REPO_ROOT / "contracts")
     assert stamp_violations(kit) == ()
-    assert kit.project == "assay-wiki"
+    assert kit.project == "kdx-wiki"
     assert kit.layers == ("raw", "review", "wiki")
 
 
@@ -113,7 +113,7 @@ def test_contract_root_resolves_under_the_home() -> None:
 
 
 def test_selfcheck_command_reports_verified(chassis: Any) -> None:
-    from assay_wiki.modules.selfcheck.module import _bundle_command
+    from kdx_wiki.modules.selfcheck.module import _bundle_command
 
     code = _bundle_command(request_for(chassis, as_json=True))
     assert code == 0
@@ -127,7 +127,7 @@ def test_selfcheck_reports_drift_by_name(chassis: Any, monkeypatch: pytest.Monke
         "CONTRACT_PINS",
         (ContractPin("kit.json", "0" * 64, "kit", "pinned"),),
     )
-    from assay_wiki.modules.selfcheck.module import _bundle_command
+    from kdx_wiki.modules.selfcheck.module import _bundle_command
 
     code = _bundle_command(request_for(chassis, as_json=True))
     assert code == 21
@@ -147,7 +147,7 @@ def test_pin_tool_detects_stale_pins(tmp_path: Path) -> None:
     root = tmp_path / "project"
     (root / "contracts").mkdir(parents=True)
     (root / "contracts" / "kit.json").write_text("{}", encoding="utf-8")
-    (root / "src" / "assay_wiki" / "contract").mkdir(parents=True)
+    (root / "src" / "kdx_wiki" / "contract").mkdir(parents=True)
     assert pin_tool.main(["--root", str(root), "--check"]) == 1
     assert pin_tool.main(["--root", str(root)]) == 0
     assert pin_tool.main(["--root", str(root), "--check"]) == 0

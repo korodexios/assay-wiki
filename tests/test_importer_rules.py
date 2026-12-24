@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from assay_wiki.domain import importer as im
-from assay_wiki.errors import ContractViolation
+from kdx_wiki.domain import importer as im
+from kdx_wiki.errors import ContractViolation
 from tests.conftest import REPO_ROOT
 
 SCHEMA = {

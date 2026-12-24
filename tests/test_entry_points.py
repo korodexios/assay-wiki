@@ -1,4 +1,4 @@
-"""The two thin entry points: the lazy contract package and the `assay-wiki` command."""
+"""The two thin entry points: the lazy contract package and the `kdx-wiki` command."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ from typing import Any
 
 import pytest
 
-import assay_wiki.contract as contract
-from assay_wiki import cli
+import kdx_wiki.contract as contract
+from kdx_wiki import cli
 
 
 def test_every_public_contract_name_resolves_and_is_kept() -> None:
@@ -18,7 +18,7 @@ def test_every_public_contract_name_resolves_and_is_kept() -> None:
         value = getattr(fresh, name)
         assert value is not None, name
         assert name in vars(fresh), f"{name} is cached after the first access"
-    assert fresh.ContractPin is importlib.import_module("assay_wiki.contract.bundle").ContractPin
+    assert fresh.ContractPin is importlib.import_module("kdx_wiki.contract.bundle").ContractPin
 
 
 def test_a_lazy_name_is_loaded_only_when_reached_for(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -26,7 +26,7 @@ def test_a_lazy_name_is_loaded_only_when_reached_for(monkeypatch: pytest.MonkeyP
     assert "verify_bundle" not in vars(contract)
     helper = contract.verify_bundle
     assert vars(contract)["verify_bundle"] is helper
-    assert helper is importlib.import_module("assay_wiki.contract.bundle").verify_bundle
+    assert helper is importlib.import_module("kdx_wiki.contract.bundle").verify_bundle
 
 
 def test_an_unknown_contract_name_is_an_attribute_error() -> None:
@@ -42,7 +42,7 @@ def test_the_exit_bands_are_there_without_the_bundle() -> None:
 def test_the_project_root_is_the_folder_with_kdx_yml() -> None:
     root = cli.project_root()
     assert (root / "kdx.yml").is_file()
-    assert (root / "src" / "assay_wiki" / "cli.py").is_file()
+    assert (root / "src" / "kdx_wiki" / "cli.py").is_file()
 
 
 def test_without_kdx_yml_the_root_is_the_working_folder(
@@ -89,6 +89,6 @@ def test_a_given_home_is_left_alone(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_without_arguments_the_process_arguments_are_used(monkeypatch: pytest.MonkeyPatch) -> None:
     calls = _capture(monkeypatch)
-    monkeypatch.setattr("sys.argv", ["assay-wiki", "version"])
+    monkeypatch.setattr("sys.argv", ["kdx-wiki", "version"])
     assert cli.main() == 7
     assert calls[0][-1] == "version" and calls[0][0] == "--home"

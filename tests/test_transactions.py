@@ -7,15 +7,15 @@ import json
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.contract.validate import load_schema, validate_payload
-from assay_wiki.domain.receipts import (
+from kdx_wiki.contract.validate import load_schema, validate_payload
+from kdx_wiki.domain.receipts import (
     RECEIPT_SCHEMA,
     broken_receipts,
     load_receipts,
     pass_receipt_for,
     receipts_dir_for,
 )
-from assay_wiki.domain.transactions import (
+from kdx_wiki.domain.transactions import (
     PHASES,
     TXN_SCHEMA,
     broken_transactions,
@@ -25,15 +25,15 @@ from assay_wiki.domain.transactions import (
     transaction_id_for,
     transactions_dir_for,
 )
-from assay_wiki.modules.receipts.module import _list_command, _show_command
-from assay_wiki.modules.txn.module import (
+from kdx_wiki.modules.receipts.module import _list_command, _show_command
+from kdx_wiki.modules.txn.module import (
     _apply_command,
     _health_command,
 )
-from assay_wiki.modules.txn.module import (
+from kdx_wiki.modules.txn.module import (
     _list_command as _txn_list_command,
 )
-from assay_wiki.modules.txn.module import (
+from kdx_wiki.modules.txn.module import (
     _show_command as _txn_show_command,
 )
 from tests.conftest import REPO_ROOT, module_of, request_for
@@ -307,7 +307,7 @@ def test_a_receipt_that_breaks_the_schema_is_refused_on_write(chassis: Any, vaul
     result = txn(chassis).apply_decision(chain["decision"].decision_id)
     assert result.receipt is not None
     broken = result.receipt.__class__(**{**result.receipt.__dict__, "receipt_id": "rt-short"})
-    from assay_wiki.domain.receipts import save_receipt
+    from kdx_wiki.domain.receipts import save_receipt
 
     try:
         save_receipt(receipt_folder(vault), broken, load_schema(SCHEMA_DIR, RECEIPT_SCHEMA))

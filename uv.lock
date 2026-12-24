@@ -8,34 +8,6 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "assay-wiki"
-version = "0.8.1"
-source = { editable = "." }
-dependencies = [
-    { name = "kdx-core" },
-]
-
-[package.optional-dependencies]
-dev = [
-    { name = "hatchling" },
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "pytest-cov" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "hatchling", marker = "extra == 'dev'", specifier = ">=1.24" },
-    { name = "kdx-core", specifier = "==0.22.0" },
-    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
-    { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
-]
-provides-extras = ["dev"]
-
-[[package]]
 name = "ast-serialize"
 version = "0.13.1"
 source = { registry = "https://pypi.org/simple" }
@@ -442,6 +414,34 @@ sdist = { url = "https://files.pythonhosted.org/packages/6b/98/c701e417d549f144e
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e3/f1/b6271f4b435d7e19e18be413984fc5be24b0e667b27229e34dff9c11af66/kdx_core-0.22.0-py3-none-any.whl", hash = "sha256:be4fd195ad97addf961ad9ac0e3f95b81112a55b8908fd8a46504466afd9e9d1", size = 1710211, upload-time = "2026-12-23T15:36:50.629Z" },
 ]
+
+[[package]]
+name = "kdx-wiki"
+version = "0.9.0"
+source = { editable = "." }
+dependencies = [
+    { name = "kdx-core" },
+]
+
+[package.optional-dependencies]
+dev = [
+    { name = "hatchling" },
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "hatchling", marker = "extra == 'dev'", specifier = ">=1.24" },
+    { name = "kdx-core", specifier = "==0.22.0" },
+    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
+    { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
+]
+provides-extras = ["dev"]
 
 [[package]]
 name = "librt"

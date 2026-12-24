@@ -15,8 +15,8 @@ twice in the whole run and not twice per question.
     python tools/calibrate.py --language sk --json
     python tools/calibrate.py --corpus MY_NOTES_DIR --golden my_questions.json
 
-The models are named by `--embedder-model` / `--reranker-model` (or `ASSAY_EMBED_MODEL`,
-`ASSAY_RERANK_MODEL`); their endpoints by `ASSAY_EMBED_URL` and `ASSAY_RERANK_URL` as for
+The models are named by `--embedder-model` / `--reranker-model` (or `KB_EMBED_MODEL`,
+`KB_RERANK_MODEL`); their endpoints by `KB_EMBED_URL` and `KB_RERANK_URL` as for
 `tools/embed.py` and `tools/rerank.py`.
 """
 
@@ -274,8 +274,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--top", type=int, default=5)
     parser.add_argument("--json", action="store_true")
-    parser.add_argument("--embedder-model", default=os.environ.get("ASSAY_EMBED_MODEL", "default"))
-    parser.add_argument("--reranker-model", default=os.environ.get("ASSAY_RERANK_MODEL", "default"))
+    parser.add_argument("--embedder-model", default=os.environ.get("KB_EMBED_MODEL", "default"))
+    parser.add_argument("--reranker-model", default=os.environ.get("KB_RERANK_MODEL", "default"))
     args = parser.parse_args(argv)
 
     golden_path = Path(args.golden) if args.golden else GOLDEN_DIR / f"{args.language}.json"
@@ -288,13 +288,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     prefix = "wiki/calibration/"
     sys.path.insert(0, str(ROOT / "src"))
 
-    from assay_wiki.domain import retrieval as rt
-    from assay_wiki.domain.services import module_instance
+    from kdx_wiki.domain import retrieval as rt
+    from kdx_wiki.domain.services import module_instance
 
     started = time.monotonic()
     settings = settings_for(args.matrix)
     held: list[tuple[Setting, Any, list[dict[str, Any]]]] = []
-    with tempfile.TemporaryDirectory(prefix="assay-calibrate-") as folder:
+    with tempfile.TemporaryDirectory(prefix="kdx-wiki-calibrate-") as folder:
         vault = build_vault(corpus, Path(folder), args.degrade)
         # Phase 1: everything that needs only the embedder (and lexical search).
         for setting in settings:

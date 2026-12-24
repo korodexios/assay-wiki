@@ -120,6 +120,6 @@
     "stamps"
   ],
   "schema_version": "1",
-  "title": "assay-wiki trust attestation",
+  "title": "kdx-wiki trust attestation",
   "type": "object"
 }

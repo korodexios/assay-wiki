@@ -1,4 +1,4 @@
-# How assay-wiki works
+# How kdx-wiki works
 
 This repository is the **backend**: a deterministic gate with a ledger. It sits between
 uncontrolled inputs (captured notes, clippings, agent synthesis, recalled memory) and
@@ -40,12 +40,12 @@ Over the layers sits an explicit **trust tier** — never a folder convention:
 ## Layout
 
 ```
-assay-wiki/
+kdx-wiki/
   kdx.yml                 project configuration (CLI and KDX_* win over it)
   Makefile                check = ruff + mypy --strict + pytest; verify adds the kdx gates
   specs/                  numbered capability specs, written before tests, before code
   contracts/              the hash-pinned bundle: kit, exit bands, reason codes, schemas
-  src/assay_wiki/
+  src/kdx_wiki/
     cli.py                thin client: finds the root, hands tokens to the chassis
     version.py            kit / schema / protocol / policy stamps
     errors.py             fatal failures, each with a band and an operator hint
@@ -60,9 +60,9 @@ assay-wiki/
 
 ## The spine and the battery
 
-Every domain feature is a chassis module under `src/assay_wiki/modules/` with a
+Every domain feature is a chassis module under `src/kdx_wiki/modules/` with a
 `kdx_module.toml`. Modules never import each other: they reach one another through the
-chassis registry (`assay_wiki.domain.services`). `core.modules.strict_discovery` is on, so
+chassis registry (`kdx_wiki.domain.services`). `core.modules.strict_discovery` is on, so
 one broken module refuses the boot.
 
 | priority | module | owns |

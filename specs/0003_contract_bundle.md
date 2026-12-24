@@ -10,7 +10,7 @@ carries the stamps so a mismatch is a validation failure rather than a guess.
 
 - `contracts/**` — the bundle: `kit.json`, `exit_bands.json`, `reason_codes.json`, and later
   `schemas/`, `policy.json`, `adapters/`.
-- `src/assay_wiki/contract/pins.py` — generated pins: `path`, `sha256`, `classification`,
+- `src/kdx_wiki/contract/pins.py` — generated pins: `path`, `sha256`, `classification`,
   `merge_policy` per file.
 
 ## Outputs
@@ -29,11 +29,11 @@ carries the stamps so a mismatch is a validation failure rather than a guess.
 3. A declared file that cannot be read is `missing`; a file whose hash differs is `drift`.
 4. An empty pin set is fatal: a system that pins nothing cannot verify itself.
 5. `kit.json` must declare `schema_version` this build understands, and its stamps must
-   equal the stamps in `assay_wiki.version`.
+   equal the stamps in `kdx_wiki.version`.
 6. Exit bands are published: every code the system returns is in
    `contracts/exit_bands.json`, the enum in `contract/exitbands.py` has the same names and
    numbers, and the meanings are identical in both places.
-7. Chassis-owned codes (1, 2, 3, 130, 143) are never assay-wiki bands.
+7. Chassis-owned codes (1, 2, 3, 130, 143) are never kdx-wiki bands.
 
 ## Reason codes emitted
 

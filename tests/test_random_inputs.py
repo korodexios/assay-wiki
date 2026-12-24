@@ -13,11 +13,11 @@ import random
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.domain import bundle as bd
-from assay_wiki.domain import retrieval as rt
-from assay_wiki.domain import trust as tr
-from assay_wiki.domain.ids import id_path
-from assay_wiki.domain.transactions import normalize_bytes
+from kdx_wiki.domain import bundle as bd
+from kdx_wiki.domain import retrieval as rt
+from kdx_wiki.domain import trust as tr
+from kdx_wiki.domain.ids import id_path
+from kdx_wiki.domain.transactions import normalize_bytes
 from tests.conftest import module_of
 
 NL = chr(10)
@@ -190,10 +190,10 @@ BLOCK_LINES = (
     "---" + chr(9),
     "----",
     " ---",
-    "assay:",
-    "assay: ",
-    " assay:",
-    "assay:x",
+    "kdx-wiki:",
+    "kdx-wiki: ",
+    " kdx-wiki:",
+    "kdx-wiki:x",
     "  tier: gold",
     "  tier: silver",
     "  tier: bronze",
@@ -219,7 +219,7 @@ BLOCK_LINES = (
     CR,
     "tier: gold",
     chr(9) + "bound_hash: " + HEX,
-    "assay:" + CR,
+    "kdx-wiki:" + CR,
 )
 
 
@@ -231,11 +231,11 @@ def crafted(rng: random.Random) -> str:
         if rng.random() < 0.7:
             claim.append("  origin: human")
         rng.shuffle(claim)
-        lines = ["---", "assay:", *claim, "---", *lines]
+        lines = ["---", "kdx-wiki:", *claim, "---", *lines]
         if rng.random() < 0.3:
             # A second claim right behind the first, as a writer trying its luck would send.
             second = ["  tier: " + rng.choice(("gold", "silver")), "  bound_hash: " + HEX]
-            lines = ["---", "assay:", *second, "  origin: human", "---", *lines]
+            lines = ["---", "kdx-wiki:", *second, "  origin: human", "---", *lines]
     if rng.random() < 0.2:
         at = rng.randint(0, len(lines))
         lines[at:at] = ["---", "title: t", "---"]
@@ -287,7 +287,7 @@ def test_a_rewrite_never_gains_a_tier_the_live_note_did_not_hold() -> None:
         body,
         silver,
         tr.render_block({"tier": "gold", "bound_hash": HEX, "origin": "human"}, rules()) + body,
-        "---" + NL + "assay:" + NL + "  tier: gold" + NL + body,
+        "---" + NL + "kdx-wiki:" + NL + "  tier: gold" + NL + body,
         "---" + NL + "title: plain" + NL + "---" + NL + body,
     )
     gained = 0

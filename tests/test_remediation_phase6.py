@@ -78,7 +78,7 @@ def test_a_generated_report_is_not_an_original(vault: Path) -> None:
 
 def test_the_capture_folder_cannot_point_into_the_wiki() -> None:
     """D2-20: generated report bodies are captured under raw/, whatever the config says."""
-    from assay_wiki.domain.research import safe_capture_folder
+    from kdx_wiki.domain.research import safe_capture_folder
 
     for bad in ("wiki/topics", "/abs/elsewhere", "../escape", "C:/x", "."):
         assert safe_capture_folder(bad) == "raw/research", bad
@@ -163,7 +163,7 @@ def test_a_rejected_learning_change_can_be_proposed_again(vault: Path) -> None:
 
 def test_activating_an_interrupted_change_again_does_not_duplicate_guidance() -> None:
     """D2-07: a retry after a half-finished activation leaves one entry, not two."""
-    from assay_wiki.domain.learning import guidance_of, with_guidance
+    from kdx_wiki.domain.learning import guidance_of, with_guidance
 
     entry = {"text": "Cite the source id.", "source_decision": "lg-0123456789abcdef"}
     once = with_guidance({"guidance": []}, entry)
@@ -220,7 +220,7 @@ def test_an_explicit_garden_operation_keeps_the_guards(vault: Path) -> None:
 
 def test_a_refused_memory_import_leaves_no_orphan_file(vault: Path, monkeypatch: Any) -> None:
     """D2-22: the body is written only if the capture takes it."""
-    from assay_wiki.errors import SourceViolation
+    from kdx_wiki.errors import SourceViolation
     from tests.test_memory import memory, memory_chassis
 
     with memory_chassis(vault) as instance:

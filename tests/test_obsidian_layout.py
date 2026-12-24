@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.domain import trust as tr
+from kdx_wiki.domain import trust as tr
 from tests.test_trust import trust, write_note
 
 NL = chr(10)
@@ -23,7 +23,7 @@ def test_the_block_joins_the_authors_front_matter_and_comes_back_out() -> None:
     rest = "---" + NL + "title: Real" + NL + "tags: [a, b]" + NL + "---" + NL + "# Body" + NL
     text = tr.compose(FIELDS, rest, rules())
     assert text.count("---" + NL) == 2, "one front matter, not two"
-    assert text.index("title: Real") < text.index("assay:")
+    assert text.index("title: Real") < text.index("kdx-wiki:")
     block, again, problem = tr.split_block(text, rules())
     assert not problem and again == rest
     assert tr.parse_block(block, rules())[0]["tier"] == "silver"
@@ -31,7 +31,7 @@ def test_the_block_joins_the_authors_front_matter_and_comes_back_out() -> None:
 
 def test_a_note_without_front_matter_gets_one_for_the_block_only() -> None:
     text = tr.compose(FIELDS, "# Body" + NL, rules())
-    assert text.startswith("---" + NL + "assay:")
+    assert text.startswith("---" + NL + "kdx-wiki:")
     assert tr.split_block(text, rules())[1] == "# Body" + NL
 
 
@@ -47,7 +47,7 @@ def test_the_older_double_header_reads_to_the_same_rest_and_hash() -> None:
 
 def test_a_block_obsidian_rewrote_still_reads() -> None:
     text = (
-        "---\ntags:\n  - x\nassay:\n    tier: \"silver\"\n    origin: 'human'\n"
+        "---\ntags:\n  - x\nkdx-wiki:\n    tier: \"silver\"\n    origin: 'human'\n"
         f'    bound_hash: "{HASH}"\ntitle: Moved\n---\nBody\n'
     )
     block, rest, problem = tr.split_block(text, rules())
@@ -65,7 +65,7 @@ def test_a_note_that_only_starts_with_a_rule_is_not_a_block() -> None:
         "---" + NL + "just text" + NL,
         "",
     )
-    unclosed = "---" + NL + "assay:" + NL + "  tier: gold" + NL
+    unclosed = "---" + NL + "kdx-wiki:" + NL + "  tier: gold" + NL
     assert tr.split_block(unclosed, rules())[2] == tr.INVALID_BLOCK
 
 
@@ -102,7 +102,7 @@ def test_migration_folds_old_notes_and_changes_no_tier(chassis: Any, vault: Path
 
 
 def test_inline_tags_are_read_but_not_code_headings_or_numbers() -> None:
-    from assay_wiki.domain import retrieval as rt
+    from kdx_wiki.domain import retrieval as rt
 
     text = NL.join(
         [
@@ -151,7 +151,7 @@ def big_note() -> str:
 
 
 def test_a_split_plan_is_lossless_and_each_part_fits() -> None:
-    from assay_wiki.domain import splitting as sp
+    from kdx_wiki.domain import splitting as sp
 
     text = big_note()
     plan = sp.plan_split("wiki/big.md", text, "f" * 64, "Big", 30_000)
@@ -164,7 +164,7 @@ def test_a_split_plan_is_lossless_and_each_part_fits() -> None:
 
 
 def test_a_split_never_cuts_inside_a_code_fence() -> None:
-    from assay_wiki.domain import splitting as sp
+    from kdx_wiki.domain import splitting as sp
 
     fence = "```" + NL + ("## not a heading" + NL + "x" * 80 + NL) * 400 + "```" + NL
     text = "# T" + NL + NL + fence + NL + "## Real" + NL + "tail" + NL
@@ -208,7 +208,7 @@ def test_split_applies_only_the_previewed_plan_and_keeps_every_byte(
 
 
 def test_part_names_use_only_characters_obsidian_accepts() -> None:
-    from assay_wiki.domain import splitting as sp
+    from kdx_wiki.domain import splitting as sp
 
     sections = [f"## A/B: what? [x] #1 | c-d_e{n}{NL}{NL}" + "word " * 3000 + NL for n in range(6)]
     text = "# T" + NL + NL + "".join(sections)
@@ -276,7 +276,7 @@ def test_auto_mode_splits_unvouched_notes_but_never_a_gold_one(
 
 
 def test_split_parts_name_their_neighbours_and_carry_the_parent_in_the_title() -> None:
-    from assay_wiki.domain import splitting as sp
+    from kdx_wiki.domain import splitting as sp
 
     plan = sp.plan_split("wiki/Big note.md", big_note(), "f" * 64, "Big note", 30_000)
     assert plan is not None and len(plan.parts) > 2
@@ -376,7 +376,7 @@ def test_a_broken_header_from_the_writer_keeps_the_live_block() -> None:
     # A rewrite whose own header is never closed must not cost the note its tier: the live
     # block stays in front, the writer's lines stay body text, and the note reads stale.
     live = tr.compose(FIELDS, "# Body" + NL, rules())
-    new = NL.join(["---", "assay:", "  tier: gold", "# Body", "", "Changed body", ""])
+    new = NL.join(["---", "kdx-wiki:", "  tier: gold", "# Body", "", "Changed body", ""])
     assert tr.split_block(new, rules())[2] == tr.INVALID_BLOCK
     kept = tr.carry_block(live, new, rules())
     block, rest, problem = tr.split_block(kept, rules())

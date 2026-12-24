@@ -6,21 +6,21 @@ import json
 from pathlib import Path
 from typing import Any
 
-from assay_wiki.contract.validate import load_schema, validate_payload
-from assay_wiki.domain.assignment import (
+from kdx_wiki.contract.validate import load_schema, validate_payload
+from kdx_wiki.domain.assignment import (
     FrozenSource,
 )
-from assay_wiki.domain.assignment import (
+from kdx_wiki.domain.assignment import (
     proposals_dir_for as proposals_dir,
 )
-from assay_wiki.domain.proposal import (
+from kdx_wiki.domain.proposal import (
     KIND_ACCEPTED,
     KIND_FATAL,
     KIND_HELD,
     KIND_STALE,
     TYPED_PROPOSAL_SCHEMA,
 )
-from assay_wiki.modules.proposal.module import (
+from kdx_wiki.modules.proposal.module import (
     _list_command,
     _propose_command,
     _show_command,
@@ -35,7 +35,7 @@ def discovered(name: str) -> Any:
     """Return the module namespace the chassis actually imported and runs."""
     import sys
 
-    return sys.modules[f"assay_wiki.modules.{name}.module"]
+    return sys.modules[f"kdx_wiki.modules.{name}.module"]
 
 
 def proposal(chassis: Any) -> Any:
@@ -461,7 +461,7 @@ def test_a_payload_from_stdin_is_read_as_bytes(chassis: Any, vault: Path, monkey
         return TextReader(json.dumps(payload))
 
     monkeypatch.setattr(discovered("proposal"), "sys_stdin", reader)
-    monkeypatch.setattr("assay_wiki.modules.proposal.module.sys_stdin", reader)
+    monkeypatch.setattr("kdx_wiki.modules.proposal.module.sys_stdin", reader)
     assert _propose_command(request_for(chassis, path="-")) == 0
 
 

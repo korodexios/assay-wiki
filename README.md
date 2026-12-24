@@ -1,4 +1,4 @@
-# assay-wiki
+# kdx-wiki
 
 **A local-first knowledge base where AI agents may read and suggest, but only a person decides
 what becomes knowledge.**
@@ -35,14 +35,14 @@ an undo. Notes stay plain Markdown in one folder, so Obsidian or any editor can 
 ```
 
 Material only flows one way. A change the system cannot judge on its own is held for a person
-with a named reason, never guessed. More in [How assay-wiki works](docs/concepts.md).
+with a named reason, never guessed. More in [How kdx-wiki works](docs/concepts.md).
 
 ## Quick start
 
 Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/). Runs on Linux, Windows and macOS.
 
 ```bash
-git clone https://github.com/korodexios/assay-wiki.git && cd assay-wiki
+git clone https://github.com/korodexios/kdx-wiki.git && cd kdx-wiki
 uv sync --extra dev          # also fetches the pinned kdx-core chassis
 uv run kdx vault init        # creates raw/ (capture), review/ and wiki/ (knowledge)
 uv run kdx doctor            # everything should be green
@@ -89,7 +89,7 @@ search rules: [For agents](docs/agents.md).
 
 | | |
 | --- | --- |
-| [How assay-wiki works](docs/concepts.md) | the three layers, trust tiers, the modules and the flow of one change |
+| [How kdx-wiki works](docs/concepts.md) | the three layers, trust tiers, the modules and the flow of one change |
 | [For agents](docs/agents.md) | the `kdx kb` API, the agent notebook, HTTP and MCP |
 | [Running and maintaining a vault](docs/operations.md) | moving and backing up, bundles, official documentation, servers, the console |
 | [Using it with Obsidian](docs/obsidian.md) | which folder to open and what to leave alone |
@@ -104,7 +104,7 @@ The numbered specs in `specs/` are the detailed contract of each capability, and
 ## Security
 
 Report a vulnerability privately (the repository's Security tab, "Report a vulnerability"),
-never in a public issue. `SECURITY.md` names what counts and how to run assay-wiki safely.
+never in a public issue. `SECURITY.md` names what counts and how to run kdx-wiki safely.
 
 ## License
 
