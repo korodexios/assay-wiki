@@ -151,6 +151,11 @@ WARNING_CODES: tuple[str, ...] = (
     "LAYOUT_ROLE_MISSING",
     "LAYOUT_MARKER_MISSING",
 )
+PROBLEM_CODES: tuple[str, ...] = (
+    *WARNING_CODES,
+    "LAYOUT_AMBIGUOUS_SOURCE",
+    "LAYOUT_MARKER_FOREIGN",
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -162,6 +167,11 @@ class CheckResult:
     findings: tuple[dict[str, Any], ...] = ()
     fingerprint: str = ""
     data: dict[str, Any] = field(default_factory=dict)
+
+
+def _wrong(check: CheckResult) -> int:
+    """How many findings are something wrong; the rest only say what was looked at."""
+    return sum(1 for item in check.findings if str(item["code"]) in PROBLEM_CODES)
 
 
 @dataclass(frozen=True, slots=True)
@@ -562,7 +572,7 @@ class LayoutModule(Module):
         "Layout check and repair behind a plan id: "
         + "role folders, markers, adoption, manual knowledge layers."
     )
-    version = "0.9.0"
+    version = "0.10.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -692,6 +702,20 @@ class LayoutModule(Module):
         )
 
     # ------------------------------------------------------------------ check
+
+    def stamp(self) -> tuple[str, ...]:
+        """Mark the role folders that exist and carry no marker yet: part of `kdx vault init`."""
+        layout, contract = self._vault(), self.contract()
+        if layout is None or not contract:
+            return ()
+        name = marker_name(contract)
+        stamped = []
+        for item in self.check().findings:
+            if item["code"] == "LAYOUT_MARKER_MISSING":
+                folder, role = str(item["path"]), str(item["role"])
+                write_marker(layout.root / folder, name, expected_marker(contract, role))
+                stamped.append(folder)
+        return tuple(stamped)
 
     def check(self) -> CheckResult:
         """Look at the vault and report, writing nothing."""
@@ -1911,7 +1935,7 @@ class LayoutModule(Module):
         checks: list[DiagnosticCheck] = [
             DiagnosticCheck(
                 name="layout",
-                message=f"layout {check.kind}: {len(check.findings)} finding(s)",
+                message=f"layout {check.kind}: {_wrong(check)} finding(s)",
                 severity=severity,
                 hint="" if check.kind == "intact" else "Preview the repair plan.",
                 module=self.name,

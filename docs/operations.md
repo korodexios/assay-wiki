@@ -85,7 +85,7 @@ Rules and codes: `specs/0038_bundle.md`.
 
 Documentation a human declares official is mirrored into `wiki/corpora/<name>/` as gold
 (`kdx corpus apply PLAN --official --actor NAME --actor-kind human`), read-only for machines, and
-it **ranks first** in `kdx kb find` (and `--docs` / `--corpus NAME` search only it; `kdx kb docs`
+it **leads among equals** in `kdx kb find` (and `--docs` / `--corpus NAME` search only it; `kdx kb docs`
 lists what is held, its adapter version, how many notes are gold and how many are stale).
 
 The kit makes no network call, so the operator declares a command that produces the current files

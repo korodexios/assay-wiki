@@ -1,7 +1,7 @@
 [module]
 name = "desk"
 description = "What people use: what waits for them, Review with the whole text, every note to read, one search."
-version = "0.9.0"
+version = "0.10.0"
 entrypoint = "module.MODULE"
 priority = 210
 depends_on = ["retrieval", "review", "proposal", "trust", "vault"]
@@ -169,3 +169,11 @@ columns = [
   { key = "where", label = "Where", kind = "prose" },
   { key = "do", label = "How to fix it (for a terminal)", kind = "code" },
 ]
+
+[[ui.panels]]
+id = "usage"
+type = "overview"
+title = "Usage"
+help = "What people and agents ask, what they open and what they do not find. Kept on this machine only."
+source = "/api/v1/desk/usage"
+terminal = "kdx kb usage"

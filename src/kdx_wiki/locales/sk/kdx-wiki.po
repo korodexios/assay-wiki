@@ -528,10 +528,6 @@ msgstr ""
 msgid "Open one Review case per operation."
 msgstr ""
 
-#: modules/gui/module.py
-msgid "Open the kdx-wiki console (starts the daemon when none is running)."
-msgstr ""
-
 #: modules/trust/kdx_module.toml
 msgid "Origin"
 msgstr "Pôvod"
@@ -590,10 +586,6 @@ msgstr ""
 
 #: modules/interchange/module.py
 msgid "Preview or write the provenance export."
-msgstr ""
-
-#: modules/gui/module.py
-msgid "Print the console URL instead of opening a browser."
 msgstr ""
 
 #: modules/policy/module.py
@@ -2006,3 +1998,46 @@ msgstr[2] "{count} návrhov čaká na vaše rozhodnutie"
 #: modules/desk/screens.py
 msgid "{who} wrote: {title}"
 msgstr "Nová poznámka (autor: {who}): {title}"
+
+#: modules/desk/kdx_module.toml
+msgid "Usage"
+msgstr "Používanie"
+
+#: modules/desk/kdx_module.toml
+msgid "What people and agents ask, what they open and what they do not find. Kept on this machine only."
+msgstr "Čo sa ľudia a agenti pýtajú, čo otvárajú a čo nenašli. Údaje zostávajú len na tomto počítači."
+
+#: modules/desk/screens.py
+msgid "Nobody has asked anything yet"
+msgstr "Zatiaľ sa nikto na nič nepýtal"
+
+#: modules/desk/screens.py
+msgid "Every question found something"
+msgstr "Na každú otázku sa niečo našlo"
+
+#: modules/desk/screens.py
+msgid "Found something"
+msgstr "Niečo sa našlo"
+
+#: modules/desk/screens.py
+msgid "Found nothing"
+msgstr "Nič sa nenašlo"
+
+#: modules/desk/screens.py
+msgid "Questions in {count} days"
+msgstr "Otázky za {count} dní"
+
+#: modules/desk/screens.py
+msgid "Opened most"
+msgstr "Najčastejšie otvárané"
+
+#: modules/desk/screens.py
+msgid "Found nothing: {question}"
+msgstr "Nenašlo sa: {question}"
+
+#: modules/desk/screens.py
+msgid "{count} question has no answer here"
+msgid_plural "{count} questions have no answer here"
+msgstr[0] "{count} otázka tu nemá odpoveď"
+msgstr[1] "{count} otázky tu nemajú odpoveď"
+msgstr[2] "{count} otázok tu nemá odpoveď"

@@ -21,8 +21,11 @@ an undo. Notes stay plain Markdown in one folder, so Obsidian or any editor can 
   (reviewed, or decided by a machine), **gold** (vouched for by a person). Editing a note after
   it was vouched for makes its tier stale and opens Review again.
 - **Plain files, no server farm.** Python standard library plus the
-  [kdx-core](https://github.com/korodexios/kdx-core) chassis: no database and no
-  network calls. Copy the folder to another machine and it works.
+  [kdx-core](https://github.com/korodexios/kdx-core) chassis: no database, and nothing leaves
+  your machine unless you connect a model or a documentation source yourself. Copy the folder to
+  another machine and it works.
+- **You see what is missing.** The screen Usage and `kdx kb usage` show which questions found
+  nothing, what gets read and what nobody opens. The log stays in your vault; one setting turns it off.
 
 ## How it works
 

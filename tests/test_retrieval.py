@@ -343,12 +343,19 @@ def test_the_http_routes_return_the_same_answers(chassis: Any, vault: Path) -> N
         "/api/v1/kb/note",
         "/api/v1/kb/promote",
         "/api/v1/kb/retire",
+        "/api/v1/kb/edit",
+        "/api/v1/kb/usage",
     }
     writes = {"/api/v1/kb/submit", "/api/v1/kb/note", "/api/v1/kb/promote", "/api/v1/kb/retire"}
+    writes.add("/api/v1/kb/edit")
     assert routes["/api/v1/kb/find"].methods == ("GET",)
     assert all(routes[path].methods == ("POST",) for path in writes)
     assert all(getattr(routes[path], "role", "") == "contributor" for path in writes)
-    reads = [route for path, route in routes.items() if path not in writes]
+    # What was asked, and by whom, is for the operator, not for every reader.
+    assert getattr(routes["/api/v1/kb/usage"], "role", "") == "operator"
+    reads = [
+        route for path, route in routes.items() if path not in writes and path != "/api/v1/kb/usage"
+    ]
     assert all(getattr(route, "role", "") == "" for route in reads)
     status, body = routes["/api/v1/kb/find"].handler(
         IpcRequest(method="GET", path="/api/v1/kb/find", query={"q": ["chassis"], "limit": ["1"]})

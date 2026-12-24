@@ -4,7 +4,7 @@ core:
   name: kdx-wiki
   project:
     name: kdx-wiki
-    version: 0.9.0
+    version: 0.10.0
     contract_dir: contracts
   log:
     level: INFO
@@ -22,10 +22,7 @@ core:
     # mcp is on (chassis 0.8.1, proposal 17): a tool needs the same role as the command on rpc,
     # so a viewer/contributor agent sees only the kb reads and notebook writes, never decide,
     # apply or trust attest. modules.mcp.role caps what `kdx mcp serve` acts with.
-    # gui is the older console at /wiki (spec 0041). The chassis shell at /ui/shell.html replaced it
-    # (spec 0045). Once the shell has been used for a while, delete src/kdx_wiki/modules/gui,
-    # tests/test_gui.py and specs/0041_gui.md; nothing else depends on them.
-    disabled: [heartbeat, system_info, backup_engine, job_queue, webhooks, realtime, metrics, wiki, gui]
+    disabled: [heartbeat, system_info, backup_engine, job_queue, webhooks, realtime, metrics, wiki]
   ui:
     home: /ui/                  # where / leads: the console
     console_home: desk/overview # what Home opens with (spec 0049)
@@ -113,8 +110,6 @@ modules:
   memory:
     enabled: false
 
-  gui:
-    enabled: true               # browser console at /wiki on the control plane (kdx gui)
 
   mcp:
     enabled: true

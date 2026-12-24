@@ -24,9 +24,8 @@ described.
 - `tests/test_console.py` checks that the manifest accepts every declaration, the tree opens one level at a time
   and the routes answer on an empty system.
 - Checked in a browser on the container: ribbon and areas, notes table and read view, search (hybrid, through the
-  daemon), review and trust panels, models docked at the bottom. `/wiki/` (spec 0041) is **switched off** (2026-11-07, `gui` in
-  `core.modules.disabled`). When the shell has proved itself, delete `modules/gui`, `tests/test_gui.py` and
-  `specs/0041_gui.md`; nothing else depends on them. Its tests still run: they switch the module on themselves.
+  daemon), review and trust panels, models docked at the bottom. `/wiki/` (spec 0041) is gone since
+  0.10.0: the console of the chassis replaced it, and spec 0041 with its module and tests were deleted.
 
 ## Chassis 0.7.4 (2026-11-16)
 

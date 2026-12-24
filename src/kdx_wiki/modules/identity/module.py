@@ -67,6 +67,10 @@ SEVERITY_BY_NAME: dict[str, DiagnosticSeverity] = {
 }
 
 
+#: How the reason of a retirement begins when a newer note took the place.
+SUPERSEDED = "superseded by "
+
+
 class IdentityModule(Module):
     """Registers captured material by identity and reports drift; never rewrites a capture."""
 
@@ -75,7 +79,7 @@ class IdentityModule(Module):
         "Source identity: normalized-body hash, stored-file hash, canonical locator, "
         "duplicate detection, and family chains."
     )
-    version = "0.9.0"
+    version = "0.10.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -133,6 +137,19 @@ class IdentityModule(Module):
             return frozenset()
         folder = retired_dir_for(layout.root, layout.durable_dir)
         return frozenset(str(item["source_id"]) for item in load_retirements(folder, schema))
+
+    def superseded_by(self) -> dict[str, str]:
+        """Which note took the place of which, vault-relative, from the retirement records."""
+        layout = self.layout()
+        schema = self._retirement_schema
+        if layout is None or schema is None:
+            return {}
+        raw = layout.layer_folder(LAYER_RAW)
+        return {
+            f"{raw}/{item['locator']}": str(item["reason"]).removeprefix(SUPERSEDED)
+            for item in load_retirements(retired_dir_for(layout.root, layout.durable_dir), schema)
+            if str(item["reason"]).startswith(SUPERSEDED)
+        }
 
     def live_records(self) -> tuple[SourceIdentity, ...]:
         """The records the capture layer is expected to hold: every record but the retired."""

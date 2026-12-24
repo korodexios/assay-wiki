@@ -307,5 +307,6 @@ def test_the_console_draws_every_screen_and_no_second_copy_of_it() -> None:
         "find": "search",
         "answered": "reader",
         "problems": "table",
+        "usage": "overview",
     }
     assert declared["review"] is None

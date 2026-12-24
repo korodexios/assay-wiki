@@ -36,7 +36,7 @@ from kdx_wiki.domain.layout import (
     normalize_layer_name,
 )
 from kdx_wiki.domain.reasons import Outcome, ReasonDetail, ReasonRegistry, Severity, detail_for
-from kdx_wiki.domain.services import reason_registry, vault_layout
+from kdx_wiki.domain.services import module_instance, reason_registry, vault_layout
 
 SEVERITY_BY_NAME: dict[str, DiagnosticSeverity] = {
     Severity.INFO.value: DiagnosticSeverity.INFO,
@@ -66,7 +66,7 @@ class VaultModule(Module):
         "Owns the layer contract: the fixed raw/review/wiki roots, creation roots, "
         "and the durable/disposable state roles."
     )
-    version = "0.9.0"
+    version = "0.10.0"
 
     def __init__(self) -> None:
         super().__init__()
@@ -317,7 +317,8 @@ def _init_command(request: CliRequest) -> int:
             ),
             as_json=bool(request.flag("as_json")),
         )
-    created = layout.ensure_layers()
+    keeper = module_instance(context, "layout")
+    created = (*layout.ensure_layers(), *(keeper.stamp() if keeper is not None else ()))
     if not created:
         return emit(
             Outcome(

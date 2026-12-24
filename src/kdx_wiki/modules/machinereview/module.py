@@ -97,7 +97,7 @@ class MachinereviewModule(Module):
 
     name = "machinereview"
     description = "Machine review of Review cases, capped at the Silver ceiling."
-    version = "0.9.0"
+    version = "0.10.0"
 
     def __init__(self) -> None:
         super().__init__()

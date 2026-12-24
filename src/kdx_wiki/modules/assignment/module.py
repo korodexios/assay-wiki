@@ -84,7 +84,7 @@ class AssignmentModule(Module):
 
     name = "assignment"
     description = "The frozen bounded work contract: scope, limits, and staleness by hash."
-    version = "0.9.0"
+    version = "0.10.0"
 
     def __init__(self) -> None:
         super().__init__()

@@ -1,1 +1,0 @@
-"""gui: the browser console."""

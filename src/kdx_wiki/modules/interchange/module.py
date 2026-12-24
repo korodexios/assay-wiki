@@ -88,7 +88,7 @@ class InterchangeModule(Module):
         "Interchange: export-only knowledge and provenance bundles written outside the vault "
         "behind a zero-write preview and its exact plan id, plus a redacted support document."
     )
-    version = "0.9.0"
+    version = "0.10.0"
 
     def __init__(self) -> None:
         super().__init__()

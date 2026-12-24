@@ -8,7 +8,7 @@
     },
     {
       "code": "VAULT_INITIALIZED",
-      "message": "The missing fixed layer root folders were created.",
+      "message": "The missing folders and markers of the vault were created.",
       "next_action": "Capture material into the raw layer.",
       "severity": "success"
     },
@@ -3263,6 +3263,24 @@
       "message": "The model-free proposer robot filed the agent submissions verbatim as a proposal.",
       "next_action": "A person checks the text in Review: kdx review list.",
       "severity": "success"
+    },
+    {
+      "code": "RETR_EDITED",
+      "message": "One passage of the note was changed; the version before it was retired.",
+      "next_action": "Use the new path; the old one names its successor.",
+      "severity": "success"
+    },
+    {
+      "code": "RETR_EDIT_INVALID",
+      "message": "The passage was not changed: the note is not yours, or the old text does not stand in it exactly once.",
+      "next_action": "Read the note again and quote the old text exactly, with enough around it to be unique.",
+      "severity": "error"
+    },
+    {
+      "code": "RETR_USAGE",
+      "message": "What was asked and read in the period, from this machine's own usage log.",
+      "next_action": "Write down what the unanswered questions ask for; split or retire what nobody opens.",
+      "severity": "info"
     }
   ],
   "schema_version": "1"

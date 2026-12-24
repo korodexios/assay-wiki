@@ -510,6 +510,55 @@ def front(
     )
 
 
+def usage(told: Mapping[str, Any], say: Words) -> dict[str, Any]:
+    """Do the readers find what they ask for, what do they open, what is missing."""
+    asked, missed = int(told.get("questions", 0)), int(told.get("found_nothing", 0))
+    open_questions = list(told.get("unanswered", ()))
+    state = "ok"
+    if not asked and not told.get("reads"):
+        sentence = say.translate("Nobody has asked anything yet")
+    elif open_questions:
+        state = "warning"
+        sentence = say.translate_plural(
+            "{count} question has no answer here",
+            "{count} questions have no answer here",
+            len(open_questions),
+        )
+    else:
+        sentence = say.translate("Every question found something")
+    bars = []
+    if asked:
+        answered = part(say.translate("Found something"), asked - missed, state="ok")
+        nothing = part(say.translate("Found nothing"), missed, state="warning")
+        bars.append(
+            bar(
+                say.translate("Questions in {count} days", count=told["days"]),
+                asked,
+                [piece for piece in (answered, nothing) if piece["value"]],
+            )
+        )
+    opened = [
+        part(line(row["title"], 120) or line(row["path"]), row["times"])
+        for row in list(told.get("most_read", ()))[:MAX_SHARES]
+    ]
+    if opened:
+        total = sum(piece["value"] for piece in opened)
+        bars.append(bar(say.translate("Opened most"), total, opened))
+    return overview(
+        sentence,
+        state=state,
+        bars=bars,
+        events=[
+            event(
+                say.translate("Found nothing: {question}", question=line(row["question"])),
+                at=row["last"],
+                state="warning",
+            )
+            for row in open_questions[:MAX_LISTED]
+        ],
+    )
+
+
 def problems(items: Sequence[Mapping[str, Any]], say: Words) -> dict[str, Any]:
     """What the notes themselves need, in words, with the command that starts the fix."""
     return {

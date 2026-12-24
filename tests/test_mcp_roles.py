@@ -16,7 +16,7 @@ from kdx_wiki.modules.retrieval.module import _note_command
 from tests.conftest import module_of
 
 READS = {"find", "context", "docs", "health", "guide", "read", "map", "related"}
-WRITES = {"submit", "note", "retire", "promote"}
+WRITES = {"submit", "note", "retire", "promote", "edit"}
 
 
 def kb_command(chassis: Any) -> CliCommand:
@@ -40,7 +40,7 @@ def test_kb_reads_are_viewer_tools_and_the_notebook_is_contributor(chassis: Any)
     assert {name: roles[f"kb_{name}"] for name in WRITES} == dict.fromkeys(WRITES, "contributor")
     # Unmarked commands stay operator under the viewer group: probing the embedder or writing
     # vectors runs configured commands, which is no agent's business.
-    assert roles["kb_models"] == roles["kb_embed"] == "operator"
+    assert roles["kb_models"] == roles["kb_embed"] == roles["kb_usage"] == "operator"
 
 
 def test_a_contributor_agent_sees_no_human_decision(chassis: Any) -> None:

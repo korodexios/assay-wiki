@@ -19,6 +19,7 @@ from __future__ import annotations
 import contextlib
 import functools
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -55,6 +56,7 @@ from kdx_core.kernel.ui_tree import page_nodes
 
 from kdx_wiki.contract.exitbands import OUTCOME_CODES, ExitBand
 from kdx_wiki.domain import retrieval as rt
+from kdx_wiki.domain import usage as us
 from kdx_wiki.domain import vectors as vt
 from kdx_wiki.domain.actors import bound_user, may_read_host_files
 from kdx_wiki.domain.cases import replaced_ids
@@ -84,6 +86,7 @@ READ_CODES: Mapping[str, int] = {
     "related": int(ExitBand.DONE),
     "guide": int(ExitBand.DONE),
     "docs": int(ExitBand.DONE),
+    "usage": int(ExitBand.DONE),
     "healthy": int(ExitBand.DONE),
     "attention": int(ExitBand.HELD),
     "embed_plan": int(ExitBand.DONE),
@@ -103,6 +106,11 @@ NOTEBOOK_MODES: tuple[str, ...] = ("auto", "only", "off")
 #: Where retired notebook notes are kept, below the notebook folder; hidden, so never scanned.
 RETIRED_FOLDER: str = ".retired"
 VECTOR_FILE: str = "vectors.json"
+#: After the embedder failed inside a search, how long searches stay lexical without asking it.
+EMBEDDER_REST_SECONDS: float = 60.0
+#: A notebook note above this size is worth splitting: a small model cannot hold it.
+LARGE_NOTE_BYTES: int = 12000
+USAGE_DAYS: int = 30
 
 
 @dataclass(frozen=True, slots=True)
@@ -164,7 +172,7 @@ class RetrievalModule(Module):
         "Deterministic lexical search, notes by path or section, a compact map, links and "
         "backlinks, an optional embedding fusion, and one capture folder for agents."
     )
-    version = "0.9.0"
+    version = "0.10.0"
 
     def __init__(self) -> None:
         self._tree_ids: dict[str, str] = {}
@@ -176,6 +184,7 @@ class RetrievalModule(Module):
         self._stores: dict[str, ShardStore] = {}
         self._vstores: dict[str, tuple[int, ShardStore]] = {}
         self._best_piece: dict[str, int] = {}
+        self._embedder_rests_until = 0.0
         #: The index and its caches belong to one request at a time.
         self._guard = threading.RLock()
 
@@ -268,6 +277,15 @@ class RetrievalModule(Module):
                     "",
                     description="text put in front of each note piece before it is embedded",
                 ),
+                ConfigField(
+                    "usage_log",
+                    ConfigKind.BOOL,
+                    True,
+                    description=(
+                        "keep which questions were asked and notes read in data/usage "
+                        "(this machine only, six months); false keeps nothing"
+                    ),
+                ),
             ),
         )
 
@@ -296,7 +314,7 @@ class RetrievalModule(Module):
         """Rank the notes for a query: lexical always, fused with vectors when asked and able.
 
         `docs` restricts the search to the official documentation mirrored from corpora, and
-        `corpus` to one of them; without either, official documentation simply ranks first.
+        `corpus` to one of them; without either, official documentation leads among equals.
         `notebook` is `auto` (fall back to the agents' notebooks when the wiki finds too
         little), `only` (search the notebooks alone, of one `agent` when named) or `off`.
         """
@@ -392,6 +410,13 @@ class RetrievalModule(Module):
                     else:
                         hits, mode = reordered, mode + "+rerank"
         shown = hits[:count]
+        # Mirrored documentation is somebody else's text: pages of it that share a word are no
+        # reason to hide what this base itself knows (spec 0050 U-5).
+        wanted = min(rules.notebook_fallback_below, count)
+        if cascade:
+            own = [hit for hit in hits if not hit.path.startswith(rules.docs_prefix)][:wanted]
+            held = {hit.path for hit in shown}
+            shown = [*shown, *(hit for hit in own if hit.path not in held)]
         results = [self._result_row(index, hit) for hit in shown]
         for row in results:
             if row["path"] in rerank_scores:
@@ -401,12 +426,21 @@ class RetrievalModule(Module):
         ):
             row["tier"] = tier_name
         total = len(hits)
-        if cascade and len(results) < min(rules.notebook_fallback_below, count):
-            extra_rows, extra_total = self._notebook_rows(text, count - len(results), agent=agent)
-            if extra_rows:
-                results.extend(extra_rows)
+        if cascade:
+            extra_rows: list[dict[str, Any]] = []
+            if len(own) < wanted:
+                room = max(count - len(results), wanted - len(own))
+                extra_rows, extra_total = self._notebook_rows(text, room, agent=agent)
                 total += extra_total
+            if extra_rows:
                 codes.append("RETR_NOTEBOOK_FALLBACK")
+            results = _merge_lanes(
+                results,
+                extra_rows,
+                count,
+                docs_prefix=rules.docs_prefix,
+                by_words=mode == "lexical",
+            )
         if not results:
             extra = tuple(code for code in codes if code != "RETR_FOUND")
             return KbResult(
@@ -480,7 +514,9 @@ class RetrievalModule(Module):
         clean = str(path).strip().replace(chr(92), "/").lstrip("/")
         found = self._find_note(clean)
         if found is None:
-            return KbResult("refused", ("RETR_NOTE_UNKNOWN",), {"path": clean})
+            newer = self._successor(clean)
+            told = {"replaced_by": newer} if newer else {}
+            return KbResult("refused", ("RETR_NOTE_UNKNOWN",), {"path": clean, **told})
         index, note = found
         content = note.body
         line = note.body_start
@@ -685,29 +721,41 @@ class RetrievalModule(Module):
         if found.kind != "found":
             return found
         chosen = str(found.data["layer"])
-        index = self._index(chosen)
-        hits = [
-            rt.Hit(
-                row["path"],
-                float(row["score"]),
-                tuple(row["matched"]),
-                row["snippet"],
-                int(row["line"]),
-            )
-            for row in found.data["results"]
-        ]
         budget = min(tokens or rules.context_tokens, rules.context_max_tokens)
-        pieces, used = rt.pack_context(
-            index, hits, budget_tokens=budget, per_note_tokens=rules.context_per_note_tokens
-        )
+        share = rules.context_per_note_tokens
+        # Notebook hits live in the index of the raw layer: each run of rows of one lane is
+        # packed from its own index, and a later run is always left room for one note.
+        runs = [
+            (lane == "notebook", list(rows))
+            for lane, rows in itertools.groupby(
+                found.data["results"], key=lambda row: row.get("lane", "")
+            )
+        ]
+        pieces: list[dict[str, Any]] = []
+        used = 0
+        for position, (notebook, rows) in enumerate(runs):
+            left = budget - used
+            if position + 1 < len(runs):
+                left -= min(share, left // 2)
+            packed, spent = rt.pack_context(
+                self._index("raw" if notebook else chosen),
+                [_hit_of(row) for row in rows],
+                budget_tokens=left,
+                per_note_tokens=share,
+            )
+            for piece in packed:
+                if notebook:
+                    piece.update({"tier": "bronze", "lane": "notebook", "origin": "ai"})
+                else:
+                    piece["tier"] = self._tiers_for([piece["path"]])[0]
+            pieces += packed
+            used += spent
         if not pieces:
             return KbResult("empty", ("RETR_NO_MATCH",), {"query": found.data["query"]})
-        tiers = self._tiers_for([piece["path"] for piece in pieces])
-        for piece, tier in zip(pieces, tiers, strict=True):
-            piece["tier"] = tier
+        fallback = any("lane" in piece for piece in pieces)
         return KbResult(
             "found",
-            ("RETR_CONTEXT",),
+            ("RETR_CONTEXT", *(("RETR_NOTEBOOK_FALLBACK",) if fallback else ())),
             {
                 "query": found.data["query"],
                 "layer": chosen,
@@ -942,7 +990,7 @@ class RetrievalModule(Module):
                 "Prefer gold, say so when you rely on bronze or unknown, and cite path and line.",
                 "",
                 "How to look things up (cheapest first):",
-                "Official documentation (corpora) is under wiki/corpora/<name>/ and ranks first;",
+                "Official documentation (corpora) is under wiki/corpora/<name>/;",
                 "list it with docs, search only it with find Q --docs or --corpus NAME.",
                 "health lists what needs a person (stale docs, broken links, open cases).",
                 "1. map       - the folder tree with titles and one-line summaries.",
@@ -959,12 +1007,14 @@ class RetrievalModule(Module):
                 "- searchable, labelled, never reviewed, append-only: for what you may need.",
                 f"submit (agent, title, body) hands a note in under {rules.agent_folder}/<agent>/;",
                 "a person decides whether it becomes knowledge. promote PATH submits a note",
-                "from your notebook the same way once it proves right. Nothing expires;",
+                "from your notebook the same way; do it when a person asks or when others must be",
+                "able to rely on it: each one costs that person a decision. Nothing expires;",
                 "retire PATH --reason takes a wrong note out (kept as a tombstone).",
                 "",
                 "Keep one living note per topic, saying what holds now. Before note, find the",
                 "topic; if a note of yours covers it, read it, rewrite its body with the current",
-                "state and write it again with supersedes PATH (the old one is retired). Retire",
+                "state and write it again with supersedes PATH (the old one is retired). For a",
+                "small change use edit PATH --old TEXT --new TEXT and send only that. Retire",
                 "the notes you merged into it, with the living note's title as the reason.",
                 "Paths change on every replacement, so refer to other notes by title.",
                 "No progress notes, add-ons or separate corrections: fix the living note.",
@@ -1260,6 +1310,115 @@ class RetrievalModule(Module):
                 "reason": entry["reason"],
             },
         )
+
+    @_written_alone
+    def edit(self, path: str, agent: str, old: str, new: str) -> KbResult:
+        """Change one passage of the agent's own note, without sending the whole note again.
+
+        *old* must stand in the body exactly once. The result is a new version that supersedes
+        this one, exactly as `note` with *supersedes* writes it, so history and gate hold.
+        """
+        clean, source = self._own_note(path, agent) if is_safe_id(agent) else (str(path), None)
+        refused: dict[str, Any] = {"path": clean, "agent": agent}
+        if source is None:
+            newer = self._successor(clean)
+            if newer:
+                refused["replaced_by"] = newer
+            return KbResult("refused", ("RETR_EDIT_INVALID",), {**refused, "why": "not your note"})
+        try:
+            parts = rt.submission_parts(source.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            parts = None
+        if parts is None:
+            return KbResult("refused", ("RETR_EDIT_INVALID",), {**refused, "why": "unreadable"})
+        fields, body = parts
+        before = str(old).replace(chr(13) + NL, NL)
+        found = body.count(before) if before.strip() else 0
+        if found != 1 or before == str(new):
+            why = "old must stand in the note exactly once, and new must differ"
+            return KbResult(
+                "refused", ("RETR_EDIT_INVALID",), {**refused, "why": why, "found": found}
+            )
+        kept = self.note(
+            agent,
+            fields["title"],
+            body.replace(before, str(new)),
+            kind=fields["kind"],
+            supersedes=clean,
+        )
+        if kept.kind != "submitted" or "RETR_RETIRE_INVALID" in kept.codes:
+            return kept
+        return KbResult("submitted", ("RETR_EDITED",), kept.data)
+
+    def _successor(self, path: str) -> str:
+        """The live note that took the place of a retired one, or '' when there is none."""
+        rules = self._rules
+        layout = vault_layout(self._context)
+        identity = module_instance(self._context, "identity")
+        if rules is None or layout is None or identity is None:
+            return ""
+        if not rt.in_notebook(path, rules.notebook_folder):
+            return ""
+        followed = identity.superseded_by()
+        seen: set[str] = set()
+        while path in followed and path not in seen:
+            seen.add(path)
+            path = followed[path]
+        return path if seen and (layout.root / path).is_file() else ""
+
+    # ------------------------------------------------------------------ usage
+
+    def _usage_folder(self) -> Path | None:
+        layout = vault_layout(self._context)
+        return None if layout is None else layout.root / layout.durable_dir / us.USAGE_FOLDER
+
+    def remember(self, what: str, who: str, result: KbResult, question: str = "") -> KbResult:
+        """Note one answered question or read for `kb usage`; the answer passes through."""
+        folder = self._usage_folder()
+        try:
+            wanted = bool(self.config.get("usage_log", True))
+        except RECORD_ERRORS:
+            wanted = False
+        if folder is None or not wanted:
+            return result
+        if result.kind not in {"found", "empty", "read"}:
+            return result
+        rows = result.data.get("results") or result.data.get("pieces") or ()
+        if result.kind == "read":
+            rows = (result.data,)
+        unique = {str(row["path"]): str(row["title"]) for row in rows}
+        shown = list(unique.items())[: us.MAX_PATHS]
+        entry: dict[str, Any] = {
+            "what": what,
+            "who": who or "owner",
+            "n": len(rows),
+            "paths": [path for path, _title in shown],
+            "titles": [title for _path, title in shown],
+        }
+        if question:
+            entry["q"] = " ".join(question.split())[: us.MAX_QUESTION]
+        us.record(folder, entry)
+        return result
+
+    def usage(self, days: int = 0) -> KbResult:
+        """What was asked and read lately, what found nothing, which notes nobody meets."""
+        rules = self._rules
+        folder = self._usage_folder()
+        if rules is None or folder is None:
+            return KbResult("refused", ("CONTRACT_MISSING",))
+        period = min(days or USAGE_DAYS, us.KEPT_MONTHS * 30)
+        rows = us.entries(folder, since=time.time() - period * us.DAY)
+        notes = [
+            {
+                "title": note.title,
+                "path": note.path,
+                "bytes": len(note.body.encode("utf-8")),
+            }
+            for note in self._index("raw").notes.values()
+            if rt.in_notebook(note.path, rules.notebook_folder)
+        ]
+        told = us.report(rows, notes, large=LARGE_NOTE_BYTES)
+        return KbResult("usage", ("RETR_USAGE",), {"days": period, **told})
 
     def _own_note(self, path: str, agent: str) -> tuple[str, Path | None]:
         """The cleaned path, and the file when it is a plain note in the agent's own notebook."""
@@ -1688,6 +1847,14 @@ class RetrievalModule(Module):
         for gone in [name for name in store.items if name.rpartition("#")[0] not in index.notes]:
             del store.items[gone]
             store.touch(gone)
+        # The question goes first and once: when the model server is off, a search finds out in
+        # one call, and the next ones do not ask at all for a while (spec 0050 U-6).
+        if time.monotonic() < self._embedder_rests_until:
+            return None, [], {}
+        asked = self._embed([query_prefix + query])
+        if asked is None:
+            self._embedder_rests_until = time.monotonic() + EMBEDDER_REST_SECONDS
+            return None, [], {}
         first = {hit.path for hit in lexical}
         missing = sorted(
             (p for p in wanted if not self._covered(store, p, index.notes[p].file_hash)),
@@ -1710,9 +1877,6 @@ class RetrievalModule(Module):
             if pieces:
                 vectors[path] = pieces
         if not vectors:
-            return None, [], {}
-        asked = self._embed([query_prefix + query])
-        if asked is None:
             return None, [], {}
         best = vt.best_pieces(vt.shorten(asked[0], use_dim), vectors)
         scores = {path: value[0] for path, value in best.items()}
@@ -2100,6 +2264,21 @@ class RetrievalModule(Module):
                 role="contributor",
             ),
             IpcRoute(
+                path="/api/v1/kb/edit",
+                handler=self._route_edit,
+                methods=("POST",),
+                module=self.name,
+                summary="change one passage of the agent's own note: {agent, path, old, new}",
+                role="contributor",
+            ),
+            IpcRoute(
+                path="/api/v1/kb/usage",
+                handler=self._route_usage,
+                module=self.name,
+                summary="what was asked and read, and what found nothing: ?days=",
+                role="operator",
+            ),
+            IpcRoute(
                 path="/api/v1/kb/retire",
                 handler=self._route_retire,
                 methods=("POST",),
@@ -2119,19 +2298,24 @@ class RetrievalModule(Module):
 
     def _route_find(self, request: IpcRequest) -> Any:
         return _http(
-            self.find(
+            self.remember(
+                "find",
+                bound_user(request),
+                self.find(
+                    str(request.argument("q", request.argument("query", ""))),
+                    limit=_int(request.argument("limit", 0)),
+                    layer=str(request.argument("layer", "")),
+                    tier=str(request.argument("tier", "")),
+                    tag=str(request.argument("tag", "")),
+                    under=str(request.argument("under", "")),
+                    semantic=str(request.argument("semantic", "")).lower() in {"1", "true", "yes"},
+                    rerank=str(request.argument("rerank", "")).lower() in {"1", "true", "yes"},
+                    docs=str(request.argument("docs", "")).lower() in {"1", "true", "yes"},
+                    corpus=str(request.argument("corpus", "")),
+                    notebook=str(request.argument("notebook", "") or "auto"),
+                    agent=str(request.argument("agent", "")),
+                ),
                 str(request.argument("q", request.argument("query", ""))),
-                limit=_int(request.argument("limit", 0)),
-                layer=str(request.argument("layer", "")),
-                tier=str(request.argument("tier", "")),
-                tag=str(request.argument("tag", "")),
-                under=str(request.argument("under", "")),
-                semantic=str(request.argument("semantic", "")).lower() in {"1", "true", "yes"},
-                rerank=str(request.argument("rerank", "")).lower() in {"1", "true", "yes"},
-                docs=str(request.argument("docs", "")).lower() in {"1", "true", "yes"},
-                corpus=str(request.argument("corpus", "")),
-                notebook=str(request.argument("notebook", "") or "auto"),
-                agent=str(request.argument("agent", "")),
             )
         )
 
@@ -2143,11 +2327,16 @@ class RetrievalModule(Module):
 
     def _route_context(self, request: IpcRequest) -> Any:
         return _http(
-            self.context_pack(
+            self.remember(
+                "context",
+                bound_user(request),
+                self.context_pack(
+                    str(request.argument("q", request.argument("query", ""))),
+                    tokens=_int(request.argument("tokens", 0)),
+                    layer=str(request.argument("layer", "")),
+                    limit=_int(request.argument("limit", 0)),
+                ),
                 str(request.argument("q", request.argument("query", ""))),
-                tokens=_int(request.argument("tokens", 0)),
-                layer=str(request.argument("layer", "")),
-                limit=_int(request.argument("limit", 0)),
             )
         )
 
@@ -2159,10 +2348,14 @@ class RetrievalModule(Module):
 
     def _route_read(self, request: IpcRequest) -> Any:
         return _http(
-            self.read(
-                str(request.argument("path", "")),
-                section=str(request.argument("section", "")),
-                max_chars=_int(request.argument("max_chars", 0)),
+            self.remember(
+                "read",
+                bound_user(request),
+                self.read(
+                    str(request.argument("path", "")),
+                    section=str(request.argument("section", "")),
+                    max_chars=_int(request.argument("max_chars", 0)),
+                ),
             )
         )
 
@@ -2218,6 +2411,22 @@ class RetrievalModule(Module):
                 supersedes=str(request.argument("supersedes", "") or ""),
             )
         )
+
+    def _route_edit(self, request: IpcRequest) -> Any:
+        agent, refused = _caller_agent(request)
+        if refused is not None:
+            return _http(refused)
+        return _http(
+            self.edit(
+                str(request.argument("path", "")),
+                agent,
+                str(request.argument("old", "")),
+                str(request.argument("new", "")),
+            )
+        )
+
+    def _route_usage(self, request: IpcRequest) -> Any:
+        return _http(self.usage(_int(request.argument("days", 0))))
 
     def _route_retire(self, request: IpcRequest) -> Any:
         agent, refused = _caller_agent(request)
@@ -2343,6 +2552,21 @@ class RetrievalModule(Module):
                         args=_note_args(),
                     ),
                     CliCommand(
+                        name="edit",
+                        help="Change one passage of the agent's own note (a new version).",
+                        module_name=self.name,
+                        role="contributor",
+                        handler=_edit_command,
+                        args=_edit_args(),
+                    ),
+                    CliCommand(
+                        name="usage",
+                        help="What was asked and read, what found nothing, what nobody opens.",
+                        module_name=self.name,
+                        handler=_usage_command,
+                        args=_usage_args(),
+                    ),
+                    CliCommand(
                         name="retire",
                         help="Retire a note from the agent's notebook (kept as a tombstone).",
                         module_name=self.name,
@@ -2361,6 +2585,48 @@ class RetrievalModule(Module):
                 ),
             )
         )
+
+
+def _hit_of(row: Mapping[str, Any]) -> rt.Hit:
+    """The ranked hit a result row was made from."""
+    return rt.Hit(
+        str(row["path"]),
+        float(row["score"]),
+        tuple(row["matched"]),
+        str(row["snippet"]),
+        int(row["line"]),
+    )
+
+
+def _merge_lanes(
+    ranked: Sequence[dict[str, Any]],
+    notebook: Sequence[dict[str, Any]],
+    count: int,
+    *,
+    docs_prefix: str,
+    by_words: bool,
+) -> list[dict[str, Any]]:
+    """One list of the wiki's own notes, mirrored documentation and notebook hits.
+
+    Documentation gives up places, never the others. *by_words* also puts a note that
+    answers more of the question than the best documentation page before it; a ranking a model
+    made keeps its order.
+    """
+    docs = [row for row in ranked if row["path"].startswith(docs_prefix)]
+    own = [row for row in ranked if not row["path"].startswith(docs_prefix)]
+    docs = docs[: max(count - len(own) - len(notebook), 0)]
+    if not by_words:
+        kept = {row["path"] for row in docs}
+        in_order = [
+            row for row in ranked if row["path"] in kept or not row["path"].startswith(docs_prefix)
+        ]
+        return [*in_order, *notebook][:count]
+    best = max((len(row["matched"]) for row in docs), default=0)
+    ahead = [row for row in own if len(row["matched"]) > best]
+    noted = [row for row in notebook if len(row["matched"]) > best]
+    later = [row for row in own if len(row["matched"]) <= best]
+    rest = [row for row in notebook if len(row["matched"]) <= best]
+    return [*ahead, *noted, *docs, *later, *rest][:count]
 
 
 def _caller_agent(request: IpcRequest) -> tuple[str, KbResult | None]:
@@ -2420,6 +2686,7 @@ def _http(result: KbResult) -> tuple[int, Any]:
             "submitted",
             "guide",
             "docs",
+            "usage",
             "healthy",
             "attention",
             "embed_plan",
@@ -2470,19 +2737,24 @@ def _find_command(request: CliRequest) -> int:
     query = " ".join(str(item) for item in words) if isinstance(words, list) else str(words)
     return _outcome(
         request,
-        module.find(
+        module.remember(
+            "find",
+            bound_user(request),
+            module.find(
+                query,
+                limit=_int(request.option("limit", 0)),
+                layer=str(request.option("layer", "")),
+                tier=str(request.option("tier", "")),
+                tag=str(request.option("tag", "")),
+                under=str(request.option("under", "")),
+                semantic=bool(request.flag("semantic")),
+                rerank=bool(request.flag("rerank")),
+                docs=bool(request.flag("docs")),
+                corpus=str(request.option("corpus", "")),
+                notebook=str(request.option("notebook", "") or "auto"),
+                agent=str(request.option("agent", "")),
+            ),
             query,
-            limit=_int(request.option("limit", 0)),
-            layer=str(request.option("layer", "")),
-            tier=str(request.option("tier", "")),
-            tag=str(request.option("tag", "")),
-            under=str(request.option("under", "")),
-            semantic=bool(request.flag("semantic")),
-            rerank=bool(request.flag("rerank")),
-            docs=bool(request.flag("docs")),
-            corpus=str(request.option("corpus", "")),
-            notebook=str(request.option("notebook", "") or "auto"),
-            agent=str(request.option("agent", "")),
         ),
     )
 
@@ -2552,11 +2824,16 @@ def _context_command(request: CliRequest) -> int:
     query = " ".join(str(item) for item in words) if isinstance(words, list) else str(words)
     return _outcome(
         request,
-        module.context_pack(
+        module.remember(
+            "context",
+            bound_user(request),
+            module.context_pack(
+                query,
+                tokens=_int(request.option("tokens", 0)),
+                layer=str(request.option("layer", "")),
+                limit=_int(request.option("limit", 0)),
+            ),
             query,
-            tokens=_int(request.option("tokens", 0)),
-            layer=str(request.option("layer", "")),
-            limit=_int(request.option("limit", 0)),
         ),
     )
 
@@ -2574,10 +2851,14 @@ def _read_command(request: CliRequest) -> int:
         return _missing(request)
     return _outcome(
         request,
-        module.read(
-            str(request.option("path", "")),
-            section=str(request.option("section", "")),
-            max_chars=_int(request.option("max_chars", 0)),
+        module.remember(
+            "read",
+            bound_user(request),
+            module.read(
+                str(request.option("path", "")),
+                section=str(request.option("section", "")),
+                max_chars=_int(request.option("max_chars", 0)),
+            ),
         ),
     )
 
@@ -2645,6 +2926,24 @@ def _write_command(request: CliRequest, how: str) -> int:
         return _outcome(request, module.submit(agent, title, body, kind=kind))
     supersedes = str(request.option("supersedes", "") or "")
     return _outcome(request, module.note(agent, title, body, kind=kind, supersedes=supersedes))
+
+
+def _edit_command(request: CliRequest) -> int:
+    module = _module(request)
+    if module is None:
+        return _missing(request)
+    agent, refused = _command_agent(request)
+    if refused is not None:
+        return _outcome(request, refused)
+    path, old, new = (str(request.option(name, "") or "") for name in ("path", "old", "new"))
+    return _outcome(request, module.edit(path, agent, old, new))
+
+
+def _usage_command(request: CliRequest) -> int:
+    module = _module(request)
+    if module is None:
+        return _missing(request)
+    return _outcome(request, module.usage(_int(request.option("days", 0))))
 
 
 def _retire_command(request: CliRequest) -> int:
@@ -2803,6 +3102,31 @@ def _note_args() -> tuple[CliArgument, ...]:
             type="str",
             default="",
             help="a note of yours this one replaces (it is retired, kept as a tombstone)",
+        ),
+    )
+
+
+def _edit_args() -> tuple[CliArgument, ...]:
+    return (
+        *_promote_args(),
+        CliArgument(
+            ("--old",),
+            dest="old",
+            type="str",
+            required=True,
+            help="the passage to replace, exactly as it stands; it must occur once",
+        ),
+        CliArgument(
+            ("--new",), dest="new", type="str", required=True, help="what stands there instead"
+        ),
+    )
+
+
+def _usage_args() -> tuple[CliArgument, ...]:
+    return (
+        *_json_args(),
+        CliArgument(
+            ("--days",), dest="days", type="int", default=USAGE_DAYS, help="how far back to look"
         ),
     )
 

@@ -38,6 +38,8 @@ data/users.json.lock
 
 # The chassis control-plane audit (who ran what, from which address): machine-local, grows on every call
 data/audit.jsonl
+# What was asked and read (kb usage): private to this vault
+data/usage/
 # Live vault records: the durable state of this machine's vault, never part of the code.
 data/assignments/
 data/proposals/

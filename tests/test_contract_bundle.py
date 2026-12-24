@@ -100,7 +100,7 @@ def test_the_fingerprint_tracks_the_declared_bytes() -> None:
     assert first == second
     changed = tuple(
         ContractPin(pin.path, "0" * 64, pin.classification, pin.merge_policy)
-        if pin.path == "kit.json"
+        if pin.path == "access.json"  # a rule; kit.json only names the release (spec 0050 U-7)
         else pin
         for pin in CONTRACT_PINS
     )

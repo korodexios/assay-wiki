@@ -59,5 +59,5 @@ def test_no_module_registers_a_root_command_without_them() -> None:
     declared = [
         source.read_text("utf-8").count("outcome_codes=OUTCOME_CODES") for source in sources
     ]
-    assert sum(roots) >= 40
+    assert sum(roots) >= 39
     assert roots == declared

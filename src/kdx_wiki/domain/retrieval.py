@@ -66,6 +66,9 @@ EMITTED_CODES: Final[tuple[str, ...]] = (
     "RETR_PROMOTE_INVALID",
     "RETR_RETIRED",
     "RETR_RETIRE_INVALID",
+    "RETR_EDITED",
+    "RETR_EDIT_INVALID",
+    "RETR_USAGE",
 )
 
 NL: Final[str] = chr(10)

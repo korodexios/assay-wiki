@@ -26,13 +26,16 @@ import argparse
 import json
 import math
 import os
+import socket
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Sequence
 from typing import Any, Final
 
 DEFAULT_URL: Final[str] = "http://127.0.0.1:8080/v1/rerank"
+CONNECT_SECONDS: Final[float] = 1.0
 DEFAULT_TIMEOUT: Final[float] = 110.0
 
 
@@ -83,6 +86,14 @@ def rerank(
     return scores_of(payload, len(documents))
 
 
+def reachable(url: str, timeout: float = CONNECT_SECONDS) -> None:
+    """Raise at once when nothing listens there: a server that is off must not cost the wait
+    that a slow model may."""
+    parts = urllib.parse.urlsplit(url)
+    port = parts.port or (443 if parts.scheme == "https" else 80)
+    socket.create_connection((parts.hostname or "", port), timeout=timeout).close()
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--url", default=os.environ.get("KB_RERANK_URL", DEFAULT_URL))
@@ -100,6 +111,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not all(isinstance(item, str) for item in documents):
             raise ValueError("documents must be a list of strings")
         model = str(request.get("model") or "default")
+        reachable(str(args.url))
         scores = rerank(str(args.url), model, query, documents, float(args.timeout))
     except (OSError, ValueError, urllib.error.URLError) as error:
         print(f"rerank: {type(error).__name__}: {error}", file=sys.stderr)

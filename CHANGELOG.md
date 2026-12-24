@@ -3,6 +3,37 @@
 All notable changes to kdx-wiki (assay-wiki until 0.8.1). The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.10.0] - 2026-12-25
+
+The result of an audit: seven weeks of daily use by agents, and a first installation from the README.
+
+### Added
+
+- **`kdx kb edit`** (MCP `kb_edit`, `POST /api/v1/kb/edit`): change one passage of an agent's own note
+  without sending the whole note again. The version before it is kept as a tombstone.
+- **Usage.** `kdx kb usage` and a screen in the console show which questions found nothing, what is read
+  most, what nobody opens and which notes are too large. The log stays in the vault (`data/usage/`, six
+  months); `modules.retrieval.usage_log: false` turns it off.
+- Reading or editing a replaced note names the live one (`replaced_by`).
+
+### Changed
+
+- `kb context` also holds the agents' notes, labelled as in `kb find`; it used to answer "empty" for them.
+- Mirrored documentation no longer crowds the wiki's own notes and the agents' notes out of a search. A note
+  that answers more of the question than the best documentation page stands before it.
+- A semantic search with the model server off answers at once from the words, and does not ask the server
+  again for a minute.
+- A new release alone no longer makes open Review cases stale. This update still does, once.
+- `kdx vault init` finishes the vault, so the first `kdx doctor` has no warning.
+
+### Removed (breaking)
+
+- The older console: the module `gui`, the command `kdx gui` and the page `/wiki`. The console at `/ui/`
+  has everything it had. Migration: delete `modules.gui` and `gui` in `core.modules.disabled` from
+  `kdx.local.yml` if they are there.
+
+After the update: `kdx review renew`, then `kdx index rebuild`.
+
 ## [0.9.0] - 2026-12-24
 
 assay-wiki is now **kdx-wiki**. The rename is complete and keeps no old names; notes, users, tokens,

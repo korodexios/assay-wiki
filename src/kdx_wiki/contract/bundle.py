@@ -142,8 +142,15 @@ def contract_root(home: Path, configured: str) -> Path:
 
 
 def bundle_fingerprint(pins: Sequence[ContractPin]) -> str:
-    """Return one hash over the whole declared bundle: the fingerprint a run is bound to."""
-    material = "\n".join(f"{pin.path}:{pin.sha256}" for pin in sorted(pins, key=lambda p: p.path))
+    """Return one hash over the rules a run is bound to: every contract, and the shape versions.
+
+    kit.json names the release and the chassis, not a rule, so a release that changes no
+    contract leaves the fingerprint alone and an open Review case stays answerable.
+    """
+    lines = [f"{pin.path}:{pin.sha256}" for pin in sorted(pins, key=lambda p: p.path)]
+    rules = [line for line in lines if not line.startswith("kit.json:")]
+    rules.append(f"versions:{SCHEMA_VERSION}:{PROTOCOL_VERSION}:{POLICY_VERSION}")
+    material = "\n".join(rules)
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
 

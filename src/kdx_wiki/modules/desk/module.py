@@ -35,7 +35,7 @@ class DeskModule(Module):
 
     name = "desk"
     description = "What people read and answer: overview, Review, notes, library and search."
-    version = "0.9.0"
+    version = "0.10.0"
 
     def ipc_routes(self) -> tuple[IpcRoute, ...]:
         """What the screens read, for any signed-in reader; nothing here changes anything."""
@@ -49,9 +49,16 @@ class DeskModule(Module):
             ("page", self._route_page, "one note whole, or what a folder holds: ?id="),
             ("find", self._route_find, "search in the notebooks and the wiki at once: ?q="),
             ("problems", self._route_problems, "what the notes themselves need, in words"),
+            ("usage", self._route_usage, "what was asked and read, and what found nothing"),
         )
         return tuple(
-            IpcRoute(path=f"/api/v1/desk/{name}", handler=handler, module=self.name, summary=text)
+            IpcRoute(
+                path=f"/api/v1/desk/{name}",
+                handler=handler,
+                module=self.name,
+                summary=text,
+                role="operator" if name == "usage" else "",
+            )
             for name, handler, text in routes
         )
 
@@ -185,6 +192,11 @@ class DeskModule(Module):
         retrieval = module_instance(self._context, "retrieval")
         items = retrieval.problems().data.get("items", []) if retrieval is not None else []
         return 200, screens.problems(items, words_for(self._context, request))
+
+    def _route_usage(self, request: IpcRequest) -> Any:
+        retrieval = module_instance(self._context, "retrieval")
+        told = dict(retrieval.usage().data) if retrieval is not None else {}
+        return 200, screens.usage(told, words_for(self._context, request))
 
     def _route_overview(self, request: IpcRequest) -> Any:
         say = words_for(self._context, request)

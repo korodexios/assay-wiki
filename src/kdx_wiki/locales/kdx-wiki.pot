@@ -526,10 +526,6 @@ msgstr ""
 msgid "Open one Review case per operation."
 msgstr ""
 
-#: modules/gui/module.py
-msgid "Open the kdx-wiki console (starts the daemon when none is running)."
-msgstr ""
-
 #: modules/trust/kdx_module.toml
 msgid "Origin"
 msgstr ""
@@ -588,10 +584,6 @@ msgstr ""
 
 #: modules/interchange/module.py
 msgid "Preview or write the provenance export."
-msgstr ""
-
-#: modules/gui/module.py
-msgid "Print the console URL instead of opening a browser."
 msgstr ""
 
 #: modules/policy/module.py
@@ -1999,3 +1991,45 @@ msgstr[1] ""
 #: modules/desk/screens.py
 msgid "{who} wrote: {title}"
 msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Usage"
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "What people and agents ask, what they open and what they do not find. Kept on this machine only."
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Nobody has asked anything yet"
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Every question found something"
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Found something"
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Found nothing"
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Questions in {count} days"
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Opened most"
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "Found nothing: {question}"
+msgstr ""
+
+#: modules/desk/screens.py
+msgid "{count} question has no answer here"
+msgid_plural "{count} questions have no answer here"
+msgstr[0] ""
+msgstr[1] ""
