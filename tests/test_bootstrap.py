@@ -20,14 +20,14 @@ from tests.conftest import REPO_ROOT, module_of
 def test_project_identity_is_kdx_wiki(chassis: Any) -> None:
     identity = project_identity(chassis.config, REPO_ROOT)
     assert identity.name == PROJECT_NAME == "kdx-wiki"
-    assert identity.version == "0.10.1"
+    assert identity.version == "0.11.0"
     assert identity.contract_dir == str(REPO_ROOT / "contracts")
 
 
 def test_chassis_version_is_pinned_exactly() -> None:
     assert kdx_core.__version__ == CHASSIS_VERSION
     pyproject = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert "kdx-core==0.23.0" in pyproject
+    assert "kdx-core==0.24.0" in pyproject
     assert "kdx-core>=" not in pyproject
 
 
@@ -110,3 +110,13 @@ def test_strict_discovery_is_on(chassis: Any) -> None:
 @pytest.mark.parametrize("layer", ["raw", "review", "wiki"])
 def test_layer_roots_exist_in_the_repository(layer: str) -> None:
     assert (REPO_ROOT / layer).is_dir()
+
+
+def test_statistics_are_off_and_have_nowhere_to_go() -> None:
+    """The project names itself for feedback, and never turns counting or sending on."""
+    text = (Path(__file__).resolve().parents[1] / "kdx.yml").read_text(encoding="utf-8")
+    insights = text.split("\n  insights:", 1)[1].split("\n\n", 1)[0]
+    assert "issues: korodexios/kdx-wiki" in insights
+    for key in ("level:", "to_author:", "to_own:", "author_address:", "own_address:"):
+        assert key not in insights
+    assert "insights_receiver" in text.split("disabled:", 1)[1].split("]", 1)[0]

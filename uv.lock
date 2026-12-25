@@ -403,21 +403,21 @@ wheels = [
 
 [[package]]
 name = "kdx-core"
-version = "0.23.0"
+version = "0.24.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
     { name = "pyyaml" },
     { name = "rich" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3d/43/a6e85b1b45947ba53b088a40f32b337cb3256343ecaebe8887c4623b30bd/kdx_core-0.23.0.tar.gz", hash = "sha256:24ecd55b689fe8569463c0292fa54cb375614c504f4c73ef59bc7c624a322019", size = 2228058, upload-time = "2026-12-25T00:16:57.296Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/52/99/03aebab5c5dd37322a0ddb73f3ec5b0f2946b5071f68c90b7df24d7a86c8/kdx_core-0.24.0.tar.gz", hash = "sha256:ee62f36de0fc5e7fc3b94b289688cb0a4d02ce141dd77b9df838d280a4693839", size = 2297342, upload-time = "2026-12-25T08:29:46.059Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0a/bf/71109a57066630d312301e93a71b1a5bbc3b8340197efafb43d34adfa0a5/kdx_core-0.23.0-py3-none-any.whl", hash = "sha256:66cc34e6370620d7be378b5a98dda3edef4e91eb183b16075d080b55e1b83c11", size = 1750307, upload-time = "2026-12-25T00:16:55.607Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/65/22feebc63d2b3a4d072411351e711ed960da154cd97116dcf81edf32b9d4/kdx_core-0.24.0-py3-none-any.whl", hash = "sha256:787da911c5c5025c158a48f78979af6781fd5e215de4a82e0ebf8792221e60fc", size = 1821418, upload-time = "2026-12-25T08:29:44.267Z" },
 ]
 
 [[package]]
 name = "kdx-wiki"
-version = "0.10.1"
+version = "0.11.0"
 source = { editable = "." }
 dependencies = [
     { name = "kdx-core" },
@@ -435,7 +435,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "hatchling", marker = "extra == 'dev'", specifier = ">=1.24" },
-    { name = "kdx-core", specifier = "==0.23.0" },
+    { name = "kdx-core", specifier = "==0.24.0" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0" },

@@ -10,7 +10,7 @@ The lab network is split into four VLANs. Every VLAN has its own subnet and its 
 
 | VLAN | Name | Subnet | DHCP range |
 | --- | --- | --- | --- |
-| 10 | Management | 10.10.1.0/24 | 10.10.1.100 to 10.10.1.199 |
+| 10 | Management | 10.11.0.0/24 | 10.11.0.100 to 10.11.0.199 |
 | 20 | Servers | 10.20.0.0/24 | static only |
 | 30 | IoT | 10.30.0.0/24 | 10.30.0.100 to 10.30.0.250 |
 | 40 | Guests | 10.40.0.0/24 | 10.40.0.50 to 10.40.0.250 |

@@ -124,7 +124,7 @@ class MemoryModule(Module):
         "ignored, or blocked, retention acknowledgements without deletion, and exported "
         "memory re-entering as captured material."
     )
-    version = "0.10.1"
+    version = "0.11.0"
 
     def __init__(self) -> None:
         super().__init__()

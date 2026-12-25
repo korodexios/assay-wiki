@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Final
 
 PROJECT_NAME: Final[str] = "kdx-wiki"
-__version__: Final[str] = "0.10.1"
+__version__: Final[str] = "0.11.0"
 
 KIT_VERSION: Final[str] = __version__
 """The build of the contract bundle this code understands."""
@@ -19,7 +19,7 @@ PROTOCOL_VERSION: Final[str] = "1"
 POLICY_VERSION: Final[str] = "1"
 """The version of the policy vocabulary (limits, retention classes, promotion modes)."""
 
-CHASSIS_VERSION: Final[str] = "0.23.0"
+CHASSIS_VERSION: Final[str] = "0.24.0"
 """The chassis release this project was built and tested against."""
 
 

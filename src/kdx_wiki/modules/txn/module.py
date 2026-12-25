@@ -136,7 +136,7 @@ class TxnModule(Module):
     description = (
         "Phase-checkpointed allowlisted transactions, terminal receipts, and compensating undo."
     )
-    version = "0.10.1"
+    version = "0.11.0"
 
     def __init__(self) -> None:
         super().__init__()

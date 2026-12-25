@@ -4,7 +4,7 @@ core:
   name: kdx-wiki
   project:
     name: kdx-wiki
-    version: 0.10.1
+    version: 0.11.0
     contract_dir: contracts
   log:
     level: INFO
@@ -22,7 +22,7 @@ core:
     # mcp is on (chassis 0.8.1, proposal 17): a tool needs the same role as the command on rpc,
     # so a viewer/contributor agent sees only the kb reads and notebook writes, never decide,
     # apply or trust attest. modules.mcp.role caps what `kdx mcp serve` acts with.
-    disabled: [heartbeat, system_info, backup_engine, job_queue, webhooks, realtime, metrics, wiki]
+    disabled: [heartbeat, system_info, backup_engine, job_queue, webhooks, realtime, metrics, wiki, insights_receiver]
   ui:
     home: /ui/                  # where / leads: the console
     console_home: desk/overview # what Home opens with (spec 0049)
@@ -110,6 +110,10 @@ modules:
   memory:
     enabled: false
 
+
+  insights:                     # statistics of use: off until a person turns them on in Settings
+    app: kdx-wiki
+    issues: korodexios/kdx-wiki # an idea or a problem opens as a prefilled issue the person confirms
 
   mcp:
     enabled: true

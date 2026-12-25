@@ -3,6 +3,26 @@
 All notable changes to kdx-wiki (assay-wiki until 0.8.1). The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.11.0] - 2026-12-25
+
+Runs on kdx-core 0.24.0.
+
+### Security
+
+- One request with a very long address could keep the service busy for about half a minute, without signing in. Update
+  when other machines can reach your wiki.
+
+### Added
+
+- Settings has **Statistics and feedback**. The statistics are off until you turn them on, stay on your machine, and
+  hold no names, paths, typed text or error messages. kdx-wiki sets no address they could be sent to.
+- **Write an idea or a problem** opens a prefilled GitHub issue for kdx-wiki; nothing is sent before you confirm it
+  there.
+
+### Upgrading
+
+- `uv sync`, then restart the service. Nothing to change in your settings.
+
 ## [0.10.1] - 2026-12-25
 
 ### Fixed

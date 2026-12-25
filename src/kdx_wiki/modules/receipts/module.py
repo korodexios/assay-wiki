@@ -53,7 +53,7 @@ class ReceiptsModule(Module):
     description = (
         "Read side of the terminal receipt ledger: what succeeded and what exactly changed."
     )
-    version = "0.10.1"
+    version = "0.11.0"
 
     def __init__(self) -> None:
         super().__init__()

@@ -1,4 +1,4 @@
-"""Chassis 0.10.1 (core issue #4): exit codes that are results reach an agent as results."""
+"""Chassis 0.11.0 (core issue #4): exit codes that are results reach an agent as results."""
 
 from __future__ import annotations
 

@@ -1,11 +1,11 @@
 {
   "schema_version": "1",
   "project": "kdx-wiki",
-  "kit": "0.10.1",
+  "kit": "0.11.0",
   "schema": "1",
   "protocol": "1",
   "policy": "1",
-  "chassis": "0.23.0",
+  "chassis": "0.24.0",
   "layers": ["raw", "review", "wiki"],
   "note": "Every kdx-wiki artifact carries these stamps; a mismatch is a validation failure, and drift in this bundle blocks work before anything starts."
 }

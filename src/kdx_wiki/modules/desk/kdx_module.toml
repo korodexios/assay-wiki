@@ -1,11 +1,11 @@
 [module]
 name = "desk"
 description = "What people use: what waits for them, Review with the whole text, every note to read, one search."
-version = "0.10.1"
+version = "0.11.0"
 entrypoint = "module.MODULE"
 priority = 210
 depends_on = ["retrieval", "review", "proposal", "trust", "vault"]
-requires_core = "==0.23.0"
+requires_core = "==0.24.0"
 
 [metadata]
 author = "kdx-wiki"

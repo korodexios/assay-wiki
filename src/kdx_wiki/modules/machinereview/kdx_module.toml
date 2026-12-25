@@ -1,11 +1,11 @@
 [module]
 name = "machinereview"
 description = "Machine review of Review cases, capped at the Silver ceiling."
-version = "0.10.1"
+version = "0.11.0"
 entrypoint = "module.MODULE"
 priority = 170
 depends_on = ["vault", "reasons", "selfcheck", "review", "txn", "receipts", "trust", "policy"]
-requires_core = "==0.23.0"
+requires_core = "==0.24.0"
 
 [metadata]
 author = "kdx-wiki"
