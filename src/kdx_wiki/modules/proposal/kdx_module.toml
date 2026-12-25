@@ -1,7 +1,7 @@
 [module]
 name = "proposal"
 description = "Proposal intake: pinned schemas, verbatim anchors, coverage accounting, allowlist, idempotence."
-version = "0.10.0"
+version = "0.10.1"
 entrypoint = "module.MODULE"
 enabled = true
 priority = 60
@@ -11,3 +11,8 @@ requires_core = "==0.23.0"
 [metadata]
 tags = ["proposal", "evidence", "anchors"]
 owner = "kdx-wiki"
+
+# No screen of its own: the desk shows its settings, this names the language of their words.
+[ui]
+title = "How notes reach Review"
+i18n = "kdx-wiki"

@@ -1,7 +1,7 @@
 [module]
 name = "retrieval"
 description = "Find, read and map the knowledge layer without a model or a write, and give agents one place to submit what they learn."
-version = "0.10.0"
+version = "0.10.1"
 entrypoint = "module.MODULE"
 priority = 165
 depends_on = ["vault", "reasons", "selfcheck", "access", "identity", "layout", "trust"]
@@ -43,3 +43,10 @@ help = "Prepare new notes for search by meaning (needs a search model set up)."
 buttons = [
   { id = "embed", label = "Embed new notes", command = "kb embed", confirm = true },
 ]
+
+[[ui.panels]]
+id = "settings"
+type = "settings"
+title = "Settings of search"
+help = "What search by meaning runs on, and whether questions are remembered."
+module = "retrieval"

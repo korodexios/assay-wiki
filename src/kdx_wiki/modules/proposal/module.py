@@ -90,7 +90,7 @@ class ProposalModule(Module):
 
     name = "proposal"
     description = "Proposal intake: schema, verbatim anchors, coverage, allowlist, idempotence."
-    version = "0.10.0"
+    version = "0.10.1"
 
     def __init__(self) -> None:
         super().__init__()
@@ -124,12 +124,14 @@ class ProposalModule(Module):
                     "max_payload_bytes",
                     ConfigKind.INT,
                     262144,
+                    label="The largest proposal (bytes)",
                     description="the largest semantic payload one submission may carry",
                 ),
                 ConfigField(
                     "proposer",
                     ConfigKind.STR,
                     pr.DEFAULT_MODE,
+                    choices=pr.MODES,
                     label="Who writes the proposals",
                     description="who writes proposals (spec 0047): agents (default), "
                     "agents_then_robot, or robot",

@@ -397,6 +397,10 @@ msgid "How many operations one transaction may carry."
 msgstr ""
 
 #: modules/desk/kdx_module.toml
+msgid "How notes reach Review"
+msgstr ""
+
+#: modules/desk/kdx_module.toml
 msgid "How to fix it (for a terminal)"
 msgstr ""
 
@@ -1010,6 +1014,10 @@ msgstr ""
 msgid "Second sorting: model"
 msgstr ""
 
+#: modules/retrieval/kdx_module.toml
+msgid "Settings of search"
+msgstr ""
+
 #: modules/retrieval/module.py
 msgid "Shorten the vectors"
 msgstr ""
@@ -1214,6 +1222,10 @@ msgstr ""
 msgid "The knowledge base for agents: find, read, map, related, note, submit."
 msgstr ""
 
+#: modules/proposal/module.py
+msgid "The largest proposal (bytes)"
+msgstr ""
+
 #: modules/memory/module.py
 msgid "The memory boundary: honest readiness, bounded recall, retention acks, and exported memory re-entering as captured material."
 msgstr ""
@@ -1386,6 +1398,10 @@ msgstr ""
 msgid "What search by meaning runs on, and preparing new notes for it."
 msgstr ""
 
+#: modules/retrieval/kdx_module.toml
+msgid "What search by meaning runs on, and whether questions are remembered."
+msgstr ""
+
 #: modules/desk/kdx_module.toml
 msgid "What the agents wrote down for themselves, newest first."
 msgstr ""
@@ -1460,6 +1476,10 @@ msgstr ""
 
 #: modules/review/module.py
 msgid "Who took this decision; recorded, never inferred."
+msgstr ""
+
+#: modules/desk/kdx_module.toml
+msgid "Who turns what agents hand in into a proposal for you."
 msgstr ""
 
 #: modules/proposal/module.py

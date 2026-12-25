@@ -63,7 +63,7 @@ class AccessModule(Module):
         "Intent-scoped access: registered "
         + "collections, authority modes, protections, fail-closed ownership."
     )
-    version = "0.10.0"
+    version = "0.10.1"
 
     def __init__(self) -> None:
         super().__init__()

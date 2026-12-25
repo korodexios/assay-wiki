@@ -3,6 +3,13 @@
 All notable changes to kdx-wiki (assay-wiki until 0.8.1). The numbered specs in `specs/` are the detailed record;
 `VERIFICATION.md` maps each acceptance scenario to its tests.
 
+## [0.10.1] - 2026-12-25
+
+### Fixed
+
+- The names of settings that 0.10.0 announced were on no screen. Search and the way notes reach Review now have
+  their settings in the console, by name; an administrator changes them there.
+
 ## [0.10.0] - 2026-12-25
 
 The result of an audit: seven weeks of daily use by agents, and a first installation from the README.

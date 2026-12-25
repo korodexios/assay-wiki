@@ -122,7 +122,7 @@ class HumanioModule(Module):
         "Human-input contract: guarded review "
         + "notes, allowlisted human fields, surface locking, structural edit capture."
     )
-    version = "0.10.0"
+    version = "0.10.1"
 
     def __init__(self) -> None:
         super().__init__()

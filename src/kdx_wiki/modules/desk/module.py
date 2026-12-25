@@ -35,7 +35,7 @@ class DeskModule(Module):
 
     name = "desk"
     description = "What people read and answer: overview, Review, notes, library and search."
-    version = "0.10.0"
+    version = "0.10.1"
 
     def ipc_routes(self) -> tuple[IpcRoute, ...]:
         """What the screens read, for any signed-in reader; nothing here changes anything."""

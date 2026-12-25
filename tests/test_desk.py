@@ -332,5 +332,18 @@ def test_the_console_draws_every_screen_and_no_second_copy_of_it() -> None:
         "answered": "reader",
         "problems": "table",
         "usage": "overview",
+        "proposals": "settings",
     }
     assert declared["review"] is None
+
+
+def test_every_setting_on_a_screen_has_a_name_and_slovak_words(chassis: Any) -> None:
+    """What the console draws from a settings panel is named, not a bare key."""
+    slovak = words("sk")
+    for module in ("retrieval", "proposal"):
+        fields = module_of(chassis, module).config_schema().fields
+        assert fields
+        for field in fields:
+            assert field.label, f"{module}.{field.name}"
+            assert slovak.translate(field.label) != field.label, field.label
+            assert slovak.translate(field.description) != field.description, field.description
